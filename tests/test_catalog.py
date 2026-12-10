@@ -181,12 +181,18 @@ def test_accuracy_grades_match_handys_bands(error: float, grade: str) -> None:
     assert accuracy_grade(error) == grade
 
 
-def test_measured_accuracy_is_projected_with_its_grade_for_every_model() -> None:
-    models = {model["id"]: model for model in generate_speech_catalog()["models"]}
+def test_measured_accuracy_is_projected_with_its_grade_for_every_model(monkeypatch) -> None:
+    assert all(model.get("accuracy") for model in generate_speech_catalog()["models"])
 
-    assert models["parakeet-unified-0.6b"]["accuracy"] == {"en": {"grade": "A-", "errorPercent": 4.26}}
-    assert models["canary-180m"]["accuracy"]["de"] == {"grade": "B-", "errorPercent": 8.5}
-    assert all(model.get("accuracy") for model in models.values())
+    # Fixed numbers, not the live ones: the measure workflow rewrites those on every re-measure.
+    data = catalog.load_speech_catalog_data()
+    data["models"][0]["accuracy"] = {"en": 4.26, "de": 8.5}
+    monkeypatch.setattr(catalog, "load_speech_catalog_data", lambda: data)
+
+    assert generate_speech_catalog()["models"][0]["accuracy"] == {
+        "en": {"grade": "A-", "errorPercent": 4.26},
+        "de": {"grade": "B-", "errorPercent": 8.5},
+    }
 
 
 def test_experimental_flag_is_projected_for_every_model() -> None:

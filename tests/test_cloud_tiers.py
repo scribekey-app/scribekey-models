@@ -63,6 +63,7 @@ def test_recommended_tier_must_exist() -> None:
 
 def test_retired_lists_ids_per_known_provider() -> None:
     assert errors(tiers(retired={"openai": ["gpt-5-nano", "whisper-1"]})) == []
+    assert errors(tiers(retired={"foundry": ["MAI-Transcribe-2-Streaming"]})) == []
     assert errors(tiers(retired={"evil": ["gpt-5-nano"]}))
     assert errors(tiers(retired={"openai": ["gpt 5; rm -rf"]}))
 
