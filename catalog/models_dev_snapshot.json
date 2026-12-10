@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": {
     "url": "https://models.dev/api.json",
-    "fetchedAt": "2026-11-21",
-    "sha256": "36f38151e8fce738e5c6cd31970f8f5ea7892f6154cf01cff5148099d2652bf8",
+    "fetchedAt": "2026-12-10",
+    "sha256": "337da5305c670f8e4e08da9b292ebcb198193ee4830f6cd559e6f54cfa89fa66",
     "upstreamRepo": "anomalyco/models.dev",
     "license": "MIT",
     "attribution": "Data from models.dev, maintained by anomalyco/models.dev; MIT licensed.",
@@ -51,22 +51,6 @@
           "temperature": true,
           "reasoning": false
         },
-        "gpt-4-turbo": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 10,
-            "output": 30
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "text-embedding-3-small": {
           "type": "embedding",
           "modalities": {
@@ -91,8 +75,8 @@
             ]
           },
           "cost": {
-            "input": 4,
-            "output": 20
+            "input": 5,
+            "output": 30
           },
           "limit": {
             "output": 128000
@@ -171,48 +155,6 @@
             }
           ]
         },
-        "o1": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 15,
-            "output": 60
-          },
-          "limit": {
-            "output": 100000
-          },
-          "temperature": false,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "medium",
-                "high"
-              ]
-            }
-          ]
-        },
-        "gpt-3.5-turbo": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.5,
-            "output": 1.5
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "text-embedding-ada-002": {
           "type": "embedding",
           "modalities": {
@@ -230,32 +172,6 @@
           "temperature": false,
           "reasoning": false
         },
-        "o3-mini": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.1,
-            "output": 4.4
-          },
-          "limit": {
-            "output": 100000
-          },
-          "temperature": false,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "medium",
-                "high"
-              ]
-            }
-          ]
-        },
         "gpt-4.1": {
           "modalities": {
             "output": [
@@ -270,24 +186,6 @@
             "output": 32768
           },
           "temperature": true,
-          "reasoning": false
-        },
-        "gpt-image-1.5": {
-          "type": "image",
-          "modalities": {
-            "output": [
-              "text",
-              "image"
-            ]
-          },
-          "cost": {
-            "input": 5,
-            "output": 10
-          },
-          "limit": {
-            "output": 0
-          },
-          "temperature": false,
           "reasoning": false
         },
         "gpt-5.4-mini": {
@@ -388,34 +286,6 @@
           },
           "temperature": true,
           "reasoning": false
-        },
-        "gpt-5.3-codex-spark": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.75,
-            "output": 14
-          },
-          "limit": {
-            "output": 32000
-          },
-          "temperature": false,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
-                "low",
-                "medium",
-                "high",
-                "xhigh"
-              ]
-            }
-          ]
         },
         "gpt-5": {
           "modalities": {
@@ -527,48 +397,6 @@
               ]
             }
           ]
-        },
-        "o4-mini": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.1,
-            "output": 4.4
-          },
-          "limit": {
-            "output": 100000
-          },
-          "temperature": false,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "medium",
-                "high"
-              ]
-            }
-          ]
-        },
-        "gpt-4o-2024-05-13": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 5,
-            "output": 15
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": true,
-          "reasoning": false
         },
         "gpt-4o-mini": {
           "modalities": {
@@ -777,40 +605,6 @@
             }
           ]
         },
-        "gpt-4": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 30,
-            "output": 60
-          },
-          "limit": {
-            "output": 8192
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "chatgpt-image-latest": {
-          "type": "image",
-          "modalities": {
-            "output": [
-              "text",
-              "image"
-            ]
-          },
-          "cost": {
-            "input": 5,
-            "output": 10
-          },
-          "limit": {
-            "output": 0
-          },
-          "temperature": false,
-          "reasoning": false
-        },
         "gpt-5.5": {
           "modalities": {
             "output": [
@@ -995,22 +789,6 @@
             }
           ]
         },
-        "gpt-4.1-nano": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.1,
-            "output": 0.4
-          },
-          "limit": {
-            "output": 32768
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "gpt-6-astra": {
           "modalities": {
             "output": [
@@ -1046,8 +824,8 @@
             ]
           },
           "cost": {
-            "input": 4,
-            "output": 20
+            "input": 5,
+            "output": 30
           },
           "limit": {
             "output": 128000
@@ -1094,36 +872,6 @@
             }
           ]
         },
-        "gpt-realtime-2.1": {
-          "type": "realtime",
-          "modalities": {
-            "output": [
-              "text",
-              "audio"
-            ]
-          },
-          "cost": {
-            "input": 4,
-            "output": 24
-          },
-          "limit": {
-            "output": 32000
-          },
-          "temperature": false,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "minimal",
-                "low",
-                "medium",
-                "high",
-                "xhigh"
-              ]
-            }
-          ]
-        },
         "gpt-5-pro": {
           "modalities": {
             "output": [
@@ -1155,8 +903,8 @@
             ]
           },
           "cost": {
-            "input": 4,
-            "output": 20
+            "input": 5,
+            "output": 30
           },
           "limit": {
             "output": 128000
@@ -1176,46 +924,6 @@
               ]
             }
           ]
-        },
-        "o1-pro": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 150,
-            "output": 600
-          },
-          "limit": {
-            "output": 100000
-          },
-          "temperature": false,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "medium",
-                "high"
-              ]
-            }
-          ]
-        },
-        "gpt-image-1-mini": {
-          "type": "image",
-          "modalities": {
-            "output": [
-              "text",
-              "image"
-            ]
-          },
-          "limit": {
-            "output": 0
-          },
-          "temperature": false,
-          "reasoning": false
         },
         "gpt-6.2-sol": {
           "modalities": {
@@ -1254,6 +962,118 @@
           "cost": {
             "input": 8,
             "output": 40
+          },
+          "limit": {
+            "output": 128000
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "gpt-6.2-sol-healthcare": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 10
+          },
+          "limit": {
+            "output": 128000
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "gpt-6-astra-healthcare": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 10,
+            "output": 50
+          },
+          "limit": {
+            "output": 128000
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "gpt-6.2-astra-healthcare": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 8,
+            "output": 40
+          },
+          "limit": {
+            "output": 128000
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "gpt-6.1-sol-healthcare": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 10
           },
           "limit": {
             "output": 128000
@@ -1331,6 +1151,9 @@
           "reasoning": true,
           "reasoning_options": [
             {
+              "type": "toggle"
+            },
+            {
               "type": "effort",
               "values": [
                 "low",
@@ -1360,6 +1183,9 @@
           "temperature": false,
           "reasoning": true,
           "reasoning_options": [
+            {
+              "type": "toggle"
+            },
             {
               "type": "effort",
               "values": [
@@ -1476,6 +1302,9 @@
           "reasoning": true,
           "reasoning_options": [
             {
+              "type": "toggle"
+            },
+            {
               "type": "effort",
               "values": [
                 "low",
@@ -1507,6 +1336,9 @@
           "reasoning": true,
           "reasoning_options": [
             {
+              "type": "toggle"
+            },
+            {
               "type": "effort",
               "values": [
                 "low",
@@ -1515,28 +1347,6 @@
                 "max"
               ]
             },
-            {
-              "type": "budget_tokens",
-              "min": 1024
-            }
-          ]
-        },
-        "claude-sonnet-4-5": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 3,
-            "output": 15
-          },
-          "limit": {
-            "output": 64000
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
             {
               "type": "budget_tokens",
               "min": 1024
@@ -1559,6 +1369,9 @@
           "temperature": true,
           "reasoning": true,
           "reasoning_options": [
+            {
+              "type": "toggle"
+            },
             {
               "type": "effort",
               "values": [
@@ -1601,28 +1414,6 @@
             }
           ]
         },
-        "claude-sonnet-4-5-20250929": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 3,
-            "output": 15
-          },
-          "limit": {
-            "output": 64000
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "budget_tokens",
-              "min": 1024
-            }
-          ]
-        },
         "claude-opus-5": {
           "modalities": {
             "output": [
@@ -1639,6 +1430,9 @@
           "temperature": false,
           "reasoning": true,
           "reasoning_options": [
+            {
+              "type": "toggle"
+            },
             {
               "type": "effort",
               "values": [
@@ -1696,6 +1490,9 @@
           "reasoning": true,
           "reasoning_options": [
             {
+              "type": "toggle"
+            },
+            {
               "type": "budget_tokens",
               "min": 1024
             }
@@ -1717,6 +1514,9 @@
           "temperature": false,
           "reasoning": true,
           "reasoning_options": [
+            {
+              "type": "toggle"
+            },
             {
               "type": "effort",
               "values": [
@@ -1745,6 +1545,9 @@
           "temperature": true,
           "reasoning": true,
           "reasoning_options": [
+            {
+              "type": "toggle"
+            },
             {
               "type": "budget_tokens",
               "min": 1024
@@ -1791,24 +1594,6 @@
         "GEMINI_API_KEY"
       ],
       "models": {
-        "gemini-omni-flash-preview": {
-          "type": "video",
-          "modalities": {
-            "output": [
-              "video"
-            ]
-          },
-          "cost": {
-            "input": 1.5,
-            "output": 17.5
-          },
-          "limit": {
-            "output": 65536
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": []
-        },
         "gemini-3.5-flash": {
           "modalities": {
             "output": [
@@ -1995,33 +1780,6 @@
             }
           ]
         },
-        "gemini-3.1-flash-lite-preview": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.25,
-            "output": 1.5
-          },
-          "limit": {
-            "output": 65536
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "minimal",
-                "low",
-                "medium",
-                "high"
-              ]
-            }
-          ]
-        },
         "gemini-embedding-001": {
           "type": "embedding",
           "modalities": {
@@ -2145,10 +1903,6 @@
               "audio"
             ]
           },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
           "limit": {
             "output": 65536
           },
@@ -2188,8 +1942,8 @@
             ]
           },
           "cost": {
-            "input": 2,
-            "output": 10
+            "input": 4,
+            "output": 20
           },
           "limit": {
             "output": 32768
@@ -2350,8 +2104,8 @@
             ]
           },
           "cost": {
-            "input": 1.25,
-            "output": 10
+            "input": 0.75,
+            "output": 3.75
           },
           "limit": {
             "output": 65536
@@ -2427,10 +2181,6 @@
               "audio"
             ]
           },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
           "limit": {
             "output": 65536
           },
@@ -2467,23 +2217,6 @@
           },
           "limit": {
             "output": 16384
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": []
-        },
-        "gemini-2.5-computer-use-preview-10-2025": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.25,
-            "output": 10
-          },
-          "limit": {
-            "output": 64000
           },
           "temperature": true,
           "reasoning": true,
@@ -2623,8 +2356,8 @@
             ]
           },
           "cost": {
-            "input": 2,
-            "output": 10
+            "input": 4,
+            "output": 20
           },
           "limit": {
             "output": 32768
@@ -2808,31 +2541,6 @@
             }
           ]
         },
-        "qwen/qwen3.6-27b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.6,
-            "output": 3
-          },
-          "limit": {
-            "output": 16384
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
-                "default"
-              ]
-            }
-          ]
-        },
         "openai/gpt-oss-120b": {
           "modalities": {
             "output": [
@@ -2840,8 +2548,8 @@
             ]
           },
           "cost": {
-            "input": 0.15,
-            "output": 0.6
+            "input": 0.33,
+            "output": 0.71
           },
           "limit": {
             "output": 65536
@@ -2866,8 +2574,8 @@
             ]
           },
           "cost": {
-            "input": 0.075,
-            "output": 0.3
+            "input": 0.17,
+            "output": 0.36
           },
           "limit": {
             "output": 65536
@@ -2892,8 +2600,8 @@
             ]
           },
           "cost": {
-            "input": 0.075,
-            "output": 0.3
+            "input": 0.17,
+            "output": 0.36
           },
           "limit": {
             "output": 65536
@@ -3167,7 +2875,7 @@
             "output": 1
           },
           "limit": {
-            "output": 29491
+            "output": 8192
           },
           "temperature": true,
           "reasoning": false
@@ -3200,11 +2908,11 @@
             ]
           },
           "cost": {
-            "input": 0.45,
-            "output": 3
+            "input": 0.5,
+            "output": 3.6
           },
           "limit": {
-            "output": 81920
+            "output": 65536
           },
           "temperature": true,
           "reasoning": true,
@@ -3293,7 +3001,7 @@
             "output": 1.96
           },
           "limit": {
-            "output": 235929
+            "output": 131072
           },
           "temperature": true,
           "reasoning": true,
@@ -3320,7 +3028,7 @@
             "output": 1
           },
           "limit": {
-            "output": 115200
+            "output": 8192
           },
           "temperature": true,
           "reasoning": false
@@ -3455,11 +3163,11 @@
             ]
           },
           "cost": {
-            "input": 0.14,
-            "output": 0.8
+            "input": 0.09,
+            "output": 0.55
           },
           "limit": {
-            "output": 117964
+            "output": 16384
           },
           "temperature": true,
           "reasoning": false
@@ -3471,11 +3179,11 @@
             ]
           },
           "cost": {
-            "input": 0.07,
-            "output": 0.28
+            "input": 0.15,
+            "output": 0.6
           },
           "limit": {
-            "output": 235929
+            "output": 65536
           },
           "temperature": true,
           "reasoning": false
@@ -3487,11 +3195,11 @@
             ]
           },
           "cost": {
-            "input": 0.195,
-            "output": 1.56
+            "input": 0.26,
+            "output": 2.6
           },
           "limit": {
-            "output": 65536
+            "output": 81920
           },
           "temperature": true,
           "reasoning": true,
@@ -3512,7 +3220,7 @@
             "output": 0.3
           },
           "limit": {
-            "output": 235929
+            "output": 16384
           },
           "temperature": true,
           "reasoning": false
@@ -3524,11 +3232,11 @@
             ]
           },
           "cost": {
-            "input": 0.32,
-            "output": 3.2
+            "input": 0.249,
+            "output": 2.43
           },
           "limit": {
-            "output": 81920
+            "output": 65536
           },
           "temperature": true,
           "reasoning": true,
@@ -3549,7 +3257,7 @@
             "output": 0.8
           },
           "limit": {
-            "output": 235929
+            "output": 65536
           },
           "temperature": true,
           "reasoning": false
@@ -3561,11 +3269,11 @@
             ]
           },
           "cost": {
-            "input": 0.1,
-            "output": 0.9
+            "input": 0.116,
+            "output": 0.869
           },
           "limit": {
-            "output": 235929
+            "output": 65536
           },
           "temperature": true,
           "reasoning": true,
@@ -3586,7 +3294,7 @@
             "output": 0.75
           },
           "limit": {
-            "output": 235929
+            "output": 32768
           },
           "temperature": true,
           "reasoning": false
@@ -3602,7 +3310,7 @@
             "output": 1.1
           },
           "limit": {
-            "output": 235929
+            "output": 32768
           },
           "temperature": true,
           "reasoning": false
@@ -3614,8 +3322,8 @@
             ]
           },
           "cost": {
-            "input": 0.32,
-            "output": 1.28
+            "input": 0.2208,
+            "output": 0.8808
           },
           "limit": {
             "output": 131072
@@ -3648,23 +3356,6 @@
               "type": "toggle"
             }
           ]
-        },
-        "qwen/qwen3-235b-a22b-thinking-2507": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.45,
-            "output": 3.5
-          },
-          "limit": {
-            "output": 16384
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": []
         },
         "qwen/qwen3.5-plus-20260420": {
           "modalities": {
@@ -3718,11 +3409,11 @@
             ]
           },
           "cost": {
-            "input": 0.17,
-            "output": 0.25
+            "input": 0.085,
+            "output": 0.125
           },
           "limit": {
-            "output": 235929
+            "output": 40960
           },
           "temperature": true,
           "reasoning": true,
@@ -3813,8 +3504,8 @@
             ]
           },
           "cost": {
-            "input": 0.15,
-            "output": 0.47
+            "input": 0.113,
+            "output": 0.382
           },
           "limit": {
             "output": 131072
@@ -3921,23 +3612,6 @@
           "temperature": true,
           "reasoning": false
         },
-        "recursive/flint-v1.0:free": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 235929
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": []
-        },
         "thedrummer/unslopnemo-12b": {
           "modalities": {
             "output": [
@@ -4025,7 +3699,7 @@
             "output": 2.5
           },
           "limit": {
-            "output": 235929
+            "output": 262144
           },
           "temperature": true,
           "reasoning": true,
@@ -4084,27 +3758,6 @@
             }
           ]
         },
-        "xiaomi/mimo-v2.5": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.4,
-            "output": 2
-          },
-          "limit": {
-            "output": 65536
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            }
-          ]
-        },
         "xiaomi/mimo-v2.6-flash": {
           "modalities": {
             "output": [
@@ -4147,27 +3800,6 @@
             }
           ]
         },
-        "xiaomi/mimo-v2.5-pro": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.48,
-            "output": 1.8
-          },
-          "limit": {
-            "output": 235929
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            }
-          ]
-        },
         "cognitivecomputations/dolphin-mistral-24b-venice-edition": {
           "modalities": {
             "output": [
@@ -4184,38 +3816,6 @@
           "temperature": true,
           "reasoning": false
         },
-        "unbiased/pareto-26.9": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 2.5,
-            "output": 7.5
-          },
-          "limit": {
-            "output": 131072
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "unbiased/pareto-26.10": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.8,
-            "output": 3.2
-          },
-          "limit": {
-            "output": 131072
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "meta/muse-glimmer-30b": {
           "modalities": {
             "output": [
@@ -4223,11 +3823,11 @@
             ]
           },
           "cost": {
-            "input": 0.35,
-            "output": 1.5
+            "input": 0.3,
+            "output": 1.2
           },
           "limit": {
-            "output": 117964
+            "output": 16384
           },
           "temperature": true,
           "reasoning": true,
@@ -4254,7 +3854,7 @@
             "output": 4.25
           },
           "limit": {
-            "output": 943718
+            "output": 131072
           },
           "temperature": true,
           "reasoning": true,
@@ -4281,7 +3881,7 @@
             "output": 4.25
           },
           "limit": {
-            "output": 943718
+            "output": 131072
           },
           "temperature": true,
           "reasoning": true,
@@ -4338,7 +3938,7 @@
             "output": 4.25
           },
           "limit": {
-            "output": 943718
+            "output": 131072
           },
           "temperature": true,
           "reasoning": true,
@@ -4366,7 +3966,7 @@
             "output": 20
           },
           "limit": {
-            "output": 943718
+            "output": 131072
           },
           "temperature": true,
           "reasoning": true,
@@ -4424,7 +4024,7 @@
             "output": 4.25
           },
           "limit": {
-            "output": 943718
+            "output": 131072
           },
           "temperature": true,
           "reasoning": true,
@@ -4441,22 +4041,6 @@
             }
           ]
         },
-        "~unbiased/pareto-latest": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.8,
-            "output": 3.2
-          },
-          "limit": {
-            "output": 131072
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "z-ai/glm-5.2": {
           "modalities": {
             "output": [
@@ -4464,11 +4048,11 @@
             ]
           },
           "cost": {
-            "input": 0.62,
-            "output": 2.42
+            "input": 0.007,
+            "output": 5.8
           },
           "limit": {
-            "output": 943718
+            "output": 131072
           },
           "temperature": true,
           "reasoning": true,
@@ -4494,7 +4078,7 @@
             "output": 0.4
           },
           "limit": {
-            "output": 117964
+            "output": 131072
           },
           "temperature": true,
           "reasoning": true,
@@ -4532,8 +4116,8 @@
             ]
           },
           "cost": {
-            "input": 0.0399,
-            "output": 0.0784
+            "input": 0.105,
+            "output": 0.34
           },
           "limit": {
             "output": 131072
@@ -4668,8 +4252,8 @@
             ]
           },
           "cost": {
-            "input": 0.13,
-            "output": 0.85
+            "input": 0.2,
+            "output": 1.1
           },
           "limit": {
             "output": 98304
@@ -4715,8 +4299,8 @@
             ]
           },
           "cost": {
-            "input": 1.19,
-            "output": 3.74
+            "input": 0.9394,
+            "output": 2.9524
           },
           "limit": {
             "output": 131072
@@ -4736,11 +4320,11 @@
             ]
           },
           "cost": {
-            "input": 0.0699,
+            "input": 0.0697,
             "output": 1.4
           },
           "limit": {
-            "output": 943718
+            "output": 131072
           },
           "temperature": true,
           "reasoning": true,
@@ -4855,7 +4439,7 @@
             "output": 15
           },
           "limit": {
-            "output": 943718
+            "output": 131072
           },
           "temperature": true,
           "reasoning": true,
@@ -4905,8 +4489,8 @@
             ]
           },
           "cost": {
-            "input": 2,
-            "output": 10
+            "input": 4,
+            "output": 20
           },
           "limit": {
             "output": 943718
@@ -4935,7 +4519,7 @@
             "output": 6
           },
           "limit": {
-            "output": 450000
+            "output": 500000
           },
           "temperature": true,
           "reasoning": true,
@@ -4962,7 +4546,7 @@
             "output": 2.5
           },
           "limit": {
-            "output": 1800000
+            "output": 30000
           },
           "temperature": true,
           "reasoning": true,
@@ -4989,7 +4573,7 @@
             "output": 2.5
           },
           "limit": {
-            "output": 900000
+            "output": 30000
           },
           "temperature": true,
           "reasoning": true,
@@ -5016,7 +4600,7 @@
             "output": 6
           },
           "limit": {
-            "output": 450000
+            "output": 500000
           },
           "temperature": true,
           "reasoning": true,
@@ -5042,7 +4626,7 @@
             "output": 6
           },
           "limit": {
-            "output": 450000
+            "output": 500000
           },
           "temperature": true,
           "reasoning": true,
@@ -5124,7 +4708,7 @@
             ]
           },
           "cost": {
-            "input": 0.25,
+            "input": 0.3,
             "output": 1
           },
           "limit": {
@@ -5144,18 +4728,6 @@
               ]
             }
           ]
-        },
-        "openrouter/bodybuilder": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "output": 128000
-          },
-          "temperature": false,
-          "reasoning": false
         },
         "openrouter/free": {
           "modalities": {
@@ -5251,11 +4823,11 @@
             ]
           },
           "cost": {
-            "input": 0.044,
-            "output": 0.132
+            "input": 0.0458,
+            "output": 0.27
           },
           "limit": {
-            "output": 131072
+            "output": 943718
           },
           "temperature": true,
           "reasoning": true,
@@ -5278,8 +4850,8 @@
             ]
           },
           "cost": {
-            "input": 0.0999,
-            "output": 8
+            "input": 0.15444,
+            "output": 0.46332
           },
           "limit": {
             "output": 393216
@@ -5305,11 +4877,11 @@
             ]
           },
           "cost": {
-            "input": 0.036,
-            "output": 0.5
+            "input": 0.02,
+            "output": 0.2
           },
           "limit": {
-            "output": 943718
+            "output": 384000
           },
           "temperature": true,
           "reasoning": true,
@@ -5336,7 +4908,7 @@
             "output": 0.14
           },
           "limit": {
-            "output": 14745
+            "output": 16384
           },
           "temperature": true,
           "reasoning": false
@@ -5475,22 +5047,6 @@
           "temperature": true,
           "reasoning": false
         },
-        "mistralai/mistral-large-2407": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 2,
-            "output": 6
-          },
-          "limit": {
-            "output": 104857
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "mistralai/codestral-2508": {
           "modalities": {
             "output": [
@@ -5503,22 +5059,6 @@
           },
           "limit": {
             "output": 204800
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "mistralai/devstral-2512": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.4,
-            "output": 2
-          },
-          "limit": {
-            "output": 209715
           },
           "temperature": true,
           "reasoning": false
@@ -5551,22 +5091,6 @@
           },
           "limit": {
             "output": 209715
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "mistralai/mistral-medium-3.1": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.44,
-            "output": 2.2
-          },
-          "limit": {
-            "output": 104857
           },
           "temperature": true,
           "reasoning": false
@@ -5701,22 +5225,6 @@
           "temperature": true,
           "reasoning": false
         },
-        "mistralai/mistral-medium-3": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.44,
-            "output": 2.2
-          },
-          "limit": {
-            "output": 104857
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "mistralai/mistral-small-3.1-24b-instruct": {
           "modalities": {
             "output": [
@@ -5749,38 +5257,6 @@
           "temperature": true,
           "reasoning": false
         },
-        "mistralai/mistral-large": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 2,
-            "output": 6
-          },
-          "limit": {
-            "output": 102400
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "mistralai/mistral-saba": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.2,
-            "output": 0.6
-          },
-          "limit": {
-            "output": 26214
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "mistralai/mistral-large-4-0": {
           "modalities": {
             "output": [
@@ -5807,22 +5283,6 @@
             }
           ]
         },
-        "mistralai/mixtral-8x22b-instruct": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 2,
-            "output": 6
-          },
-          "limit": {
-            "output": 52428
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "~moonshotai/kimi-latest": {
           "modalities": {
             "output": [
@@ -5830,8 +5290,8 @@
             ]
           },
           "cost": {
-            "input": 0.1805,
-            "output": 11.0055
+            "input": 0.1453,
+            "output": 12.2894
           },
           "limit": {
             "output": 943718
@@ -5850,39 +5310,6 @@
             }
           ]
         },
-        "moonshotai/kimi-k2-0905": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.6,
-            "output": 2.5
-          },
-          "limit": {
-            "output": 98304
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "moonshotai/kimi-k2-thinking": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.6,
-            "output": 2.5
-          },
-          "limit": {
-            "output": 98304
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": []
-        },
         "moonshotai/kimi-k3.1-pro": {
           "modalities": {
             "output": [
@@ -5891,10 +5318,10 @@
           },
           "cost": {
             "input": 0.253,
-            "output": 8.8
+            "output": 8.1
           },
           "limit": {
-            "output": 943718
+            "output": 770000
           },
           "temperature": true,
           "reasoning": true,
@@ -5917,31 +5344,15 @@
             ]
           },
           "cost": {
-            "input": 0.6,
-            "output": 3
+            "input": 0.63,
+            "output": 3.5
           },
           "limit": {
-            "output": 235929
+            "output": 262144
           },
           "temperature": true,
           "reasoning": true,
           "reasoning_options": []
-        },
-        "moonshotai/kimi-k2": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.57,
-            "output": 2.3
-          },
-          "limit": {
-            "output": 98304
-          },
-          "temperature": true,
-          "reasoning": false
         },
         "moonshotai/kimi-k3": {
           "modalities": {
@@ -5951,10 +5362,10 @@
           },
           "cost": {
             "input": 0.192,
-            "output": 16
+            "output": 15.9
           },
           "limit": {
-            "output": 943718
+            "output": 1048576
           },
           "temperature": true,
           "reasoning": true,
@@ -5977,11 +5388,11 @@
             ]
           },
           "cost": {
-            "input": 0.65,
-            "output": 3.41
+            "input": 0.95,
+            "output": 4
           },
           "limit": {
-            "output": 235929
+            "output": 262144
           },
           "temperature": true,
           "reasoning": true,
@@ -6002,7 +5413,7 @@
             "output": 2.5
           },
           "limit": {
-            "output": 235929
+            "output": 262144
           },
           "temperature": true,
           "reasoning": true,
@@ -6073,8 +5484,8 @@
             ]
           },
           "cost": {
-            "input": 0.06,
-            "output": 0.18
+            "input": 0.3,
+            "output": 0.9
           },
           "limit": {
             "output": 262144
@@ -6173,8 +5584,8 @@
             ]
           },
           "cost": {
-            "input": 0.95,
-            "output": 4
+            "input": 1.9,
+            "output": 6
           },
           "limit": {
             "output": 65536
@@ -6298,8 +5709,8 @@
             ]
           },
           "cost": {
-            "input": 0.3,
-            "output": 2.5
+            "input": 0.33,
+            "output": 2.75
           },
           "limit": {
             "output": 65535
@@ -6340,22 +5751,6 @@
           },
           "limit": {
             "output": 5120
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "amazon/nova-premier-v1": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 2.5,
-            "output": 12.5
-          },
-          "limit": {
-            "output": 32000
           },
           "temperature": true,
           "reasoning": false
@@ -6576,27 +5971,6 @@
             }
           ]
         },
-        "google/gemini-2.5-flash": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.3,
-            "output": 2.5
-          },
-          "limit": {
-            "output": 65535
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            }
-          ]
-        },
         "google/gemma-4-31b-it": {
           "modalities": {
             "output": [
@@ -6686,11 +6060,11 @@
             ]
           },
           "cost": {
-            "input": 2,
-            "output": 10
+            "input": 4,
+            "output": 20
           },
           "limit": {
-            "output": 943718
+            "output": 65536
           },
           "temperature": true,
           "reasoning": true,
@@ -6802,40 +6176,17 @@
             ]
           },
           "cost": {
-            "input": 0.0675,
-            "output": 0.225
+            "input": 0.09,
+            "output": 0.27
           },
           "limit": {
-            "output": 235929
+            "output": 32768
           },
           "temperature": true,
           "reasoning": true,
           "reasoning_options": [
             {
               "type": "toggle"
-            }
-          ]
-        },
-        "google/gemini-2.5-pro": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.25,
-            "output": 10
-          },
-          "limit": {
-            "output": 65536
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "budget_tokens",
-              "min": 128,
-              "max": 32768
             }
           ]
         },
@@ -6880,7 +6231,7 @@
             "output": 1.5
           },
           "limit": {
-            "output": 58982
+            "output": 4096
           },
           "temperature": true,
           "reasoning": true,
@@ -6920,10 +6271,10 @@
           },
           "cost": {
             "input": 0.08,
-            "output": 0.45
+            "output": 0.16
           },
           "limit": {
-            "output": 117964
+            "output": 16384
           },
           "temperature": true,
           "reasoning": false
@@ -6976,7 +6327,7 @@
             "output": 3
           },
           "limit": {
-            "output": 58982
+            "output": 65536
           },
           "temperature": true,
           "reasoning": true,
@@ -7051,7 +6402,7 @@
             "output": 7.5
           },
           "limit": {
-            "output": 58982
+            "output": 32768
           },
           "temperature": true,
           "reasoning": true,
@@ -7088,32 +6439,6 @@
                 "minimal",
                 "low",
                 "medium",
-                "high"
-              ]
-            }
-          ]
-        },
-        "tencent/hy4-preview": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.834,
-            "output": 2.501
-          },
-          "limit": {
-            "output": 64000
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
-                "low",
                 "high"
               ]
             }
@@ -7346,25 +6671,6 @@
             }
           ]
         },
-        "openai/gpt-5-image-mini": {
-          "type": "image",
-          "modalities": {
-            "output": [
-              "image",
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 2.5,
-            "output": 2
-          },
-          "limit": {
-            "output": 128000
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": []
-        },
         "openai/gpt-5.4-mini": {
           "modalities": {
             "output": [
@@ -7515,22 +6821,6 @@
               ]
             }
           ]
-        },
-        "openai/gpt-3.5-turbo-0613": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1,
-            "output": 2
-          },
-          "limit": {
-            "output": 3685
-          },
-          "temperature": true,
-          "reasoning": false
         },
         "openai/gpt-5": {
           "modalities": {
@@ -7766,8 +7056,8 @@
             ]
           },
           "cost": {
-            "input": 4,
-            "output": 20
+            "input": 5,
+            "output": 30
           },
           "limit": {
             "output": 128000
@@ -7880,7 +7170,7 @@
             "output": 0.36
           },
           "limit": {
-            "output": 117964
+            "output": 131072
           },
           "temperature": true,
           "reasoning": true,
@@ -7998,38 +7288,6 @@
               ]
             }
           ]
-        },
-        "openai/gpt-4": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 30,
-            "output": 60
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "openai/gpt-3.5-turbo-16k": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 3,
-            "output": 4
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": true,
-          "reasoning": false
         },
         "openai/gpt-5.5": {
           "modalities": {
@@ -8271,8 +7529,8 @@
             ]
           },
           "cost": {
-            "input": 0.075,
-            "output": 0.3
+            "input": 0.17,
+            "output": 0.36
           },
           "limit": {
             "output": 65536
@@ -8301,7 +7559,7 @@
             "output": 0.4
           },
           "limit": {
-            "output": 942818
+            "output": 32768
           },
           "temperature": true,
           "reasoning": false
@@ -8436,8 +7694,8 @@
             ]
           },
           "cost": {
-            "input": 4,
-            "output": 20
+            "input": 5,
+            "output": 30
           },
           "limit": {
             "output": 128000
@@ -8521,11 +7779,11 @@
             ]
           },
           "cost": {
-            "input": 0.017,
-            "output": 0.085
+            "input": 0.03,
+            "output": 0.13
           },
           "limit": {
-            "output": 117964
+            "output": 131072
           },
           "temperature": true,
           "reasoning": true,
@@ -8567,22 +7825,6 @@
               ]
             }
           ]
-        },
-        "undi95/remm-slerp-l2-13b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.3,
-            "output": 0.5
-          },
-          "limit": {
-            "output": 5529
-          },
-          "temperature": true,
-          "reasoning": false
         },
         "aion-labs/aion-3.0-mini": {
           "modalities": {
@@ -8702,22 +7944,6 @@
           "temperature": true,
           "reasoning": true,
           "reasoning_options": []
-        },
-        "sao10k/l3.1-euryale-70b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.85,
-            "output": 0.85
-          },
-          "limit": {
-            "output": 16384
-          },
-          "temperature": true,
-          "reasoning": false
         },
         "sao10k/l3-lunaris-8b": {
           "modalities": {
@@ -8859,7 +8085,7 @@
             "output": 0.11
           },
           "limit": {
-            "output": 3686
+            "output": 3200
           },
           "temperature": true,
           "reasoning": false
@@ -8871,11 +8097,11 @@
             ]
           },
           "cost": {
-            "input": 0.0443,
-            "output": 0.3
+            "input": 0.06,
+            "output": 0.18
           },
           "limit": {
-            "output": 943718
+            "output": 384000
           },
           "temperature": true,
           "reasoning": true,
@@ -8944,7 +8170,7 @@
             "output": 1
           },
           "limit": {
-            "output": 147456
+            "output": 163840
           },
           "temperature": true,
           "reasoning": true,
@@ -8965,7 +8191,7 @@
             "output": 0.41
           },
           "limit": {
-            "output": 147456
+            "output": 163840
           },
           "temperature": true,
           "reasoning": true,
@@ -8982,8 +8208,8 @@
             ]
           },
           "cost": {
-            "input": 0.9,
-            "output": 1.5
+            "input": 0.84852,
+            "output": 1.5217
           },
           "limit": {
             "output": 393216
@@ -9012,7 +8238,7 @@
             "output": 0.95
           },
           "limit": {
-            "output": 147456
+            "output": 32768
           },
           "temperature": true,
           "reasoning": true,
@@ -9056,11 +8282,11 @@
             ]
           },
           "cost": {
-            "input": 0.036,
-            "output": 0.5
+            "input": 0.045,
+            "output": 0.25
           },
           "limit": {
-            "output": 943718
+            "output": 384000
           },
           "temperature": true,
           "reasoning": true,
@@ -9083,8 +8309,8 @@
             ]
           },
           "cost": {
-            "input": 0.0507,
-            "output": 0.2028
+            "input": 0.12,
+            "output": 0.48
           },
           "limit": {
             "output": 393216
@@ -9110,11 +8336,11 @@
             ]
           },
           "cost": {
-            "input": 0.571,
-            "output": 2.286
+            "input": 0.5,
+            "output": 2.15
           },
           "limit": {
-            "output": 32000
+            "output": 32768
           },
           "temperature": true,
           "reasoning": true,
@@ -9127,11 +8353,11 @@
             ]
           },
           "cost": {
-            "input": 0.2574,
-            "output": 1.0287
+            "input": 0.32,
+            "output": 0.89
           },
           "limit": {
-            "output": 16000
+            "output": 16384
           },
           "temperature": true,
           "reasoning": false
@@ -9143,11 +8369,11 @@
             ]
           },
           "cost": {
-            "input": 0.26,
-            "output": 0.38
+            "input": 0.28,
+            "output": 0.42
           },
           "limit": {
-            "output": 147456
+            "output": 65536
           },
           "temperature": true,
           "reasoning": true,
@@ -9164,11 +8390,11 @@
             ]
           },
           "cost": {
-            "input": 1.32,
-            "output": 3.96
+            "input": 0.1556,
+            "output": 4.4
           },
           "limit": {
-            "output": 943718
+            "output": 393216
           },
           "temperature": true,
           "reasoning": true,
@@ -9632,22 +8858,6 @@
           "temperature": true,
           "reasoning": false
         },
-        "anthracite-org/magnum-v4-72b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 2.5,
-            "output": 5
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "~z-ai/glm-flash-latest": {
           "modalities": {
             "output": [
@@ -9655,7 +8865,7 @@
             ]
           },
           "cost": {
-            "input": 0.0399,
+            "input": 0.0356,
             "output": 0.0784
           },
           "limit": {
@@ -9681,8 +8891,8 @@
             ]
           },
           "cost": {
-            "input": 0.0699,
-            "output": 1.4
+            "input": 1.2,
+            "output": 4
           },
           "limit": {
             "output": 943718
@@ -9795,27 +9005,6 @@
             }
           ]
         },
-        "nvidia/nemotron-3.5-content-safety": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.2,
-            "output": 0.2
-          },
-          "limit": {
-            "output": 117964
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            }
-          ]
-        },
         "nvidia/nemotron-3.5-super-vl:free": {
           "modalities": {
             "output": [
@@ -9844,11 +9033,11 @@
             ]
           },
           "cost": {
-            "input": 0.07,
-            "output": 0.2
+            "input": 0.025,
+            "output": 0.1
           },
           "limit": {
-            "output": 235929
+            "output": 262144
           },
           "temperature": true,
           "reasoning": true,
@@ -9894,11 +9083,11 @@
             ]
           },
           "cost": {
-            "input": 0.5,
-            "output": 2.2
+            "input": 0.3,
+            "output": 1.2
           },
           "limit": {
-            "output": 16384
+            "output": 128000
           },
           "temperature": true,
           "reasoning": true,
@@ -9927,7 +9116,7 @@
             "output": 0.47
           },
           "limit": {
-            "output": 943718
+            "output": 8192
           },
           "temperature": true,
           "reasoning": true,
@@ -9948,7 +9137,7 @@
             "output": 0.24
           },
           "limit": {
-            "output": 235929
+            "output": 262144
           },
           "temperature": true,
           "reasoning": true,
@@ -9997,11 +9186,11 @@
             ]
           },
           "cost": {
-            "input": 0.02,
-            "output": 0.04
+            "input": 0.05,
+            "output": 0.08
           },
           "limit": {
-            "output": 16384
+            "output": 4096
           },
           "temperature": true,
           "reasoning": false
@@ -10017,7 +9206,7 @@
             "output": 0.33
           },
           "limit": {
-            "output": 117964
+            "output": 131072
           },
           "temperature": true,
           "reasoning": false
@@ -10029,11 +9218,11 @@
             ]
           },
           "cost": {
-            "input": 0.71,
-            "output": 0.71
+            "input": 0.59,
+            "output": 0.79
           },
           "limit": {
-            "output": 115200
+            "output": 32768
           },
           "temperature": true,
           "reasoning": false
@@ -10245,11 +9434,11 @@
             ]
           },
           "cost": {
-            "input": 1,
-            "output": 4.05
+            "input": 1.25,
+            "output": 5.0625
           },
           "limit": {
-            "output": 471859
+            "output": 524288
           },
           "temperature": true,
           "reasoning": true,
@@ -10305,36 +9494,6 @@
           "cost": {
             "input": 0.15,
             "output": 0.6
-          },
-          "limit": {
-            "output": 131072
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
-                "minimal",
-                "low",
-                "medium",
-                "high",
-                "xhigh",
-                "max"
-              ]
-            }
-          ]
-        },
-        "upstage/solar-mini4": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.05,
-            "output": 0.2
           },
           "limit": {
             "output": 131072
@@ -10413,32 +9572,6 @@
             }
           ]
         },
-        "stepfun/step-5-preview": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1,
-            "output": 2.7
-          },
-          "limit": {
-            "output": 64000
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "medium",
-                "high"
-              ]
-            }
-          ]
-        },
         "stepfun/step-3.7-flash": {
           "modalities": {
             "output": [
@@ -10450,7 +9583,7 @@
             "output": 1.15
           },
           "limit": {
-            "output": 230400
+            "output": 256000
           },
           "temperature": true,
           "reasoning": true,
@@ -10462,145 +9595,6 @@
                 "medium",
                 "high"
               ]
-            }
-          ]
-        },
-        "nex-agi/nex-n2.5-mini": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.025,
-            "output": 0.1
-          },
-          "limit": {
-            "output": 235929
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
-                "medium",
-                "high"
-              ]
-            }
-          ]
-        },
-        "nex-agi/nex-n2.5-pro": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.075,
-            "output": 0.25
-          },
-          "limit": {
-            "output": 235929
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
-                "medium",
-                "high"
-              ]
-            }
-          ]
-        },
-        "meituan/longcat-2.0": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.3,
-            "output": 1.2
-          },
-          "limit": {
-            "output": 262144
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            },
-            {
-              "type": "budget_tokens"
-            }
-          ]
-        },
-        "dots-studio/dots-3-note-preview:free": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 460800
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            }
-          ]
-        },
-        "moondream/moondream3.1-9b-a2b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.3,
-            "output": 2.5
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            }
-          ]
-        },
-        "moondream/moondream3-preview": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.3,
-            "output": 2.5
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
             }
           ]
         },
@@ -10627,11 +9621,11 @@
             ]
           },
           "cost": {
-            "input": 0.135,
-            "output": 0.54
+            "input": 0.075,
+            "output": 0.3
           },
           "limit": {
-            "output": 512000
+            "output": 524288
           },
           "temperature": true,
           "reasoning": true,
@@ -10672,11 +9666,11 @@
             ]
           },
           "cost": {
-            "input": 0.23,
-            "output": 0.96
+            "input": 0.3,
+            "output": 1.2
           },
           "limit": {
-            "output": 235929
+            "output": 512000
           },
           "temperature": true,
           "reasoning": true,
@@ -10693,11 +9687,11 @@
             ]
           },
           "cost": {
-            "input": 0.27,
-            "output": 0.95
+            "input": 0.3,
+            "output": 1.2
           },
           "limit": {
-            "output": 32768
+            "output": 65536
           },
           "temperature": true,
           "reasoning": true,
@@ -10750,22 +9744,6 @@
             }
           ]
         },
-        "mancer/weaver": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.3,
-            "output": 0.5
-          },
-          "limit": {
-            "output": 6000
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "radixark/daisyrose-27b": {
           "modalities": {
             "output": [
@@ -10777,7 +9755,7 @@
             "output": 1.875
           },
           "limit": {
-            "output": 235929
+            "output": 262144
           },
           "temperature": true,
           "reasoning": true,
@@ -10988,11 +9966,11 @@
             ]
           },
           "cost": {
-            "input": 2,
-            "output": 10
+            "input": 4,
+            "output": 20
           },
           "limit": {
-            "output": 943718
+            "output": 65536
           },
           "temperature": true,
           "reasoning": true,
@@ -11045,7 +10023,7 @@
             "output": 15
           },
           "limit": {
-            "output": 943718
+            "output": 65536
           },
           "temperature": true,
           "reasoning": true,
@@ -11072,7 +10050,7 @@
             "output": 7.5
           },
           "limit": {
-            "output": 943718
+            "output": 65536
           },
           "temperature": true,
           "reasoning": true,
@@ -11115,22 +10093,6 @@
             }
           ]
         },
-        "unbiased/pareto-26.10-preview": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.8,
-            "output": 3.2
-          },
-          "limit": {
-            "output": 131072
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "ricursiveai/ripple-65b-preview": {
           "modalities": {
             "output": [
@@ -11138,8 +10100,8 @@
             ]
           },
           "cost": {
-            "input": 0.1,
-            "output": 0.3
+            "input": 0.2,
+            "output": 0.6
           },
           "limit": {
             "output": 131072
@@ -11149,31 +10111,6 @@
           "reasoning_options": [
             {
               "type": "toggle"
-            }
-          ]
-        },
-        "nex-agi/nex-n2.6": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.12,
-            "output": 0.4
-          },
-          "limit": {
-            "output": 235929
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "medium",
-                "high"
-              ]
             }
           ]
         },
@@ -11188,7 +10125,7 @@
             "output": 0.5
           },
           "limit": {
-            "output": 943718
+            "output": 524288
           },
           "temperature": true,
           "reasoning": true,
@@ -11196,78 +10133,6 @@
             {
               "type": "effort",
               "values": [
-                "minimal",
-                "low",
-                "medium",
-                "high",
-                "xhigh",
-                "max"
-              ]
-            }
-          ]
-        },
-        "inclusionai/ling-3.0-tiny": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.015,
-            "output": 0.045
-          },
-          "limit": {
-            "output": 250000
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            }
-          ]
-        },
-        "inclusionai/ling-3.2-flash:free": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 262144
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            }
-          ]
-        },
-        "particle-ai/particle-1:free": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 131072
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
                 "minimal",
                 "low",
                 "medium",
@@ -11285,8 +10150,8 @@
             ]
           },
           "cost": {
-            "input": 0.417,
-            "output": 1.2505
+            "input": 0.834,
+            "output": 2.501
           },
           "limit": {
             "output": 65536
@@ -11311,8 +10176,8 @@
             ]
           },
           "cost": {
-            "input": 0.035,
-            "output": 0.1405
+            "input": 0.07,
+            "output": 0.281
           },
           "limit": {
             "output": 65536
@@ -11332,11 +10197,11 @@
             ]
           },
           "cost": {
-            "input": 0.3,
-            "output": 1
+            "input": 0.15,
+            "output": 0.5
           },
           "limit": {
-            "output": 943718
+            "output": 262144
           },
           "temperature": true,
           "reasoning": true,
@@ -11376,30 +10241,6 @@
                 "low",
                 "high",
                 "max"
-              ]
-            }
-          ]
-        },
-        "baidu/ernie-5.5-flash-preview:free": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 921600
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "high"
               ]
             }
           ]
@@ -11474,6 +10315,879 @@
           "temperature": true,
           "reasoning": true,
           "reasoning_options": []
+        },
+        "~z-ai/glm-flash-latest:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.08,
+            "output": 0.5
+          },
+          "limit": {
+            "output": 943718
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "amazon/ergo-1.0:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.765,
+            "output": 2.385
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "amazon/ergo-1.0": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1,
+            "output": 3
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "scaledown/toolcall:free": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "output": 900000
+          },
+          "temperature": false,
+          "reasoning": false
+        },
+        "~deepseek/deepseek-flash-latest:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "limit": {
+            "output": 943718
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "recursive/flint-v1.1:free": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "output": 235929
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": []
+        },
+        "tngtech/deepseek-r1t2-chimera": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1,
+            "output": 2.625
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": []
+        },
+        "deepseek/deepseek-v4.1-flash-1017:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "qwen/qwen4-35b-a3b": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.024,
+            "output": 0.144
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "qwen/qwen4-35b-a3b:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.039,
+            "output": 0.29
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "qwen/qwen3.8-27b:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.034,
+            "output": 1.25
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "medium",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "qwen/qwen3.6-27b:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.249,
+            "output": 2.43
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "qwen/qwen3.5-27b:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.18,
+            "output": 1.5
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "baidu/ernie-5.5-flash-preview": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.28,
+            "output": 1.13
+          },
+          "limit": {
+            "output": 921600
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        "stepfun/step-5": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1,
+            "output": 2.7
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "upstage/solar-mini-4-5": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.01,
+            "output": 0.04
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "upstage/solar-pro-4-contributor": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.09,
+            "output": 0.36
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "~google/gemini-carbon-latest": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 4,
+            "output": 20
+          },
+          "limit": {
+            "output": 943718
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        "~google/gemini-neon-latest": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 3,
+            "output": 15
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "~google/gemini-hydrogen-latest": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 7.5
+          },
+          "limit": {
+            "output": 943718
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "~moonshotai/kimi-pro-latest": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.2403,
+            "output": 8.1523
+          },
+          "limit": {
+            "output": 943718
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "inclusionai/ling-3.2-flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 0.9
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "inclusionai/ling-3.2-air": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.5,
+            "output": 1
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "inclusionai/lingsante-3.1-air-vl": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.12,
+            "output": 0.36
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "z-ai/glm-5.1:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.94,
+            "output": 2.95
+          },
+          "limit": {
+            "output": 65535
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "z-ai/glm-5.3-flash:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.08,
+            "output": 0.5
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "z-ai/glm-5.4": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.4,
+            "output": 4.4
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "thinkingmachines/inkling-2-mini": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.06,
+            "output": 0.24
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "thinkingmachines/inkling-2-mini:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.0241,
+            "output": 0.0965
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "google/gemini-nano-banana-3": {
+          "type": "image",
+          "modalities": {
+            "output": [
+              "text",
+              "image"
+            ]
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 7.5
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "minimal",
+                "high"
+              ]
+            }
+          ]
+        },
+        "google/gemma-4-31b-it:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.096,
+            "output": 0.296
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "google/gemma-4-26b-a4b-it:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.0433,
+            "output": 0.159
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "meta/muse-ember-1.1:free": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "output": 524288
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "minimax/minimax-m4": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.8,
+            "output": 3.1
+          },
+          "limit": {
+            "output": 524288
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "xiaomi/mimo-v2.6-flash-mopd": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.5,
+            "output": 1
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
         }
       }
     },
@@ -11517,31 +11231,6 @@
           },
           "temperature": true,
           "reasoning": false
-        },
-        "labs-leanstral-1-5-1": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 128000
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
-                "high"
-              ]
-            }
-          ]
         },
         "mistral-large-4": {
           "modalities": {
@@ -11595,22 +11284,6 @@
             }
           ]
         },
-        "devstral-2512": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.4,
-            "output": 2
-          },
-          "limit": {
-            "output": 262144
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "ministral-8b-2512": {
           "modalities": {
             "output": [
@@ -11643,64 +11316,6 @@
           "temperature": true,
           "reasoning": false
         },
-        "mistral-small-2506": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.1,
-            "output": 0.3
-          },
-          "limit": {
-            "output": 16384
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "zai-glm-5-2": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.4,
-            "output": 4.4
-          },
-          "limit": {
-            "output": 131072
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
-                "high",
-                "max"
-              ]
-            }
-          ]
-        },
-        "mistral-medium-2508": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.4,
-            "output": 2
-          },
-          "limit": {
-            "output": 262144
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "ministral-14b-2512": {
           "modalities": {
             "output": [
@@ -11725,7 +11340,7 @@
           },
           "cost": {
             "input": 0.1,
-            "output": 0.4
+            "output": 0.3
           },
           "limit": {
             "output": 32000
@@ -11744,7 +11359,7 @@
             "output": 0.1
           },
           "limit": {
-            "output": 128000
+            "output": 131072
           },
           "temperature": true,
           "reasoning": false
@@ -11783,11 +11398,11 @@
             ]
           },
           "cost": {
-            "input": 2,
-            "output": 5
+            "input": 1.5,
+            "output": 7.5
           },
           "limit": {
-            "output": 16384
+            "output": 262144
           },
           "temperature": true,
           "reasoning": true,
@@ -11825,22 +11440,6 @@
               ]
             }
           ]
-        },
-        "devstral-latest": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.4,
-            "output": 2
-          },
-          "limit": {
-            "output": 262144
-          },
-          "temperature": true,
-          "reasoning": false
         },
         "mistral-medium-2604": {
           "modalities": {
@@ -11900,68 +11499,10 @@
           },
           "cost": {
             "input": 0.1,
-            "output": 0.4
+            "output": 0.3
           },
           "limit": {
             "output": 32000
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "mistral-medium-2505": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.4,
-            "output": 2
-          },
-          "limit": {
-            "output": 131072
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "mistral-large-4-0-8": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.7,
-            "output": 2.1
-          },
-          "limit": {
-            "output": 262144
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "medium",
-                "high"
-              ]
-            }
-          ]
-        },
-        "devstral-medium-latest": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.4,
-            "output": 2
-          },
-          "limit": {
-            "output": 262144
           },
           "temperature": true,
           "reasoning": false
@@ -12002,7 +11543,7 @@
             "output": 0.15
           },
           "limit": {
-            "output": 128000
+            "output": 262144
           },
           "temperature": true,
           "reasoning": false
@@ -12049,32 +11590,6 @@
           "temperature": false,
           "reasoning": false
         },
-        "glm-5-2": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.4,
-            "output": 4.4
-          },
-          "limit": {
-            "output": 131072
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
-                "high",
-                "max"
-              ]
-            }
-          ]
-        },
         "mistral-large-latest": {
           "modalities": {
             "output": [
@@ -12100,38 +11615,6 @@
               ]
             }
           ]
-        },
-        "pixtral-12b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.15,
-            "output": 0.15
-          },
-          "limit": {
-            "output": 128000
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "open-mistral-nemo": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.15,
-            "output": 0.15
-          },
-          "limit": {
-            "output": 128000
-          },
-          "temperature": true,
-          "reasoning": false
         },
         "zai-glm-5-3-flash": {
           "modalities": {
@@ -12159,22 +11642,6 @@
             }
           ]
         },
-        "labs-devstral-small-2512": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 256000
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "codestral-latest": {
           "modalities": {
             "output": [
@@ -12190,6 +11657,48 @@
           },
           "temperature": true,
           "reasoning": false
+        },
+        "ministral-14b-latest": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.2,
+            "output": 0.2
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "zai-glm-5-4": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.4,
+            "output": 4.4
+          },
+          "limit": {
+            "output": 128000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
         }
       }
     },
@@ -12268,7 +11777,7 @@
             "output": 1.32
           },
           "limit": {
-            "output": 384000
+            "output": 393216
           },
           "temperature": true,
           "reasoning": true,
@@ -12285,22 +11794,6 @@
               ]
             }
           ]
-        },
-        "qwen-vl-plus": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.21,
-            "output": 0.63
-          },
-          "limit": {
-            "output": 8192
-          },
-          "temperature": true,
-          "reasoning": false
         },
         "qwen3-coder-flash": {
           "modalities": {
@@ -12354,7 +11847,7 @@
             "output": 0.16
           },
           "limit": {
-            "output": 4096
+            "output": 8192
           },
           "temperature": true,
           "reasoning": false
@@ -12431,44 +11924,6 @@
             }
           ]
         },
-        "qwen3-omni-flash-realtime": {
-          "type": "realtime",
-          "provider": {
-            "api": "wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime"
-          },
-          "modalities": {
-            "output": [
-              "text",
-              "audio"
-            ]
-          },
-          "cost": {
-            "input": 0.52,
-            "output": 1.99
-          },
-          "limit": {
-            "output": 16384
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "qwen2-5-omni-7b": {
-          "modalities": {
-            "output": [
-              "text",
-              "audio"
-            ]
-          },
-          "cost": {
-            "input": 0.1,
-            "output": 0.4
-          },
-          "limit": {
-            "output": 2048
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "qwen3.6-flash": {
           "modalities": {
             "output": [
@@ -12505,51 +11960,6 @@
           },
           "limit": {
             "output": 8192
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "qwen3.6-max-preview": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.3,
-            "output": 7.8
-          },
-          "limit": {
-            "output": 65536
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            },
-            {
-              "type": "budget_tokens"
-            }
-          ]
-        },
-        "qwen-omni-turbo-realtime": {
-          "type": "realtime",
-          "provider": {
-            "api": "wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime"
-          },
-          "modalities": {
-            "output": [
-              "text",
-              "audio"
-            ]
-          },
-          "cost": {
-            "input": 0.27,
-            "output": 1.07
-          },
-          "limit": {
-            "output": 2048
           },
           "temperature": true,
           "reasoning": false
@@ -12591,22 +12001,6 @@
           "temperature": false,
           "reasoning": false
         },
-        "qwen3-coder-480b-a35b-instruct": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.5,
-            "output": 7.5
-          },
-          "limit": {
-            "output": 65536
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "qwen3.5-35b-a3b": {
           "modalities": {
             "output": [
@@ -12619,104 +12013,6 @@
           },
           "limit": {
             "output": 65536
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            },
-            {
-              "type": "budget_tokens"
-            }
-          ]
-        },
-        "qwen-turbo": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.05,
-            "output": 0.2
-          },
-          "limit": {
-            "output": 16384
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            },
-            {
-              "type": "budget_tokens"
-            }
-          ]
-        },
-        "qwen-vl-max": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.8,
-            "output": 3.2
-          },
-          "limit": {
-            "output": 8192
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "qwen-omni-turbo": {
-          "modalities": {
-            "output": [
-              "text",
-              "audio"
-            ]
-          },
-          "cost": {
-            "input": 0.07,
-            "output": 0.27
-          },
-          "limit": {
-            "output": 2048
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "qvq-max": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.2,
-            "output": 4.8
-          },
-          "limit": {
-            "output": 8192
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": []
-        },
-        "qwen3-14b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.35,
-            "output": 1.4
-          },
-          "limit": {
-            "output": 8192
           },
           "temperature": true,
           "reasoning": true,
@@ -12752,22 +12048,6 @@
               "type": "budget_tokens"
             }
           ]
-        },
-        "qwen3-coder-30b-a3b-instruct": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.45,
-            "output": 2.25
-          },
-          "limit": {
-            "output": 65536
-          },
-          "temperature": true,
-          "reasoning": false
         },
         "qwen-plus-character-ja": {
           "modalities": {
@@ -12833,43 +12113,6 @@
             }
           ]
         },
-        "qwen-mt-turbo": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.16,
-            "output": 0.49
-          },
-          "limit": {
-            "output": 8192
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "qwen3-livetranslate-flash-realtime": {
-          "type": "realtime",
-          "provider": {
-            "api": "wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime"
-          },
-          "modalities": {
-            "output": [
-              "text",
-              "audio"
-            ]
-          },
-          "cost": {
-            "input": 10,
-            "output": 10
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "qwen3.6-27b": {
           "modalities": {
             "output": [
@@ -12918,59 +12161,6 @@
             }
           ]
         },
-        "qwen3-vl-235b-a22b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.7,
-            "output": 2.8
-          },
-          "limit": {
-            "output": 32768
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "budget_tokens"
-            }
-          ]
-        },
-        "qwen3-max": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.2,
-            "output": 6
-          },
-          "limit": {
-            "output": 65536
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "qwen3-coder-plus": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1,
-            "output": 5
-          },
-          "limit": {
-            "output": 65536
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "kimi-k3": {
           "modalities": {
             "output": [
@@ -13000,84 +12190,6 @@
             }
           ]
         },
-        "qwen3-8b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.18,
-            "output": 0.7
-          },
-          "limit": {
-            "output": 8192
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            },
-            {
-              "type": "budget_tokens"
-            }
-          ]
-        },
-        "qwen3-next-80b-a3b-thinking": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.5,
-            "output": 6
-          },
-          "limit": {
-            "output": 32768
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "budget_tokens"
-            }
-          ]
-        },
-        "qwen3-next-80b-a3b-instruct": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.5,
-            "output": 2
-          },
-          "limit": {
-            "output": 32768
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "qwq-plus": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.8,
-            "output": 2.4
-          },
-          "limit": {
-            "output": 8192
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": []
-        },
         "qwen-max": {
           "modalities": {
             "output": [
@@ -13101,8 +12213,8 @@
             ]
           },
           "cost": {
-            "input": 0.4,
-            "output": 1.6
+            "input": 0.276,
+            "output": 1.101
           },
           "limit": {
             "output": 131072
@@ -13140,30 +12252,6 @@
             {
               "type": "budget_tokens",
               "max": 262144
-            }
-          ]
-        },
-        "qwen3-32b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.7,
-            "output": 2.8
-          },
-          "limit": {
-            "output": 16384
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            },
-            {
-              "type": "budget_tokens"
             }
           ]
         },
@@ -13280,8 +12368,8 @@
             ]
           },
           "cost": {
-            "input": 0.15,
-            "output": 0.47
+            "input": 0.113,
+            "output": 0.382
           },
           "limit": {
             "output": 131072
@@ -13328,18 +12416,404 @@
             }
           ]
         },
-        "qwen3-235b-a22b": {
+        "qwen-plus-character": {
           "modalities": {
             "output": [
               "text"
             ]
           },
           "cost": {
-            "input": 0.7,
-            "output": 2.8
+            "input": 0.5,
+            "output": 1.4
           },
           "limit": {
-            "output": 16384
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "kimi-k3.1-pro-prime": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 4,
+            "output": 20
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "qwen4-35b-a3b": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.06,
+            "output": 0.36
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "xhigh"
+              ]
+            },
+            {
+              "type": "budget_tokens",
+              "min": 1,
+              "max": 262144
+            }
+          ]
+        },
+        "glm-5.3-prime": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.8,
+            "output": 8.8
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "qwen-flash-character": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.05,
+            "output": 0.4
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "glm-5.4": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.4,
+            "output": 4.4
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "kimi-k3.1-pro": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.837,
+            "output": 9.611
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "qwen3.5-omni-plus": {
+          "modalities": {
+            "output": [
+              "text",
+              "audio"
+            ]
+          },
+          "cost": {
+            "input": 1.4,
+            "output": 8.3
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "qwen-mt-lite": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.12,
+            "output": 0.36
+          },
+          "limit": {
+            "output": 8192
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "qwen3.5-omni-flash": {
+          "modalities": {
+            "output": [
+              "text",
+              "audio"
+            ]
+          },
+          "cost": {
+            "input": 0.4,
+            "output": 2.2
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "qwen4-max": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.413,
+            "output": 4.24
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "xhigh"
+              ]
+            },
+            {
+              "type": "budget_tokens",
+              "min": 1,
+              "max": 262144
+            }
+          ]
+        },
+        "qwen-mt-flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.16,
+            "output": 0.49
+          },
+          "limit": {
+            "output": 8192
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "mindlab/macaron-v1-tall": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.45,
+            "output": 2.6
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "mindlab/macaron-v1.1-venti": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.19,
+            "output": 3.74
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "mindlab/macaron-v1.1-venti-pro": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 10
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "mindlab/macaron-v1.1-coding-venti": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.19,
+            "output": 3.74
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "ZHIPU/GLM-5.2": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.4,
+            "output": 4.4
+          },
+          "limit": {
+            "output": 131072
           },
           "temperature": true,
           "reasoning": true,
@@ -13348,9 +12822,56 @@
               "type": "toggle"
             },
             {
-              "type": "budget_tokens"
+              "type": "effort",
+              "values": [
+                "high",
+                "max"
+              ]
             }
           ]
+        },
+        "ZHIPU/GLM-5.3": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.4,
+            "output": 4.4
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "kimi/kimi-k3": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 3,
+            "output": 15
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": []
         }
       }
     },
@@ -13397,83 +12918,6 @@
           "temperature": false,
           "reasoning": false
         },
-        "meta/muse-glimmer-30b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 131072
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
-                "minimal",
-                "low",
-                "medium",
-                "high",
-                "max"
-              ]
-            }
-          ]
-        },
-        "meta/llama-3.2-11b-vision-instruct": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "meta/llama-3.2-90b-vision-instruct": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 8192
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "meta/llama-guard-4-12b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 16384
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "z-ai/glm-5.3-flash": {
           "modalities": {
             "output": [
@@ -13493,59 +12937,6 @@
             {
               "type": "effort",
               "values": [
-                "low",
-                "high",
-                "max"
-              ]
-            }
-          ]
-        },
-        "z-ai/glm-5.3": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 131072
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "high",
-                "max"
-              ]
-            }
-          ]
-        },
-        "deepseek-ai/deepseek-v4.1-flash": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 384000
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
                 "low",
                 "high",
                 "max"
@@ -13661,113 +13052,6 @@
             }
           ]
         },
-        "mistralai/mistral-7b-instruct-v0.3": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 65536
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "mistralai/magistral-small-2506": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 32768
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "mistralai/mistral-medium-3-instruct": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 32768
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "moonshotai/kimi-k3": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 1048576
-          },
-          "temperature": false,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            },
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "high",
-                "max"
-              ]
-            }
-          ]
-        },
-        "moonshotai/kimi-k2.6": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 262144
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
-                "minimal",
-                "low",
-                "medium",
-                "high",
-                "xhigh",
-                "max"
-              ]
-            }
-          ]
-        },
         "stepfun-ai/step-5-preview": {
           "modalities": {
             "output": [
@@ -13780,89 +13064,6 @@
           },
           "limit": {
             "output": 1048576
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
-                "minimal",
-                "low",
-                "medium",
-                "high",
-                "xhigh",
-                "max"
-              ]
-            }
-          ]
-        },
-        "google/gemma-4-31b-it": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 16384
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            }
-          ]
-        },
-        "google/gemma-3-12b-it": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 16384
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "google/gemma-3-4b-it": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 16384
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "google/diffusiongemma-26b-a4b-it": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 32768
           },
           "temperature": true,
           "reasoning": true,
@@ -13914,64 +13115,6 @@
           "temperature": true,
           "reasoning": false
         },
-        "openai/gpt-oss-20b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 131072
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "medium",
-                "high"
-              ]
-            }
-          ]
-        },
-        "nvidia/nemotron-voicechat": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 8192
-          },
-          "temperature": true,
-          "reasoning": false
-        },
-        "nvidia/usdcode": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": true,
-          "reasoning": false
-        },
         "nvidia/active-speaker-detection": {
           "modalities": {
             "output": [
@@ -14003,27 +13146,6 @@
           },
           "temperature": false,
           "reasoning": false
-        },
-        "nvidia/llama-3.1-nemotron-ultra-253b-v1": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 16384
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            }
-          ]
         },
         "nvidia/streampetr": {
           "modalities": {
@@ -14116,39 +13238,6 @@
           "temperature": false,
           "reasoning": false
         },
-        "nvidia/llama-nemotron-embed-vl-1b-v2": {
-          "type": "embedding",
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 2048
-          },
-          "temperature": false,
-          "reasoning": false
-        },
-        "nvidia/riva-translate-4b-instruct-v1.1": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": false,
-          "reasoning": false
-        },
         "nvidia/nemotron-3.5-lightning-30b-a3b": {
           "modalities": {
             "output": [
@@ -14170,63 +13259,6 @@
             }
           ]
         },
-        "nvidia/rerank-qa-mistral-4b": {
-          "type": "reranking",
-          "provider": {
-            "api": "https://ai.api.nvidia.com/v1/retrieval/nvidia/reranking"
-          },
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": false,
-          "reasoning": false
-        },
-        "nvidia/cosmos-transfer2_5-2b": {
-          "type": "video",
-          "modalities": {
-            "output": [
-              "video"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": false,
-          "reasoning": false
-        },
-        "nvidia/llama-nemotron-rerank-vl-1b-v2": {
-          "type": "reranking",
-          "provider": {
-            "api": "https://ai.api.nvidia.com/v1/retrieval/nvidia/llama-nemotron-rerank-vl-1b-v2/reranking"
-          },
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": false,
-          "reasoning": false
-        },
         "nvidia/bevformer": {
           "modalities": {
             "output": [
@@ -14241,22 +13273,6 @@
             "output": 8192
           },
           "temperature": false,
-          "reasoning": false
-        },
-        "nvidia/llama-3.1-nemotron-70b-instruct": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 8192
-          },
-          "temperature": true,
           "reasoning": false
         },
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
@@ -14297,22 +13313,6 @@
           },
           "limit": {
             "output": 0
-          },
-          "temperature": false,
-          "reasoning": false
-        },
-        "nvidia/usdvalidate": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 4096
           },
           "temperature": false,
           "reasoning": false
@@ -14364,23 +13364,6 @@
           "temperature": false,
           "reasoning": false
         },
-        "nvidia/cosmos-reason2-8b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 16384
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": []
-        },
         "poolside/laguna-xs-2.1": {
           "modalities": {
             "output": [
@@ -14397,6 +13380,140 @@
           "temperature": true,
           "reasoning": true,
           "reasoning_options": []
+        },
+        "mistralai/mistral-large-4-1t-a52b": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "high"
+              ]
+            }
+          ]
+        },
+        "nvidia/ising-calibration-1.5-31b": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "nvidia/nemotron-3.5-bolt-e4b": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "nvidia/riva-translate-4b-instruct-v2": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "output": 4096
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "thinkingmachines/inkling-2-small": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "moonshotai/kimi-k3.1-pro": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
         }
       }
     },
@@ -14554,7 +13671,7 @@
             "output": 0.5
           },
           "limit": {
-            "output": 4096
+            "output": 32768
           },
           "temperature": true,
           "reasoning": true,
@@ -14724,32 +13841,6 @@
             }
           ]
         },
-        "o1": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 15,
-            "output": 60
-          },
-          "limit": {
-            "output": 100000
-          },
-          "temperature": false,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "medium",
-                "high"
-              ]
-            }
-          ]
-        },
         "claude-sonnet-5-5": {
           "provider": {
             "npm": "@ai-sdk/anthropic",
@@ -14796,7 +13887,7 @@
             "output": 0.5
           },
           "limit": {
-            "output": 8192
+            "output": 128000
           },
           "temperature": true,
           "reasoning": false
@@ -14827,8 +13918,8 @@
             ]
           },
           "cost": {
-            "input": 2,
-            "output": 6
+            "input": 1.25,
+            "output": 2.5
           },
           "limit": {
             "output": 8192
@@ -14836,32 +13927,6 @@
           "temperature": true,
           "reasoning": true,
           "reasoning_options": []
-        },
-        "o3-mini": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.1,
-            "output": 4.4
-          },
-          "limit": {
-            "output": 100000
-          },
-          "temperature": false,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "medium",
-                "high"
-              ]
-            }
-          ]
         },
         "phi-4-multimodal": {
           "provider": {
@@ -14966,7 +14031,7 @@
             "output": 15
           },
           "limit": {
-            "output": 64000
+            "output": 128000
           },
           "temperature": true,
           "reasoning": true,
@@ -15107,22 +14172,9 @@
             "output": 0.5
           },
           "limit": {
-            "output": 4096
+            "output": 16384
           },
           "temperature": true,
-          "reasoning": false
-        },
-        "gpt-image-1": {
-          "type": "image",
-          "modalities": {
-            "output": [
-              "image"
-            ]
-          },
-          "limit": {
-            "output": 0
-          },
-          "temperature": false,
           "reasoning": false
         },
         "grok-4.7": {
@@ -15460,7 +14512,7 @@
             "output": 0.71
           },
           "limit": {
-            "output": 32768
+            "output": 8192
           },
           "temperature": true,
           "reasoning": false
@@ -15475,8 +14527,8 @@
             ]
           },
           "cost": {
-            "input": 2,
-            "output": 6
+            "input": 1.25,
+            "output": 2.5
           },
           "limit": {
             "output": 8192
@@ -15612,83 +14664,11 @@
             "output": 0.3
           },
           "limit": {
-            "output": 4096
+            "output": 128000
           },
           "temperature": true,
           "reasoning": true,
           "reasoning_options": []
-        },
-        "o4-mini": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.1,
-            "output": 4.4
-          },
-          "limit": {
-            "output": 100000
-          },
-          "temperature": false,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "medium",
-                "high"
-              ]
-            }
-          ]
-        },
-        "phi-4-reasoning-plus": {
-          "provider": {
-            "shape": "completions"
-          },
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.125,
-            "output": 0.5
-          },
-          "limit": {
-            "output": 4096
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": []
-        },
-        "codex-mini": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.5,
-            "output": 6
-          },
-          "limit": {
-            "output": 100000
-          },
-          "temperature": false,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "medium",
-                "high"
-              ]
-            }
-          ]
         },
         "kimi-k2.7-code": {
           "provider": {
@@ -15760,37 +14740,6 @@
           },
           "temperature": true,
           "reasoning": false
-        },
-        "claude-mythos-5": {
-          "provider": {
-            "npm": "@ai-sdk/anthropic",
-            "api": "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/anthropic/v1"
-          },
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 10,
-            "output": 50
-          },
-          "limit": {
-            "output": 128000
-          },
-          "temperature": false,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "medium",
-                "high",
-                "xhigh"
-              ]
-            }
-          ]
         },
         "gpt-4o-mini": {
           "modalities": {
@@ -16025,32 +14974,6 @@
               "type": "effort",
               "values": [
                 "minimal",
-                "low",
-                "medium",
-                "high"
-              ]
-            }
-          ]
-        },
-        "o3": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 2,
-            "output": 8
-          },
-          "limit": {
-            "output": 100000
-          },
-          "temperature": false,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
                 "low",
                 "medium",
                 "high"
@@ -16504,7 +15427,7 @@
             "output": 0.5
           },
           "limit": {
-            "output": 8192
+            "output": 128000
           },
           "temperature": true,
           "reasoning": true,
@@ -16791,6 +15714,273 @@
                 "xhigh",
                 "max"
               ]
+            }
+          ]
+        },
+        "gpt-image-1-mini": {
+          "type": "image",
+          "modalities": {
+            "output": [
+              "image"
+            ]
+          },
+          "limit": {
+            "output": 0
+          },
+          "temperature": false,
+          "reasoning": false
+        },
+        "fw-deepseek-v4.1-flash": {
+          "provider": {
+            "shape": "completions"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.375,
+            "output": 1.5
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "gpt-oss-120b": {
+          "provider": {
+            "shape": "completions"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        "fw-glm-5.3": {
+          "provider": {
+            "shape": "completions"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.75,
+            "output": 5.5
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "fw-nemotron-3-ultra-nvfp4": {
+          "provider": {
+            "shape": "completions"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.66,
+            "output": 2.64
+          },
+          "limit": {
+            "output": 128000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "kimi-k3.1-pro": {
+          "provider": {
+            "npm": "@ai-sdk/openai-compatible",
+            "api": "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/models"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.3,
+            "output": 11.5
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": []
+        },
+        "fw-kimi-k3": {
+          "provider": {
+            "shape": "completions"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 3,
+            "output": 15
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "fw-kimi-k3.1-pro": {
+          "provider": {
+            "shape": "completions"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.5,
+            "output": 12.5
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "fw-glm-5.3-flash": {
+          "provider": {
+            "shape": "completions"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.188,
+            "output": 0.625
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "fw-nemotron-lightning-3.5-30b-a3b": {
+          "provider": {
+            "shape": "completions"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.06,
+            "output": 0.22
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
             }
           ]
         }
