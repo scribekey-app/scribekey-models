@@ -475,6 +475,9 @@
       "gemma-4-31b",
       "zai-glm-4.7"
     ],
+    "foundry": [
+      "MAI-Transcribe-2-Streaming"
+    ],
     "gemini": [
       "gemini-3.5-flash",
       "gemini-3.7-flash"
