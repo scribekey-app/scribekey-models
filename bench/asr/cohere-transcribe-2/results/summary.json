@@ -1,0 +1,892 @@
+{
+  "baseline": "parakeet-unified",
+  "exports": {
+    "nano-hf": "CohereLabs/cohere-transcribe-2.0-nano@5c711e69110b7a9759876fe2e1ad4d831ab7bdc8",
+    "nano-sherpa-int8": "Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int8@9bff1a1247b6d156ed361deecbebbc644faeba79",
+    "parakeet-unified": "csukuangfj2/sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-non-streaming@8c3a10fb13408c7a7054f6898958bf1c64a8d6c7 (catalogue)",
+    "qwen3-asr": "csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25@68818b2313fe77bd06f6a7c5068ff3ef59d02b8a (catalogue)",
+    "rumble-q5": "AtomicChat/Rumble-2-Flash-GGUF@d036f2af3cd5229375714d7f1749792cce3c6a88 Rumble-2-Flash-AD-Q5_K_M.gguf + mmproj-Rumble-2-Flash-Q8_0.gguf",
+    "rumble-q8": "AtomicChat/Rumble-2-Flash-GGUF@d036f2af3cd5229375714d7f1749792cce3c6a88 Rumble-2-Flash-Q8_0.gguf + mmproj-Rumble-2-Flash-F16.gguf",
+    "rumble-sherpa-int8": "csukuangfj/sherpa-onnx-rumble-2-flash-int8-2026-12-04@aab9cec2de7fd216fe9e1ff3320b3ad6456cf345",
+    "t2-hf": "CohereLabs/cohere-transcribe-2.0@48365bd792a8542f8a833ee468c261106a9dc80d"
+  },
+  "host": "Apple M4, macOS; 2 CPU threads; t2-hf on MPS",
+  "measuredOn": "2026-12-11",
+  "notes": {
+    "entities": "synthetic: macOS text-to-speech reading a fictional user's Dictionary sentences; best case for hints, since each clip's 30-term list holds its own terms",
+    "nano-hf, t2-hf +hints": "the Dictionary list in the decoder's <|startofcontext|> slot, which the model card does not document",
+    "rumble-q8/q5 peakRssMb": "llama-mtmd-cli -c 2048 on the longest FLEURS clip (29.3 s); the timed runs used llama-server -c 4096",
+    "t2-hf": "Transformers fp32 on the Apple GPU (MPS): accuracy ceiling only; its speed and memory are not comparable with the CPU runs"
+  },
+  "runtimes": {
+    "llamaCpp": "b12774 (171527522)",
+    "sherpaOnnx": "2.0.2",
+    "torch": "2.15.0",
+    "transformers": "5.28.0.dev0"
+  },
+  "sets": {
+    "entities": {
+      "nano-hf": {
+        "clips": 340,
+        "clipsAtHalfWer": 14,
+        "entities": 585,
+        "entityMatch": 57.26,
+        "entityMatchCi": [
+          52.88,
+          61.66
+        ],
+        "entityMatchDiffCi": [
+          5.8,
+          12.15
+        ],
+        "entityMatchDiffVsBaseline": 8.89,
+        "entityMatchDiffVsBaselineWithHints": -9.4,
+        "entityMatchDiffVsBaselineWithHintsCi": [
+          -12.71,
+          -6.06
+        ],
+        "peakRssMb": 3333,
+        "realTimeFactor": 12.8,
+        "startsWithLanguageTag": 0,
+        "unsaidHintTermsWritten": 0,
+        "wer": 12.45,
+        "werCi": [
+          10.95,
+          13.99
+        ],
+        "werDiffCi": [
+          -4.31,
+          -2.25
+        ],
+        "werDiffVsBaseline": -3.25,
+        "werDiffVsBaselineWithHints": 1.99,
+        "werDiffVsBaselineWithHintsCi": [
+          0.83,
+          3.16
+        ]
+      },
+      "nano-hf+hints": {
+        "clips": 340,
+        "clipsAtHalfWer": 20,
+        "entities": 585,
+        "entityMatch": 65.13,
+        "entityMatchCi": [
+          61.06,
+          69.14
+        ],
+        "entityMatchDiffCi": [
+          12.96,
+          20.66
+        ],
+        "entityMatchDiffVsBaseline": 16.75,
+        "entityMatchDiffVsBaselineWithHints": -1.54,
+        "entityMatchDiffVsBaselineWithHintsCi": [
+          -5.06,
+          2.06
+        ],
+        "entityMatchDiffVsNoHints": 7.86,
+        "entityMatchDiffVsNoHintsCi": [
+          5.19,
+          10.66
+        ],
+        "peakRssMb": 3228,
+        "realTimeFactor": 11.6,
+        "startsWithLanguageTag": 0,
+        "unsaidHintTermsWritten": 10,
+        "wer": 12.48,
+        "werCi": [
+          10.48,
+          14.66
+        ],
+        "werDiffCi": [
+          -5.27,
+          -1.02
+        ],
+        "werDiffVsBaseline": -3.22,
+        "werDiffVsBaselineWithHints": 2.02,
+        "werDiffVsBaselineWithHintsCi": [
+          0.06,
+          4.13
+        ],
+        "werDiffVsNoHints": 0.03,
+        "werDiffVsNoHintsCi": [
+          -1.78,
+          2.05
+        ]
+      },
+      "nano-sherpa-int8": {
+        "clips": 340,
+        "clipsAtHalfWer": 14,
+        "entities": 585,
+        "entityMatch": 57.95,
+        "entityMatchCi": [
+          53.53,
+          62.4
+        ],
+        "entityMatchDiffCi": [
+          6.44,
+          12.87
+        ],
+        "entityMatchDiffVsBaseline": 9.57,
+        "entityMatchDiffVsBaselineWithHints": -8.72,
+        "entityMatchDiffVsBaselineWithHintsCi": [
+          -12.06,
+          -5.33
+        ],
+        "peakRssMb": 1107,
+        "realTimeFactor": 33.3,
+        "startsWithLanguageTag": 0,
+        "unsaidHintTermsWritten": 0,
+        "wer": 12.42,
+        "werCi": [
+          10.91,
+          13.98
+        ],
+        "werDiffCi": [
+          -4.35,
+          -2.24
+        ],
+        "werDiffVsBaseline": -3.28,
+        "werDiffVsBaselineWithHints": 1.97,
+        "werDiffVsBaselineWithHintsCi": [
+          0.77,
+          3.13
+        ]
+      },
+      "parakeet-unified": {
+        "clips": 340,
+        "clipsAtHalfWer": 16,
+        "entities": 585,
+        "entityMatch": 48.38,
+        "entityMatchCi": [
+          43.83,
+          52.93
+        ],
+        "entityMatchDiffVsBaselineWithHints": -18.29,
+        "entityMatchDiffVsBaselineWithHintsCi": [
+          -21.67,
+          -15.08
+        ],
+        "peakRssMb": 2423,
+        "realTimeFactor": 23.6,
+        "startsWithLanguageTag": 0,
+        "unsaidHintTermsWritten": 0,
+        "wer": 15.7,
+        "werCi": [
+          14.09,
+          17.37
+        ],
+        "werDiffVsBaselineWithHints": 5.24,
+        "werDiffVsBaselineWithHintsCi": [
+          4.26,
+          6.27
+        ]
+      },
+      "parakeet-unified+hints": {
+        "clips": 340,
+        "clipsAtHalfWer": 6,
+        "entities": 585,
+        "entityMatch": 66.67,
+        "entityMatchCi": [
+          62.65,
+          70.64
+        ],
+        "entityMatchDiffCi": [
+          15.08,
+          21.67
+        ],
+        "entityMatchDiffVsBaseline": 18.29,
+        "entityMatchDiffVsNoHints": 18.29,
+        "entityMatchDiffVsNoHintsCi": [
+          15.08,
+          21.67
+        ],
+        "peakRssMb": 2400,
+        "realTimeFactor": 8.9,
+        "startsWithLanguageTag": 0,
+        "unsaidHintTermsWritten": 1,
+        "wer": 10.46,
+        "werCi": [
+          9.12,
+          11.84
+        ],
+        "werDiffCi": [
+          -6.27,
+          -4.26
+        ],
+        "werDiffVsBaseline": -5.24,
+        "werDiffVsNoHints": -5.24,
+        "werDiffVsNoHintsCi": [
+          -6.27,
+          -4.26
+        ]
+      },
+      "qwen3-asr": {
+        "clips": 340,
+        "clipsAtHalfWer": 26,
+        "entities": 585,
+        "entityMatch": 44.27,
+        "entityMatchCi": [
+          39.93,
+          48.72
+        ],
+        "entityMatchDiffCi": [
+          -7.99,
+          -0.18
+        ],
+        "entityMatchDiffVsBaseline": -4.1,
+        "entityMatchDiffVsBaselineWithHints": -22.39,
+        "entityMatchDiffVsBaselineWithHintsCi": [
+          -26.59,
+          -18.05
+        ],
+        "peakRssMb": 2807,
+        "realTimeFactor": 6.5,
+        "startsWithLanguageTag": 0,
+        "unsaidHintTermsWritten": 0,
+        "wer": 17.18,
+        "werCi": [
+          15.34,
+          19.12
+        ],
+        "werDiffCi": [
+          0.0,
+          2.93
+        ],
+        "werDiffVsBaseline": 1.48,
+        "werDiffVsBaselineWithHints": 6.72,
+        "werDiffVsBaselineWithHintsCi": [
+          5.11,
+          8.35
+        ]
+      },
+      "qwen3-asr+hints": {
+        "clips": 340,
+        "clipsAtHalfWer": 19,
+        "entities": 585,
+        "entityMatch": 70.26,
+        "entityMatchCi": [
+          65.87,
+          74.56
+        ],
+        "entityMatchDiffCi": [
+          17.37,
+          26.33
+        ],
+        "entityMatchDiffVsBaseline": 21.88,
+        "entityMatchDiffVsBaselineWithHints": 3.59,
+        "entityMatchDiffVsBaselineWithHintsCi": [
+          -0.67,
+          7.89
+        ],
+        "entityMatchDiffVsNoHints": 25.98,
+        "entityMatchDiffVsNoHintsCi": [
+          22.18,
+          29.88
+        ],
+        "peakRssMb": 2545,
+        "realTimeFactor": 5.0,
+        "startsWithLanguageTag": 0,
+        "unsaidHintTermsWritten": 251,
+        "wer": 17.09,
+        "werCi": [
+          12.48,
+          22.4
+        ],
+        "werDiffCi": [
+          -3.02,
+          6.47
+        ],
+        "werDiffVsBaseline": 1.4,
+        "werDiffVsBaselineWithHints": 6.64,
+        "werDiffVsBaselineWithHintsCi": [
+          2.16,
+          11.73
+        ],
+        "werDiffVsNoHints": -0.09,
+        "werDiffVsNoHintsCi": [
+          -4.47,
+          5.05
+        ]
+      },
+      "rumble-sherpa-int8": {
+        "clips": 340,
+        "clipsAtHalfWer": 20,
+        "entities": 585,
+        "entityMatch": 50.94,
+        "entityMatchCi": [
+          46.39,
+          55.54
+        ],
+        "entityMatchDiffCi": [
+          -0.87,
+          6.06
+        ],
+        "entityMatchDiffVsBaseline": 2.56,
+        "entityMatchDiffVsBaselineWithHints": -15.73,
+        "entityMatchDiffVsBaselineWithHintsCi": [
+          -19.43,
+          -11.91
+        ],
+        "peakRssMb": 1589,
+        "realTimeFactor": 11.1,
+        "startsWithLanguageTag": 7,
+        "unsaidHintTermsWritten": 0,
+        "wer": 14.56,
+        "werCi": [
+          12.83,
+          16.34
+        ],
+        "werDiffCi": [
+          -2.45,
+          0.14
+        ],
+        "werDiffVsBaseline": -1.14,
+        "werDiffVsBaselineWithHints": 4.1,
+        "werDiffVsBaselineWithHintsCi": [
+          2.71,
+          5.53
+        ]
+      },
+      "rumble-sherpa-int8+hints": {
+        "clips": 340,
+        "clipsAtHalfWer": 38,
+        "entities": 585,
+        "entityMatch": 65.81,
+        "entityMatchCi": [
+          61.55,
+          70.12
+        ],
+        "entityMatchDiffCi": [
+          13.42,
+          21.55
+        ],
+        "entityMatchDiffVsBaseline": 17.44,
+        "entityMatchDiffVsBaselineWithHints": -0.85,
+        "entityMatchDiffVsBaselineWithHintsCi": [
+          -4.67,
+          3.07
+        ],
+        "entityMatchDiffVsNoHints": 14.87,
+        "entityMatchDiffVsNoHintsCi": [
+          11.58,
+          18.21
+        ],
+        "peakRssMb": 1675,
+        "realTimeFactor": 8.8,
+        "startsWithLanguageTag": 183,
+        "unsaidHintTermsWritten": 65,
+        "wer": 22.08,
+        "werCi": [
+          19.49,
+          24.97
+        ],
+        "werDiffCi": [
+          3.81,
+          9.34
+        ],
+        "werDiffVsBaseline": 6.38,
+        "werDiffVsBaselineWithHints": 11.62,
+        "werDiffVsBaselineWithHintsCi": [
+          9.07,
+          14.55
+        ],
+        "werDiffVsNoHints": 7.52,
+        "werDiffVsNoHintsCi": [
+          5.05,
+          10.39
+        ]
+      },
+      "t2-hf": {
+        "clips": 340,
+        "clipsAtHalfWer": 10,
+        "entities": 585,
+        "entityMatch": 64.62,
+        "entityMatchCi": [
+          60.18,
+          68.94
+        ],
+        "entityMatchDiffCi": [
+          12.9,
+          19.71
+        ],
+        "entityMatchDiffVsBaseline": 16.24,
+        "entityMatchDiffVsBaselineWithHints": -2.05,
+        "entityMatchDiffVsBaselineWithHintsCi": [
+          -5.39,
+          1.32
+        ],
+        "peakRssMb": 4124,
+        "realTimeFactor": 9.5,
+        "startsWithLanguageTag": 0,
+        "unsaidHintTermsWritten": 0,
+        "wer": 10.31,
+        "werCi": [
+          8.93,
+          11.73
+        ],
+        "werDiffCi": [
+          -6.5,
+          -4.34
+        ],
+        "werDiffVsBaseline": -5.38,
+        "werDiffVsBaselineWithHints": -0.14,
+        "werDiffVsBaselineWithHintsCi": [
+          -1.34,
+          1.0
+        ]
+      },
+      "t2-hf+hints": {
+        "clips": 340,
+        "clipsAtHalfWer": 7,
+        "entities": 585,
+        "entityMatch": 69.91,
+        "entityMatchCi": [
+          65.96,
+          73.84
+        ],
+        "entityMatchDiffCi": [
+          17.77,
+          25.34
+        ],
+        "entityMatchDiffVsBaseline": 21.54,
+        "entityMatchDiffVsBaselineWithHints": 3.25,
+        "entityMatchDiffVsBaselineWithHintsCi": [
+          0.0,
+          6.67
+        ],
+        "entityMatchDiffVsNoHints": 5.3,
+        "entityMatchDiffVsNoHintsCi": [
+          2.98,
+          7.72
+        ],
+        "peakRssMb": 11557,
+        "realTimeFactor": 8.7,
+        "startsWithLanguageTag": 0,
+        "unsaidHintTermsWritten": 1,
+        "wer": 9.17,
+        "werCi": [
+          7.71,
+          10.78
+        ],
+        "werDiffCi": [
+          -8.02,
+          -4.91
+        ],
+        "werDiffVsBaseline": -6.52,
+        "werDiffVsBaselineWithHints": -1.28,
+        "werDiffVsBaselineWithHintsCi": [
+          -2.75,
+          0.26
+        ],
+        "werDiffVsNoHints": -1.14,
+        "werDiffVsNoHintsCi": [
+          -2.21,
+          0.11
+        ]
+      }
+    },
+    "fleurs_en": {
+      "nano-hf": {
+        "clips": 647,
+        "clipsAtHalfWer": 1,
+        "entities": 1086,
+        "entityMatch": 86.56,
+        "entityMatchCi": [
+          83.97,
+          89.06
+        ],
+        "entityMatchDiffCi": [
+          0.1,
+          3.08
+        ],
+        "entityMatchDiffVsBaseline": 1.57,
+        "peakRssMb": 3699,
+        "realTimeFactor": 18.1,
+        "startsWithLanguageTag": 0,
+        "wer": 4.07,
+        "werCi": [
+          3.59,
+          4.59
+        ],
+        "werDiffCi": [
+          -0.51,
+          0.27
+        ],
+        "werDiffVsBaseline": -0.14
+      },
+      "nano-sherpa-int8": {
+        "clips": 647,
+        "clipsAtHalfWer": 0,
+        "entities": 1086,
+        "entityMatch": 86.65,
+        "entityMatchCi": [
+          84.13,
+          89.09
+        ],
+        "entityMatchDiffCi": [
+          0.19,
+          3.17
+        ],
+        "entityMatchDiffVsBaseline": 1.66,
+        "peakRssMb": 1427,
+        "realTimeFactor": 40.1,
+        "startsWithLanguageTag": 0,
+        "wer": 3.96,
+        "werCi": [
+          3.53,
+          4.39
+        ],
+        "werDiffCi": [
+          -0.54,
+          0.03
+        ],
+        "werDiffVsBaseline": -0.25
+      },
+      "parakeet-unified": {
+        "clips": 647,
+        "clipsAtHalfWer": 0,
+        "entities": 1086,
+        "entityMatch": 84.99,
+        "entityMatchCi": [
+          82.36,
+          87.52
+        ],
+        "peakRssMb": 2423,
+        "realTimeFactor": 28.9,
+        "startsWithLanguageTag": 0,
+        "wer": 4.21,
+        "werCi": [
+          3.77,
+          4.66
+        ]
+      },
+      "rumble-sherpa-int8": {
+        "clips": 647,
+        "clipsAtHalfWer": 2,
+        "entities": 1086,
+        "entityMatch": 87.66,
+        "entityMatchCi": [
+          85.0,
+          90.13
+        ],
+        "entityMatchDiffCi": [
+          0.73,
+          4.65
+        ],
+        "entityMatchDiffVsBaseline": 2.67,
+        "peakRssMb": 2640,
+        "realTimeFactor": 13.5,
+        "startsWithLanguageTag": 29,
+        "wer": 4.84,
+        "werCi": [
+          4.31,
+          5.37
+        ],
+        "werDiffCi": [
+          0.22,
+          1.05
+        ],
+        "werDiffVsBaseline": 0.63
+      },
+      "t2-hf": {
+        "clips": 647,
+        "clipsAtHalfWer": 0,
+        "entities": 1086,
+        "entityMatch": 91.07,
+        "entityMatchCi": [
+          88.99,
+          93.01
+        ],
+        "entityMatchDiffCi": [
+          4.4,
+          7.85
+        ],
+        "entityMatchDiffVsBaseline": 6.08,
+        "peakRssMb": 9701,
+        "realTimeFactor": 11.0,
+        "startsWithLanguageTag": 0,
+        "wer": 3.24,
+        "werCi": [
+          2.84,
+          3.64
+        ],
+        "werDiffCi": [
+          -1.28,
+          -0.67
+        ],
+        "werDiffVsBaseline": -0.98
+      }
+    },
+    "fleurs_en_sub": {
+      "nano-hf": {
+        "clips": 162,
+        "clipsAtHalfWer": 1,
+        "entities": 282,
+        "entityMatch": 85.11,
+        "entityMatchCi": [
+          79.84,
+          90.07
+        ],
+        "entityMatchDiffCi": [
+          -2.52,
+          3.29
+        ],
+        "entityMatchDiffVsBaseline": 0.35,
+        "peakRssMb": 3699,
+        "realTimeFactor": 18.2,
+        "startsWithLanguageTag": 0,
+        "wer": 4.84,
+        "werCi": [
+          3.63,
+          6.33
+        ],
+        "werDiffCi": [
+          -0.92,
+          1.29
+        ],
+        "werDiffVsBaseline": 0.0
+      },
+      "nano-sherpa-int8": {
+        "clips": 162,
+        "clipsAtHalfWer": 0,
+        "entities": 282,
+        "entityMatch": 84.75,
+        "entityMatchCi": [
+          79.51,
+          89.66
+        ],
+        "entityMatchDiffCi": [
+          -2.78,
+          2.81
+        ],
+        "entityMatchDiffVsBaseline": 0.0,
+        "peakRssMb": 1427,
+        "realTimeFactor": 40.2,
+        "startsWithLanguageTag": 0,
+        "wer": 4.48,
+        "werCi": [
+          3.6,
+          5.44
+        ],
+        "werDiffCi": [
+          -0.88,
+          0.16
+        ],
+        "werDiffVsBaseline": -0.35
+      },
+      "parakeet-unified": {
+        "clips": 162,
+        "clipsAtHalfWer": 0,
+        "entities": 282,
+        "entityMatch": 84.75,
+        "entityMatchCi": [
+          79.23,
+          89.77
+        ],
+        "peakRssMb": 2423,
+        "realTimeFactor": 28.9,
+        "startsWithLanguageTag": 0,
+        "wer": 4.84,
+        "werCi": [
+          3.92,
+          5.82
+        ]
+      },
+      "rumble-q5": {
+        "clips": 162,
+        "clipsAtHalfWer": 0,
+        "entities": 282,
+        "entityMatch": 86.88,
+        "entityMatchCi": [
+          81.61,
+          91.57
+        ],
+        "entityMatchDiffCi": [
+          -1.85,
+          6.11
+        ],
+        "entityMatchDiffVsBaseline": 2.13,
+        "peakRssMb": 1061,
+        "realTimeFactor": 2.8,
+        "startsWithLanguageTag": 0,
+        "wer": 5.35,
+        "werCi": [
+          4.32,
+          6.47
+        ],
+        "werDiffCi": [
+          -0.25,
+          1.3
+        ],
+        "werDiffVsBaseline": 0.52
+      },
+      "rumble-q8": {
+        "clips": 162,
+        "clipsAtHalfWer": 0,
+        "entities": 282,
+        "entityMatch": 86.17,
+        "entityMatchCi": [
+          80.88,
+          90.88
+        ],
+        "entityMatchDiffCi": [
+          -2.61,
+          5.42
+        ],
+        "entityMatchDiffVsBaseline": 1.42,
+        "peakRssMb": 1337,
+        "realTimeFactor": 1.9,
+        "startsWithLanguageTag": 0,
+        "wer": 5.14,
+        "werCi": [
+          4.18,
+          6.18
+        ],
+        "werDiffCi": [
+          -0.4,
+          1.03
+        ],
+        "werDiffVsBaseline": 0.3
+      },
+      "rumble-sherpa-int8": {
+        "clips": 162,
+        "clipsAtHalfWer": 0,
+        "entities": 282,
+        "entityMatch": 86.52,
+        "entityMatchCi": [
+          81.52,
+          91.06
+        ],
+        "entityMatchDiffCi": [
+          -2.02,
+          5.6
+        ],
+        "entityMatchDiffVsBaseline": 1.77,
+        "peakRssMb": 2640,
+        "realTimeFactor": 13.5,
+        "startsWithLanguageTag": 6,
+        "wer": 5.33,
+        "werCi": [
+          4.34,
+          6.4
+        ],
+        "werDiffCi": [
+          -0.19,
+          1.19
+        ],
+        "werDiffVsBaseline": 0.49
+      },
+      "t2-hf": {
+        "clips": 162,
+        "clipsAtHalfWer": 0,
+        "entities": 282,
+        "entityMatch": 89.36,
+        "entityMatchCi": [
+          84.74,
+          93.44
+        ],
+        "entityMatchDiffCi": [
+          1.52,
+          8.25
+        ],
+        "entityMatchDiffVsBaseline": 4.61,
+        "peakRssMb": 9701,
+        "realTimeFactor": 10.9,
+        "startsWithLanguageTag": 0,
+        "wer": 3.97,
+        "werCi": [
+          3.05,
+          5.0
+        ],
+        "werDiffCi": [
+          -1.48,
+          -0.25
+        ],
+        "werDiffVsBaseline": -0.87
+      }
+    },
+    "libri_other": {
+      "nano-hf": {
+        "clips": 150,
+        "clipsAtHalfWer": 2,
+        "peakRssMb": 3560,
+        "realTimeFactor": 9.3,
+        "startsWithLanguageTag": 0,
+        "wer": 3.11,
+        "werCi": [
+          2.23,
+          4.11
+        ],
+        "werDiffCi": [
+          -0.23,
+          0.97
+        ],
+        "werDiffVsBaseline": 0.36
+      },
+      "nano-sherpa-int8": {
+        "clips": 150,
+        "clipsAtHalfWer": 2,
+        "peakRssMb": 1357,
+        "realTimeFactor": 37.2,
+        "startsWithLanguageTag": 0,
+        "wer": 2.93,
+        "werCi": [
+          2.08,
+          3.9
+        ],
+        "werDiffCi": [
+          -0.5,
+          0.83
+        ],
+        "werDiffVsBaseline": 0.18
+      },
+      "parakeet-unified": {
+        "clips": 150,
+        "clipsAtHalfWer": 2,
+        "peakRssMb": 2423,
+        "realTimeFactor": 26.9,
+        "startsWithLanguageTag": 0,
+        "wer": 2.74,
+        "werCi": [
+          1.84,
+          3.84
+        ]
+      },
+      "rumble-sherpa-int8": {
+        "clips": 150,
+        "clipsAtHalfWer": 8,
+        "peakRssMb": 2488,
+        "realTimeFactor": 11.5,
+        "startsWithLanguageTag": 17,
+        "wer": 6.21,
+        "werCi": [
+          4.6,
+          8.19
+        ],
+        "werDiffCi": [
+          1.88,
+          5.37
+        ],
+        "werDiffVsBaseline": 3.47
+      },
+      "t2-hf": {
+        "clips": 150,
+        "clipsAtHalfWer": 2,
+        "peakRssMb": 11141,
+        "realTimeFactor": 8.7,
+        "startsWithLanguageTag": 0,
+        "wer": 2.46,
+        "werCi": [
+          1.64,
+          3.43
+        ],
+        "werDiffCi": [
+          -0.95,
+          0.27
+        ],
+        "werDiffVsBaseline": -0.29
+      }
+    }
+  }
+}
