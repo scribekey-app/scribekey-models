@@ -1,9 +1,9 @@
 schema_version: 1
 channels:
   qa:
-    targetRelease: 2026.11.4
-    sequence: 11
-    issuedAt: '2026-11-12T13:41:21Z'
+    targetRelease: 2026.12.1
+    sequence: 12
+    issuedAt: '2026-12-11T04:07:54Z'
     notes: Adds the notes capability (LFM2.5 1.2B, Qwen3.5 2B) and the search capability
       (EmbeddingGemma 2 text 270M).
     compatibility:
