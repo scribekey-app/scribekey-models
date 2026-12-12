@@ -454,15 +454,15 @@ def load_channels_data() -> dict[str, Any]:
 
 
 def load_all_releases_data() -> dict[str, dict[str, Any]]:
-    releases: dict[str, dict[str, Any]] = {}
-    if not RELEASES_DIR.exists():
-        return releases
-    for rel_file in sorted(RELEASES_DIR.glob("*.yaml")):
-        data = _load_yaml(rel_file)
-        # Ensure releaseId matches filename stem
-        rel_id = str(data.get("releaseId", rel_file.stem))
-        releases[rel_id] = data
-    return releases
+    return _index_releases({path: _load_yaml(path) for path in RELEASES_DIR.glob("*.yaml")})
+
+
+def _index_releases(sources: dict[Path, dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    return {
+        str(data.get("releaseId", path.stem)): data
+        for path, data in sorted(sources.items())
+        if path.parent == RELEASES_DIR
+    }
 
 
 def accuracy_grade(error_percent: float) -> str:
@@ -682,23 +682,20 @@ def generate_cleanup_catalog() -> dict[str, Any]:
 
 
 def generate_notes_catalog() -> dict[str, Any]:
+    return _project_models(load_notes_catalog_data())
+
+
+def generate_search_catalog() -> dict[str, Any]:
+    return _project_models(load_search_catalog_data())
+
+
+def _project_models(raw: dict[str, Any]) -> dict[str, Any]:
     # experimental and badge are always present, so Android can tell "not experimental" from absent.
     return {
         "schemaVersion": 1,
         "models": [
             {**model, "experimental": bool(model.get("experimental", False)), "badge": model.get("badge", "")}
-            for model in load_notes_catalog_data().get("models", [])
-        ],
-    }
-
-
-def generate_search_catalog() -> dict[str, Any]:
-    # Same projection as notes: experimental and badge always present.
-    return {
-        "schemaVersion": 1,
-        "models": [
-            {**model, "experimental": bool(model.get("experimental", False)), "badge": model.get("badge", "")}
-            for model in load_search_catalog_data().get("models", [])
+            for model in raw.get("models", [])
         ],
     }
 
@@ -713,6 +710,10 @@ def _render_cloud_models(data: dict[str, Any]) -> str:
 
 
 def generate_all_artifacts() -> list[GenerationArtifact]:
+    return _generate_artifacts(load_all_releases_data())
+
+
+def _generate_artifacts(releases: dict[str, dict[str, Any]]) -> list[GenerationArtifact]:
     artifacts: list[GenerationArtifact] = []
 
     speech_json = _render_json(generate_speech_catalog())
@@ -733,7 +734,6 @@ def generate_all_artifacts() -> list[GenerationArtifact]:
     # Release manifests are derived metadata. The catalogue files below each release are
     # deliberately NOT generated here: `release create` freezes them once and validation checks
     # their declared hashes. Re-generating them from the live catalogue would mutate history.
-    releases = load_all_releases_data()
     for rel_id, rel_data in releases.items():
         rel_dir = f"releases/{rel_id}"
         artifacts.append(GenerationArtifact(f"{rel_dir}/release.json", _render_json(rel_data)))
@@ -762,8 +762,14 @@ def generate_all_artifacts() -> list[GenerationArtifact]:
 
 
 def export_generated(output_dir: Path = GENERATED_DIR, *, check: bool = False) -> list[str]:
+    return _export_artifacts(generate_all_artifacts(), output_dir, check=check)
+
+
+def _export_artifacts(
+    artifacts: list[GenerationArtifact], output_dir: Path, *, check: bool
+) -> list[str]:
     drift: list[str] = []
-    for artifact in generate_all_artifacts():
+    for artifact in artifacts:
         target = output_dir / artifact.filename
         if check:
             if not target.exists():
@@ -779,7 +785,7 @@ def export_generated(output_dir: Path = GENERATED_DIR, *, check: bool = False) -
 def validate() -> list[ValidationIssue]:
     issues: list[ValidationIssue] = []
 
-    # 1. Validate canonical YAML sources with JSON schemas
+    # 1. Validate canonical YAML and JSON sources with JSON schemas
     canonical_sources = [
         (CATALOG_DIR / "speech.yaml", SCHEMA_DIR / "speech.schema.json"),
         (CATALOG_DIR / "cleanup.yaml", SCHEMA_DIR / "cleanup.schema.json"),
@@ -797,10 +803,12 @@ def validate() -> list[ValidationIssue]:
         for rel_file in RELEASES_DIR.glob("*.yaml"):
             canonical_sources.append((rel_file, SCHEMA_DIR / "release.schema.json"))
 
+    sources = {}
     for source, schema in canonical_sources:
         try:
             validator = Draft202012Validator(_load_json(schema), format_checker=FormatChecker())
-            for error in validator.iter_errors(_load_yaml(source)):
+            sources[source] = _load_json(source) if source.suffix == ".json" else _load_yaml(source)
+            for error in validator.iter_errors(sources[source]):
                 location = ".".join(str(part) for part in error.absolute_path)
                 prefix = f"{location}: " if location else ""
                 issues.append(ValidationIssue(str(source.relative_to(ROOT)), prefix + error.message))
@@ -811,12 +819,12 @@ def validate() -> list[ValidationIssue]:
     if issues:
         return issues
 
-    cloud_tiers = load_cloud_tiers_data()
+    cloud_tiers = sources.get(CLOUD_TIERS_FILE)
     if cloud_tiers is not None:
         for problem in validate_cloud_tiers(cloud_tiers):
             issues.append(ValidationIssue(str(CLOUD_TIERS_FILE.relative_to(ROOT)), problem))
 
-    cloud_models = generate_cloud_models()
+    cloud_models = generate_cloud_models(sources[CLOUD_MODELS_SNAPSHOT_FILE])
     for problem in validate_cloud_models(cloud_models):
         issues.append(ValidationIssue("generated/cloud_models.json", problem))
     cloud_models_schema = _load_json(SCHEMA_DIR / "cloud_models.schema.json")
@@ -826,10 +834,9 @@ def validate() -> list[ValidationIssue]:
         prefix = f"{location}: " if location else ""
         issues.append(ValidationIssue("generated/cloud_models.json", prefix + error.message))
 
-    for name, generated, guardrail_issues in (
-        ("notes", generate_notes_catalog(), validate_notes_catalog(load_notes_catalog_data())),
-        ("search", generate_search_catalog(), validate_search_catalog(load_search_catalog_data())),
-    ):
+    for name, guardrail in (("notes", validate_notes_catalog), ("search", validate_search_catalog)):
+        raw = sources[CATALOG_DIR / f"{name}.yaml"]
+        generated = _project_models(raw)
         entry_schema = _load_json(SCHEMA_DIR / f"{name}.schema.json")
         generated_validator = Draft202012Validator(
             _load_json(SCHEMA_DIR / f"{name}_model_catalog.schema.json"),
@@ -839,13 +846,13 @@ def validate() -> list[ValidationIssue]:
             location = ".".join(str(part) for part in error.absolute_path)
             prefix = f"{location}: " if location else ""
             issues.append(ValidationIssue(f"generated/{name}_model_catalog.json", prefix + error.message))
-        for g_issue in guardrail_issues:
+        for g_issue in guardrail(raw):
             issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
     # 2. Guardrails: source refs, identities, safety, pointers, redistribution
-    speech_data = load_speech_catalog_data()
-    cleanup_data = load_cleanup_catalog_data()
-    diarization_data = load_diarization_catalog_data()
+    speech_data = sources[CATALOG_DIR / "speech.yaml"]
+    cleanup_data = sources[CATALOG_DIR / "cleanup.yaml"]
+    diarization_data = sources[CATALOG_DIR / "diarization.yaml"]
 
     for g_issue in validate_immutable_source_refs(speech_data, cleanup_data, diarization_data):
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
@@ -862,16 +869,16 @@ def validate() -> list[ValidationIssue]:
     for g_issue in validate_release_safety(ROOT):
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
-    releases_data = load_all_releases_data()
+    releases_data = _index_releases(sources)
     for g_issue in validate_no_executable_payloads(speech_data, cleanup_data, diarization_data, releases_data):
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
-    if CHANNELS_FILE.exists():
-        channels_data = load_channels_data()
+    if CHANNELS_FILE in sources:
+        channels_data = sources[CHANNELS_FILE]
         for g_issue in validate_channel_and_release_pointers(channels_data, RELEASES_DIR, GENERATED_DIR):
             issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
-    for rel_id, rel_data in load_all_releases_data().items():
+    for rel_id, rel_data in releases_data.items():
         for g_issue in validate_release_snapshot_integrity(rel_id, rel_data, GENERATED_DIR):
             issues.append(ValidationIssue(f"generated/releases/{rel_id}", g_issue.message))
         for g_issue in validate_redistribution_clearance(rel_data):
@@ -891,7 +898,7 @@ def validate() -> list[ValidationIssue]:
                 issues.append(ValidationIssue(str(chan_file.relative_to(ROOT)), str(exc)))
 
     # 4. Check generated file freshness
-    for message in export_generated(check=True):
+    for message in _export_artifacts(_generate_artifacts(releases_data), GENERATED_DIR, check=True):
         issues.append(ValidationIssue("generated", message))
 
     # 5. Validate existing signatures against public key

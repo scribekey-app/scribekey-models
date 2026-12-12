@@ -3,7 +3,6 @@ from pathlib import Path
 
 import pytest
 
-import scribekey_models.catalog as catalog_module
 from scribekey_models import catalog
 from scribekey_models.catalog import (
     GENERATED_DIR,
@@ -20,8 +19,18 @@ from scribekey_models.catalog import (
 from scribekey_models.cli import _parser
 
 
-def test_catalogue_validates() -> None:
+def test_catalogue_validates_each_release_once(monkeypatch) -> None:
+    parsed = []
+    load = catalog._load_yaml
+
+    def record_load(path):
+        if path.parent == catalog.RELEASES_DIR:
+            parsed.append(path)
+        return load(path)
+
+    monkeypatch.setattr(catalog, "_load_yaml", record_load)
     assert validate() == []
+    assert sorted(parsed) == sorted(catalog.RELEASES_DIR.glob("*.yaml"))
 
 
 def test_generation_is_deterministic(tmp_path: Path) -> None:
@@ -230,10 +239,10 @@ def test_cleanup_examples_are_projected_with_their_recording() -> None:
 
 
 def test_speech_guidance_is_optional_for_imported_or_custom_models(monkeypatch) -> None:
-    speech = catalog_module.load_speech_catalog_data()
+    speech = catalog.load_speech_catalog_data()
     speech["models"][0].pop("description", None)
     speech["models"][0].pop("bestFor", None)
-    monkeypatch.setattr(catalog_module, "load_speech_catalog_data", lambda: speech)
+    monkeypatch.setattr(catalog, "load_speech_catalog_data", lambda: speech)
 
     model = generate_speech_catalog()["models"][0]
     assert "description" not in model
@@ -241,27 +250,27 @@ def test_speech_guidance_is_optional_for_imported_or_custom_models(monkeypatch) 
 
 
 def test_runtime_catalogues_preserve_ordered_fallback_sources(monkeypatch) -> None:
-    speech = catalog_module.load_speech_catalog_data()
+    speech = catalog.load_speech_catalog_data()
     speech["models"][0]["files"][0]["downloadUrls"] = [
         "https://mirror.example/model.onnx",
         "https://github.example/model.onnx",
     ]
-    monkeypatch.setattr(catalog_module, "load_speech_catalog_data", lambda: speech)
+    monkeypatch.setattr(catalog, "load_speech_catalog_data", lambda: speech)
     assert generate_speech_catalog()["models"][0]["files"][0]["downloadUrls"] == [
         "https://mirror.example/model.onnx",
         "https://github.example/model.onnx",
     ]
 
-    cleanup = catalog_module.load_cleanup_catalog_data()
+    cleanup = catalog.load_cleanup_catalog_data()
     cleanup["production"]["downloadUrls"] = ["https://mirror.example/cleanup.gguf"]
-    monkeypatch.setattr(catalog_module, "load_cleanup_catalog_data", lambda: cleanup)
+    monkeypatch.setattr(catalog, "load_cleanup_catalog_data", lambda: cleanup)
     assert generate_cleanup_catalog()["production"]["downloadUrls"] == [
         "https://mirror.example/cleanup.gguf"
     ]
 
-    diarization = catalog_module.load_diarization_catalog_data()
+    diarization = catalog.load_diarization_catalog_data()
     diarization["models"][0]["downloadUrls"] = ["https://mirror.example/diarization.onnx"]
-    monkeypatch.setattr(catalog_module, "load_diarization_catalog_data", lambda: diarization)
+    monkeypatch.setattr(catalog, "load_diarization_catalog_data", lambda: diarization)
     assert generate_diarization_manifest()["models"][0]["downloadUrls"] == [
         "https://mirror.example/diarization.onnx"
     ]
