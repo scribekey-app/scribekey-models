@@ -21,6 +21,7 @@ from scribekey_models.guardrails import (
     validate_release_safety,
     validate_search_catalog,
     validate_speech_accuracy,
+    validate_speech_mac,
 )
 
 
@@ -939,3 +940,24 @@ def test_every_catalogue_speech_model_is_measured() -> None:
     models = yaml.safe_load((ROOT / "catalog/speech.yaml").read_text())["models"]
 
     assert [i.message for i in validate_speech_accuracy({"models": models})] == []
+
+
+def test_a_mac_peak_measured_on_another_sherpa_onnx_is_stale() -> None:
+    fresh = {"id": "ours", "mac": {"peakFootprintMb": 2100, "sherpaOnnx": "2.0.2"}}
+    stale = {"id": "old", "mac": {"peakFootprintMb": 2100, "sherpaOnnx": "1.13.8"}}
+    unmeasured = {"id": "new"}
+
+    assert validate_speech_mac({"models": [fresh, unmeasured]}, pinned="2.0.2") == []
+    assert [i.message for i in validate_speech_mac({"models": [stale]}, pinned="2.0.2")] == [
+        (
+            "Speech model 'old' mac.peakFootprintMb was measured on sherpa-onnx 1.13.8, not 2.0.2; "
+            "re-run scribekey's apple/SpeechRun/sherpa/catalogue.sh"
+        )
+    ]
+
+
+def test_the_catalogues_mac_peaks_are_at_the_pinned_sherpa_onnx() -> None:
+    models = yaml.safe_load((ROOT / "catalog/speech.yaml").read_text())["models"]
+
+    assert [i.message for i in validate_speech_mac({"models": models})] == []
+    assert sum(1 for model in models if model.get("mac")) == 18

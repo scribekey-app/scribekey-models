@@ -17,6 +17,10 @@
       "experimental": false,
       "deprecated": true,
       "replacementId": "moonshine-v2-tiny-en",
+      "mac": {
+        "peakFootprintMb": 500,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "en"
       ],
@@ -93,6 +97,10 @@
       "experimental": false,
       "deprecated": true,
       "replacementId": "moonshine-v2-base-en",
+      "mac": {
+        "peakFootprintMb": 800,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "en"
       ],
@@ -168,6 +176,10 @@
       "description": "A compact English model. Text appears when you finish speaking, with punctuation and capitals.",
       "bestFor": "Smallest English download",
       "experimental": false,
+      "mac": {
+        "peakFootprintMb": 300,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "en"
       ],
@@ -240,6 +252,10 @@
       "description": "A larger Moonshine for English that still needs little memory. Text appears when you finish speaking.",
       "bestFor": "English on phones with less memory",
       "experimental": false,
+      "mac": {
+        "peakFootprintMb": 500,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "en"
       ],
@@ -312,6 +328,10 @@
       "description": "A distilled Whisper model for English. Text appears when you finish speaking, with punctuation and capitals.",
       "bestFor": "English from a smaller Whisper model",
       "experimental": false,
+      "mac": {
+        "peakFootprintMb": 1500,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "en"
       ],
@@ -375,6 +395,10 @@
       "description": "Transcribes English when you finish speaking, with punctuation and capitals.",
       "bestFor": "English on mid-range phones",
       "experimental": false,
+      "mac": {
+        "peakFootprintMb": 800,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "en"
       ],
@@ -438,6 +462,10 @@
       "description": "Transcribes English, French, German or Spanish when you finish speaking, with punctuation.",
       "bestFor": "English, French, German and Spanish",
       "experimental": false,
+      "mac": {
+        "peakFootprintMb": 1100,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "en",
         "es",
@@ -525,6 +553,10 @@
       "description": "Meta's broad-coverage model for more than 1,600 languages. Transcripts come without punctuation.",
       "bestFor": "Languages other models may not cover",
       "experimental": true,
+      "mac": {
+        "peakFootprintMb": 1900,
+        "sherpaOnnx": "2.0.2"
+      },
       "accuracy": {
         "ar": {
           "grade": "D",
@@ -735,6 +767,10 @@
       "description": "Transcribes 30 languages and 22 Chinese dialects.",
       "bestFor": "Chinese dialects and 30 languages",
       "experimental": true,
+      "mac": {
+        "peakFootprintMb": 3300,
+        "sherpaOnnx": "2.0.2"
+      },
       "accuracy": {
         "ar": {
           "grade": "F",
@@ -929,6 +965,10 @@
       "description": "Transcribes Chinese, Cantonese, English, Japanese and Korean with punctuation, and detects which one you speak.",
       "bestFor": "Chinese, Cantonese, Japanese and Korean",
       "experimental": false,
+      "mac": {
+        "peakFootprintMb": 900,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "zh",
         "yue",
@@ -1007,6 +1047,10 @@
       "experimental": false,
       "retired": true,
       "replacementId": "parakeet-unified-0.6b",
+      "mac": {
+        "peakFootprintMb": 1900,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "en"
       ],
@@ -1133,6 +1177,10 @@
       "bestFor": "25 European languages after speaking",
       "experimental": false,
       "counterpartId": "nemotron-3.5-0.6b-560ms",
+      "mac": {
+        "peakFootprintMb": 2200,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "en",
         "es",
@@ -1378,6 +1426,10 @@
       "description": "A further-trained Parakeet Multilingual for 25 European languages. In ScribeKey's tests it made fewer errors in English, German, Spanish and French.",
       "bestFor": "Fewer errors than Parakeet Multilingual in tests",
       "experimental": false,
+      "mac": {
+        "peakFootprintMb": 2100,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "en",
         "es",
@@ -1567,6 +1619,10 @@
       "description": "A 1.58-bit Parakeet for 25 European languages in a smaller download, with punctuation, timestamps and language detection.",
       "bestFor": "Smaller download for 25 languages",
       "experimental": true,
+      "mac": {
+        "peakFootprintMb": 900,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "en",
         "es",
@@ -1757,6 +1813,10 @@
       "bestFor": "English text after you finish speaking",
       "experimental": false,
       "counterpartId": "nemotron-en-0.6b",
+      "mac": {
+        "peakFootprintMb": 2100,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "en"
       ],
@@ -1909,6 +1969,10 @@
       "bestFor": "English words appear as you speak",
       "experimental": false,
       "counterpartId": "parakeet-unified-0.6b",
+      "mac": {
+        "peakFootprintMb": 1900,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "en"
       ],
@@ -1980,6 +2044,10 @@
       "experimental": false,
       "streamLanguage": "auto",
       "counterpartId": "parakeet-0.6b-v3",
+      "mac": {
+        "peakFootprintMb": 1900,
+        "sherpaOnnx": "2.0.2"
+      },
       "accuracy": {
         "ar": {
           "grade": "C-",
@@ -2202,6 +2270,10 @@
       "description": "Shows English words while you speak, in a small download. Punctuation is added when you finish.",
       "bestFor": "Live English on phones with 4 GB RAM",
       "experimental": false,
+      "mac": {
+        "peakFootprintMb": 400,
+        "sherpaOnnx": "2.0.2"
+      },
       "languageCodes": [
         "en"
       ],

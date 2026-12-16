@@ -23,6 +23,7 @@ from scribekey_models.guardrails import (
     validate_search_catalog,
     validate_signatures,
     validate_speech_accuracy,
+    validate_speech_mac,
 )
 from scribekey_models.promotion import build_channel_distribution_manifest
 
@@ -519,6 +520,8 @@ def generate_speech_catalog() -> dict[str, Any]:
             entry["streamLanguage"] = model["streamLanguage"]
         if model.get("counterpartId"):
             entry["counterpartId"] = model["counterpartId"]
+        if model.get("mac"):
+            entry["mac"] = {"peakFootprintMb": model["mac"]["peakFootprintMb"], "sherpaOnnx": model["mac"]["sherpaOnnx"]}
         if model.get("languageCodes"):
             entry["languageCodes"] = list(model["languageCodes"])
         if model.get("accuracy"):
@@ -858,6 +861,9 @@ def validate() -> list[ValidationIssue]:
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
     for g_issue in validate_speech_accuracy(speech_data):
+        issues.append(ValidationIssue(g_issue.source, g_issue.message))
+
+    for g_issue in validate_speech_mac(speech_data):
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
     for g_issue in validate_identities_and_integrity(speech_data, cleanup_data, diarization_data):
