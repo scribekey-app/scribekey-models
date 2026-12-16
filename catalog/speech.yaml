@@ -3,6 +3,10 @@
 # needs one, and `validate` checks each number against bench/asr/fleurs/results/. The recipe is Handy's
 # (https://github.com/handy-computer/transcribe.cpp, docs/tools/wer.md, MIT), so the generator's grades
 # mean what Handy's do; thank you to the Handy project.
+# `mac` is the model's peak memory on ScribeKey for Mac, which offers a model only once this is measured
+# (scribekey#2675): the largest ledger_phys_footprint_peak over 3 passes of scribekey's
+# apple/SpeechRun/sherpa/catalogue.sh, rounded up to 100 MB, at the sherpa-onnx named beside it.
+# `validate` fails an entry measured on any sherpa-onnx but the one the apps pin (MAC_SHERPA_ONNX).
 schema_version: 1
 models:
   - id: moonshine-tiny
@@ -15,6 +19,9 @@ models:
     replacementId: moonshine-v2-tiny-en
     diskMb: 119
     minRamMb: 2048
+    mac:
+      peakFootprintMb: 500
+      sherpaOnnx: 2.0.2
     minApiLevel: 28
     transcriptionMode: SEGMENTED
     supportsTimestamps: false
@@ -70,6 +77,9 @@ models:
     replacementId: moonshine-v2-base-en
     diskMb: 274
     minRamMb: 2048
+    mac:
+      peakFootprintMb: 800
+      sherpaOnnx: 2.0.2
     minApiLevel: 28
     transcriptionMode: SEGMENTED
     supportsTimestamps: false
@@ -124,6 +134,9 @@ models:
     badge: ""
     diskMb: 43
     minRamMb: 2048
+    mac:
+      peakFootprintMb: 300
+      sherpaOnnx: 2.0.2
     minApiLevel: 28
     transcriptionMode: SEGMENTED
     supportsTimestamps: false
@@ -176,6 +189,9 @@ models:
     badge: ""
     diskMb: 135
     minRamMb: 2048
+    mac:
+      peakFootprintMb: 500
+      sherpaOnnx: 2.0.2
     minApiLevel: 28
     transcriptionMode: SEGMENTED
     supportsTimestamps: false
@@ -228,6 +244,9 @@ models:
     badge: ""
     diskMb: 286
     minRamMb: 3072
+    mac:
+      peakFootprintMb: 1500
+      sherpaOnnx: 2.0.2
     minApiLevel: 28
     transcriptionMode: SEGMENTED
     supportsTimestamps: false
@@ -274,6 +293,9 @@ models:
     badge: ""
     diskMb: 437
     minRamMb: 3072
+    mac:
+      peakFootprintMb: 800
+      sherpaOnnx: 2.0.2
     minApiLevel: 28
     transcriptionMode: SEGMENTED
     supportsTimestamps: true
@@ -320,6 +342,9 @@ models:
     badge: ""
     diskMb: 198
     minRamMb: 4096
+    mac:
+      peakFootprintMb: 1100
+      sherpaOnnx: 2.0.2
     minApiLevel: 28
     transcriptionMode: SEGMENTED
     supportsTimestamps: false
@@ -379,6 +404,9 @@ models:
     experimental: true
     diskMb: 349
     minRamMb: 4096
+    mac:
+      peakFootprintMb: 1900
+      sherpaOnnx: 2.0.2
     minApiLevel: 28
     transcriptionMode: SEGMENTED
     supportsTimestamps: false
@@ -459,6 +487,9 @@ models:
     experimental: true
     diskMb: 942
     minRamMb: 6144
+    mac:
+      peakFootprintMb: 3300
+      sherpaOnnx: 2.0.2
     minApiLevel: 28
     transcriptionMode: SEGMENTED
     supportsTimestamps: false
@@ -544,6 +575,9 @@ models:
     badge: ""
     diskMb: 229
     minRamMb: 3072
+    mac:
+      peakFootprintMb: 900
+      sherpaOnnx: 2.0.2
     minApiLevel: 28
     transcriptionMode: SEGMENTED
     supportsTimestamps: false
@@ -595,6 +629,9 @@ models:
     replacementId: parakeet-unified-0.6b
     diskMb: 631
     minRamMb: 6144
+    mac:
+      peakFootprintMb: 1900
+      sherpaOnnx: 2.0.2
     minApiLevel: 31
     transcriptionMode: SEGMENTED
     supportsTimestamps: true
@@ -688,6 +725,9 @@ models:
     badge: ""
     diskMb: 640
     minRamMb: 6144
+    mac:
+      peakFootprintMb: 2200
+      sherpaOnnx: 2.0.2
     minApiLevel: 31
     transcriptionMode: SEGMENTED
     supportsTimestamps: true
@@ -830,6 +870,9 @@ models:
     badge: ""
     diskMb: 601
     minRamMb: 6144
+    mac:
+      peakFootprintMb: 2100
+      sherpaOnnx: 2.0.2
     minApiLevel: 31
     transcriptionMode: SEGMENTED
     supportsTimestamps: true
@@ -929,6 +972,9 @@ models:
     experimental: true
     diskMb: 398
     minRamMb: 6144
+    mac:
+      peakFootprintMb: 900
+      sherpaOnnx: 2.0.2
     minApiLevel: 31
     transcriptionMode: SEGMENTED
     supportsTimestamps: true
@@ -1027,6 +1073,9 @@ models:
     badge: ""
     diskMb: 633
     minRamMb: 6144
+    mac:
+      peakFootprintMb: 2100
+      sherpaOnnx: 2.0.2
     minApiLevel: 31
     transcriptionMode: SEGMENTED
     supportsTimestamps: true
@@ -1137,6 +1186,9 @@ models:
     badge: ""
     diskMb: 632
     minRamMb: 6144
+    mac:
+      peakFootprintMb: 1900
+      sherpaOnnx: 2.0.2
     minApiLevel: 31
     transcriptionMode: CACHE_AWARE_ONLINE
     supportsTimestamps: false
@@ -1188,6 +1240,9 @@ models:
     badge: ""
     diskMb: 651
     minRamMb: 6144
+    mac:
+      peakFootprintMb: 1900
+      sherpaOnnx: 2.0.2
     minApiLevel: 31
     transcriptionMode: CACHE_AWARE_ONLINE
     supportsTimestamps: false
@@ -1309,6 +1364,9 @@ models:
     badge: ""
     diskMb: 188
     minRamMb: 3072
+    mac:
+      peakFootprintMb: 400
+      sherpaOnnx: 2.0.2
     minApiLevel: 28
     transcriptionMode: CACHE_AWARE_ONLINE
     supportsTimestamps: false

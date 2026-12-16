@@ -441,6 +441,27 @@ FLEURS_LANGUAGES = frozenset(
 SPEECH_BENCH_RESULTS = ROOT / "bench/asr/fleurs/results"
 
 
+# The sherpa-onnx both apps pin (scribekey's build.gradle.kts sherpaOnnxVersion and apple/project.yml). A Mac peak
+# measured on another version no longer describes what the app loads; re-run catalogue.sh when either moves.
+MAC_SHERPA_ONNX = "2.0.2"
+
+
+def validate_speech_mac(speech_data: dict[str, Any], pinned: str = MAC_SHERPA_ONNX) -> list[GuardrailIssue]:
+    """A Mac peak is measured at the runtime the apps pin, the same staleness rule the grades follow."""
+    issues: list[GuardrailIssue] = []
+    for model in speech_data.get("models", []):
+        mac = model.get("mac")
+        if mac and mac.get("sherpaOnnx") != pinned:
+            issues.append(
+                GuardrailIssue(
+                    "catalog/speech.yaml",
+                    f"Speech model '{model.get('id', 'unknown')}' mac.peakFootprintMb was measured on sherpa-onnx "
+                    f"{mac.get('sherpaOnnx')}, not {pinned}; re-run scribekey's apple/SpeechRun/sherpa/catalogue.sh",
+                )
+            )
+    return issues
+
+
 def validate_speech_accuracy(speech_data: dict[str, Any]) -> list[GuardrailIssue]:
     return [issue for model in speech_data.get("models", []) for issue in _speech_accuracy_issues(model)]
 
