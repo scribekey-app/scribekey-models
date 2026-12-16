@@ -1,9 +1,15 @@
 import datetime
 import json
+import threading
+import time
 from pathlib import Path
 
+import pytest
+
 import scribekey_models.health as health_module
+from scribekey_models.cli import _parser
 from scribekey_models.health import (
+    DEFAULT_MAX_WORKERS,
     SourceMetadata,
     _sha256_from_headers,
     check_channel_sources,
@@ -295,3 +301,150 @@ def test_search_sources_are_checked_only_when_the_release_has_them(tmp_path: Pat
     assert [(t.model_id, t.file_name, t.url) for t in search] == [
         ("search-model", "search.litertlm", "https://official.example/search.litertlm"),
     ]
+
+
+def test_check_channel_sources_preserves_target_order_under_staggered_latencies(
+    tmp_path: Path,
+) -> None:
+    _write_distribution(tmp_path)
+    _, expected_targets = load_channel_targets(tmp_path)
+    delays = {
+        target.url: 0.015 * (len(expected_targets) - index)
+        for index, target in enumerate(expected_targets)
+    }
+
+    def staggered_probe(url: str, _timeout: float) -> SourceMetadata:
+        time.sleep(delays[url])
+        return SourceMetadata(200, 4 if "model.onnx" in url else 8, SHA_A)
+
+    report = check_channel_sources(tmp_path, max_workers=4, probe=staggered_probe)
+
+    assert report.healthy
+    assert [check.target.url for check in report.checks] == [t.url for t in expected_targets]
+
+
+@pytest.mark.parametrize("invalid_workers", [0, -1, -8])
+def test_check_channel_sources_rejects_invalid_max_workers(
+    tmp_path: Path,
+    invalid_workers: int,
+) -> None:
+    _write_distribution(tmp_path)
+
+    with pytest.raises(ValueError, match="max_workers must be at least 1"):
+        check_channel_sources(
+            tmp_path,
+            max_workers=invalid_workers,
+            probe=lambda _url, _timeout: SourceMetadata(200, 4, SHA_A),
+        )
+
+
+def test_check_channel_sources_isolates_worker_errors(tmp_path: Path) -> None:
+    _write_distribution(tmp_path)
+    _, expected_targets = load_channel_targets(tmp_path)
+
+    def flaky_probe(url: str, _timeout: float) -> SourceMetadata:
+        if "mirror.example" in url:
+            raise TimeoutError("timed out")
+        return SourceMetadata(200, 4 if "model.onnx" in url else 8, SHA_A)
+
+    report = check_channel_sources(tmp_path, max_workers=4, probe=flaky_probe)
+
+    assert not report.healthy
+    assert [check.target.url for check in report.checks] == [t.url for t in expected_targets]
+    assert len(report.failures) == 1
+    assert report.failures[0].target.url == "https://mirror.example/model.onnx"
+    assert "source unavailable: timed out" in report.failures[0].reason
+    healthy_urls = [check.target.url for check in report.checks if check.healthy]
+    assert len(healthy_urls) == len(expected_targets) - 1
+
+
+def test_check_channel_sources_runs_probes_concurrently_within_max_workers(
+    tmp_path: Path,
+) -> None:
+    _write_distribution(tmp_path)
+    max_workers = 3
+    lock = threading.Lock()
+    active = 0
+    peak = 0
+    barrier = threading.Barrier(2, timeout=0.5)
+
+    def tracked_probe(url: str, _timeout: float) -> SourceMetadata:
+        nonlocal active, peak
+        with lock:
+            active += 1
+            peak = max(peak, active)
+        try:
+            try:
+                barrier.wait()
+            except threading.BrokenBarrierError:
+                pass
+            time.sleep(0.02)
+            return SourceMetadata(200, 4 if "model.onnx" in url else 8, SHA_A)
+        finally:
+            with lock:
+                active -= 1
+
+    report = check_channel_sources(tmp_path, max_workers=max_workers, probe=tracked_probe)
+
+    assert report.healthy
+    assert 1 < peak <= max_workers
+
+
+@pytest.mark.parametrize(
+    ("status_code", "location", "expected_range_url"),
+    [
+        (
+            302,
+            "https://cdn.example/resolved/model.onnx?sig=1",
+            "https://cdn.example/resolved/model.onnx?sig=1",
+        ),
+        (
+            307,
+            "/cdn/resolved/model.onnx",
+            "https://mirror.example/cdn/resolved/model.onnx",
+        ),
+        (
+            302,
+            None,
+            "https://mirror.example/org/model.onnx",
+        ),
+    ],
+)
+def test_probe_uses_resolved_redirect_location_for_range_probe(
+    monkeypatch,
+    status_code: int,
+    location: str | None,
+    expected_range_url: str,
+) -> None:
+    headers: dict[str, str] = {"X-Linked-Etag": f'"{SHA_A}"'}
+    if location is not None:
+        headers["Location"] = location
+    range_calls: list[str] = []
+
+    monkeypatch.setattr(
+        health_module,
+        "_request_without_redirects",
+        lambda _url, _timeout: (status_code, headers),
+    )
+
+    def range_probe(url: str, _timeout: float):
+        range_calls.append(url)
+        return 206, {"Content-Range": "bytes 0-0/4"}
+
+    monkeypatch.setattr(health_module, "_range_probe", range_probe)
+
+    metadata = probe_source_metadata("https://mirror.example/org/model.onnx", 5.0)
+
+    assert range_calls == [expected_range_url]
+    assert metadata == SourceMetadata(206, 4, SHA_A)
+
+
+def test_health_cli_exposes_max_workers_option() -> None:
+    parser = _parser()
+
+    default_args = parser.parse_args(["health"])
+    assert default_args.max_workers == DEFAULT_MAX_WORKERS
+
+    custom_args = parser.parse_args(["health", "--max-workers", "4"])
+    assert custom_args.max_workers == 4
+

@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import base64
+import concurrent.futures
 import datetime
 import http.client
 import json
 import re
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable, Mapping
 from dataclasses import asdict, dataclass, replace
@@ -18,6 +20,7 @@ HEAD_UNSUPPORTED_CODES = {405, 501}
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$", re.IGNORECASE)
 CONTENT_RANGE_RE = re.compile(r"bytes\s+\d+-\d+/(\d+|\*)", re.IGNORECASE)
 DEFAULT_USER_AGENT = "scribekey-models-source-health/1"
+DEFAULT_MAX_WORKERS = 8
 
 
 @dataclass(frozen=True)
@@ -169,12 +172,25 @@ def check_channel_sources(
     channel: str = "stable",
     *,
     timeout_seconds: float = 20.0,
+    max_workers: int = DEFAULT_MAX_WORKERS,
     probe: Callable[[str, float], SourceMetadata] | None = None,
     now: datetime.datetime | None = None,
 ) -> HealthReport:
+    if max_workers < 1:
+        raise ValueError("max_workers must be at least 1")
     release_id, targets = load_channel_targets(root, channel)
     probe_fn = probe or probe_source_metadata
-    checks = tuple(_check_target(target, probe_fn, timeout_seconds) for target in targets)
+    if max_workers > 1 and len(targets) > 1:
+        worker_count = min(max_workers, len(targets))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=worker_count) as executor:
+            checks = tuple(
+                executor.map(
+                    lambda target: _check_target(target, probe_fn, timeout_seconds),
+                    targets,
+                )
+            )
+    else:
+        checks = tuple(_check_target(target, probe_fn, timeout_seconds) for target in targets)
     checked = (now or datetime.datetime.now(datetime.UTC)).astimezone(datetime.UTC)
     return HealthReport(
         channel=channel,
@@ -190,18 +206,25 @@ def write_report(report: HealthReport, path: Path) -> None:
 
 
 def probe_source_metadata(url: str, timeout_seconds: float) -> SourceMetadata:
-    initial = _request_without_redirects(url, timeout_seconds)
-    size = _size_from_headers(initial[1], accept_content_length=initial[0] not in REDIRECT_CODES)
-    checksum = _sha256_from_headers(initial[1])
+    initial_status, initial_headers = _request_without_redirects(url, timeout_seconds)
+    size = _size_from_headers(
+        initial_headers, accept_content_length=initial_status not in REDIRECT_CODES
+    )
+    checksum = _sha256_from_headers(initial_headers)
 
-    if initial[0] in REDIRECT_CODES or initial[0] in HEAD_UNSUPPORTED_CODES or size is None:
-        final_status, final_headers = _range_probe(url, timeout_seconds)
+    if initial_status in REDIRECT_CODES or initial_status in HEAD_UNSUPPORTED_CODES or size is None:
+        range_url = url
+        if initial_status in REDIRECT_CODES:
+            location = _redirect_location(initial_headers)
+            if location:
+                range_url = urllib.parse.urljoin(url, location)
+        final_status, final_headers = _range_probe(range_url, timeout_seconds)
         final_size = _size_from_headers(final_headers, accept_content_length=True)
         size = final_size if final_size is not None else size
         checksum = checksum or _sha256_from_headers(final_headers)
         return SourceMetadata(final_status, size, checksum)
 
-    return SourceMetadata(initial[0], size, checksum)
+    return SourceMetadata(initial_status, size, checksum)
 
 
 def _check_target(
@@ -357,19 +380,30 @@ def _resolve_catalog_path(root: Path, channel_path: Path, raw_path: str, release
     return candidate
 
 
-def _request_without_redirects(url: str, timeout_seconds: float) -> tuple[int, Mapping[str, str]]:
-    class NoRedirect(urllib.request.HTTPRedirectHandler):
-        def redirect_request(self, req, fp, code, msg, headers, newurl):
-            return None
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
+
+_NO_REDIRECT_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
+def _redirect_location(headers: Mapping[str, str]) -> str | None:
+    for key, value in headers.items():
+        if key.lower() == "location":
+            location = value.strip()
+            return location or None
+    return None
+
+
+def _request_without_redirects(url: str, timeout_seconds: float) -> tuple[int, Mapping[str, str]]:
     request = urllib.request.Request(
         url,
         method="HEAD",
         headers={"User-Agent": DEFAULT_USER_AGENT, "Accept-Encoding": "identity"},
     )
-    opener = urllib.request.build_opener(NoRedirect)
     try:
-        with opener.open(request, timeout=timeout_seconds) as response:
+        with _NO_REDIRECT_OPENER.open(request, timeout=timeout_seconds) as response:
             return response.status, dict(response.headers.items())
     except urllib.error.HTTPError as error:
         if error.code in REDIRECT_CODES or error.code in HEAD_UNSUPPORTED_CODES:

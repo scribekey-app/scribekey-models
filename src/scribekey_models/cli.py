@@ -28,7 +28,7 @@ from scribekey_models.catalog import (
 )
 from scribekey_models.cleanbench import BENCH_DIR
 from scribekey_models.cleanbench import run as run_cleanbench
-from scribekey_models.health import check_channel_sources, write_report
+from scribekey_models.health import DEFAULT_MAX_WORKERS, check_channel_sources, write_report
 from scribekey_models.mirror import (
     check_mirror_configuration,
     plan_release_mirror,
@@ -203,6 +203,12 @@ def _parser() -> argparse.ArgumentParser:
         type=float,
         default=20.0,
         help="Per-source network timeout in seconds",
+    )
+    health_cmd.add_argument(
+        "--max-workers",
+        type=int,
+        default=DEFAULT_MAX_WORKERS,
+        help="Maximum number of concurrent source probes",
     )
     health_cmd.add_argument(
         "--report",
@@ -485,6 +491,7 @@ def main() -> None:
             ROOT,
             channel=args.channel,
             timeout_seconds=args.timeout,
+            max_workers=args.max_workers,
         )
         if args.report:
             write_report(report, args.report)
