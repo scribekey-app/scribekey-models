@@ -9,6 +9,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from scribekey_models import catalog
+from scribekey_models.guardrails import validate_channel_and_release_pointers
 from scribekey_models.mirror import (
     check_mirror_configuration,
     plan_release_mirror,
@@ -131,6 +133,67 @@ def test_promotion_is_idempotent(repo_worktree: Path) -> None:
     assert (repo_worktree / "generated" / "channels" / "stable.json").read_bytes() == stable_json_before
 
 
+@pytest.mark.parametrize(
+    ("description", "notes", "expected_notes"),
+    [
+        ("Second qualified release", "", "Second qualified release"),
+        ("Second qualified release", "Custom promotion notes", "Custom promotion notes"),
+        (None, "", None),
+    ],
+    ids=["release-description", "explicit-notes", "no-description"],
+)
+def test_promotion_notes_follow_target(
+    repo_worktree: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    description: str | None,
+    notes: str,
+    expected_notes: str | None,
+) -> None:
+    release_id = "2026.09.2"
+    releases_dir = repo_worktree / "catalog" / "releases"
+    release_file = releases_dir / f"{release_id}.yaml"
+    release = yaml.safe_load(release_file.read_text(encoding="utf-8"))
+    if description is None:
+        del release["description"]
+    else:
+        release["description"] = description
+    release["catalogs"]["cloudModels"] = {
+        "filename": "cloud_models.json", "sha256": "8" * 64, "sizeBytes": 400,
+    }
+    release_file.write_text(yaml.safe_dump(release), encoding="utf-8")
+
+    priv, _ = generate_keypair()
+    result = promote("qa", release_id, notes=notes, private_key=priv, root=repo_worktree)
+    assert result.updated is True
+    assert result.sequence == 2
+    manifest_bytes = result.manifest_path.read_bytes()
+    manifest = json.loads(manifest_bytes)
+    assert manifest.get("notes") == expected_notes
+
+    channels_file = repo_worktree / "catalog" / "channels.yaml"
+    channels = yaml.safe_load(channels_file.read_text(encoding="utf-8"))
+    assert validate_channel_and_release_pointers(channels, releases_dir) == []
+    channel = channels["channels"]["qa"]
+    assert channel["notes"] == (expected_notes or "")
+    assert channel["compatibility"] == manifest["compatibility"]
+    assert "cloud-model-profiles" in channel["compatibility"]["supportedConfigFamilies"]
+    assert manifest["catalogs"]["cloudModels"]["path"] == f"../releases/{release_id}/cloud_models.json"
+
+    monkeypatch.setattr(catalog, "CHANNELS_FILE", channels_file)
+    monkeypatch.setattr(catalog, "RELEASES_DIR", releases_dir)
+    generated = {artifact.filename: artifact.content for artifact in catalog.generate_all_artifacts()}
+    assert generated["channels/qa.json"].encode("utf-8") == manifest_bytes
+
+    assert result.signature_path is not None
+    signature_bytes = result.signature_path.read_bytes()
+    for sequence in (None, result.sequence):
+        retry = promote("qa", release_id, sequence=sequence, private_key=priv, root=repo_worktree)
+        assert retry.updated is False
+        assert retry.sequence == result.sequence
+    assert result.manifest_path.read_bytes() == manifest_bytes
+    assert result.signature_path.read_bytes() == signature_bytes
+
+
 def test_promotion_enforces_monotonic_sequence(repo_worktree: Path) -> None:
     priv, _ = generate_keypair()
 
@@ -249,21 +312,81 @@ def test_channel_catalog_paths_are_relative_to_channel_document() -> None:
             assert target_file.is_file(), f"Target catalog not found at {target_file} from {chan_path.name}"
 
 
-def test_channel_compatibility_contract() -> None:
+@pytest.mark.parametrize("channel", ["qa", "stable"])
+def test_channel_compatibility_contract(channel: str) -> None:
     """Verify channel distribution manifests satisfy the exact Android consumer contract."""
-    stable_path = ROOT / "generated" / "channels" / "stable.json"
-    data = json.loads(stable_path.read_text(encoding="utf-8"))
+    channel_path = ROOT / "generated" / "channels" / f"{channel}.json"
+    data = json.loads(channel_path.read_text(encoding="utf-8"))
+    release_path = ROOT / "catalog" / "releases" / f"{data['releaseId']}.yaml"
+    catalogs = yaml.safe_load(release_path.read_text(encoding="utf-8"))["catalogs"]
+    _assert_channel_compatibility(data["compatibility"], catalogs)
 
-    comp = data["compatibility"]
+
+def _assert_channel_compatibility(comp: dict, catalogs: dict) -> None:
     assert comp["minAndroidApiLevel"] == 28
     assert comp["minAppVersionCode"] >= 10
     assert comp["catalogsSchemaVersion"] == 1
-    assert comp["supportedRuntimeFamilies"] == ["sherpa-onnx", "gguf", "pyannote"]
-    assert comp["supportedConfigFamilies"] == [
+    runtime_families = ["sherpa-onnx", "gguf", "pyannote"]
+    if "search" in catalogs:
+        runtime_families.append("litert-lm")
+    config_families = [
         "speech-model-catalog",
         "cleanup-model-catalog",
         "speaker-diarization-manifest",
     ]
+    if "cloudModels" in catalogs:
+        config_families.append("cloud-model-profiles")
+    assert comp["supportedRuntimeFamilies"] == runtime_families
+    assert comp["supportedConfigFamilies"] == config_families
+
+
+@pytest.mark.parametrize("target", ["2026.12.1", "qa"])
+def test_stable_promotion_and_rollback_rehearsal(
+    repo_worktree: Path, monkeypatch: pytest.MonkeyPatch, target: str
+) -> None:
+    baseline = "2026.11.1"
+    if target == "qa":
+        target = catalog.load_channels_data()["channels"]["qa"]["targetRelease"]
+    releases_dir = repo_worktree / "catalog" / "releases"
+    channels_file = repo_worktree / "catalog" / "channels.yaml"
+    for release_id in {baseline, target}:
+        release_file = f"{release_id}.yaml"
+        shutil.copyfile(ROOT / "catalog" / "releases" / release_file, releases_dir / release_file)
+
+    # Exercise promotion staging without signing the rehearsal's channel manifests.
+    monkeypatch.setattr("scribekey_models.promotion.sign_file", lambda *args, sig_path, **kwargs: sig_path.touch())
+    monkeypatch.setattr("scribekey_models.promotion.verify_file", lambda *args, **kwargs: (True, "rehearsal"))
+    monkeypatch.setattr(catalog, "CHANNELS_FILE", channels_file)
+    monkeypatch.setattr(catalog, "RELEASES_DIR", releases_dir)
+    priv, _ = generate_keypair()
+    first = promote("stable", baseline, min_app_version_code=22, private_key=priv, root=repo_worktree)
+    sequence = first.sequence
+    for release_id in (target, baseline):
+        if target != baseline:
+            sequence += 1
+        result = promote("stable", release_id, private_key=priv, root=repo_worktree)
+        assert result.sequence == sequence
+        manifest = _stable_manifest(repo_worktree)
+        release = yaml.safe_load((releases_dir / f"{release_id}.yaml").read_text(encoding="utf-8"))
+        assert manifest["releaseId"] == release_id
+        assert manifest["compatibility"]["minAppVersionCode"] == 22
+        _assert_channel_compatibility(manifest["compatibility"], release["catalogs"])
+        channels = yaml.safe_load(channels_file.read_text(encoding="utf-8"))
+        assert channels["channels"]["stable"]["compatibility"] == manifest["compatibility"]
+        assert validate_channel_and_release_pointers(channels, releases_dir) == []
+        generated = {artifact.filename: artifact.content for artifact in catalog.generate_all_artifacts()}
+        assert generated["channels/stable.json"] == result.manifest_path.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("family_key", ["supportedRuntimeFamilies", "supportedConfigFamilies"])
+def test_promotion_rejects_unknown_compatibility_family(repo_worktree: Path, family_key: str) -> None:
+    priv, _ = generate_keypair()
+    before = _stable_manifest(repo_worktree)
+    compatibility = before["compatibility"]
+    compatibility[family_key] = [*compatibility[family_key], "unknown-family"]
+    with pytest.raises(ValueError, match="Generated channel manifest.*unknown-family"):
+        promote("stable", "2026.09.2", compatibility=compatibility, private_key=priv, root=repo_worktree)
+    assert _stable_manifest(repo_worktree)["sequence"] == before["sequence"]
 
 
 def test_production_releases_have_no_unevidenced_recovery_claims() -> None:

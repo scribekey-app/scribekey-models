@@ -58,6 +58,7 @@ KNOWN_CONFIG_FAMILIES = {
     "speech-model-catalog",
     "cleanup-model-catalog",
     "speaker-diarization-manifest",
+    "cloud-model-profiles",
 }
 PERMISSIVE_LICENSES = {
     "MIT",
