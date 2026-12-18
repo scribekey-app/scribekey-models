@@ -353,9 +353,6 @@ def test_stable_promotion_and_rollback_rehearsal(
         release_file = f"{release_id}.yaml"
         shutil.copyfile(ROOT / "catalog" / "releases" / release_file, releases_dir / release_file)
 
-    # Exercise promotion staging without signing the rehearsal's channel manifests.
-    monkeypatch.setattr("scribekey_models.promotion.sign_file", lambda *args, sig_path, **kwargs: sig_path.touch())
-    monkeypatch.setattr("scribekey_models.promotion.verify_file", lambda *args, **kwargs: (True, "rehearsal"))
     monkeypatch.setattr(catalog, "CHANNELS_FILE", channels_file)
     monkeypatch.setattr(catalog, "RELEASES_DIR", releases_dir)
     priv, _ = generate_keypair()
