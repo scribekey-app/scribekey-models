@@ -20,11 +20,11 @@ channels:
       - cleanup-model-catalog
       - speaker-diarization-manifest
   stable:
-    targetRelease: 2026.11.1
-    sequence: 9
-    issuedAt: '2026-11-02T14:37:53Z'
-    notes: Nemotron English Live, Nemotron 3.5 Multilingual Live and Zipformer English
-      Live graduate from experimental; adds Parakeet Redux (experimental).
+    targetRelease: 2026.12.1
+    sequence: 10
+    issuedAt: '2026-12-18T22:55:27Z'
+    notes: Update speech grades and cleanup budget, add SenseVoice, notes, search
+      and cloud profiles, retire Foundry MAI-Transcribe-2-Streaming.
     compatibility:
       minAndroidApiLevel: 28
       minAppVersionCode: 22
@@ -33,7 +33,9 @@ channels:
       - sherpa-onnx
       - gguf
       - pyannote
+      - litert-lm
       supportedConfigFamilies:
       - speech-model-catalog
       - cleanup-model-catalog
       - speaker-diarization-manifest
+      - cloud-model-profiles
