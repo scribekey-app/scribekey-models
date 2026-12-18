@@ -127,6 +127,24 @@ def create_release_manifest(
     return manifest
 
 
+def _with_release_capabilities(
+    compatibility: dict[str, Any], catalogs: dict[str, Any]
+) -> dict[str, Any]:
+    compatibility = dict(compatibility)
+    for catalog, field, family in (
+        ("search", "supportedRuntimeFamilies", "litert-lm"),
+        ("cloudModels", "supportedConfigFamilies", "cloud-model-profiles"),
+    ):
+        families = compatibility.get(field)
+        if families is None:
+            continue
+        if catalog in catalogs and family not in families:
+            compatibility[field] = [*families, family]
+        elif catalog not in catalogs and family in families:
+            compatibility[field] = [entry for entry in families if entry != family]
+    return compatibility
+
+
 def build_channel_distribution_manifest(
     channel: str,
     release_data: dict[str, Any],
@@ -156,7 +174,7 @@ def build_channel_distribution_manifest(
         "sequence": sequence,
         "issuedAt": now,
         "releaseId": rel_id,
-        "compatibility": comp,
+        "compatibility": _with_release_capabilities(comp, catalogs),
         "catalogs": {
             "speech": {
                 "filename": catalogs["speech"]["filename"],
@@ -195,9 +213,6 @@ def build_channel_distribution_manifest(
             "sha256": catalogs["cloudModels"]["sha256"],
             "sizeBytes": catalogs["cloudModels"]["sizeBytes"],
         }
-        families = comp["supportedConfigFamilies"]
-        if "cloud-model-profiles" not in families:
-            comp["supportedConfigFamilies"] = [*families, "cloud-model-profiles"]
 
     if "notes" in catalogs:
         # Optional and last: an app that predates notes ignores the key, and older releases keep their bytes.
@@ -209,7 +224,7 @@ def build_channel_distribution_manifest(
         }
 
     if "search" in catalogs:
-        # Optional, like notes. Its runtime family is declared at promotion, so channels.yaml records it.
+        # Optional, like notes.
         manifest["catalogs"]["search"] = {
             "filename": catalogs["search"]["filename"],
             "path": f"../releases/{rel_id}/{catalogs['search']['filename']}",
@@ -282,11 +297,9 @@ def promote(
                 "older apps would receive a catalogue they cannot decode."
             )
         channel_comp = {**channel_comp, "minAppVersionCode": min_app_version_code}
-    runtime_families = list(channel_comp.get("supportedRuntimeFamilies", DEFAULT_COMPATIBILITY["supportedRuntimeFamilies"]))
-    if "search" in release_data.get("catalogs", {}) and "litert-lm" not in runtime_families:
-        # An app that reads search needs litert-lm declared; older apps ignore families they do not know.
-        channel_comp = {**channel_comp, "supportedRuntimeFamilies": [*runtime_families, "litert-lm"]}
-    target_notes = notes or channel_info.get("notes") or release_data.get("description", "")
+    channel_comp = _with_release_capabilities(channel_comp, release_data["catalogs"])
+    inherited_notes = channel_info.get("notes") if current_release == release_id else None
+    target_notes = notes or inherited_notes or release_data.get("description") or None
 
     # Check sequence monotonicity and anti-rollback requirements
     if sequence is not None:
@@ -420,7 +433,7 @@ def promote(
             "targetRelease": release_id,
             "sequence": target_seq,
             "issuedAt": now_iso,
-            "notes": target_notes,
+            "notes": target_notes or "",
             "compatibility": channel_comp,
         }
         new_channels_data["channels"][channel] = new_channel_entry

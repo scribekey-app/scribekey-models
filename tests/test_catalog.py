@@ -416,9 +416,7 @@ def test_search_is_optional_in_releases_and_channels() -> None:
     assert channel["catalogs"]["search"]["path"] == "../releases/2026.11.9/search_model_catalog.json"
     release["createdAt"] = "2026-11-12T00:00:00Z"
     channel["issuedAt"] = "2026-11-12T00:00:00Z"
-    # Promotion adds litert-lm; a fresh dict, because the builder's default shares DEFAULT_COMPATIBILITY's lists.
-    families = channel["compatibility"]["supportedRuntimeFamilies"]
-    channel["compatibility"] = {**channel["compatibility"], "supportedRuntimeFamilies": [*families, "litert-lm"]}
+    assert "litert-lm" in channel["compatibility"]["supportedRuntimeFamilies"]
     for document, schema in ((release, "release.schema.json"), (channel, "channel_distribution.schema.json")):
         validator = Draft202012Validator(json.loads((catalog.SCHEMA_DIR / schema).read_text()))
         assert list(validator.iter_errors(document)) == []
