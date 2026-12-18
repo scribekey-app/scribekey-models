@@ -5,22 +5,23 @@ description: Change a ScribeKey model catalogue and carry it through to the Andr
 
 # Changing a catalogue
 
-`catalog/` is the only place a person edits. `generated/` is output, and `generated/releases/<id>/`
-is frozen once created. `docs/adding-a-model.md` lists every field and where Android shows it;
-`docs/model-copy-style-guide.md` covers wording; `docs/operator-guide.md` covers releases and signing.
+Edit canonical catalogue inputs in `catalog/`. `generated/` is output, and
+`generated/releases/<id>/` is frozen once created.
+[Adding a model](../../../docs/adding-a-model.md) lists the catalogue fields and where Android
+shows them. See the [copy style guide](../../../docs/model-copy-style-guide.md) for wording and
+the [operator guide](../../../docs/operator-guide.md) for releases and signing.
 
 ## The loop
 
-```bash
-uv run --extra dev scribekey-models generate
-uv run --extra dev scribekey-models validate
-uv run --extra dev pytest -q
-uv run --extra dev ruff check src tests
-```
+When catalogue inputs change, regenerate with `uv run --locked --extra dev scribekey-models generate`.
+Run these checks before handing off:
 
-`uv run` writes an untracked `uv.lock`. Delete it before committing; the repo does not track one.
-This checkout's shell aliases `rm` and `cp` to their interactive forms, so use `command rm -f` and
-`command cp -f` in scripts or the step silently does nothing.
+```bash
+uv run --locked --extra dev scribekey-models generate --check
+uv run --locked --extra dev scribekey-models validate
+uv run --locked --extra dev pytest -q
+uv run --locked --extra dev ruff check src tests
+```
 
 Work in a worktree off `origin/main` (`git worktree add ../<name> -b <branch> origin/main`). The
 main checkout is often parked on an old branch.
@@ -78,15 +79,31 @@ measurement, and no copy may say it is.
 
 ## Release and delivery
 
-A merged catalogue change reaches nobody by itself. In order:
+A merged catalogue change needs an immutable release before it can ship. Publish in this order:
 
 1. Merge the change to `main`.
-2. On a branch off the new `main`: `scribekey-models release create --id <YYYY.MM.N> --description "..."`,
-   commit `catalog/releases/<id>.yaml` and `generated/releases/<id>/`, and merge that.
-3. In the Android repo, copy the release's files over `app/src/main/assets/` (see that repo's
-   `speech-model-catalogue` skill). The app's check compares them byte for byte with the newest release.
-4. Promotion to `qa` or `stable` is the **Prepare Release Promotion** workflow. It signs with a key
-   held in a protected environment and needs a person to approve it. Never promote from a laptop,
-   and never merge a promotion PR without the owner asking.
+2. From the updated `main`, the release owner creates the next `YYYY.MM.N` release with
+   `scribekey-models release create --id <YYYY.MM.N> --description "..."`. Merge
+   `catalog/releases/<id>.yaml` and `generated/releases/<id>/` before promoting that release.
+3. Sync Android's bundled catalogues from that published snapshot. See the Android repo's
+   `speech-model-catalogue` skill. Its drift check compares the files byte for byte with the newest
+   release by default. Set `MODELS_RELEASE` to verify a specific published snapshot.
+4. Promote the published release to `qa` for private testers, then promote the same tested release
+   to `stable` for public app builds. Use **Prepare Release Promotion** and obtain the release
+   owner's approval for signing and merging each promotion PR. The merge publishes the channel.
 
-Until step 4, an app that has a verified channel keeps showing the channel's older catalogue.
+An app with a verified remote channel uses that channel's catalogue ahead of its bundled copy.
+The public catalogue repository also contains QA manifests, so keep private material out of them.
+
+### Promotion behaviour
+
+- A target change uses the new release description by default. Explicit notes override the default.
+  A same-target retry without notes keeps the channel's stored notes.
+- An identical retry with a valid signature keeps the sequence, timestamp, and signed bytes.
+  A target or metadata change, including a rollback, needs a higher sequence.
+- The target release determines whether `litert-lm` (search) and `cloud-model-profiles` appear in
+  compatibility. Promotion and rollback keep `catalog/channels.yaml` consistent with the signed
+  manifest and preserve the app version floor unless the operator raises it.
+- `tests/test_promotion.py` covers notes, retries, and exact compatibility on both channels. Its
+  stable promotion and rollback rehearsal uses the QA target and the recorded release pair in
+  temporary fixtures with throwaway signing keys.
