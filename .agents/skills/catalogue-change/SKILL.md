@@ -86,11 +86,13 @@ A merged catalogue change needs an immutable release before it can ship. Publish
    `scribekey-models release create --id <YYYY.MM.N> --description "..."`. Merge
    `catalog/releases/<id>.yaml` and `generated/releases/<id>/` before promoting that release.
 3. Sync Android's bundled catalogues from that published snapshot. See the Android repo's
-   `speech-model-catalogue` skill. Its drift check compares the files byte for byte with the newest
-   release by default. Set `MODELS_RELEASE` to verify a specific published snapshot.
-4. Promote the published release to `qa` for private testers, then promote the same tested release
-   to `stable` for public app builds. Use **Prepare Release Promotion** and obtain the release
-   owner's approval for signing and merging each promotion PR. The merge publishes the channel.
+   `speech-model-catalogue` skill. Android CI checks the files byte for byte against a pinned
+   release ID and an exact `scribekey-models` commit SHA. Set `MODELS_RELEASE` to check a different
+   published snapshot locally.
+4. Promote the published release to `qa` for operator-only testing, then promote the same tested
+   release to `stable`. All Google Play tracks, including internal, closed, and production, use
+   `stable`. Use **Prepare Release Promotion** and obtain the release owner's approval for signing
+   and merging each promotion PR. The merge publishes the channel.
 
 An app with a verified remote channel uses that channel's catalogue ahead of its bundled copy.
 The public catalogue repository also contains QA manifests, so keep private material out of them.
