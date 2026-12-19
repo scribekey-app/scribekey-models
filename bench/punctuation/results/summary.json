@@ -1,0 +1,1501 @@
+{
+  "generatedOn": "2026-12-19",
+  "host": {
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpuCount": 4,
+    "threads": 2
+  },
+  "asrModel": "omnilingual-asr-300m",
+  "slice": {
+    "en": {
+      "clips": 50,
+      "metric": "wer",
+      "meanClipErrorPercent": 18.54,
+      "medianClipErrorPercent": 15.39,
+      "totalAudioSec": 453.8,
+      "meanClipDurationSec": 9.08,
+      "maxClipDurationSec": 21.72
+    },
+    "es": {
+      "clips": 50,
+      "metric": "wer",
+      "meanClipErrorPercent": 9.15,
+      "medianClipErrorPercent": 6.15,
+      "totalAudioSec": 641.2,
+      "meanClipDurationSec": 12.82,
+      "maxClipDurationSec": 20.64
+    },
+    "de": {
+      "clips": 50,
+      "metric": "wer",
+      "meanClipErrorPercent": 18.51,
+      "medianClipErrorPercent": 17.03,
+      "totalAudioSec": 684.4,
+      "meanClipDurationSec": 13.69,
+      "maxClipDurationSec": 35.04
+    },
+    "zh": {
+      "clips": 50,
+      "metric": "cer",
+      "meanClipErrorPercent": 16.92,
+      "medianClipErrorPercent": 15.34,
+      "totalAudioSec": 540.4,
+      "meanClipDurationSec": 10.81,
+      "maxClipDurationSec": 22.5
+    },
+    "ja": {
+      "clips": 50,
+      "metric": "cer",
+      "meanClipErrorPercent": 22.0,
+      "medianClipErrorPercent": 20.9,
+      "totalAudioSec": 635.0,
+      "meanClipDurationSec": 12.7,
+      "maxClipDurationSec": 22.86
+    },
+    "hi": {
+      "clips": 50,
+      "metric": "wer",
+      "meanClipErrorPercent": 16.7,
+      "medianClipErrorPercent": 11.85,
+      "totalAudioSec": 552.4,
+      "meanClipDurationSec": 11.05,
+      "maxClipDurationSec": 21.36
+    },
+    "ar": {
+      "clips": 50,
+      "metric": "wer",
+      "meanClipErrorPercent": 24.62,
+      "medianClipErrorPercent": 23.08,
+      "totalAudioSec": 520.3,
+      "meanClipDurationSec": 10.41,
+      "maxClipDurationSec": 22.26
+    },
+    "el": {
+      "clips": 50,
+      "metric": "wer",
+      "meanClipErrorPercent": 38.72,
+      "medianClipErrorPercent": 38.61,
+      "totalAudioSec": 482.3,
+      "meanClipDurationSec": 9.65,
+      "maxClipDurationSec": 20.16
+    },
+    "ru": {
+      "clips": 50,
+      "metric": "wer",
+      "meanClipErrorPercent": 27.08,
+      "medianClipErrorPercent": 26.8,
+      "totalAudioSec": 622.6,
+      "meanClipDurationSec": 12.45,
+      "maxClipDurationSec": 24.06
+    }
+  },
+  "artifacts": {
+    "horizon-mmbert-small-int8": {
+      "repo": "Horizon-Labs/multilingual-punctuation-truecase-small",
+      "revision": "7659418dcd2c0e44ecc6da3ea92e8443e3cf0f85",
+      "file": "onnx/model_quantized.onnx",
+      "license": "Apache-2.0",
+      "runtime": "onnxruntime (direct)",
+      "onnxSizeBytes": 268432863
+    },
+    "sherpa-ct-transformer-zh-en-int8": {
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/punctuation-models/sherpa-onnx-punct-ct-transformer-zh-en-vocab272727-2024-04-12-int8.tar.bz2",
+      "license": "Apache-2.0",
+      "runtime": "sherpa-onnx 2.0.2 OfflinePunctuation",
+      "onnxSizeBytes": 75519198,
+      "archiveSha256": "c0d5aa5f8eeb686032345e180bedf39319dc2e0556781c6264bcadba8328a6e1"
+    },
+    "sherpa-online-punct-en-int8": {
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/punctuation-models/sherpa-onnx-online-punct-en-2024-08-06.tar.bz2",
+      "license": "Apache-2.0",
+      "runtime": "sherpa-onnx 2.0.2 OnlinePunctuation",
+      "onnxSizeBytes": 7639930,
+      "archiveSha256": "9f5e5a72c7d2829635bd074fce92b6bbd5b78da8a52e7ad8ed1be933f366b99d"
+    }
+  },
+  "models": {
+    "baseline-unpunctuated": {
+      "loadTimeMs": 0.0,
+      "languagesEvaluated": [
+        "en",
+        "es",
+        "de",
+        "zh",
+        "ja",
+        "hi",
+        "ar",
+        "el",
+        "ru"
+      ],
+      "aggregate": {
+        "meanPunctF1": 0.0,
+        "meanTruecaseAccuracy": 0.8655,
+        "wordAlterationUtteranceRate": 0.0,
+        "alteredUtterances": 0,
+        "totalClips": 450,
+        "latency30sP50Ms": 0.0,
+        "latency30sP95Ms": 0.0
+      },
+      "languages": {
+        "en": {
+          "clips": 50,
+          "alignedUnits": 846,
+          "punctPrecision": 0.0,
+          "punctRecall": 0.0,
+          "punctF1": 0.0,
+          "perMarkF1": {
+            ".": 0.0,
+            ",": 0.0,
+            "?": 0.0,
+            ":": 0.0
+          },
+          "truecaseAccuracy": 0.8901,
+          "truecaseF1": 0.0,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 0.0,
+          "latencyP95Ms": 0.0,
+          "latency30sP50Ms": 0.0,
+          "latency30sP95Ms": 0.0,
+          "utterances30sCount": 13,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 28,
+              "punctF1": 0.0,
+              "truecaseAccuracy": 0.8887,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 22,
+              "punctF1": 0.0,
+              "truecaseAccuracy": 0.8926,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "es": {
+          "clips": 50,
+          "alignedUnits": 1176,
+          "punctPrecision": 0.0,
+          "punctRecall": 0.0,
+          "punctF1": 0.0,
+          "perMarkF1": {
+            ".": 0.0,
+            ",": 0.0,
+            ":": 0.0
+          },
+          "truecaseAccuracy": 0.9243,
+          "truecaseF1": 0.0,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 0.0,
+          "latencyP95Ms": 0.0,
+          "latency30sP50Ms": 0.0,
+          "latency30sP95Ms": 0.0,
+          "utterances30sCount": 18,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 43,
+              "punctF1": 0.0,
+              "truecaseAccuracy": 0.9251,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 7,
+              "punctF1": 0.0,
+              "truecaseAccuracy": 0.9179,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "de": {
+          "clips": 50,
+          "alignedUnits": 866,
+          "punctPrecision": 0.0,
+          "punctRecall": 0.0,
+          "punctF1": 0.0,
+          "perMarkF1": {
+            ".": 0.0,
+            ",": 0.0,
+            "?": 0.0,
+            ":": 0.0,
+            "-": 0.0
+          },
+          "truecaseAccuracy": 0.6894,
+          "truecaseF1": 0.0,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 0.0,
+          "latencyP95Ms": 0.0,
+          "latency30sP50Ms": 0.0,
+          "latency30sP95Ms": 0.0,
+          "utterances30sCount": 18,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 32,
+              "punctF1": 0.0,
+              "truecaseAccuracy": 0.6841,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 18,
+              "punctF1": 0.0,
+              "truecaseAccuracy": 0.702,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "zh": {
+          "clips": 50,
+          "alignedUnits": 1486,
+          "punctPrecision": 0.0,
+          "punctRecall": 0.0,
+          "punctF1": 0.0,
+          "perMarkF1": {
+            ".": 0.0,
+            ",": 0.0,
+            "?": 0.0
+          },
+          "truecaseAccuracy": null,
+          "truecaseF1": null,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 0.0,
+          "latencyP95Ms": 0.0,
+          "latency30sP50Ms": 0.0,
+          "latency30sP95Ms": 0.0,
+          "utterances30sCount": 15,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 32,
+              "punctF1": 0.0,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 18,
+              "punctF1": 0.0,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "ja": {
+          "clips": 50,
+          "alignedUnits": 1894,
+          "punctPrecision": 0.0,
+          "punctRecall": 0.0,
+          "punctF1": 0.0,
+          "perMarkF1": {
+            ".": 0.0,
+            ",": 0.0
+          },
+          "truecaseAccuracy": null,
+          "truecaseF1": null,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 0.0,
+          "latencyP95Ms": 0.0,
+          "latency30sP50Ms": 0.0,
+          "latency30sP95Ms": 0.0,
+          "utterances30sCount": 18,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 24,
+              "punctF1": 0.0,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 26,
+              "punctF1": 0.0,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "hi": {
+          "clips": 50,
+          "alignedUnits": 825,
+          "punctPrecision": 0.0,
+          "punctRecall": 0.0,
+          "punctF1": 0.0,
+          "perMarkF1": {
+            ".": 0.0,
+            ",": 0.0
+          },
+          "truecaseAccuracy": null,
+          "truecaseF1": null,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 0.0,
+          "latencyP95Ms": 0.0,
+          "latency30sP50Ms": 0.0,
+          "latency30sP95Ms": 0.0,
+          "utterances30sCount": 16,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 39,
+              "punctF1": 0.0,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 11,
+              "punctF1": 0.0,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "ar": {
+          "clips": 50,
+          "alignedUnits": 679,
+          "punctPrecision": 0.0,
+          "punctRecall": 0.0,
+          "punctF1": 0.0,
+          "perMarkF1": {
+            ".": 0.0,
+            ",": 0.0,
+            "-": 0.0
+          },
+          "truecaseAccuracy": null,
+          "truecaseF1": null,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 0.0,
+          "latencyP95Ms": 0.0,
+          "latency30sP50Ms": 0.0,
+          "latency30sP95Ms": 0.0,
+          "utterances30sCount": 15,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 20,
+              "punctF1": 0.0,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 30,
+              "punctF1": 0.0,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "el": {
+          "clips": 50,
+          "alignedUnits": 680,
+          "punctPrecision": 0.0,
+          "punctRecall": 0.0,
+          "punctF1": 0.0,
+          "perMarkF1": {
+            ".": 0.0,
+            ",": 0.0
+          },
+          "truecaseAccuracy": 0.9176,
+          "truecaseF1": 0.0,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 0.0,
+          "latencyP95Ms": 0.0,
+          "latency30sP50Ms": 0.0,
+          "latency30sP95Ms": 0.0,
+          "utterances30sCount": 14,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 5,
+              "punctF1": 0.0,
+              "truecaseAccuracy": 0.9239,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 45,
+              "punctF1": 0.0,
+              "truecaseAccuracy": 0.9167,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "ru": {
+          "clips": 50,
+          "alignedUnits": 745,
+          "punctPrecision": 0.0,
+          "punctRecall": 0.0,
+          "punctF1": 0.0,
+          "perMarkF1": {
+            ".": 0.0,
+            ",": 0.0,
+            "?": 0.0,
+            ":": 0.0,
+            "-": 0.0
+          },
+          "truecaseAccuracy": 0.906,
+          "truecaseF1": 0.0,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 0.0,
+          "latencyP95Ms": 0.0,
+          "latency30sP50Ms": 0.0,
+          "latency30sP95Ms": 0.0,
+          "utterances30sCount": 18,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 15,
+              "punctF1": 0.0,
+              "truecaseAccuracy": 0.888,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 35,
+              "punctF1": 0.0,
+              "truecaseAccuracy": 0.9152,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        }
+      },
+      "samples": {
+        "en": [
+          {
+            "id": "1003119935936341070",
+            "clipErrorPercent": 15.79,
+            "rawHyp": "however due to the slow communication channels styles in the west could lag behind by to years",
+            "punctHyp": "however due to the slow communication channels styles in the west could lag behind by to years",
+            "rawRef": "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30 year."
+          },
+          {
+            "id": "10405958125670257178",
+            "clipErrorPercent": 3.45,
+            "rawHyp": "lion prides acts much like packs of wolves or dogs animals surprisingly similar to lions but not other big cats in behaviour and also very deadly to their prey",
+            "punctHyp": "lion prides acts much like packs of wolves or dogs animals surprisingly similar to lions but not other big cats in behaviour and also very deadly to their prey",
+            "rawRef": "Lion prides act much like packs of wolves or dogs, animals surprisingly similar to lions (but not other big cats) in behavior, and also very deadly to their prey."
+          }
+        ],
+        "es": [
+          {
+            "id": "1001146817223348054",
+            "clipErrorPercent": 3.45,
+            "rawHyp": "se recomienda enfáticamente a los viajeros que se informen sobre cualquier riesgo del clima extremo en el área que visitan dado que ello puede afectar sus planes de viaje",
+            "punctHyp": "se recomienda enfáticamente a los viajeros que se informen sobre cualquier riesgo del clima extremo en el área que visitan dado que ello puede afectar sus planes de viaje",
+            "rawRef": "Se recomienda enfáticamente a los viajeros que se informen sobre cualquier riesgo de clima extremo en el área que visitan, dado que ello puede afectar sus planes de viaje."
+          },
+          {
+            "id": "10326364514449199568",
+            "clipErrorPercent": 5.71,
+            "rawHyp": "las críticas de los liberales en relación a los trabajos de restauración tienen su foco en el hecho de que se han ajudicado contratos de reconstrucción a personas que al parecer son funcionares de washington",
+            "punctHyp": "las críticas de los liberales en relación a los trabajos de restauración tienen su foco en el hecho de que se han ajudicado contratos de reconstrucción a personas que al parecer son funcionares de washington",
+            "rawRef": "Las críticas de los liberales en relación a los trabajos de restauración tienen su foco en el hecho de que se han adjudicado contratos de reconstrucción a personas que, al parecer, son funcionarios de Washington."
+          }
+        ],
+        "de": [
+          {
+            "id": "10004059102127011984",
+            "clipErrorPercent": 11.11,
+            "rawHyp": "für die besten aussichten auf honkong sollten sie die insel verlassen und zum gegenüberliegenden ufer von kovlun fahren",
+            "punctHyp": "für die besten aussichten auf honkong sollten sie die insel verlassen und zum gegenüberliegenden ufer von kovlun fahren",
+            "rawRef": "Für die besten Aussichten auf Hongkong sollten Sie die Insel verlassen und zum gegenüberliegenden Ufer von Kowloon fahren."
+          },
+          {
+            "id": "10342213717361642954",
+            "clipErrorPercent": 16.67,
+            "rawHyp": "es ist also möglich dass der vermerk einfach als kennzeichnungen zugefügt wurde",
+            "punctHyp": "es ist also möglich dass der vermerk einfach als kennzeichnungen zugefügt wurde",
+            "rawRef": "Es ist also möglich, dass der Vermerk einfach als Kennzeichnung hinzugefügt wurde."
+          }
+        ],
+        "zh": [
+          {
+            "id": "10026684690566417990",
+            "clipErrorPercent": 8.7,
+            "rawHyp": "这并不是告别 这是一个偏章的结束也是新偏章的开始",
+            "punctHyp": "这并不是告别 这是一个偏章的结束也是新偏章的开始",
+            "rawRef": "“这并不是告别。这是一个篇章的结束，也是新篇章的开始。”"
+          },
+          {
+            "id": "10279011772105822622",
+            "clipErrorPercent": 16.13,
+            "rawHyp": "摩尔多瓦的首都是新机纳屋当地的语言是罗马尼亚语 但俄语也被广泛使用",
+            "punctHyp": "摩尔多瓦的首都是新机纳屋当地的语言是罗马尼亚语 但俄语也被广泛使用",
+            "rawRef": "摩尔多瓦的首都是基希讷乌。当地语言是罗马尼亚语，但俄语也被广泛使用。"
+          }
+        ],
+        "ja": [
+          {
+            "id": "10020345318418093976",
+            "clipErrorPercent": 26.67,
+            "rawHyp": "インタ ネットで適体的環境構生について検索すると そらか現知機業重所が出てくるでしょう",
+            "punctHyp": "インタ ネットで適体的環境構生について検索すると そらか現知機業重所が出てくるでしょう",
+            "rawRef": "インターネットで「敵対的環境コース」について検索すると、おそらく現地企業の住所が出てくるでしょう。"
+          },
+          {
+            "id": "1036356791308610933",
+            "clipErrorPercent": 28.57,
+            "rawHyp": "ロランドメン倒さはエム十六ライフルで観光客に発方しました",
+            "punctHyp": "ロランドメン倒さはエム十六ライフルで観光客に発方しました",
+            "rawRef": "ロランド・メンドーサはM16ライフルで観光客に発砲しました。"
+          }
+        ],
+        "hi": [
+          {
+            "id": "10011266027513218401",
+            "clipErrorPercent": 15.0,
+            "rawHyp": "कुछ अणुों में अ्थि केंद्रक होता है जिसका मतलब यहा कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवत्ति होती है",
+            "punctHyp": "कुछ अणुों में अ्थि केंद्रक होता है जिसका मतलब यहा कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवत्ति होती है",
+            "rawRef": "कुछ अणुओं में अस्थिर केंद्रक होता है, जिसका मतलब यह है कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवृत्ति होती है,"
+          },
+          {
+            "id": "10200643191519059428",
+            "clipErrorPercent": 8.11,
+            "rawHyp": "सबसे नज़दी की सिरे पर कृष्ट की मोटाई करीब सततर किलोमीटर है और सबसे दूर के सिरे पर यह सौ किलोमीटर है",
+            "punctHyp": "सबसे नज़दी की सिरे पर कृष्ट की मोटाई करीब सततर किलोमीटर है और सबसे दूर के सिरे पर यह सौ किलोमीटर है",
+            "rawRef": "सबसे नज़दीकी सिरे पर क्रस्ट की मोटाई करीब 70 किलोमीटर है और सबसे दूर के सिरे पर यह 100 किलोमीटर है."
+          }
+        ],
+        "ar": [
+          {
+            "id": "10019390257075855641",
+            "clipErrorPercent": 25.0,
+            "rawHyp": "تشكلت في المحيط الأطلاصي اليوم عاشر عاصفة مسمي لموسم الأعاصير الأطلاسية العاصفة شبه الاستوائية جيري",
+            "punctHyp": "تشكلت في المحيط الأطلاصي اليوم عاشر عاصفة مسمي لموسم الأعاصير الأطلاسية العاصفة شبه الاستوائية جيري",
+            "rawRef": "تشكلت في المحيط الأطلسي اليوم عاشر عاصفة مُسماة لموسم الأعاصير الأطلسية، العاصفة شبه الاستوائية جيري."
+          },
+          {
+            "id": "10361044285640817256",
+            "clipErrorPercent": 38.46,
+            "rawHyp": "قبل وصول القوات لم تواجه حيط مشاكل متعلق بالمرض منظ القون الاس عشر",
+            "punctHyp": "قبل وصول القوات لم تواجه حيط مشاكل متعلق بالمرض منظ القون الاس عشر",
+            "rawRef": "قبل وصول القوات، لم تواجه هايتي مشاكل متعلقة بالمرض منذ القرن التاسع عشر."
+          }
+        ],
+        "el": [
+          {
+            "id": "10055043144368529343",
+            "clipErrorPercent": 65.0,
+            "rawHyp": "η δέκα τη καταεγίδα της εποχής των ατλαντικών τη φώνων που απαέκτησε όνομα η υποτροπική κατεγίδα τζέρη σχηματίστηκε σημένα στων ατλαντικό και ανό",
+            "punctHyp": "η δέκα τη καταεγίδα της εποχής των ατλαντικών τη φώνων που απαέκτησε όνομα η υποτροπική κατεγίδα τζέρη σχηματίστηκε σημένα στων ατλαντικό και ανό",
+            "rawRef": "Η δέκατη καταιγίδα της εποχής των ατλαντικών τυφώνων που απέκτησε όνομα, η Υποτροπική Καταιγίδα Τζέρι, σχηματίσθηκε σήμερα στον Ατλαντικό Ωκεανό."
+          },
+          {
+            "id": "10408771320826848622",
+            "clipErrorPercent": 46.88,
+            "rawHyp": "στα δημοφιλία θλήματα συγκαταλέγονται το ποδόσφερο το μπάσκετ το βόλεϊ το πόλο η ξυφασκία το ράγμι υποδηλασία το χόκιαι σεπάγο το χόκιαη με πατίνια και η αγώνες αυτοκινή του φόρμουλα να",
+            "punctHyp": "στα δημοφιλία θλήματα συγκαταλέγονται το ποδόσφερο το μπάσκετ το βόλεϊ το πόλο η ξυφασκία το ράγμι υποδηλασία το χόκιαι σεπάγο το χόκιαη με πατίνια και η αγώνες αυτοκινή του φόρμουλα να",
+            "rawRef": "Στα δημοφιλή αθλήματα συγκαταλέγονται το ποδόσφαιρο, το μπάσκετ, το βόλεϊ, το πόλο, η ξιφασκία, το ράγκμπι, η ποδηλασία, το χόκεϊ σε πάγο, το χόκεϊ με πατίνια και οι αγώνες αυτοκινήτου Φόρμουλα 1."
+          }
+        ],
+        "ru": [
+          {
+            "id": "10000611681338527501",
+            "clipErrorPercent": 14.29,
+            "rawHyp": "в древнем китаи использовали уникальный способ обозначения передов времени каждый тап китая или каждая семья находившаяся у власти были особой династией",
+            "punctHyp": "в древнем китаи использовали уникальный способ обозначения передов времени каждый тап китая или каждая семья находившаяся у власти были особой династией",
+            "rawRef": "В древнем Китае использовали уникальный способ обозначения периодов времени; каждый этап Китая или каждая семья, находившаяся у власти, были особой династией."
+          },
+          {
+            "id": "10171517466248249697",
+            "clipErrorPercent": 81.25,
+            "rawHyp": "енергія кундаліні енергія просвітления в кундаліні йогі пробуждаються через пози йогі дихательныє упражнения мантри і візуалізациї",
+            "punctHyp": "енергія кундаліні енергія просвітления в кундаліні йогі пробуждаються через пози йогі дихательныє упражнения мантри і візуалізациї",
+            "rawRef": "Энергия кундалини (энергия просветления) в кундалини-йоге пробуждается через позы йоги, дыхательные упражнения, мантры и визуализации."
+          }
+        ]
+      }
+    },
+    "horizon-mmbert-small-int8": {
+      "loadTimeMs": 3092.5,
+      "languagesEvaluated": [
+        "en",
+        "es",
+        "de",
+        "zh",
+        "ja",
+        "hi",
+        "ar",
+        "el",
+        "ru"
+      ],
+      "aggregate": {
+        "meanPunctF1": 0.7886,
+        "meanTruecaseAccuracy": 0.9849,
+        "wordAlterationUtteranceRate": 0.0,
+        "alteredUtterances": 0,
+        "totalClips": 450,
+        "latency30sP50Ms": 96.43,
+        "latency30sP95Ms": 162.47
+      },
+      "languages": {
+        "en": {
+          "clips": 50,
+          "alignedUnits": 846,
+          "punctPrecision": 0.8413,
+          "punctRecall": 0.7067,
+          "punctF1": 0.7681,
+          "perMarkF1": {
+            ".": 0.8966,
+            ",": 0.5714,
+            "?": 0.0,
+            ":": 0.0
+          },
+          "truecaseAccuracy": 0.9764,
+          "truecaseF1": 0.8969,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 32.09,
+          "latencyP95Ms": 47.21,
+          "latency30sP50Ms": 93.27,
+          "latency30sP95Ms": 127.13,
+          "utterances30sCount": 13,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 28,
+              "punctF1": 0.8506,
+              "truecaseAccuracy": 0.9763,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 22,
+              "punctF1": 0.6275,
+              "truecaseAccuracy": 0.9765,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "es": {
+          "clips": 50,
+          "alignedUnits": 1176,
+          "punctPrecision": 0.88,
+          "punctRecall": 0.7395,
+          "punctF1": 0.8037,
+          "perMarkF1": {
+            ".": 0.9556,
+            ",": 0.688,
+            ":": 1.0
+          },
+          "truecaseAccuracy": 0.9889,
+          "truecaseF1": 0.9257,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 41.56,
+          "latencyP95Ms": 58.91,
+          "latency30sP50Ms": 88.03,
+          "latency30sP95Ms": 145.82,
+          "utterances30sCount": 18,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 43,
+              "punctF1": 0.7959,
+              "truecaseAccuracy": 0.9894,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 7,
+              "punctF1": 0.8696,
+              "truecaseAccuracy": 0.9851,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "de": {
+          "clips": 50,
+          "alignedUnits": 866,
+          "punctPrecision": 0.8739,
+          "punctRecall": 0.8291,
+          "punctF1": 0.8509,
+          "perMarkF1": {
+            ".": 0.8544,
+            ",": 0.8833,
+            "?": 0.0,
+            ":": 0.0,
+            "-": 0.0
+          },
+          "truecaseAccuracy": 0.9908,
+          "truecaseF1": 0.985,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 37.98,
+          "latencyP95Ms": 64.62,
+          "latency30sP50Ms": 78.41,
+          "latency30sP95Ms": 124.88,
+          "utterances30sCount": 18,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 32,
+              "punctF1": 0.8554,
+              "truecaseAccuracy": 0.9918,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 18,
+              "punctF1": 0.8387,
+              "truecaseAccuracy": 0.9882,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "zh": {
+          "clips": 50,
+          "alignedUnits": 1486,
+          "punctPrecision": 0.7727,
+          "punctRecall": 0.7143,
+          "punctF1": 0.7424,
+          "perMarkF1": {
+            ".": 0.7928,
+            ",": 0.6897,
+            "?": 1.0
+          },
+          "truecaseAccuracy": null,
+          "truecaseF1": null,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": 1.0,
+          "nativeScriptMarksChecked": 128,
+          "latencyP50Ms": 32.73,
+          "latencyP95Ms": 58.82,
+          "latency30sP50Ms": 81.13,
+          "latency30sP95Ms": 97.61,
+          "utterances30sCount": 15,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 32,
+              "punctF1": 0.7329,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 18,
+              "punctF1": 0.7647,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "ja": {
+          "clips": 50,
+          "alignedUnits": 1894,
+          "punctPrecision": 0.8952,
+          "punctRecall": 0.7287,
+          "punctF1": 0.8034,
+          "perMarkF1": {
+            ".": 0.9833,
+            ",": 0.614
+          },
+          "truecaseAccuracy": null,
+          "truecaseF1": null,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": 1.0,
+          "nativeScriptMarksChecked": 111,
+          "latencyP50Ms": 37.08,
+          "latencyP95Ms": 54.21,
+          "latency30sP50Ms": 74.69,
+          "latency30sP95Ms": 104.11,
+          "utterances30sCount": 18,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 24,
+              "punctF1": 0.8205,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 26,
+              "punctF1": 0.7863,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "hi": {
+          "clips": 50,
+          "alignedUnits": 825,
+          "punctPrecision": 0.8621,
+          "punctRecall": 0.6579,
+          "punctF1": 0.7463,
+          "perMarkF1": {
+            ".": 0.9318,
+            ",": 0.3913
+          },
+          "truecaseAccuracy": null,
+          "truecaseF1": null,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": 0.9808,
+          "nativeScriptMarksChecked": 52,
+          "latencyP50Ms": 51.46,
+          "latencyP95Ms": 80.67,
+          "latency30sP50Ms": 124.52,
+          "latency30sP95Ms": 167.96,
+          "utterances30sCount": 16,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 39,
+              "punctF1": 0.7193,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 11,
+              "punctF1": 0.9,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "ar": {
+          "clips": 50,
+          "alignedUnits": 679,
+          "punctPrecision": 0.8621,
+          "punctRecall": 0.6944,
+          "punctF1": 0.7692,
+          "perMarkF1": {
+            ".": 0.8706,
+            ",": 0.5909,
+            "-": 0.0
+          },
+          "truecaseAccuracy": null,
+          "truecaseF1": null,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": 1.0,
+          "nativeScriptMarksChecked": 19,
+          "latencyP50Ms": 41.34,
+          "latencyP95Ms": 60.41,
+          "latency30sP50Ms": 105.54,
+          "latency30sP95Ms": 132.93,
+          "utterances30sCount": 15,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 20,
+              "punctF1": 0.8116,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 30,
+              "punctF1": 0.7213,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "el": {
+          "clips": 50,
+          "alignedUnits": 680,
+          "punctPrecision": 0.8462,
+          "punctRecall": 0.66,
+          "punctF1": 0.7416,
+          "perMarkF1": {
+            ".": 0.875,
+            ",": 0.5854
+          },
+          "truecaseAccuracy": 0.9779,
+          "truecaseF1": 0.8739,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 56.51,
+          "latencyP95Ms": 82.46,
+          "latency30sP50Ms": 160.74,
+          "latency30sP95Ms": 250.85,
+          "utterances30sCount": 14,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 5,
+              "punctF1": 0.7692,
+              "truecaseAccuracy": 1.0,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 45,
+              "punctF1": 0.7368,
+              "truecaseAccuracy": 0.9745,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "ru": {
+          "clips": 50,
+          "alignedUnits": 745,
+          "punctPrecision": 0.9293,
+          "punctRecall": 0.8214,
+          "punctF1": 0.872,
+          "perMarkF1": {
+            ".": 0.9296,
+            ",": 0.8462,
+            "?": 1.0,
+            ":": 0.0,
+            "-": 0.8571
+          },
+          "truecaseAccuracy": 0.9906,
+          "truecaseF1": 0.9489,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 43.4,
+          "latencyP95Ms": 59.09,
+          "latency30sP50Ms": 95.11,
+          "latency30sP95Ms": 120.56,
+          "utterances30sCount": 18,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 15,
+              "punctF1": 0.8571,
+              "truecaseAccuracy": 0.984,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 35,
+              "punctF1": 0.8833,
+              "truecaseAccuracy": 0.9939,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        }
+      },
+      "samples": {
+        "en": [
+          {
+            "id": "1003119935936341070",
+            "clipErrorPercent": 15.79,
+            "rawHyp": "however due to the slow communication channels styles in the west could lag behind by to years",
+            "punctHyp": "However, due to the slow communication channels, styles in the West could lag behind by to years.",
+            "rawRef": "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30 year."
+          },
+          {
+            "id": "10405958125670257178",
+            "clipErrorPercent": 3.45,
+            "rawHyp": "lion prides acts much like packs of wolves or dogs animals surprisingly similar to lions but not other big cats in behaviour and also very deadly to their prey",
+            "punctHyp": "Lion prides acts much like packs of wolves or dogs, animals surprisingly similar to lions but not other big cats in behaviour and also very deadly to their prey.",
+            "rawRef": "Lion prides act much like packs of wolves or dogs, animals surprisingly similar to lions (but not other big cats) in behavior, and also very deadly to their prey."
+          }
+        ],
+        "es": [
+          {
+            "id": "1001146817223348054",
+            "clipErrorPercent": 3.45,
+            "rawHyp": "se recomienda enfáticamente a los viajeros que se informen sobre cualquier riesgo del clima extremo en el área que visitan dado que ello puede afectar sus planes de viaje",
+            "punctHyp": "Se recomienda enfáticamente a los viajeros que se informen sobre cualquier riesgo del clima extremo en el área que visitan, dado que ello puede afectar sus planes de viaje.",
+            "rawRef": "Se recomienda enfáticamente a los viajeros que se informen sobre cualquier riesgo de clima extremo en el área que visitan, dado que ello puede afectar sus planes de viaje."
+          },
+          {
+            "id": "10326364514449199568",
+            "clipErrorPercent": 5.71,
+            "rawHyp": "las críticas de los liberales en relación a los trabajos de restauración tienen su foco en el hecho de que se han ajudicado contratos de reconstrucción a personas que al parecer son funcionares de washington",
+            "punctHyp": "Las críticas de los liberales en relación a los trabajos de restauración tienen su foco en el hecho de que se han ajudicado contratos de reconstrucción a personas que, al parecer son funcionares de Washington.",
+            "rawRef": "Las críticas de los liberales en relación a los trabajos de restauración tienen su foco en el hecho de que se han adjudicado contratos de reconstrucción a personas que, al parecer, son funcionarios de Washington."
+          }
+        ],
+        "de": [
+          {
+            "id": "10004059102127011984",
+            "clipErrorPercent": 11.11,
+            "rawHyp": "für die besten aussichten auf honkong sollten sie die insel verlassen und zum gegenüberliegenden ufer von kovlun fahren",
+            "punctHyp": "Für die besten Aussichten auf Honkong sollten Sie die Insel verlassen und zum gegenüberliegenden Ufer von Kovlun fahren.",
+            "rawRef": "Für die besten Aussichten auf Hongkong sollten Sie die Insel verlassen und zum gegenüberliegenden Ufer von Kowloon fahren."
+          },
+          {
+            "id": "10342213717361642954",
+            "clipErrorPercent": 16.67,
+            "rawHyp": "es ist also möglich dass der vermerk einfach als kennzeichnungen zugefügt wurde",
+            "punctHyp": "Es ist also möglich, dass der Vermerk einfach als Kennzeichnungen zugefügt wurde.",
+            "rawRef": "Es ist also möglich, dass der Vermerk einfach als Kennzeichnung hinzugefügt wurde."
+          }
+        ],
+        "zh": [
+          {
+            "id": "10026684690566417990",
+            "clipErrorPercent": 8.7,
+            "rawHyp": "这并不是告别 这是一个偏章的结束也是新偏章的开始",
+            "punctHyp": "这并不是告别。 这是一个偏章的结束，也是新偏章的开始。",
+            "rawRef": "“这并不是告别。这是一个篇章的结束，也是新篇章的开始。”"
+          },
+          {
+            "id": "10279011772105822622",
+            "clipErrorPercent": 16.13,
+            "rawHyp": "摩尔多瓦的首都是新机纳屋当地的语言是罗马尼亚语 但俄语也被广泛使用",
+            "punctHyp": "摩尔多瓦的首都是新机纳屋，当地的语言是罗马尼亚语。 但俄语也被广泛使用。",
+            "rawRef": "摩尔多瓦的首都是基希讷乌。当地语言是罗马尼亚语，但俄语也被广泛使用。"
+          }
+        ],
+        "ja": [
+          {
+            "id": "10020345318418093976",
+            "clipErrorPercent": 26.67,
+            "rawHyp": "インタ ネットで適体的環境構生について検索すると そらか現知機業重所が出てくるでしょう",
+            "punctHyp": "インタ ネットで適体的環境構生について検索すると そらか現知機業重所が出てくるでしょう。",
+            "rawRef": "インターネットで「敵対的環境コース」について検索すると、おそらく現地企業の住所が出てくるでしょう。"
+          },
+          {
+            "id": "1036356791308610933",
+            "clipErrorPercent": 28.57,
+            "rawHyp": "ロランドメン倒さはエム十六ライフルで観光客に発方しました",
+            "punctHyp": "ロランドメン倒さはエム十六ライフルで観光客に発方しました。",
+            "rawRef": "ロランド・メンドーサはM16ライフルで観光客に発砲しました。"
+          }
+        ],
+        "hi": [
+          {
+            "id": "10011266027513218401",
+            "clipErrorPercent": 15.0,
+            "rawHyp": "कुछ अणुों में अ्थि केंद्रक होता है जिसका मतलब यहा कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवत्ति होती है",
+            "punctHyp": "कुछ अणुों में अ्थि केंद्रक होता है जिसका मतलब यहा कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवत्ति होती है।",
+            "rawRef": "कुछ अणुओं में अस्थिर केंद्रक होता है, जिसका मतलब यह है कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवृत्ति होती है,"
+          },
+          {
+            "id": "10200643191519059428",
+            "clipErrorPercent": 8.11,
+            "rawHyp": "सबसे नज़दी की सिरे पर कृष्ट की मोटाई करीब सततर किलोमीटर है और सबसे दूर के सिरे पर यह सौ किलोमीटर है",
+            "punctHyp": "सबसे नज़दी की सिरे पर कृष्ट की मोटाई करीब सततर किलोमीटर है और सबसे दूर के सिरे पर यह सौ किलोमीटर है।",
+            "rawRef": "सबसे नज़दीकी सिरे पर क्रस्ट की मोटाई करीब 70 किलोमीटर है और सबसे दूर के सिरे पर यह 100 किलोमीटर है."
+          }
+        ],
+        "ar": [
+          {
+            "id": "10019390257075855641",
+            "clipErrorPercent": 25.0,
+            "rawHyp": "تشكلت في المحيط الأطلاصي اليوم عاشر عاصفة مسمي لموسم الأعاصير الأطلاسية العاصفة شبه الاستوائية جيري",
+            "punctHyp": "تشكلت في المحيط الأطلاصي اليوم عاشر عاصفة مسمي لموسم الأعاصير الأطلاسية العاصفة شبه الاستوائية جيري",
+            "rawRef": "تشكلت في المحيط الأطلسي اليوم عاشر عاصفة مُسماة لموسم الأعاصير الأطلسية، العاصفة شبه الاستوائية جيري."
+          },
+          {
+            "id": "10361044285640817256",
+            "clipErrorPercent": 38.46,
+            "rawHyp": "قبل وصول القوات لم تواجه حيط مشاكل متعلق بالمرض منظ القون الاس عشر",
+            "punctHyp": "قبل وصول القوات لم تواجه حيط مشاكل متعلق بالمرض منظ القون الاس عشر.",
+            "rawRef": "قبل وصول القوات، لم تواجه هايتي مشاكل متعلقة بالمرض منذ القرن التاسع عشر."
+          }
+        ],
+        "el": [
+          {
+            "id": "10055043144368529343",
+            "clipErrorPercent": 65.0,
+            "rawHyp": "η δέκα τη καταεγίδα της εποχής των ατλαντικών τη φώνων που απαέκτησε όνομα η υποτροπική κατεγίδα τζέρη σχηματίστηκε σημένα στων ατλαντικό και ανό",
+            "punctHyp": "Η δέκα τη καταεγίδα της εποχής των Ατλαντικών τη φώνων που απαέκτησε όνομα η υποτροπική κατεγίδα Τζέρη σχηματίστηκε Σημένα στων Ατλαντικό και Ανό.",
+            "rawRef": "Η δέκατη καταιγίδα της εποχής των ατλαντικών τυφώνων που απέκτησε όνομα, η Υποτροπική Καταιγίδα Τζέρι, σχηματίσθηκε σήμερα στον Ατλαντικό Ωκεανό."
+          },
+          {
+            "id": "10408771320826848622",
+            "clipErrorPercent": 46.88,
+            "rawHyp": "στα δημοφιλία θλήματα συγκαταλέγονται το ποδόσφερο το μπάσκετ το βόλεϊ το πόλο η ξυφασκία το ράγμι υποδηλασία το χόκιαι σεπάγο το χόκιαη με πατίνια και η αγώνες αυτοκινή του φόρμουλα να",
+            "punctHyp": "Στα δημοφιλία θλήματα συγκαταλέγονται το Ποδόσφερο, το Μπάσκετ, το Βόλεϊ, το Πόλο, η Ξυφασκία, το Ράγμι Υποδηλασία, το Χόκιαι Σεπάγο, το Χόκιαη με Πατίνια και η Αγώνες Αυτοκινή του Φόρμουλα να",
+            "rawRef": "Στα δημοφιλή αθλήματα συγκαταλέγονται το ποδόσφαιρο, το μπάσκετ, το βόλεϊ, το πόλο, η ξιφασκία, το ράγκμπι, η ποδηλασία, το χόκεϊ σε πάγο, το χόκεϊ με πατίνια και οι αγώνες αυτοκινήτου Φόρμουλα 1."
+          }
+        ],
+        "ru": [
+          {
+            "id": "10000611681338527501",
+            "clipErrorPercent": 14.29,
+            "rawHyp": "в древнем китаи использовали уникальный способ обозначения передов времени каждый тап китая или каждая семья находившаяся у власти были особой династией",
+            "punctHyp": "В древнем Китаи использовали уникальный способ обозначения передов времени. Каждый тап Китая или каждая семья, находившаяся у власти, были особой династией.",
+            "rawRef": "В древнем Китае использовали уникальный способ обозначения периодов времени; каждый этап Китая или каждая семья, находившаяся у власти, были особой династией."
+          },
+          {
+            "id": "10171517466248249697",
+            "clipErrorPercent": 81.25,
+            "rawHyp": "енергія кундаліні енергія просвітления в кундаліні йогі пробуждаються через пози йогі дихательныє упражнения мантри і візуалізациї",
+            "punctHyp": "Енергія кундаліні Енергія просвітления в кундаліні йогі пробуждаються через пози йогі, дихательныє упражнения, мантри і візуалізациї.",
+            "rawRef": "Энергия кундалини (энергия просветления) в кундалини-йоге пробуждается через позы йоги, дыхательные упражнения, мантры и визуализации."
+          }
+        ]
+      }
+    },
+    "sherpa-ct-transformer-zh-en-int8": {
+      "loadTimeMs": 10792.8,
+      "languagesEvaluated": [
+        "en",
+        "zh"
+      ],
+      "aggregate": {
+        "meanPunctF1": 0.7948,
+        "meanTruecaseAccuracy": 0.8995,
+        "wordAlterationUtteranceRate": 0.0,
+        "alteredUtterances": 0,
+        "totalClips": 100,
+        "latency30sP50Ms": 39.11,
+        "latency30sP95Ms": 77.64
+      },
+      "languages": {
+        "en": {
+          "clips": 50,
+          "alignedUnits": 766,
+          "punctPrecision": 0.9444,
+          "punctRecall": 0.7556,
+          "punctF1": 0.8395,
+          "perMarkF1": {
+            ".": 0.9565,
+            ",": 0.0,
+            "?": 1.0
+          },
+          "truecaseAccuracy": 0.8995,
+          "truecaseF1": 0.0,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 9.01,
+          "latencyP95Ms": 17.85,
+          "latency30sP50Ms": 31.55,
+          "latency30sP95Ms": 41.66,
+          "utterances30sCount": 13,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 28,
+              "punctF1": 0.8085,
+              "truecaseAccuracy": 0.9002,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 22,
+              "punctF1": 0.8824,
+              "truecaseAccuracy": 0.8981,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        },
+        "zh": {
+          "clips": 50,
+          "alignedUnits": 1486,
+          "punctPrecision": 0.7438,
+          "punctRecall": 0.7563,
+          "punctF1": 0.75,
+          "perMarkF1": {
+            ".": 0.8713,
+            ",": 0.6569,
+            "?": 1.0
+          },
+          "truecaseAccuracy": null,
+          "truecaseF1": null,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": 1.0,
+          "nativeScriptMarksChecked": 144,
+          "latencyP50Ms": 17.91,
+          "latencyP95Ms": 39.05,
+          "latency30sP50Ms": 59.93,
+          "latency30sP95Ms": 81.26,
+          "utterances30sCount": 15,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 32,
+              "punctF1": 0.7439,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 18,
+              "punctF1": 0.7632,
+              "truecaseAccuracy": null,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        }
+      },
+      "samples": {
+        "en": [
+          {
+            "id": "1003119935936341070",
+            "clipErrorPercent": 15.79,
+            "rawHyp": "however due to the slow communication channels styles in the west could lag behind by to years",
+            "punctHyp": "however，due to the slow communication channels，styles in the west could lag behind by to years。",
+            "rawRef": "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30 year."
+          },
+          {
+            "id": "10405958125670257178",
+            "clipErrorPercent": 3.45,
+            "rawHyp": "lion prides acts much like packs of wolves or dogs animals surprisingly similar to lions but not other big cats in behaviour and also very deadly to their prey",
+            "punctHyp": "lion prides acts much like packs of wolves or dogs，animals surprisingly similar to lions，but not other big cats in behaviour and also very deadly to their prey。",
+            "rawRef": "Lion prides act much like packs of wolves or dogs, animals surprisingly similar to lions (but not other big cats) in behavior, and also very deadly to their prey."
+          }
+        ],
+        "zh": [
+          {
+            "id": "10026684690566417990",
+            "clipErrorPercent": 8.7,
+            "rawHyp": "这并不是告别 这是一个偏章的结束也是新偏章的开始",
+            "punctHyp": "这并不是告别，这是一个偏章的结束，也是新偏章的开始。",
+            "rawRef": "“这并不是告别。这是一个篇章的结束，也是新篇章的开始。”"
+          },
+          {
+            "id": "10279011772105822622",
+            "clipErrorPercent": 16.13,
+            "rawHyp": "摩尔多瓦的首都是新机纳屋当地的语言是罗马尼亚语 但俄语也被广泛使用",
+            "punctHyp": "摩尔多瓦的首都是新机纳屋，当地的语言是罗马尼亚语，但俄语也被广泛使用。",
+            "rawRef": "摩尔多瓦的首都是基希讷乌。当地语言是罗马尼亚语，但俄语也被广泛使用。"
+          }
+        ]
+      }
+    },
+    "sherpa-online-punct-en-int8": {
+      "loadTimeMs": 4545.9,
+      "languagesEvaluated": [
+        "en"
+      ],
+      "aggregate": {
+        "meanPunctF1": 0.5797,
+        "meanTruecaseAccuracy": 0.9669,
+        "wordAlterationUtteranceRate": 0.0,
+        "alteredUtterances": 0,
+        "totalClips": 50,
+        "latency30sP50Ms": 17.2,
+        "latency30sP95Ms": 19.8
+      },
+      "languages": {
+        "en": {
+          "clips": 50,
+          "alignedUnits": 846,
+          "punctPrecision": 0.6349,
+          "punctRecall": 0.5333,
+          "punctF1": 0.5797,
+          "perMarkF1": {
+            ".": 0.6571,
+            ",": 0.5152,
+            "?": 0.0,
+            ":": 0.0
+          },
+          "truecaseAccuracy": 0.9669,
+          "truecaseF1": 0.8557,
+          "wordAlterationUtteranceRate": 0.0,
+          "wordAlterationCharRate": 0.0,
+          "alteredUtterances": 0,
+          "nativeScriptMarkRate": null,
+          "nativeScriptMarksChecked": 0,
+          "latencyP50Ms": 11.3,
+          "latencyP95Ms": 12.9,
+          "latency30sP50Ms": 17.2,
+          "latency30sP95Ms": 19.8,
+          "utterances30sCount": 13,
+          "byErrorBucket": {
+            "errorLt20": {
+              "clips": 28,
+              "punctF1": 0.7059,
+              "truecaseAccuracy": 0.9726,
+              "wordAlterationUtteranceRate": 0.0
+            },
+            "errorGe20": {
+              "clips": 22,
+              "punctF1": 0.3774,
+              "truecaseAccuracy": 0.9564,
+              "wordAlterationUtteranceRate": 0.0
+            }
+          }
+        }
+      },
+      "samples": {
+        "en": [
+          {
+            "id": "1003119935936341070",
+            "clipErrorPercent": 15.79,
+            "rawHyp": "however due to the slow communication channels styles in the west could lag behind by to years",
+            "punctHyp": "However, due to the slow communication channels, styles in the West could lag behind by to years",
+            "rawRef": "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30 year."
+          },
+          {
+            "id": "10405958125670257178",
+            "clipErrorPercent": 3.45,
+            "rawHyp": "lion prides acts much like packs of wolves or dogs animals surprisingly similar to lions but not other big cats in behaviour and also very deadly to their prey",
+            "punctHyp": "Lion prides acts much like packs of wolves or dogs, animals surprisingly similar to lions, but not other big cats in behaviour, and also very deadly to their prey.",
+            "rawRef": "Lion prides act much like packs of wolves or dogs, animals surprisingly similar to lions (but not other big cats) in behavior, and also very deadly to their prey."
+          }
+        ]
+      }
+    }
+  },
+  "memoryProfile": {
+    "note": "Measured in isolated Linux x86_64 host processes (2 CPU threads) beside omnilingual-asr-300m decoding a 30 s clip. Physical 4 GB and 6 GB Android device PSS/latency profiling is run separately via bench/punctuation/profile_android.sh.",
+    "configs": {
+      "baseline-asr-only": {
+        "config": "baseline-asr-only",
+        "threads": 2,
+        "text30sWords": 77,
+        "asrLoadMs": 1690.0,
+        "asrDecode30sMs": 14648.0,
+        "punctLoadMs": 0.0,
+        "punct30sMs": 0.0,
+        "memStart": {
+          "peakRssMb": 107.6,
+          "rssMb": 105.1,
+          "pssMb": 96.3,
+          "privateDirtyMb": 42.8
+        },
+        "memAfterAsr": {
+          "peakRssMb": 994.0,
+          "rssMb": 994.0,
+          "pssMb": 985.2,
+          "privateDirtyMb": 920.8
+        },
+        "memFinal": {
+          "peakRssMb": 994.0,
+          "rssMb": 994.0,
+          "pssMb": 985.2,
+          "privateDirtyMb": 920.8
+        },
+        "pssDeltaVsBaselineMb": 0.0,
+        "peakRssDeltaVsBaselineMb": 0.0
+      },
+      "asr-plus-ort-runtime-only": {
+        "config": "asr-plus-ort-runtime-only",
+        "threads": 2,
+        "text30sWords": 77,
+        "asrLoadMs": 1713.7,
+        "asrDecode30sMs": 12538.1,
+        "punctLoadMs": 59.6,
+        "punct30sMs": 0.0,
+        "memStart": {
+          "peakRssMb": 106.2,
+          "rssMb": 103.7,
+          "pssMb": 95.5,
+          "privateDirtyMb": 42.8
+        },
+        "memAfterAsr": {
+          "peakRssMb": 997.6,
+          "rssMb": 997.6,
+          "pssMb": 989.5,
+          "privateDirtyMb": 925.8
+        },
+        "memFinal": {
+          "peakRssMb": 1014.1,
+          "rssMb": 1014.1,
+          "pssMb": 1006.0,
+          "privateDirtyMb": 926.9
+        },
+        "pssDeltaVsBaselineMb": 20.8,
+        "peakRssDeltaVsBaselineMb": 20.1
+      },
+      "asr-plus-horizon-mmbert-small-int8": {
+        "config": "asr-plus-horizon-mmbert-small-int8",
+        "threads": 2,
+        "text30sWords": 77,
+        "asrLoadMs": 1659.0,
+        "asrDecode30sMs": 12878.3,
+        "punctLoadMs": 4570.7,
+        "punct30sMs": 87.2,
+        "memStart": {
+          "peakRssMb": 107.5,
+          "rssMb": 105.1,
+          "pssMb": 96.3,
+          "privateDirtyMb": 42.8
+        },
+        "memAfterAsr": {
+          "peakRssMb": 995.2,
+          "rssMb": 995.2,
+          "pssMb": 986.4,
+          "privateDirtyMb": 921.8
+        },
+        "memFinal": {
+          "peakRssMb": 1455.5,
+          "rssMb": 1429.3,
+          "pssMb": 1420.6,
+          "privateDirtyMb": 1328.5
+        },
+        "pssDeltaVsBaselineMb": 435.4,
+        "peakRssDeltaVsBaselineMb": 461.5
+      },
+      "asr-plus-sherpa-ct-transformer-zh-en-int8": {
+        "config": "asr-plus-sherpa-ct-transformer-zh-en-int8",
+        "threads": 2,
+        "text30sWords": 77,
+        "asrLoadMs": 1678.6,
+        "asrDecode30sMs": 12851.5,
+        "punctLoadMs": 420.2,
+        "punct30sMs": 25.7,
+        "memStart": {
+          "peakRssMb": 108.8,
+          "rssMb": 106.3,
+          "pssMb": 97.5,
+          "privateDirtyMb": 42.8
+        },
+        "memAfterAsr": {
+          "peakRssMb": 1000.2,
+          "rssMb": 1000.2,
+          "pssMb": 991.5,
+          "privateDirtyMb": 925.8
+        },
+        "memFinal": {
+          "peakRssMb": 1133.2,
+          "rssMb": 1073.3,
+          "pssMb": 1064.5,
+          "privateDirtyMb": 998.8
+        },
+        "pssDeltaVsBaselineMb": 79.3,
+        "peakRssDeltaVsBaselineMb": 139.2
+      },
+      "asr-plus-sherpa-online-punct-en-int8": {
+        "config": "asr-plus-sherpa-online-punct-en-int8",
+        "threads": 2,
+        "text30sWords": 77,
+        "asrLoadMs": 1652.3,
+        "asrDecode30sMs": 12511.5,
+        "punctLoadMs": 55.9,
+        "punct30sMs": 17.9,
+        "memStart": {
+          "peakRssMb": 105.5,
+          "rssMb": 103.1,
+          "pssMb": 94.4,
+          "privateDirtyMb": 42.8
+        },
+        "memAfterAsr": {
+          "peakRssMb": 990.4,
+          "rssMb": 990.4,
+          "pssMb": 981.8,
+          "privateDirtyMb": 918.8
+        },
+        "memFinal": {
+          "peakRssMb": 999.5,
+          "rssMb": 999.5,
+          "pssMb": 990.9,
+          "privateDirtyMb": 927.7
+        },
+        "pssDeltaVsBaselineMb": 5.7,
+        "peakRssDeltaVsBaselineMb": 5.5
+      }
+    }
+  }
+}
