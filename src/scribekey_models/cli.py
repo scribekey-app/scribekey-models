@@ -26,7 +26,7 @@ from scribekey_models.catalog import (
     load_all_releases_data,
     validate,
 )
-from scribekey_models.cleanbench import BENCH_DIR
+from scribekey_models.cleanbench import BENCH_DIR, CANDIDATES_FILE, V2_CANDIDATES_FILE
 from scribekey_models.cleanbench import run as run_cleanbench
 from scribekey_models.health import DEFAULT_MAX_WORKERS, check_channel_sources, write_report
 from scribekey_models.mirror import (
@@ -239,6 +239,31 @@ def _parser() -> argparse.ArgumentParser:
         "--report-only",
         action="store_true",
         help="Rebuild summary.md from existing results without running any model",
+    )
+    cleanbench_cmd.add_argument(
+        "--corpus",
+        choices=["v1", "multilingual", "v2"],
+        default="v1",
+        help="Corpus split: v1 (240 en), multilingual (150 de/es/fr/zh/ru/ja), or v2 (390 all)",
+    )
+    cleanbench_cmd.add_argument(
+        "--candidates",
+        type=Path,
+        default=None,
+        help="Candidates YAML path (defaults to cleanup_candidates.yaml for v1 or cleanbench_v2_candidates.yaml for v2/multilingual)",
+    )
+    cleanbench_cmd.add_argument(
+        "--local-model",
+        action="append",
+        default=[],
+        metavar="ID=PATH",
+        help="Override a candidate's GGUF with a local file path (repeatable)",
+    )
+    cleanbench_cmd.add_argument(
+        "--llama-server-bin",
+        type=Path,
+        default=None,
+        help="Optional path to a native llama.cpp llama-server binary (uses llama-cpp-python if omitted)",
     )
 
     # bpe-vocab
@@ -527,12 +552,26 @@ def main() -> None:
         return
 
     if args.command == "cleanbench":
+        local_models: dict[str, str] = {}
+        for spec in args.local_model:
+            if "=" not in spec:
+                print(f"Error: --local-model expects ID=PATH, got {spec!r}")
+                raise SystemExit(2)
+            model_id, path = spec.split("=", 1)
+            local_models[model_id] = path
+        candidates_path = args.candidates or (
+            V2_CANDIDATES_FILE if args.corpus in {"v2", "multilingual"} else CANDIDATES_FILE
+        )
         report = run_cleanbench(
             out_dir=args.out,
             model_ids=args.models.split(",") if args.models else None,
             limit=args.limit,
             threads=args.threads,
             report_only=args.report_only,
+            corpus=args.corpus,
+            candidates_path=candidates_path,
+            local_models=local_models or None,
+            llama_server_bin=args.llama_server_bin,
         )
         print(f"Wrote {report}")
         return
