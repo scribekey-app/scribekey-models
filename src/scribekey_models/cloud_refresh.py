@@ -12,6 +12,7 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 
 from scribekey_models import catalog
+from scribekey_models._io import load_json, render_json
 
 MODELS_DEV_URL = "https://models.dev/api.json"
 APP_REGISTRY = Path("app/src/main/java/app/scribekey/enhancement/provider/EnhancementProviderRegistry.kt")
@@ -92,7 +93,7 @@ def validate_candidates(snapshot: dict[str, Any], profiles: dict[str, Any]) -> l
         ("models_dev_snapshot.schema.json", snapshot),
         ("cloud_models.schema.json", profiles),
     ):
-        schema = catalog._load_json(catalog.SCHEMA_DIR / filename)
+        schema = load_json(catalog.SCHEMA_DIR / filename)
         validator = Draft202012Validator(schema, format_checker=FormatChecker())
         problems.extend(f"{filename}: {error.message}" for error in validator.iter_errors(data))
     problems.extend(catalog.validate_cloud_models(profiles))
@@ -172,7 +173,7 @@ def _format_value(value: Any) -> str:
 
 def refresh_cloud_models() -> tuple[str, str] | None:
     raw = fetch_models_dev_api()
-    old_snapshot = catalog._load_json(catalog.CLOUD_MODELS_SNAPSHOT_FILE)
+    old_snapshot = load_json(catalog.CLOUD_MODELS_SNAPSHOT_FILE)
     if hashlib.sha256(raw).hexdigest() == old_snapshot["source"]["sha256"]:
         return None
     snapshot = build_snapshot(raw, old_snapshot)
@@ -187,7 +188,7 @@ def refresh_cloud_models() -> tuple[str, str] | None:
     summary = summarize_changes(old_profiles, profiles, defaults)
     snapshot_path = catalog.CLOUD_MODELS_SNAPSHOT_FILE
     profiles_path = catalog.GENERATED_DIR / "cloud_models.json"
-    snapshot_path.write_text(catalog._render_json(snapshot), encoding="utf-8")
+    snapshot_path.write_text(render_json(snapshot), encoding="utf-8")
     # The same compact form `generate` writes, so `generate --check` passes on a refresh PR.
     profiles_path.write_text(catalog._render_cloud_models(profiles), encoding="utf-8")
     return summary, snapshot["source"]["sha256"]

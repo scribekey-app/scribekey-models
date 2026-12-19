@@ -59,7 +59,7 @@ The scripts expect to sit in `scripts/` under a working directory. Needs `sherpa
 `soundfile`, `pyarrow`, `jiwer`, `whisper-normalizer`, `numpy`.
 
 ```bash
-mkdir -p work/scripts && cp bench/asr/zipformer/*.py bench/asr/zipformer/*.sh work/scripts/ && cd work
+mkdir -p work/scripts && cp bench/asr/extract.py work/ && cp bench/asr/zipformer/*.py bench/asr/zipformer/*.sh work/scripts/ && cd work
 scripts/download_models.sh
 mkdir -p data/libri_other.parquet.d data/fl_en_us.parquet.d
 curl -fL -o data/libri_other.parquet.d/0.parquet https://huggingface.co/api/datasets/openslr/librispeech_asr/parquet/all/test.other/0.parquet
