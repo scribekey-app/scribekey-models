@@ -32,7 +32,7 @@
     }
   },
   "$defs": {
-    "providerId": { "enum": ["openai", "openrouter", "groq", "cerebras", "gemini", "mistral", "anthropic", "alibabacloud", "nvidia", "foundry"] },
+    "providerId": { "enum": ["openai", "openrouter", "groq", "cerebras", "gemini", "mistral", "anthropic", "alibabacloud", "nvidia", "foundry", "deepinfra", "fireworks", "together"] },
     "modelId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$" },
     "task": {
       "type": "object",

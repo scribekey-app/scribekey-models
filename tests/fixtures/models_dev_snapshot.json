@@ -317,6 +317,91 @@
           }
         }
       }
+    },
+    "deepinfra": {
+      "models": {
+        "reason-effort": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.3
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high"
+              ]
+            }
+          ],
+          "limit": {
+            "output": 256
+          }
+        }
+      }
+    },
+    "fireworks-ai": {
+      "models": {
+        "reason-toggle": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ],
+          "limit": {
+            "output": 256
+          }
+        }
+      }
+    },
+    "togetherai": {
+      "models": {
+        "reason-effort": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.24,
+            "output": 0.96
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high"
+              ]
+            }
+          ],
+          "limit": {
+            "output": 256
+          }
+        }
+      }
     }
   }
 }

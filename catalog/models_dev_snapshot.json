@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": {
     "url": "https://models.dev/api.json",
-    "fetchedAt": "2026-12-14",
-    "sha256": "99929d0f601b00af98e9b3621758d81cea94c45f0f16d4006722afdea921344d",
+    "fetchedAt": "2026-12-19",
+    "sha256": "b39bfa2aa5eeb153c86e1ce1bbe56640d89603858e72de5515f89e954bdc5582",
     "upstreamRepo": "anomalyco/models.dev",
     "license": "MIT",
     "attribution": "Data from models.dev, maintained by anomalyco/models.dev; MIT licensed.",
@@ -2385,6 +2385,34 @@
               ]
             }
           ]
+        },
+        "gemini-helium": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 7.5
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
         }
       }
     },
@@ -2704,6 +2732,36 @@
               ]
             }
           ]
+        },
+        "inkling-2-small": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.19,
+            "output": 1.5
+          },
+          "limit": {
+            "output": 40960
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
         }
       }
     },
@@ -2865,11 +2923,11 @@
             ]
           },
           "cost": {
-            "input": 0.6,
-            "output": 3.6
+            "input": 0.45,
+            "output": 3
           },
           "limit": {
-            "output": 64000
+            "output": 81920
           },
           "temperature": true,
           "reasoning": true,
@@ -2954,8 +3012,8 @@
             ]
           },
           "cost": {
-            "input": 0.035,
-            "output": 1.5
+            "input": 0.06,
+            "output": 1.96
           },
           "limit": {
             "output": 131072
@@ -3046,11 +3104,11 @@
             ]
           },
           "cost": {
-            "input": 0.2,
-            "output": 0.88
+            "input": 0.21,
+            "output": 1.9
           },
           "limit": {
-            "output": 16384
+            "output": 32768
           },
           "temperature": true,
           "reasoning": false
@@ -3062,11 +3120,11 @@
             ]
           },
           "cost": {
-            "input": 0.14,
-            "output": 1
+            "input": 0.065,
+            "output": 0.75
           },
           "limit": {
-            "output": 81920
+            "output": 131072
           },
           "temperature": true,
           "reasoning": true,
@@ -3189,11 +3247,11 @@
             ]
           },
           "cost": {
-            "input": 0.32,
+            "input": 0.45,
             "output": 3.2
           },
           "limit": {
-            "output": 81920
+            "output": 32768
           },
           "temperature": true,
           "reasoning": true,
@@ -3226,8 +3284,8 @@
             ]
           },
           "cost": {
-            "input": 0.12,
-            "output": 0.9
+            "input": 0.117,
+            "output": 0.878
           },
           "limit": {
             "output": 65536
@@ -3263,11 +3321,11 @@
             ]
           },
           "cost": {
-            "input": 0.09,
+            "input": 0.1,
             "output": 1.1
           },
           "limit": {
-            "output": 16384
+            "output": 32768
           },
           "temperature": true,
           "reasoning": false
@@ -3366,8 +3424,8 @@
             ]
           },
           "cost": {
-            "input": 0.079,
-            "output": 0.116
+            "input": 0.053,
+            "output": 0.077
           },
           "limit": {
             "output": 40960
@@ -3780,11 +3838,11 @@
             ]
           },
           "cost": {
-            "input": 0.13,
-            "output": 0.9
+            "input": 0.3,
+            "output": 1.2
           },
           "limit": {
-            "output": 131072
+            "output": 16384
           },
           "temperature": true,
           "reasoning": true,
@@ -3856,34 +3914,6 @@
             }
           ]
         },
-        "meta/muse-spark-1.2-contributor": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.1,
-            "output": 0.2
-          },
-          "limit": {
-            "output": 943718
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "minimal",
-                "low",
-                "medium",
-                "high",
-                "xhigh"
-              ]
-            }
-          ]
-        },
         "meta/muse-spark-1.2": {
           "modalities": {
             "output": [
@@ -3924,35 +3954,6 @@
           },
           "limit": {
             "output": 131072
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "minimal",
-                "low",
-                "medium",
-                "high",
-                "xhigh",
-                "max"
-              ]
-            }
-          ]
-        },
-        "meta/muse-spark-1.3-contributor": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.1,
-            "output": 0.2
-          },
-          "limit": {
-            "output": 943718
           },
           "temperature": true,
           "reasoning": true,
@@ -4092,48 +4093,6 @@
             }
           ]
         },
-        "z-ai/glm-4.5": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.6,
-            "output": 2.2
-          },
-          "limit": {
-            "output": 98304
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            }
-          ]
-        },
-        "z-ai/glm-5-turbo": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.2,
-            "output": 4
-          },
-          "limit": {
-            "output": 131072
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            }
-          ]
-        },
         "z-ai/glm-4.7": {
           "modalities": {
             "output": [
@@ -4141,8 +4100,8 @@
             ]
           },
           "cost": {
-            "input": 0.6,
-            "output": 2.2
+            "input": 0.4,
+            "output": 1.75
           },
           "limit": {
             "output": 131072
@@ -4178,27 +4137,6 @@
                 "high",
                 "max"
               ]
-            }
-          ]
-        },
-        "z-ai/glm-4.5v": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.6,
-            "output": 1.8
-          },
-          "limit": {
-            "output": 16384
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
             }
           ]
         },
@@ -4256,11 +4194,11 @@
             ]
           },
           "cost": {
-            "input": 1.4,
-            "output": 4.4
+            "input": 0.94,
+            "output": 2.95
           },
           "limit": {
-            "output": 131072
+            "output": 65535
           },
           "temperature": true,
           "reasoning": true,
@@ -4324,11 +4262,11 @@
             ]
           },
           "cost": {
-            "input": 1,
-            "output": 3.2
+            "input": 0.6,
+            "output": 1.92
           },
           "limit": {
-            "output": 131072
+            "output": 128000
           },
           "temperature": true,
           "reasoning": true,
@@ -4423,7 +4361,7 @@
             "output": 7.5
           },
           "limit": {
-            "output": 943718
+            "output": 65536
           },
           "temperature": true,
           "reasoning": true,
@@ -4431,6 +4369,7 @@
             {
               "type": "effort",
               "values": [
+                "minimal",
                 "low",
                 "medium",
                 "high",
@@ -4665,8 +4604,8 @@
             ]
           },
           "cost": {
-            "input": 0.25,
-            "output": 1
+            "input": 0.125,
+            "output": 0.4
           },
           "limit": {
             "output": 131072
@@ -4807,8 +4746,8 @@
             ]
           },
           "cost": {
-            "input": 0.55,
-            "output": 2
+            "input": 0.66,
+            "output": 1.98
           },
           "limit": {
             "output": 393216
@@ -4834,11 +4773,11 @@
             ]
           },
           "cost": {
-            "input": 0.15,
-            "output": 0.6
+            "input": 0.034,
+            "output": 0.75
           },
           "limit": {
-            "output": 393216
+            "output": 943718
           },
           "temperature": true,
           "reasoning": true,
@@ -5274,7 +5213,7 @@
             ]
           },
           "cost": {
-            "input": 0.21,
+            "input": 0.207,
             "output": 8.1
           },
           "limit": {
@@ -5441,32 +5380,11 @@
             ]
           },
           "cost": {
-            "input": 0.3,
-            "output": 0.9
+            "input": 0.075,
+            "output": 0.225
           },
           "limit": {
             "output": 262144
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            }
-          ]
-        },
-        "inclusionai/ling-3.0-flash-vl": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0.06,
-            "output": 0.18
-          },
-          "limit": {
-            "output": 32768
           },
           "temperature": true,
           "reasoning": true,
@@ -6133,8 +6051,8 @@
             ]
           },
           "cost": {
-            "input": 0.09,
-            "output": 0.27
+            "input": 0.05625,
+            "output": 0.16875
           },
           "limit": {
             "output": 32768
@@ -7076,8 +6994,8 @@
             ]
           },
           "cost": {
-            "input": 0.09,
-            "output": 0.36
+            "input": 0.037,
+            "output": 0.17
           },
           "limit": {
             "output": 131072
@@ -8054,8 +7972,8 @@
             ]
           },
           "cost": {
-            "input": 0.762212,
-            "output": 1.5625
+            "input": 0.881228,
+            "output": 1.5082
           },
           "limit": {
             "output": 393216
@@ -8128,8 +8046,8 @@
             ]
           },
           "cost": {
-            "input": 0.026,
-            "output": 0.26
+            "input": 0.1,
+            "output": 0.4
           },
           "limit": {
             "output": 384000
@@ -8199,11 +8117,11 @@
             ]
           },
           "cost": {
-            "input": 0.32,
-            "output": 0.89
+            "input": 0.2574,
+            "output": 1.0287
           },
           "limit": {
-            "output": 16384
+            "output": 16000
           },
           "temperature": true,
           "reasoning": false
@@ -8215,11 +8133,11 @@
             ]
           },
           "cost": {
-            "input": 0.28,
-            "output": 0.42
+            "input": 0.26,
+            "output": 0.38
           },
           "limit": {
-            "output": 65536
+            "output": 64000
           },
           "temperature": true,
           "reasoning": true,
@@ -8236,8 +8154,8 @@
             ]
           },
           "cost": {
-            "input": 0.55,
-            "output": 2
+            "input": 0.66,
+            "output": 1.98
           },
           "limit": {
             "output": 393216
@@ -8879,11 +8797,11 @@
             ]
           },
           "cost": {
-            "input": 0.03,
-            "output": 0.15
+            "input": 0.02,
+            "output": 0.096
           },
           "limit": {
-            "output": 262144
+            "output": 65536
           },
           "temperature": true,
           "reasoning": true,
@@ -9597,8 +9515,8 @@
             ]
           },
           "cost": {
-            "input": 0.15,
-            "output": 1.875
+            "input": 0.2,
+            "output": 2.5
           },
           "limit": {
             "output": 262144
@@ -10043,8 +9961,8 @@
             ]
           },
           "cost": {
-            "input": 0.3,
-            "output": 1
+            "input": 0.15,
+            "output": 0.5
           },
           "limit": {
             "output": 262144
@@ -10195,8 +10113,8 @@
             ]
           },
           "cost": {
-            "input": 0.6375,
-            "output": 1.9875
+            "input": 0.85,
+            "output": 2.65
           },
           "limit": {
             "output": 131072
@@ -10223,8 +10141,8 @@
             ]
           },
           "cost": {
-            "input": 1,
-            "output": 3
+            "input": 0.78,
+            "output": 2.34
           },
           "limit": {
             "output": 131072
@@ -10267,13 +10185,13 @@
             ]
           },
           "cost": {
-            "input": 0.3,
-            "output": 1.2
+            "input": 0.55,
+            "output": 1.4
           },
           "limit": {
-            "output": 943718
+            "output": 393216
           },
-          "temperature": false,
+          "temperature": true,
           "reasoning": true,
           "reasoning_options": [
             {
@@ -10355,8 +10273,8 @@
             ]
           },
           "cost": {
-            "input": 0.024,
-            "output": 0.144
+            "input": 0.02,
+            "output": 0.15
           },
           "limit": {
             "output": 65536
@@ -10386,7 +10304,7 @@
             "output": 0.175
           },
           "limit": {
-            "output": 65536
+            "output": 262144
           },
           "temperature": true,
           "reasoning": true,
@@ -10409,8 +10327,8 @@
             ]
           },
           "cost": {
-            "input": 0.06,
-            "output": 1.25
+            "input": 0.075,
+            "output": 1.56
           },
           "limit": {
             "output": 65536
@@ -10436,8 +10354,8 @@
             ]
           },
           "cost": {
-            "input": 0.249,
-            "output": 2.43
+            "input": 0.31,
+            "output": 3.04
           },
           "limit": {
             "output": 65536
@@ -10457,8 +10375,8 @@
             ]
           },
           "cost": {
-            "input": 0.18,
-            "output": 1.5
+            "input": 0.225,
+            "output": 1.88
           },
           "limit": {
             "output": 65536
@@ -10509,7 +10427,7 @@
             "output": 2.7
           },
           "limit": {
-            "output": 64000
+            "output": 65536
           },
           "temperature": true,
           "reasoning": true,
@@ -10533,8 +10451,8 @@
             ]
           },
           "cost": {
-            "input": 0.01,
-            "output": 0.04
+            "input": 0.03,
+            "output": 0.12
           },
           "limit": {
             "output": 131072
@@ -10639,33 +10557,6 @@
             }
           ]
         },
-        "~google/gemini-hydrogen-latest": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.5,
-            "output": 7.5
-          },
-          "limit": {
-            "output": 943718
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "low",
-                "medium",
-                "high",
-                "xhigh"
-              ]
-            }
-          ]
-        },
         "~moonshotai/kimi-pro-latest": {
           "modalities": {
             "output": [
@@ -10673,7 +10564,7 @@
             ]
           },
           "cost": {
-            "input": 0.21,
+            "input": 0.207,
             "output": 8.1
           },
           "limit": {
@@ -10836,8 +10727,8 @@
             ]
           },
           "cost": {
-            "input": 0.075,
-            "output": 0.3
+            "input": 0.02475,
+            "output": 0.099
           },
           "limit": {
             "output": 65536
@@ -10865,8 +10756,8 @@
             ]
           },
           "cost": {
-            "input": 0.0241,
-            "output": 0.0965
+            "input": 0.06,
+            "output": 0.24
           },
           "limit": {
             "output": 65536
@@ -10926,7 +10817,7 @@
             "output": 0.296
           },
           "limit": {
-            "output": 65536
+            "output": 32768
           },
           "temperature": true,
           "reasoning": true,
@@ -10947,42 +10838,13 @@
             "output": 0.117
           },
           "limit": {
-            "output": 65536
+            "output": 32768
           },
           "temperature": true,
           "reasoning": true,
           "reasoning_options": [
             {
               "type": "toggle"
-            }
-          ]
-        },
-        "meta/muse-ember-1.1:free": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 524288
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "minimal",
-                "low",
-                "medium",
-                "high",
-                "xhigh",
-                "max"
-              ]
             }
           ]
         },
@@ -11070,11 +10932,11 @@
             ]
           },
           "cost": {
-            "input": 0.15,
-            "output": 0.6
+            "input": 0.034,
+            "output": 0.75
           },
           "limit": {
-            "output": 393216
+            "output": 384000
           },
           "temperature": true,
           "reasoning": true,
@@ -11111,6 +10973,346 @@
               "values": [
                 "low",
                 "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "google/gemini-helium": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 7.5
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "google/lyria-4": {
+          "modalities": {
+            "output": [
+              "text",
+              "audio"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "nex-agi/nex-ic": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.6,
+            "output": 2.4
+          },
+          "limit": {
+            "output": 235929
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "mistralai/mistral-5-flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.084,
+            "output": 0.24
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "mistralai/mistral-5-nano": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.042,
+            "output": 0.12
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "~google/gemini-helium-latest": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 7.5
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "juice/juice-1": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 3.2,
+            "output": 17.6
+          },
+          "limit": {
+            "output": 32000
+          },
+          "temperature": false,
+          "reasoning": false
+        },
+        "deepseek/deepseek-v4.1-flash-1214:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.55,
+            "output": 1.4
+          },
+          "limit": {
+            "output": 393216
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "scaledown/toolcall-fast:free": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "output": 90000
+          },
+          "temperature": false,
+          "reasoning": false
+        },
+        "~moonshotai/kimi-latest:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.85,
+            "output": 9.5
+          },
+          "limit": {
+            "output": 65535
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "moonshotai/kimi-k3:tee": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.85,
+            "output": 9.5
+          },
+          "limit": {
+            "output": 65535
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "prime-intellect/intellect-4": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.4
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "prime-intellect/intellect-4:free": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "meta/muse-ember-1.1": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.07,
+            "output": 0.35
+          },
+          "limit": {
+            "output": 524288
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
                 "max"
               ]
             }
@@ -11613,6 +11815,58 @@
           },
           "limit": {
             "output": 128000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "mistral-5-flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.21,
+            "output": 0.6
+          },
+          "limit": {
+            "output": 256000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "mistral-5-nano": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.105,
+            "output": 0.3
+          },
+          "limit": {
+            "output": 256000
           },
           "temperature": true,
           "reasoning": true,
@@ -12799,6 +13053,63 @@
           "temperature": false,
           "reasoning": true,
           "reasoning_options": []
+        },
+        "glm-5.2-fast-preview": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.8,
+            "output": 8.8
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-v4.1-flash-1214": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "limit": {
+            "output": 393216
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
         }
       }
     },
@@ -12870,66 +13181,6 @@
               ]
             }
           ]
-        },
-        "black-forest-labs/flux.1-dev": {
-          "type": "image",
-          "provider": {
-            "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-dev"
-          },
-          "modalities": {
-            "output": [
-              "image"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 0
-          },
-          "temperature": false,
-          "reasoning": false
-        },
-        "black-forest-labs/flux_1-kontext-dev": {
-          "type": "image",
-          "provider": {
-            "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-kontext-dev"
-          },
-          "modalities": {
-            "output": [
-              "image"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 0
-          },
-          "temperature": false,
-          "reasoning": false
-        },
-        "black-forest-labs/flux_1-schnell": {
-          "type": "image",
-          "provider": {
-            "api": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-schnell"
-          },
-          "modalities": {
-            "output": [
-              "image"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 0
-          },
-          "temperature": false,
-          "reasoning": false
         },
         "black-forest-labs/flux_2-klein-4b": {
           "type": "image",
@@ -13105,27 +13356,6 @@
           },
           "temperature": false,
           "reasoning": false
-        },
-        "nvidia/nemotron-3.5-content-safety": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 8192
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "toggle"
-            }
-          ]
         },
         "nvidia/nemotron-3.5-super-vl-120b-a12b": {
           "modalities": {
@@ -13308,31 +13538,6 @@
           "reasoning": true,
           "reasoning_options": []
         },
-        "mistralai/mistral-large-4-1t-a52b": {
-          "modalities": {
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "output": 262144
-          },
-          "temperature": true,
-          "reasoning": true,
-          "reasoning_options": [
-            {
-              "type": "effort",
-              "values": [
-                "none",
-                "high"
-              ]
-            }
-          ]
-        },
         "nvidia/ising-calibration-1.5-31b": {
           "modalities": {
             "output": [
@@ -13468,6 +13673,27 @@
                 "xhigh",
                 "max"
               ]
+            }
+          ]
+        },
+        "qwen/qwen4-35b-a3b": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
             }
           ]
         }
@@ -15873,6 +16099,4609 @@
           "reasoning_options": [
             {
               "type": "toggle"
+            }
+          ]
+        },
+        "mistral-medium-3-5": {
+          "provider": {
+            "shape": "completions"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 7.5
+          },
+          "limit": {
+            "output": 4096
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "high"
+              ]
+            }
+          ]
+        },
+        "gpt-6.3-astra": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 8,
+            "output": 40
+          },
+          "limit": {
+            "output": 128000
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "grok-4.3": {
+          "provider": {
+            "shape": "completions"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.25,
+            "output": 2.5
+          },
+          "limit": {
+            "output": 8192
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "mistral-large-3": {
+          "provider": {
+            "shape": "completions"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.5,
+            "output": 1.5
+          },
+          "limit": {
+            "output": 4096
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "deepseek-v4-flash-0731": {
+          "provider": {
+            "npm": "@ai-sdk/openai-compatible",
+            "api": "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/models"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.44,
+            "output": 1.32
+          },
+          "limit": {
+            "output": 128000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "mistral-large-4-latest": {
+          "provider": {
+            "shape": "completions"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.7,
+            "output": 2.1
+          },
+          "limit": {
+            "output": 4096
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        "deepseek-v4.1-flash-1017": {
+          "provider": {
+            "npm": "@ai-sdk/openai-compatible",
+            "api": "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/models"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "limit": {
+            "output": 128000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "deepinfra": {
+      "id": "deepinfra",
+      "name": "Deep Infra",
+      "npm": "@ai-sdk/deepinfra",
+      "env": [
+        "DEEPINFRA_API_KEY"
+      ],
+      "models": {
+        "google/gemma-3-12b-it": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.05,
+            "output": 0.15
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "google/gemma-4-31B-it-turbo": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.09,
+            "output": 0.34
+          },
+          "limit": {
+            "output": 16384
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "google/gemma-3-4b-it": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.05,
+            "output": 0.1
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "google/gemma-3-27b-it": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.08,
+            "output": 0.16
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "google/gemma-4-31B-it": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.2,
+            "output": 0.4
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "google/gemma-4-26B-A4B-it": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.07,
+            "output": 0.34
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "google/gemma-4-31B-it-Ultra": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.27,
+            "output": 0.76
+          },
+          "limit": {
+            "output": 8192
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.5,
+            "output": 2.2
+          },
+          "limit": {
+            "output": 128000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        "nvidia/NVIDIA-Nemotron-3.5-Super-VL": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.5
+          },
+          "limit": {
+            "output": 8192
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.075,
+            "output": 0.4
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high"
+              ]
+            }
+          ]
+        },
+        "nvidia/NVIDIA-Nemotron-3.5-Lightning": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.06,
+            "output": 0.16
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V4-Pro-0813": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.3,
+            "output": 2.6
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V3": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.32,
+            "output": 0.89
+          },
+          "limit": {
+            "output": 8192
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "deepseek-ai/DeepSeek-V4-Flash-0731": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.06,
+            "output": 0.18
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V4-Pro": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.3,
+            "output": 2.6
+          },
+          "limit": {
+            "output": 16384
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V3.1": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.25,
+            "output": 0.95
+          },
+          "limit": {
+            "output": 8192
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.098,
+            "output": 0.294
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-R1-0528": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.5,
+            "output": 2.15
+          },
+          "limit": {
+            "output": 64000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": []
+        },
+        "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.2156,
+            "output": 0.6468
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V4.1-Flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.14,
+            "output": 0.42
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.098,
+            "output": 0.294
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V4-Flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.09,
+            "output": 0.18
+          },
+          "limit": {
+            "output": 16384
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V3.2": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.26,
+            "output": 0.38
+          },
+          "limit": {
+            "output": 64000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "openai/gpt-oss-20b": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.03,
+            "output": 0.14
+          },
+          "limit": {
+            "output": 16384
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        "openai/gpt-oss-120b": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.037,
+            "output": 0.17
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        "openai/gpt-oss-120b-Ultra": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.2,
+            "output": 0.95
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        "mistralai/Mistral-Nemo-Instruct-2407": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.029,
+            "output": 0.03
+          },
+          "limit": {
+            "output": 128000
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "mistralai/Mistral-Small-3.2-24B-Instruct-2506": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.075,
+            "output": 0.2
+          },
+          "limit": {
+            "output": 16384
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "mistralai/Mistral-Small-24B-Instruct-2501": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.05,
+            "output": 0.08
+          },
+          "limit": {
+            "output": 16384
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "RadixArk/DaisyRose-27B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.2,
+            "output": 2.5
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "microsoft/phi-4": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.07,
+            "output": 0.14
+          },
+          "limit": {
+            "output": 16384
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "XiaomiMiMo/MiMo-V2.6-Pro": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.387,
+            "output": 0.783
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "XiaomiMiMo/MiMo-V2.6-Flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.14,
+            "output": 0.28
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "meta-models/Muse-Glimmer-30B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "tencent/Hy4": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.834,
+            "output": 2.501
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "high"
+              ]
+            }
+          ]
+        },
+        "tencent/Hy4-flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.07,
+            "output": 0.281
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "high"
+              ]
+            }
+          ]
+        },
+        "thinkingmachines/Inkling-2-Mini": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.075,
+            "output": 0.3
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "thinkingmachines/Inkling-2-Small": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "thinkingmachines/Inkling-Small": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.45,
+            "output": 1.2
+          },
+          "limit": {
+            "output": 524288
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "zai-org/GLM-5.3": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.5625,
+            "output": 2.5
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.5
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "zai-org/GLM-5.2": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.5625,
+            "output": 1.8
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "zai-org/GLM-4.6": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.5,
+            "output": 2
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "zai-org/GLM-4.7": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.4,
+            "output": 1.75
+          },
+          "limit": {
+            "output": 16384
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "moonshotai/Kimi-K3.1-Pro": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.9,
+            "output": 9.5
+          },
+          "limit": {
+            "output": 943718
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "moonshotai/Kimi-K2.6": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.75,
+            "output": 3.5
+          },
+          "limit": {
+            "output": 16384
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "moonshotai/Kimi-K3": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.85,
+            "output": 14.25
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "meta-llama/Llama-3.3-70B-Instruct-Turbo": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.32
+          },
+          "limit": {
+            "output": 16384
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "meta-llama/Llama-4-Scout-17B-16E-Instruct": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.3
+          },
+          "limit": {
+            "output": 16384
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "meta-llama/Llama-Guard-4-12B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.18,
+            "output": 0.18
+          },
+          "limit": {
+            "output": 163840
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.02,
+            "output": 0.04
+          },
+          "limit": {
+            "output": 4096
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "ByteDance/Seed-2.0-pro": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.5,
+            "output": 3
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": []
+        },
+        "ByteDance/Seed-2.0-code": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.5,
+            "output": 3
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        "inclusionAI/Ling-3.0-flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.06,
+            "output": 0.18
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "inclusionAI/Ling-3.2-flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 0.9
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "inclusionAI/LingSante-3.1-air-VL": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.12,
+            "output": 0.36
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "inclusionAI/Ling-3.0-flash-VL": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.06,
+            "output": 0.18
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "anthropic/claude-fable-5": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 10,
+            "output": 50
+          },
+          "limit": {
+            "output": 128000
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "Qwen/Qwen3-235B-A22B-Instruct-2507": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.09,
+            "output": 0.55
+          },
+          "limit": {
+            "output": 16384
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "Qwen/Qwen4-Max": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.413,
+            "output": 4.24
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "Qwen/Qwen3.5-9B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.15
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "Qwen/Qwen3-32B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.08,
+            "output": 0.28
+          },
+          "limit": {
+            "output": 16384
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "Qwen/Qwen3.6-35B-A3B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.95
+          },
+          "limit": {
+            "output": 81920
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "Qwen/Qwen3-Next-80B-A3B-Instruct": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.09,
+            "output": 1.1
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "Qwen/Qwen3.8-Max": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.65,
+            "output": 4.951
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "Qwen/Qwen3.8-Flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.113,
+            "output": 0.382
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "Qwen/Qwen3-Coder-480B-A35B-Instruct-Turbo": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1
+          },
+          "limit": {
+            "output": 66536
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "Qwen/Qwen3.5-35B-A3B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.14,
+            "output": 1
+          },
+          "limit": {
+            "output": 81920
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "Qwen/Qwen3-VL-235B-A22B-Instruct": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.2,
+            "output": 0.88
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "Qwen/Qwen4-35B-A3B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.06,
+            "output": 0.36
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "Qwen/Qwen3.5-397B-A17B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.45,
+            "output": 3
+          },
+          "limit": {
+            "output": 81920
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "Qwen/Qwen3.7-Max": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.5,
+            "output": 7.5
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "Qwen/Qwen2.5-72B-Instruct": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.36,
+            "output": 0.4
+          },
+          "limit": {
+            "output": 8192
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "Qwen/Qwen3.6-27B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.32,
+            "output": 3.2
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "Qwen/Qwen3.8-27B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 1.875
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "Qwen/Qwen3.5-27B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.26,
+            "output": 2.6
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "Qwen/Qwen3-VL-30B-A3B-Instruct": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": false
+        },
+        "Qwen/Qwen3-14B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.12,
+            "output": 0.24
+          },
+          "limit": {
+            "output": 32768
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "Qwen/Qwen3-30B-A3B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.12,
+            "output": 0.5
+          },
+          "limit": {
+            "output": 16384
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "MiniMaxAI/MiniMax-M3": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.28,
+            "output": 1.1
+          },
+          "limit": {
+            "output": 524288
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": []
+        }
+      }
+    },
+    "fireworks-ai": {
+      "id": "fireworks-ai",
+      "name": "Fireworks AI",
+      "npm": "@ai-sdk/openai-compatible",
+      "api": "https://api.fireworks.ai/inference/v1/",
+      "env": [
+        "FIREWORKS_API_KEY"
+      ],
+      "models": {
+        "accounts/fireworks/models/kimi-k3": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 3,
+            "output": 15
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/muse-spark-open": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.25,
+            "output": 4.25
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/ultramarine-1-flash-us": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.5
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/qwen3p8-2p4t-a95b": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 6
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "medium",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/glm-5p3": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.4,
+            "output": 4.4
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/minimax-m4": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.8,
+            "output": 3.1
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/glm-5p3-flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.5
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/nemotron-3-ultra-nvfp4": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.6,
+            "output": 2.4
+          },
+          "limit": {
+            "output": 128000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/ultramarine-1-flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.5
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/kimi-k3p1-pro": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 10
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/qwen3p8-max": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 6
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "medium",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/inkling-2-small": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/minimax-m3": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "limit": {
+            "output": 512000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.05,
+            "output": 0.2
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "accounts/fireworks/models/deepseek-v4p1-flash-1017": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/deepseek-v4p1-flash-1214": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/deepseek-v4p1-flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/minimax-m3p1-flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6
+          },
+          "limit": {
+            "output": 524288
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/ember-1": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 3,
+            "output": 15
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/hy4-flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.07,
+            "output": 0.281
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "high"
+              ]
+            },
+            {
+              "type": "budget_tokens"
+            }
+          ]
+        },
+        "accounts/fireworks/models/qwen4-max": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 4.5
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/models/inkling-2-mini": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.5
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/minimax-m3p1-flash-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.075,
+            "output": 0.3
+          },
+          "limit": {
+            "output": 524288
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/glm-5p3-us-spot": {
+          "provider": {
+            "api": "https://us.api.fireworks.ai/inference/v1"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.05,
+            "output": 3.3
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/nemotron-3-ultra-nvfp4-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "limit": {
+            "output": 128000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us-spot": {
+          "provider": {
+            "api": "https://us.api.fireworks.ai/inference/v1"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.09375,
+            "output": 0.375
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/kimi-k3-us-spot": {
+          "provider": {
+            "api": "https://us.api.fireworks.ai/inference/v1"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.25,
+            "output": 11.25
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/ember-1-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 7.5
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/glm-flash-latest": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.5
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/qwen-max-latest": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 6
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "medium",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-us": {
+          "provider": {
+            "api": "https://us.api.fireworks.ai/inference/v1"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.45,
+            "output": 1.8
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.375,
+            "output": 1.5
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/glm-5p3-flash-us": {
+          "provider": {
+            "api": "https://us.api.fireworks.ai/inference/v1"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.225,
+            "output": 0.75
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.0375,
+            "output": 0.3
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/glm-5p3-flash-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.075,
+            "output": 0.25
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/kimi-k3-us": {
+          "provider": {
+            "api": "https://us.api.fireworks.ai/inference/v1"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 4.5,
+            "output": 22.5
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/glm-fast-latest": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.1,
+            "output": 6.6
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/hy4-flash-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.035,
+            "output": 0.1405
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "high"
+              ]
+            },
+            {
+              "type": "budget_tokens"
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-flash-latest": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.2,
+            "output": 4.8
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/kimi-fast-latest": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 4.5,
+            "output": 22.5
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/kimi-k3p1-pro-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1,
+            "output": 5
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/glm-5p3-flex": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.7,
+            "output": 2.2
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/glm-latest": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.4,
+            "output": 4.4
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 5,
+            "output": 25
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/glm-5p3-us": {
+          "provider": {
+            "api": "https://us.api.fireworks.ai/inference/v1"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.1,
+            "output": 6.6
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us": {
+          "provider": {
+            "api": "https://us.api.fireworks.ai/inference/v1"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.1875,
+            "output": 0.75
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/qwen4-max-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.75,
+            "output": 2.25
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/glm-5p3-flex-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.35,
+            "output": 1.1
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/kimi-k3p1-pro-us-spot": {
+          "provider": {
+            "api": "https://us.api.fireworks.ai/inference/v1"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.25,
+            "output": 6.25
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us": {
+          "provider": {
+            "api": "https://us.api.fireworks.ai/inference/v1"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.45,
+            "output": 1.8
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us-spot": {
+          "provider": {
+            "api": "https://us.api.fireworks.ai/inference/v1"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.225,
+            "output": 0.9
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/kimi-k3p1-pro-us": {
+          "provider": {
+            "api": "https://us.api.fireworks.ai/inference/v1"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.5,
+            "output": 12.5
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/kimi-latest": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 10
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/nemotron-lightning-3p5-30b-a3b-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.025,
+            "output": 0.1
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "accounts/fireworks/routers/glm-5p3-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.7,
+            "output": 2.2
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/glm-5p3-flash-us-spot": {
+          "provider": {
+            "api": "https://us.api.fireworks.ai/inference/v1"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.1125,
+            "output": 0.375
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/glm-5p3-fast": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.1,
+            "output": 6.6
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.075,
+            "output": 0.3
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/minimax-latest": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "limit": {
+            "output": 512000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/kimi-k3-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 7.5
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/glm-5p3-flash-flex": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.075,
+            "output": 0.25
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/kimi-k3-fast": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 4.5,
+            "output": 22.5
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.075,
+            "output": 0.6
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/glm-5p3-flash-flex-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.0375,
+            "output": 0.125
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/muse-spark-open-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.625,
+            "output": 2.125
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/inkling-2-mini-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.075,
+            "output": 0.25
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1214-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.075,
+            "output": 0.3
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "accounts/fireworks/routers/deepseek-v4p1-flash-us-spot": {
+          "provider": {
+            "api": "https://us.api.fireworks.ai/inference/v1"
+          },
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.225,
+            "output": 0.9
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "togetherai": {
+      "id": "togetherai",
+      "name": "Together AI",
+      "npm": "@ai-sdk/togetherai",
+      "env": [
+        "TOGETHER_API_KEY"
+      ],
+      "models": {
+        "nvidia/NVIDIA-Nemotron-3.5-Super-VL": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.5
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.2,
+            "output": 0.8
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.6,
+            "output": 2.4
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V4.1-Flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.24,
+            "output": 0.96
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V4.1-Flash-1214-spot": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.06,
+            "output": 0.24
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "deepseek-ai/DeepSeek-V4.1-Flash-1214-fast": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.48,
+            "output": 1.92
+          },
+          "limit": {
+            "output": 384000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "elorian-labs/glimpse-1.0": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.6,
+            "output": 3
+          },
+          "limit": {
+            "output": 256000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "medium",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "ricursive-ai/Ripple-65B-Preview": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.2,
+            "output": 0.6
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": []
+        },
+        "meta-models/Muse-Spark-Open-816B-A42B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.25,
+            "output": 4.25
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "meta-models/Muse-Glimmer-30B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.35,
+            "output": 1.5
+          },
+          "limit": {
+            "output": 131072
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          ]
+        },
+        "tencent/Hy4": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.834,
+            "output": 2.501
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "high"
+              ]
+            }
+          ]
+        },
+        "thinkingmachines/Inkling-2-Small": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "stepfun-ai/Step-5": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1,
+            "output": 2.7
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          ]
+        },
+        "zai-org/GLM-5.3": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.26,
+            "output": 3.96
+          },
+          "limit": {
+            "output": 262144
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.5
+          },
+          "limit": {
+            "output": 400000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "zai-org/GLM-5.2": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.4,
+            "output": 4.4
+          },
+          "limit": {
+            "output": 164000
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            },
+            {
+              "type": "effort",
+              "values": [
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "moonshotai/Kimi-K3.1-Pro": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 10
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "moonshotai/Kimi-K3": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 3,
+            "output": 15
+          },
+          "limit": {
+            "output": 1048576
+          },
+          "temperature": false,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "none",
+                "low",
+                "high",
+                "max"
+              ]
+            }
+          ]
+        },
+        "Qwen/Qwen3.5-9B": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.17,
+            "output": 0.25
+          },
+          "limit": {
+            "output": 65536
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "toggle"
+            }
+          ]
+        },
+        "MiniMaxAI/MiniMax-M3.1-Flash": {
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6
+          },
+          "limit": {
+            "output": 524288
+          },
+          "temperature": true,
+          "reasoning": true,
+          "reasoning_options": [
+            {
+              "type": "effort",
+              "values": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
             }
           ]
         }

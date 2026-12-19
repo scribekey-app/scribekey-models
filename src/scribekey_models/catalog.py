@@ -188,6 +188,37 @@ CLOUD_PROVIDER_PROTOCOLS: dict[str, dict[str, Any]] = {
             "reasoningTokenField": "max_completion_tokens",
         },
     },
+    "deepinfra": {
+        "modelsDevId": "deepinfra",
+        "protocol": {
+            "name": "openai-chat-completions",
+            "temperatureField": "temperature",
+            "reasoningToggleOff": {"reasoning_effort": "none"},
+            "reasoningEffortPath": ["reasoning_effort"],
+            "reasoningTokenField": "max_tokens",
+        },
+    },
+    "fireworks": {
+        "modelsDevId": "fireworks-ai",
+        # Stateless /chat/completions only: Fireworks Responses API defaults to store=True (30-day retention).
+        "protocol": {
+            "name": "openai-chat-completions",
+            "temperatureField": "temperature",
+            "reasoningToggleOff": {"reasoning_effort": "none"},
+            "reasoningEffortPath": ["reasoning_effort"],
+            "reasoningTokenField": "max_tokens",
+        },
+    },
+    "together": {
+        "modelsDevId": "togetherai",
+        "protocol": {
+            "name": "openai-chat-completions",
+            "temperatureField": "temperature",
+            "reasoningToggleOff": {"reasoning_effort": "none"},
+            "reasoningEffortPath": ["reasoning_effort"],
+            "reasoningTokenField": "max_tokens",
+        },
+    },
 }
 
 

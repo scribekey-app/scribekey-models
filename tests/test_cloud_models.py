@@ -32,7 +32,19 @@ def test_trimmed_snapshot_generates_generic_profiles() -> None:
     assert validate_cloud_models(generated) == []
     assert len(json.dumps(generated).encode("utf-8")) < MAX_CLOUD_MODELS_BYTES
     assert set(generated["providers"]) == {
-        "openai", "anthropic", "gemini", "groq", "cerebras", "openrouter", "mistral", "alibabacloud", "nvidia", "foundry"
+        "openai",
+        "anthropic",
+        "gemini",
+        "groq",
+        "cerebras",
+        "openrouter",
+        "mistral",
+        "alibabacloud",
+        "nvidia",
+        "foundry",
+        "deepinfra",
+        "fireworks",
+        "together",
     }
     assert generated["providers"]["openai"]["models"] == {
         "reason-effort": {
@@ -67,6 +79,15 @@ def test_trimmed_snapshot_generates_generic_profiles() -> None:
     assert "reasoningOff" not in generated["providers"]["groq"]["models"]["plain"]
     assert generated["providers"]["alibabacloud"]["models"]["reason-toggle"]["reasoningOff"] == {
         "enable_thinking": False
+    }
+    assert generated["providers"]["deepinfra"]["models"]["reason-effort"]["reasoningOff"] == {
+        "reasoning_effort": "none"
+    }
+    assert generated["providers"]["fireworks"]["models"]["reason-toggle"]["reasoningOff"] == {
+        "reasoning_effort": "none"
+    }
+    assert generated["providers"]["together"]["models"]["reason-effort"]["reasoningOff"] == {
+        "reasoning_effort": "none"
     }
     # Image output and an input-priced embedding (output 0) are not text generators.
     assert set(generated["providers"]["openai"]["models"]) == {"reason-effort", "free-text"}
@@ -168,6 +189,9 @@ def test_reasoning_token_fields_follow_each_provider_shim() -> None:
         "cerebras": "max_tokens",
         "alibabacloud": "max_tokens",
         "nvidia": "max_tokens",
+        "deepinfra": "max_tokens",
+        "fireworks": "max_tokens",
+        "together": "max_tokens",
     }
     for provider, token_field in expected.items():
         model = next(
