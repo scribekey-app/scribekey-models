@@ -1,0 +1,75 @@
+# VAD benchmark candidate manifest.
+#
+# All evaluated candidates must satisfy PERMISSIVE_LICENSES in
+# src/scribekey_models/guardrails.py. Excluded models and watch items are
+# documented explicitly so future evaluations do not repeat license or
+# runtime investigations.
+
+sherpa_onnx_version: "2.0.2"
+
+candidates:
+  - id: silero-v4.0
+    role: baseline
+    name: Silero VAD v4.0 (shipped in ScribeKey)
+    license: MIT
+    source_repo: snakers4/silero-vad
+    source_tag: v4.0
+    filename: silero_vad_v4.0.onnx
+    download_url: https://github.com/snakers4/silero-vad/raw/v4.0/files/silero_vad.onnx
+    size_bytes: 1807522
+    sha256: a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28
+    graph_inputs: 4   # input, sr, h, c
+    graph_outputs: 3  # output, hn, cn
+    notes: Byte-identical to scribekey/app/src/main/assets/silero_vad.onnx.
+
+  - id: silero-v6.3-16k-op15
+    role: primary_candidate
+    name: Silero VAD v6.3 (16 kHz opset 15)
+    license: MIT
+    source_repo: snakers4/silero-vad
+    source_tag: v6.3
+    filename: silero_vad_v6.3_16k_op15.onnx
+    download_url: https://github.com/snakers4/silero-vad/raw/v6.3/src/silero_vad/data/silero_vad_16k_op15.onnx
+    size_bytes: 1250932
+    sha256: 59892301a48e373121ff29ef512598b4e5ff7ebba1a461e05d490fb3c21b354b
+    graph_inputs: 3   # input, state, sr (v5/v6 graph, 0 If nodes)
+    graph_outputs: 2  # output, stateN
+    notes: 30.8% smaller than v4.0 (-556,590 B); 16 kHz-only opset 15 export.
+
+  - id: silero-v6.3-full
+    role: fallback_candidate
+    name: Silero VAD v6.3 (multi-rate full)
+    license: MIT
+    source_repo: snakers4/silero-vad
+    source_tag: v6.3
+    filename: silero_vad_v6.3.onnx
+    download_url: https://github.com/snakers4/silero-vad/raw/v6.3/src/silero_vad/data/silero_vad.onnx
+    size_bytes: 2204103
+    sha256: f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31
+    graph_inputs: 3   # input, state, sr (v5/v6 graph)
+    graph_outputs: 2  # output, stateN
+    notes: Fallback if 16k opset-15 ever fails graph detection; +396,581 B over v4.0.
+
+excluded:
+  - id: ten-vad
+    name: TEN VAD
+    license: Apache-2.0-with-Agora-non-compete
+    source_repo: TEN-framework/ten-vad
+    reason: >
+      Carries additional Agora non-compete restrictions barring competition with
+      Agora or enabling third-party apps; fails PERMISSIVE_LICENSES in
+      src/scribekey_models/guardrails.py.
+
+watch_items:
+  - id: firered-vad
+    name: FireRedVAD (int8)
+    license: Apache-2.0
+    source_repo: k2-fsa/sherpa-onnx
+    upstream_pr: 4480
+    filename: fire_red_vad.int8.onnx
+    size_bytes: 677661
+    status: watching
+    reason: >
+      Merged in sherpa-onnx master (PR #4480) after v2.0.2; defer benchmarking
+      until a tagged sherpa-onnx release includes FireRedVAD and ScribeKey
+      bumps its pinned runtime.
