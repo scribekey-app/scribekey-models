@@ -244,13 +244,20 @@ def _parser() -> argparse.ArgumentParser:
     # bpe-vocab
     bpe_cmd = subparsers.add_parser(
         "bpe-vocab",
-        help="Build the hotwords bpe.vocab for a NeMo transducer from its upstream .nemo",
+        help="Build the hotwords bpe.vocab for a NeMo or Zipformer transducer",
     )
     bpe_cmd.add_argument("--model", required=True, help="Speech model id in catalog/speech.yaml")
     bpe_cmd.add_argument(
-        "--upstream-revision", required=True, help="Immutable commit of the sourceModel repo"
+        "--upstream-revision", required=True, help="Immutable commit of the upstream repo"
     )
-    bpe_cmd.add_argument("--nemo-file", required=True, help="The .nemo file in that repo")
+    bpe_cmd.add_argument(
+        "--upstream-repo",
+        default=None,
+        help="Hugging Face repo (owner/name); defaults to provenance.sourceModel",
+    )
+    bpe_source = bpe_cmd.add_mutually_exclusive_group(required=True)
+    bpe_source.add_argument("--nemo-file", default=None, help="The .nemo file in that repo")
+    bpe_source.add_argument("--bpe-model", default=None, help="The SentencePiece bpe.model in that repo")
     bpe_cmd.add_argument("--out", type=Path, default=ROOT / "assets" / "bpe-vocab")
 
     return parser
@@ -508,7 +515,14 @@ def main() -> None:
         return
 
     if args.command == "bpe-vocab":
-        target = build_bpe_vocab(args.model, args.upstream_revision, args.nemo_file, args.out)
+        target = build_bpe_vocab(
+            args.model,
+            args.upstream_revision,
+            args.nemo_file,
+            args.out,
+            bpe_model=args.bpe_model,
+            upstream_repo=args.upstream_repo,
+        )
         print(f"Wrote {target}")
         return
 
