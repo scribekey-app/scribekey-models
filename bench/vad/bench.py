@@ -95,9 +95,7 @@ def fetch_vad_model(candidate: dict[str, Any]) -> Path:
         urllib.request.urlretrieve(candidate["download_url"], path)
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     if digest != candidate["sha256"]:
-        raise SystemExit(
-            f"{candidate['id']}: sha256 {digest} != expected {candidate['sha256']}"
-        )
+        raise SystemExit(f"{candidate['id']}: sha256 {digest} != expected {candidate['sha256']}")
     return path
 
 
@@ -275,7 +273,11 @@ def run_smoke_tests(
                     "brief_voice_detected": brief_ok,
                 }
             )
-        except (OSError, RuntimeError, ValueError) as exc:  # pragma: no cover - defensive runtime catch
+        except (
+            OSError,
+            RuntimeError,
+            ValueError,
+        ) as exc:  # pragma: no cover - defensive runtime catch
             entry.update({"status": "fail", "error": str(exc)})
         results["models"][cid] = entry
         print(
@@ -394,9 +396,7 @@ def _evaluate_one_threshold(
         "clean_recall_pct": round(clean_hits / len(fleurs_clips) * 100.0, 1),
         "quiet_recall_pct": round(quiet_main_hits / len(fleurs_clips) * 100.0, 1),
         "quiet_brief_recall_pct": round(quiet_brief_hits / len(fleurs_clips) * 100.0, 1),
-        "quiet_active_frame_pct": round(
-            quiet_frame_active / max(1, quiet_frame_total) * 100.0, 1
-        ),
+        "quiet_active_frame_pct": round(quiet_frame_active / max(1, quiet_frame_total) * 100.0, 1),
         "babble_5db_recall_pct": round(babble_hits / len(babble_clips) * 100.0, 1),
         "babble_5db_active_frame_pct": round(
             babble_frame_active / max(1, babble_frame_total) * 100.0, 1
@@ -469,7 +469,9 @@ def run_threshold_sweep(
         path = model_paths[cid]
 
         # Measure uncontended 1-thread CPU RTF at threshold=0.50 on all clean FLEURS clips.
-        vad_rtf = make_vad(path, threshold=DEFAULT_THRESHOLD, min_speech_duration=MIN_SPEECH_SECONDS)
+        vad_rtf = make_vad(
+            path, threshold=DEFAULT_THRESHOLD, min_speech_duration=MIN_SPEECH_SECONDS
+        )
         rtf_audio_s = 0.0
         rtf_cpu_s = 0.0
         for clip in fleurs_clips:
@@ -678,7 +680,9 @@ def run_downstream_asr_check(
     return asr_results
 
 
-def pick_calibrated_threshold(sweep_data: dict[str, Any], model_id: str = "silero-v6.3-16k-op15") -> float:
+def pick_calibrated_threshold(
+    sweep_data: dict[str, Any], model_id: str = "silero-v6.3-16k-op15"
+) -> float:
     """Pick the highest v6.3 threshold that preserves >=95% quiet recall and <=v4.0@0.50 env FAR."""
     v4_row = sweep_data["models"]["silero-v4.0"]["thresholds"]["0.50"]
     v4_env_far = v4_row["esc50_env_far_pct"]
@@ -694,7 +698,7 @@ def pick_calibrated_threshold(sweep_data: dict[str, Any], model_id: str = "siler
     # Fallback: maximize (quiet_recall_pct - esc50_env_far_pct).
     best_thr = max(
         v6_rows.items(),
-        key=lambda kv: (kv[1]["quiet_recall_pct"] - kv[1]["esc50_env_far_pct"]),
+        key=lambda kv: kv[1]["quiet_recall_pct"] - kv[1]["esc50_env_far_pct"],
     )[0]
     return float(best_thr)
 
@@ -786,9 +790,15 @@ def generate_plots(report: dict[str, Any], plots_dir: Path) -> list[str]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Benchmark Silero VAD v6.3 vs v4.0 on sherpa-onnx 2.0.2")
-    parser.add_argument("--all", action="store_true", help="Run smoke test, threshold sweep, and ASR check")
-    parser.add_argument("--smoke-test", action="store_true", help="Run sherpa-onnx 2.0.2 compatibility smoke test")
+    parser = argparse.ArgumentParser(
+        description="Benchmark Silero VAD v6.3 vs v4.0 on sherpa-onnx 2.0.2"
+    )
+    parser.add_argument(
+        "--all", action="store_true", help="Run smoke test, threshold sweep, and ASR check"
+    )
+    parser.add_argument(
+        "--smoke-test", action="store_true", help="Run sherpa-onnx 2.0.2 compatibility smoke test"
+    )
     parser.add_argument("--sweep", action="store_true", help="Run 0.30..0.70 threshold sweep")
     parser.add_argument("--asr", action="store_true", help="Run downstream ASR WER check")
     parser.add_argument(
@@ -797,7 +807,9 @@ def main() -> None:
         default="silero-v4.0,silero-v6.3-16k-op15",
         help="Comma-separated candidate IDs to include in the threshold sweep",
     )
-    parser.add_argument("--clips", type=int, default=60, help="Number of FLEURS en_us clips for sweep")
+    parser.add_argument(
+        "--clips", type=int, default=60, help="Number of FLEURS en_us clips for sweep"
+    )
     parser.add_argument("--esc-clips", type=int, default=150, help="Number of ESC-50 clips for FAR")
     parser.add_argument(
         "--asr-models",
@@ -805,11 +817,19 @@ def main() -> None:
         default=",".join(ASR_MODEL_IDS),
         help="Comma-separated catalogue ASR model IDs for downstream WER check",
     )
-    parser.add_argument("--asr-clips", type=int, default=20, help="Number of FLEURS en_us clips for ASR WER")
-    parser.add_argument("--workers", type=int, default=1, help="Parallel worker processes across thresholds")
+    parser.add_argument(
+        "--asr-clips", type=int, default=20, help="Number of FLEURS en_us clips for ASR WER"
+    )
+    parser.add_argument(
+        "--workers", type=int, default=1, help="Parallel worker processes across thresholds"
+    )
     parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT, help="Output JSON path")
-    parser.add_argument("--merge", action="store_true", help="Merge into existing --out JSON if present")
-    parser.add_argument("--plots-dir", type=Path, default=None, help="Optional directory to write PNG plots")
+    parser.add_argument(
+        "--merge", action="store_true", help="Merge into existing --out JSON if present"
+    )
+    parser.add_argument(
+        "--plots-dir", type=Path, default=None, help="Optional directory to write PNG plots"
+    )
     args = parser.parse_args()
 
     if not (args.all or args.smoke_test or args.sweep or args.asr):
@@ -823,7 +843,11 @@ def main() -> None:
         raise SystemExit(f"No matching candidates for --models={args.models}")
     model_paths = {c["id"]: fetch_vad_model(c) for c in candidates}
 
-    fleurs_clips = load_fleurs_en_clips(max(args.clips, args.asr_clips)) if (args.all or args.sweep or args.asr) else []
+    fleurs_clips = (
+        load_fleurs_en_clips(max(args.clips, args.asr_clips))
+        if (args.all or args.sweep or args.asr)
+        else []
+    )
     babble_clips = build_babble_clips(fleurs_clips) if fleurs_clips else []
     esc_clips = load_esc50_clips(args.esc_clips) if (args.all or args.sweep) else []
 
@@ -869,11 +893,7 @@ def main() -> None:
         )
 
     if args.all or args.asr:
-        cal_thr = (
-            pick_calibrated_threshold(report["sweep"])
-            if "sweep" in report
-            else 0.40
-        )
+        cal_thr = pick_calibrated_threshold(report["sweep"]) if "sweep" in report else 0.40
         vad_configs = [
             ("v4.0@0.50", "silero-v4.0", 0.50),
             ("v6.3-16k@0.50", "silero-v6.3-16k-op15", 0.50),

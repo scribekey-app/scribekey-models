@@ -58,38 +58,69 @@ def _cleanup_model(**overrides: object) -> dict:
 
 
 def _diarization_data() -> dict:
-    return {"models": [
-        {"role": role, "fileName": f"{role}.onnx", "downloadUrl": "https://example.com/model"}
-        for role in ("SEGMENTATION", "EMBEDDING")
-    ]}
+    return {
+        "models": [
+            {"role": role, "fileName": f"{role}.onnx", "downloadUrl": "https://example.com/model"}
+            for role in ("SEGMENTATION", "EMBEDDING")
+        ]
+    }
 
 
-@pytest.mark.parametrize(("runtime", "family", "names"), [
-    ("moonshine", "MOONSHINE", "preprocess.onnx encode.int8.onnx uncached_decode.int8.onnx cached_decode.int8.onnx tokens.txt"),
-    ("moonshine_v2", "MOONSHINE", "encoder_model.ort decoder_model_merged.ort tokens.txt"),
-    ("nemo_ctc", "PARAKEET", "model.onnx tokens.txt"),
-    ("nemo_transducer", "PARAKEET", "encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx tokens.txt"),
-    ("whisper", "DISTIL_WHISPER", "encoder.int8.onnx decoder.int8.onnx tokens.txt"),
-    ("canary", "CANARY", "encoder.int8.onnx decoder.int8.onnx tokens.txt"),
-    ("omnilingual_ctc", "OMNILINGUAL", "model.int8.onnx tokens.txt"),
-    ("zipformer_transducer", "ZIPFORMER", "encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx tokens.txt punct-bpe.vocab punct-model.int8.onnx"),
-    ("qwen3_asr", "QWEN3_ASR", "conv_frontend.onnx encoder.int8.onnx decoder.int8.onnx tokenizer/merges.txt tokenizer/tokenizer_config.json tokenizer/vocab.json"),
-    ("sense_voice", "SENSE_VOICE", "model.int8.onnx tokens.txt"),
-])
+@pytest.mark.parametrize(
+    ("runtime", "family", "names"),
+    [
+        (
+            "moonshine",
+            "MOONSHINE",
+            "preprocess.onnx encode.int8.onnx uncached_decode.int8.onnx cached_decode.int8.onnx tokens.txt",
+        ),
+        ("moonshine_v2", "MOONSHINE", "encoder_model.ort decoder_model_merged.ort tokens.txt"),
+        ("nemo_ctc", "PARAKEET", "model.onnx tokens.txt"),
+        (
+            "nemo_transducer",
+            "PARAKEET",
+            "encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx tokens.txt",
+        ),
+        ("whisper", "DISTIL_WHISPER", "encoder.int8.onnx decoder.int8.onnx tokens.txt"),
+        ("canary", "CANARY", "encoder.int8.onnx decoder.int8.onnx tokens.txt"),
+        ("omnilingual_ctc", "OMNILINGUAL", "model.int8.onnx tokens.txt"),
+        (
+            "zipformer_transducer",
+            "ZIPFORMER",
+            "encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx tokens.txt punct-bpe.vocab punct-model.int8.onnx",
+        ),
+        (
+            "qwen3_asr",
+            "QWEN3_ASR",
+            "conv_frontend.onnx encoder.int8.onnx decoder.int8.onnx tokenizer/merges.txt tokenizer/tokenizer_config.json tokenizer/vocab.json",
+        ),
+        ("sense_voice", "SENSE_VOICE", "model.int8.onnx tokens.txt"),
+    ],
+)
 def test_runtime_layout_requires_android_consumer_files(runtime, family, names) -> None:
     model = _speech_model(
         family=family,
         sherpaConfig={"type": runtime},
-        transcriptionMode="CACHE_AWARE_ONLINE" if runtime == "zipformer_transducer" else "SEGMENTED",
-        files=[{"name": name, "sizeBytes": 1, "downloadUrl": "https://example.com/model",
-                "sha256": PUNCTUATION_FILE_SHA256.get(name)}
-               for name in names.split()],
+        transcriptionMode="CACHE_AWARE_ONLINE"
+        if runtime == "zipformer_transducer"
+        else "SEGMENTED",
+        files=[
+            {
+                "name": name,
+                "sizeBytes": 1,
+                "downloadUrl": "https://example.com/model",
+                "sha256": PUNCTUATION_FILE_SHA256.get(name),
+            }
+            for name in names.split()
+        ],
     )
     assert validate_model_configuration({"models": [model]}, {}, _diarization_data()) == []
     removed = model["files"].pop()
     issues = validate_model_configuration({"models": [model]}, {}, _diarization_data())
-    assert any("missing required files" in issue.message and removed["name"] in issue.message
-               for issue in issues)
+    assert any(
+        "missing required files" in issue.message and removed["name"] in issue.message
+        for issue in issues
+    )
 
 
 @pytest.mark.parametrize(("total_bytes", "disk_mb"), [(1048575, 1), (1048576, 1), (1048577, 2)])
@@ -102,7 +133,18 @@ def test_speech_disk_size_rounds_up_total_bytes_once(total_bytes, disk_mb) -> No
     assert any("diskMb" in issue.message for issue in issues)
 
 
-@pytest.mark.parametrize("name", ["../model.onnx", "/model.onnx", "tokenizer/../model.onnx", "./model.onnx", "tokenizer//model.onnx", "tokenizer\\model.onnx", "model\u0000.onnx"])
+@pytest.mark.parametrize(
+    "name",
+    [
+        "../model.onnx",
+        "/model.onnx",
+        "tokenizer/../model.onnx",
+        "./model.onnx",
+        "tokenizer//model.onnx",
+        "tokenizer\\model.onnx",
+        "model\u0000.onnx",
+    ],
+)
 def test_speech_install_path_must_be_safe_and_relative(name) -> None:
     model = _speech_model()
     model["files"][0]["name"] = name
@@ -119,7 +161,9 @@ def test_speech_rejects_duplicate_files_family_mismatch_and_invalid_online_runti
     assert any("CACHE_AWARE_ONLINE" in issue.message for issue in issues)
 
 
-@pytest.mark.parametrize(("repository", "revision"), [("wrong/repo", "a" * 40), ("org/repo", "b" * 40)])
+@pytest.mark.parametrize(
+    ("repository", "revision"), [("wrong/repo", "a" * 40), ("org/repo", "b" * 40)]
+)
 def test_speech_provenance_must_match_hugging_face_artifacts(repository, revision) -> None:
     model = _speech_model(provenance={"exportRepository": repository, "exportRevision": revision})
     for file in model["files"]:
@@ -132,7 +176,9 @@ def test_speech_provenance_must_match_hugging_face_artifacts(repository, revisio
 
 def test_cleanup_rejects_duplicate_ids_revision_mismatch_and_full_context_output() -> None:
     model = _cleanup_model(revision="b" * 40, maxOutputTokens=4096)
-    issues = validate_model_configuration({}, {"production": model, "candidates": [model.copy()]}, _diarization_data())
+    issues = validate_model_configuration(
+        {}, {"production": model, "candidates": [model.copy()]}, _diarization_data()
+    )
     assert any("Duplicate cleanup model id" in issue.message for issue in issues)
     assert any("does not match Hugging Face" in issue.message for issue in issues)
     assert any("contextTokens must exceed maxOutputTokens" in issue.message for issue in issues)
@@ -160,7 +206,9 @@ def test_cleanup_presentation_matches_speech_rules() -> None:
     assert any("does not match Hugging Face provenance" in message for message in messages)
 
 
-@pytest.mark.parametrize("overrides", [{"topK": 2}, {"topP": 0.9}, {"temperature": 0.1}, {"repetitionPenalty": 1.0}])
+@pytest.mark.parametrize(
+    "overrides", [{"topK": 2}, {"topP": 0.9}, {"temperature": 0.1}, {"repetitionPenalty": 1.0}]
+)
 def test_deterministic_cleanup_requires_greedy_sampling(overrides) -> None:
     model = _cleanup_model(**overrides)
     issues = validate_model_configuration({}, {"production": model}, _diarization_data())
@@ -172,7 +220,9 @@ def test_deterministic_cleanup_requires_greedy_sampling(overrides) -> None:
 def test_cleanup_and_diarization_install_names_cannot_contain_paths() -> None:
     diarization = _diarization_data()
     diarization["models"][0]["fileName"] = "../model.onnx"
-    issues = validate_model_configuration({}, {"production": _cleanup_model(bundleFileName="nested/model.gguf")}, diarization)
+    issues = validate_model_configuration(
+        {}, {"production": _cleanup_model(bundleFileName="nested/model.gguf")}, diarization
+    )
     assert sum("unsafe install path" in issue.message for issue in issues) == 2
 
 
@@ -188,7 +238,8 @@ def test_diarization_hugging_face_source_identity_must_match() -> None:
     diarization = _diarization_data()
     diarization["models"][0].update(
         downloadUrl=f"https://huggingface.co/org/repo/resolve/{'a' * 40}/model.onnx",
-        sourceRepository="org/repo", sourceRevision="b" * 40,
+        sourceRepository="org/repo",
+        sourceRevision="b" * 40,
     )
     issues = validate_model_configuration({}, {}, diarization)
     assert any("does not match Hugging Face" in issue.message for issue in issues)
@@ -243,9 +294,7 @@ def test_guardrail_checks_every_fallback_source_for_immutability() -> None:
                     {
                         "name": "model.onnx",
                         "downloadUrl": "https://example.com/official/model.onnx",
-                        "downloadUrls": [
-                            "https://huggingface.co/org/repo/resolve/main/model.onnx"
-                        ],
+                        "downloadUrls": ["https://huggingface.co/org/repo/resolve/main/model.onnx"],
                         "sha256": "a" * 64,
                         "sizeBytes": 100,
                     }
@@ -382,7 +431,9 @@ def test_guardrail_rejects_un_cleared_recovery_assets() -> None:
     }
     issues = validate_redistribution_clearance(release_data)
     assert any("cleared is false" in issue.message for issue in issues)
-    assert any("is not in redistribution-cleared permissive licenses" in issue.message for issue in issues)
+    assert any(
+        "is not in redistribution-cleared permissive licenses" in issue.message for issue in issues
+    )
 
 
 def test_guardrail_rejects_executable_payload_extensions() -> None:
@@ -491,7 +542,9 @@ def _presented(model_id: str, **overrides: object) -> dict:
 def test_guardrail_rejects_legacy_entry_sharing_its_replacements_name() -> None:
     speech_data = {
         "models": [
-            _presented("moonshine-base", displayName="Moonshine Base", replacementId="moonshine-v2-base-en"),
+            _presented(
+                "moonshine-base", displayName="Moonshine Base", replacementId="moonshine-v2-base-en"
+            ),
             _presented("moonshine-v2-base-en", displayName="moonshine base"),
         ]
     }
@@ -500,7 +553,9 @@ def test_guardrail_rejects_legacy_entry_sharing_its_replacements_name() -> None:
 
 
 def test_guardrail_rejects_best_for_that_repeats_the_description() -> None:
-    speech_data = {"models": [_presented("model", description="Same words.", bestFor="same words.")]}
+    speech_data = {
+        "models": [_presented("model", description="Same words.", bestFor="same words.")]
+    }
     issues = validate_identities_and_integrity(speech_data, {}, {})
     assert any("repeats description as bestFor" in issue.message for issue in issues)
 
@@ -528,7 +583,11 @@ def test_guardrail_requires_speech_provenance() -> None:
     ("final", "live", "message"),
     [
         ({"counterpartId": "missing"}, {}, "counterpartId 'missing' not found"),
-        ({"counterpartId": "live"}, {"transcriptionMode": "CACHE_AWARE_ONLINE"}, "does not point back"),
+        (
+            {"counterpartId": "live"},
+            {"transcriptionMode": "CACHE_AWARE_ONLINE"},
+            "does not point back",
+        ),
         (
             {"counterpartId": "live"},
             {"counterpartId": "final", "transcriptionMode": "SEGMENTED"},
@@ -641,12 +700,20 @@ def test_punctuation_files_are_pinned_by_digest_not_by_host() -> None:
         transcriptionMode="CACHE_AWARE_ONLINE",
         provenance={"exportRepository": "org/zipformer", "exportRevision": revision},
         files=[
-            {"name": name, "sizeBytes": 1,
-             "downloadUrl": f"https://huggingface.co/org/zipformer/resolve/{revision}/{name}"}
+            {
+                "name": name,
+                "sizeBytes": 1,
+                "downloadUrl": f"https://huggingface.co/org/zipformer/resolve/{revision}/{name}",
+            }
             for name in ("encoder.int8.onnx", "decoder.int8.onnx", "joiner.int8.onnx", "tokens.txt")
-        ] + [
-            {"name": name, "sizeBytes": 1, "sha256": digest,
-             "downloadUrl": f"https://huggingface.co/someone/punct/resolve/{'b' * 40}/{name}"}
+        ]
+        + [
+            {
+                "name": name,
+                "sizeBytes": 1,
+                "sha256": digest,
+                "downloadUrl": f"https://huggingface.co/someone/punct/resolve/{'b' * 40}/{name}",
+            }
             for name, digest in PUNCTUATION_FILE_SHA256.items()
         ],
     )
@@ -671,28 +738,49 @@ def _npu_build(soc: str = "SM8750", **overrides: object) -> dict:
 
 
 def _npu_messages(model: dict) -> list[str]:
-    return [issue.message for issue in validate_model_configuration({"models": [model]}, {}, {"models": []})]
+    return [
+        issue.message
+        for issue in validate_model_configuration({"models": [model]}, {}, {"models": []})
+    ]
 
 
 def test_npu_builds_accept_a_pinned_sherpa_onnx_release() -> None:
-    model = _speech_model(sherpaConfig={"type": "nemo_transducer"}, npuBuilds=[_npu_build(), _npu_build("SM8650")])
+    model = _speech_model(
+        sherpaConfig={"type": "nemo_transducer"}, npuBuilds=[_npu_build(), _npu_build("SM8650")]
+    )
     assert not [m for m in _npu_messages(model) if "NPU" in m]
 
 
-@pytest.mark.parametrize(("build", "expected"), [
-    (_npu_build(downloadUrl="https://example.com/sherpa-onnx-qnn-SM8750-binary-parakeet-tdt-0.6b-v3-30s-transducer.tar.bz2"), "asr-models-qnn-binary release"),
-    (_npu_build(archiveRoot="other"), "does not match its archiveRoot"),
-    (_npu_build("SM8650", archiveRoot="sherpa-onnx-qnn-SM8750-binary-parakeet-tdt-0.6b-v3-30s-transducer",
-                downloadUrl=_npu_build()["downloadUrl"]), "another chip"),
-    (_npu_build(sha256="abc"), "needs a sha256"),
-])
+@pytest.mark.parametrize(
+    ("build", "expected"),
+    [
+        (
+            _npu_build(
+                downloadUrl="https://example.com/sherpa-onnx-qnn-SM8750-binary-parakeet-tdt-0.6b-v3-30s-transducer.tar.bz2"
+            ),
+            "asr-models-qnn-binary release",
+        ),
+        (_npu_build(archiveRoot="other"), "does not match its archiveRoot"),
+        (
+            _npu_build(
+                "SM8650",
+                archiveRoot="sherpa-onnx-qnn-SM8750-binary-parakeet-tdt-0.6b-v3-30s-transducer",
+                downloadUrl=_npu_build()["downloadUrl"],
+            ),
+            "another chip",
+        ),
+        (_npu_build(sha256="abc"), "needs a sha256"),
+    ],
+)
 def test_npu_builds_reject_unpinned_or_mismatched_archives(build: dict, expected: str) -> None:
     model = _speech_model(sherpaConfig={"type": "nemo_transducer"}, npuBuilds=[build])
     assert any(expected in message for message in _npu_messages(model))
 
 
 def test_npu_builds_reject_duplicate_chips_and_live_models() -> None:
-    duplicate = _speech_model(sherpaConfig={"type": "nemo_transducer"}, npuBuilds=[_npu_build(), _npu_build()])
+    duplicate = _speech_model(
+        sherpaConfig={"type": "nemo_transducer"}, npuBuilds=[_npu_build(), _npu_build()]
+    )
     assert any("twice" in message for message in _npu_messages(duplicate))
     live = _speech_model(
         sherpaConfig={"type": "nemo_transducer"},
@@ -702,8 +790,15 @@ def test_npu_builds_reject_duplicate_chips_and_live_models() -> None:
     assert any("only segmented" in message for message in _npu_messages(live))
 
 
-def _versioned(version: str | None, file_name: str, source: str = "scribekey/scribekey-cleanup-fast", **extra) -> dict:
-    model = {"modelId": "fast", "provenance": {"sourceModel": source}, "bundleFileName": file_name, **extra}
+def _versioned(
+    version: str | None, file_name: str, source: str = "scribekey/scribekey-cleanup-fast", **extra
+) -> dict:
+    model = {
+        "modelId": "fast",
+        "provenance": {"sourceModel": source},
+        "bundleFileName": file_name,
+        **extra,
+    }
     if version is not None:
         model["version"] = version
     return model
@@ -723,16 +818,23 @@ def _versioned(version: str | None, file_name: str, source: str = "scribekey/scr
         (_versioned("6", "sotto.gguf", source="juanquivilla/sotto"), None),
     ],
 )
-def test_scribekey_models_need_a_version_that_matches_their_file(model: dict, problem: str | None) -> None:
+def test_scribekey_models_need_a_version_that_matches_their_file(
+    model: dict, problem: str | None
+) -> None:
     issues = validate_model_versions({"production": model, "candidates": []})
 
     assert (len(issues) == 1 and problem in issues[0].message) if problem else issues == []
 
+
 def test_guardrail_rejects_ranking_claims_in_speech_copy() -> None:
     speech_data = {
         "models": [
-            _presented("ranked", description="The most accurate English model.", bestFor="Best English"),
-            _presented("timed", description="Shows words as you speak.", bestFor="Offline transcription"),
+            _presented(
+                "ranked", description="The most accurate English model.", bestFor="Best English"
+            ),
+            _presented(
+                "timed", description="Shows words as you speak.", bestFor="Offline transcription"
+            ),
         ]
     }
     messages = [issue.message for issue in validate_identities_and_integrity(speech_data, {}, {})]
@@ -758,7 +860,9 @@ def test_guardrail_accepts_a_measured_comparison_and_plain_copy() -> None:
 def test_shipped_speech_copy_fits_the_card() -> None:
     import yaml
 
-    models = yaml.safe_load((Path(__file__).parents[1] / "catalog" / "speech.yaml").read_text())["models"]
+    models = yaml.safe_load((Path(__file__).parents[1] / "catalog" / "speech.yaml").read_text())[
+        "models"
+    ]
     for model in models:
         best_for = model["bestFor"]
         assert len(best_for) <= 48, model["id"]
@@ -814,25 +918,37 @@ def test_notes_rejects_duplicate_ids_and_names() -> None:
     assert "Notes model 'notes' reuses display name of 'notes'" in messages
 
 
-@pytest.mark.parametrize(("overrides", "expected"), [
-    ({"revision": "main"}, "revision must be a 40-character commit hash"),
-    ({"sha256": ""}, "invalid sha256"),
-    ({"sizeBytes": None}, "invalid sizeBytes"),
-    ({"bundleFileName": "../model.gguf"}, "unsafe install path"),
-    ({"downloadUrl": f"https://huggingface.co/org/repo/resolve/{'c' * 40}/model.gguf"}, "does not match Hugging Face revision"),
-    ({"provenance": {"exportRepository": "other/repo", "exportRevision": "a" * 40}}, "does not match Hugging Face provenance"),
-    ({"downloadUrl": f"https://huggingface.co/org/repo/resolve/{'a' * 40}/model.so"}, "executable payload"),
-    ({"temperature": 0.7}, "deterministicDecoding requires"),
-    ({"badge": ""}, "badge and experimental flag disagree"),
-    ({"experimental": False}, "badge and experimental flag disagree"),
-    ({"bestFor": "Summaries."}, "bestFor ends with a full stop"),
-    ({"pieceTokens": 0}, "pieceTokens must be a positive integer"),
-    ({"maxInputTokens": -1}, "maxInputTokens must be a positive integer"),
-    ({"maxInputTokens": 699}, "maxInputTokens is smaller than pieceTokens"),
-    ({"contextTokens": 700 + 512 + NOTES_PROMPT_HEADROOM_TOKENS - 1}, "exceed contextTokens"),
-    ({"maxAskPassages": None}, "offers ask without maxAskPassages and askPassageTokens"),
-    ({"askPassageTokens": 2000}, "maxAskPassages x askPassageTokens"),
-])
+@pytest.mark.parametrize(
+    ("overrides", "expected"),
+    [
+        ({"revision": "main"}, "revision must be a 40-character commit hash"),
+        ({"sha256": ""}, "invalid sha256"),
+        ({"sizeBytes": None}, "invalid sizeBytes"),
+        ({"bundleFileName": "../model.gguf"}, "unsafe install path"),
+        (
+            {"downloadUrl": f"https://huggingface.co/org/repo/resolve/{'c' * 40}/model.gguf"},
+            "does not match Hugging Face revision",
+        ),
+        (
+            {"provenance": {"exportRepository": "other/repo", "exportRevision": "a" * 40}},
+            "does not match Hugging Face provenance",
+        ),
+        (
+            {"downloadUrl": f"https://huggingface.co/org/repo/resolve/{'a' * 40}/model.so"},
+            "executable payload",
+        ),
+        ({"temperature": 0.7}, "deterministicDecoding requires"),
+        ({"badge": ""}, "badge and experimental flag disagree"),
+        ({"experimental": False}, "badge and experimental flag disagree"),
+        ({"bestFor": "Summaries."}, "bestFor ends with a full stop"),
+        ({"pieceTokens": 0}, "pieceTokens must be a positive integer"),
+        ({"maxInputTokens": -1}, "maxInputTokens must be a positive integer"),
+        ({"maxInputTokens": 699}, "maxInputTokens is smaller than pieceTokens"),
+        ({"contextTokens": 700 + 512 + NOTES_PROMPT_HEADROOM_TOKENS - 1}, "exceed contextTokens"),
+        ({"maxAskPassages": None}, "offers ask without maxAskPassages and askPassageTokens"),
+        ({"askPassageTokens": 2000}, "maxAskPassages x askPassageTokens"),
+    ],
+)
 def test_notes_rejects_each_broken_rule(overrides: dict, expected: str) -> None:
     messages = _notes_messages(_notes_model(**overrides))
     assert any(expected in message for message in messages), messages
@@ -844,7 +960,9 @@ def test_notes_without_ask_needs_no_ask_limits() -> None:
 
 
 def test_notes_fits_exactly_at_the_context_limit() -> None:
-    assert _notes_messages(_notes_model(contextTokens=700 + 512 + NOTES_PROMPT_HEADROOM_TOKENS)) == []
+    assert (
+        _notes_messages(_notes_model(contextTokens=700 + 512 + NOTES_PROMPT_HEADROOM_TOKENS)) == []
+    )
 
 
 # Search models -------------------------------------------------------------------------------
@@ -884,21 +1002,36 @@ def test_search_rejects_duplicate_ids_and_names() -> None:
     assert "Search model 'search' reuses display name of 'search'" in messages
 
 
-@pytest.mark.parametrize(("overrides", "expected"), [
-    ({"bundleFileName": "model.gguf"}, "is not a .litertlm file"),
-    ({"downloadUrl": "https://huggingface.co/org/repo/resolve/main/model.litertlm"}, "mutable ref 'main'"),
-    ({"downloadUrl": "https://huggingface.co/org/repo/resolve/v1.0/model.litertlm"}, "must use a 40-character commit hash"),
-    ({"revision": "main"}, "revision must be a 40-character commit hash"),
-    ({"runtimeFamily": "onnx"}, "unknown runtime family 'onnx'"),
-    ({"runtimeFamily": "gguf"}, "must use runtime family 'litert-lm'"),
-    ({"sha256": ""}, "invalid sha256"),
-    ({"sizeBytes": 0}, "invalid sizeBytes"),
-    ({"bundleFileName": "../model.litertlm"}, "unsafe install path"),
-    ({"downloadUrl": f"https://huggingface.co/org/repo/resolve/{'a' * 40}/other.litertlm"}, "does not end in bundleFileName"),
-    ({"provenance": {"exportRepository": "other/repo", "exportRevision": "a" * 40}}, "does not match Hugging Face provenance"),
-    ({"badge": ""}, "badge and experimental flag disagree"),
-    ({"bestFor": "Search by meaning."}, "bestFor ends with a full stop"),
-])
+@pytest.mark.parametrize(
+    ("overrides", "expected"),
+    [
+        ({"bundleFileName": "model.gguf"}, "is not a .litertlm file"),
+        (
+            {"downloadUrl": "https://huggingface.co/org/repo/resolve/main/model.litertlm"},
+            "mutable ref 'main'",
+        ),
+        (
+            {"downloadUrl": "https://huggingface.co/org/repo/resolve/v1.0/model.litertlm"},
+            "must use a 40-character commit hash",
+        ),
+        ({"revision": "main"}, "revision must be a 40-character commit hash"),
+        ({"runtimeFamily": "onnx"}, "unknown runtime family 'onnx'"),
+        ({"runtimeFamily": "gguf"}, "must use runtime family 'litert-lm'"),
+        ({"sha256": ""}, "invalid sha256"),
+        ({"sizeBytes": 0}, "invalid sizeBytes"),
+        ({"bundleFileName": "../model.litertlm"}, "unsafe install path"),
+        (
+            {"downloadUrl": f"https://huggingface.co/org/repo/resolve/{'a' * 40}/other.litertlm"},
+            "does not end in bundleFileName",
+        ),
+        (
+            {"provenance": {"exportRepository": "other/repo", "exportRevision": "a" * 40}},
+            "does not match Hugging Face provenance",
+        ),
+        ({"badge": ""}, "badge and experimental flag disagree"),
+        ({"bestFor": "Search by meaning."}, "bestFor ends with a full stop"),
+    ],
+)
 def test_search_rejects_each_broken_rule(overrides: dict, expected: str) -> None:
     messages = _search_messages(_search_model(**overrides))
     assert any(expected in message for message in messages), messages
@@ -911,7 +1044,9 @@ def test_litertlm_weights_may_not_be_tracked_in_git() -> None:
     assert "litert-lm" in KNOWN_RUNTIME_FAMILIES
 
 
-def test_every_speech_model_needs_measured_accuracy_for_each_listed_fleurs_language(tmp_path: Path) -> None:
+def test_every_speech_model_needs_measured_accuracy_for_each_listed_fleurs_language(
+    tmp_path: Path,
+) -> None:
     (tmp_path / "partial.json").write_text('{"languages": {"en": {"errorPercent": 5.0}}}')
 
     assert [i.message for i in _speech_accuracy_issues({"id": "none"}, tmp_path)] == [
@@ -928,12 +1063,14 @@ def test_accuracy_must_equal_the_committed_bench_result(tmp_path: Path) -> None:
     (tmp_path / "ours.json").write_text('{"languages": {"en": {"errorPercent": 6.2}}}')
 
     assert _speech_accuracy_issues({"id": "ours", "accuracy": {"en": 6.2}}, tmp_path) == []
-    assert [i.message for i in _speech_accuracy_issues({"id": "ours", "accuracy": {"en": 4.0}}, tmp_path)] == [
-        "Speech model 'ours' accuracy.en 4.0 does not match bench/asr/fleurs/results/ours.json"
-    ]
-    assert [i.message for i in _speech_accuracy_issues({"id": "gone", "accuracy": {"en": 4.0}}, tmp_path)] == [
-        "Speech model 'gone' accuracy.en 4.0 does not match bench/asr/fleurs/results/gone.json"
-    ]
+    assert [
+        i.message
+        for i in _speech_accuracy_issues({"id": "ours", "accuracy": {"en": 4.0}}, tmp_path)
+    ] == ["Speech model 'ours' accuracy.en 4.0 does not match bench/asr/fleurs/results/ours.json"]
+    assert [
+        i.message
+        for i in _speech_accuracy_issues({"id": "gone", "accuracy": {"en": 4.0}}, tmp_path)
+    ] == ["Speech model 'gone' accuracy.en 4.0 does not match bench/asr/fleurs/results/gone.json"]
 
 
 def test_every_catalogue_speech_model_is_measured() -> None:

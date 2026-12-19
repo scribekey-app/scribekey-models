@@ -19,7 +19,7 @@ import json
 import os
 import re
 import time
-from datetime import date
+from datetime import UTC, datetime
 from pathlib import Path
 
 import jiwer
@@ -102,9 +102,7 @@ def load_fleurs_test(
         revision="refs/convert/parquet",
         cache_dir=cache_dir / "hf",
     )
-    table_rows = pq.read_table(
-        parquet_path, columns=["path", "audio", "transcription"]
-    ).to_pylist()
+    table_rows = pq.read_table(parquet_path, columns=["path", "audio", "transcription"]).to_pylist()
     if max_clips > 0 and max_clips < len(table_rows):
         idx = np.linspace(0, len(table_rows) - 1, max_clips, dtype=int)
         table_rows = [table_rows[i] for i in idx]
@@ -121,9 +119,7 @@ def load_fleurs_test(
     return rows
 
 
-def build_recognizer(
-    model_kind: str, model_dir: Path, num_threads: int
-) -> tuple[object, str]:
+def build_recognizer(model_kind: str, model_dir: Path, num_threads: int) -> tuple[object, str]:
     if model_kind == "transcribepsy2":
         joiner = model_dir / "joiner.onnx"
         if not joiner.exists():
@@ -206,9 +202,7 @@ def decode_streaming(rec: sherpa_onnx.OnlineRecognizer, audio: np.ndarray) -> st
         stream.accept_waveform(RATE, audio[i : i + step])
         while rec.is_ready(stream):
             rec.decode_stream(stream)
-    stream.accept_waveform(
-        RATE, np.zeros(RATE * ONLINE_TAIL_PADDING_MS // 1000, dtype=np.float32)
-    )
+    stream.accept_waveform(RATE, np.zeros(RATE * ONLINE_TAIL_PADDING_MS // 1000, dtype=np.float32))
     stream.input_finished()
     while rec.is_ready(stream):
         rec.decode_stream(stream)
@@ -223,7 +217,11 @@ def score_language(language: str, refs: list[str], hyps: list[str]) -> dict[str,
     pairs = [(r, h) for r, h in pairs if r.strip()]
     r_list, h_list = zip(*pairs)
     metric = "cer" if language in CER_LANGS else "wer"
-    err = jiwer.cer(list(r_list), list(h_list)) if metric == "cer" else jiwer.wer(list(r_list), list(h_list))
+    err = (
+        jiwer.cer(list(r_list), list(h_list))
+        if metric == "cer"
+        else jiwer.wer(list(r_list), list(h_list))
+    )
 
     empty_clips = sum(1 for h in hyps if not h.strip())
     punct_clips = sum(1 for h in hyps if PUNCT_RE.search(h))
@@ -275,7 +273,7 @@ def main() -> None:
             "dataset": "google/fleurs test",
             "maxClips": args.max_clips,
             "loadSeconds": load_s,
-            "measuredOn": date.today().isoformat(),
+            "measuredOn": datetime.now(UTC).date().isoformat(),
             "results": {},
         }
 

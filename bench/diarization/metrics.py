@@ -12,8 +12,8 @@ Pure Python stdlib implementation (zero third-party dependencies) matching NIST/
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Sequence
 
 
 @dataclass(frozen=True)

@@ -28,7 +28,8 @@ jobs:
       - run: scribekey-models generate --check
       - run: scribekey-models validate
       - run: pytest -q
-      - run: ruff check src tests
+      - run: ruff check src tests bench tools
+      - run: ruff format --check src tests bench tools
       - id: detect
         if: github.event_name == 'push'
         env:

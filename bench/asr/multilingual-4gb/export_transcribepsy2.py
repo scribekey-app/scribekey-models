@@ -141,7 +141,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nemo", type=Path, required=True, help="Path to .nemo checkpoint")
     parser.add_argument("--out-dir", type=Path, required=True, help="Output directory for ONNX")
-    parser.add_argument("--keep-fp32", action="store_true", help="Keep intermediate FP32 ONNX files")
+    parser.add_argument(
+        "--keep-fp32", action="store_true", help="Keep intermediate FP32 ONNX files"
+    )
     args = parser.parse_args()
 
     manifest = export(args.nemo, args.out_dir, keep_fp32=args.keep_fp32)

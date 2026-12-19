@@ -20,7 +20,8 @@ Run these checks before handing off:
 uv run --locked --extra dev scribekey-models generate --check
 uv run --locked --extra dev scribekey-models validate
 uv run --locked --extra dev pytest -q
-uv run --locked --extra dev ruff check src tests
+uv run --locked --extra dev ruff check src tests bench tools
+uv run --locked --extra dev ruff format --check src tests bench tools
 ```
 
 Work in a worktree off `origin/main` (`git worktree add ../<name> -b <branch> origin/main`). The

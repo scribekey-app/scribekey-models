@@ -136,8 +136,8 @@ def main() -> None:
                 zh_f = st["by_language"]["zh"]["forgiving"]["der"] * 100
                 print(
                     f"{v:7s} {emb:26s} {label:6s} {thr:6.2f} "
-                    f"{ov_s['der']*100:8.2f}% {ov_f['der']*100:7.2f}% "
-                    f"{ov_s['speaker_count_mae']:6.2f} {ov_s['exact_speaker_count_rate']*100:5.1f}% | "
+                    f"{ov_s['der'] * 100:8.2f}% {ov_f['der'] * 100:7.2f}% "
+                    f"{ov_s['speaker_count_mae']:6.2f} {ov_s['exact_speaker_count_rate'] * 100:5.1f}% | "
                     f"{en_f:6.2f}% {zh_f:6.2f}%"
                 )
 
@@ -154,8 +154,8 @@ def main() -> None:
                 zh_f = st["by_language"]["zh"]["forgiving"]["der"] * 100
                 print(
                     f"{v:7s} {emb:26s} {label:6s} {0.90:6.2f} "
-                    f"{ov_s['der']*100:8.2f}% {ov_f['der']*100:7.2f}% "
-                    f"{ov_s['speaker_count_mae']:6.2f} {ov_s['exact_speaker_count_rate']*100:5.1f}% | "
+                    f"{ov_s['der'] * 100:8.2f}% {ov_f['der'] * 100:7.2f}% "
+                    f"{ov_s['speaker_count_mae']:6.2f} {ov_s['exact_speaker_count_rate'] * 100:5.1f}% | "
                     f"{en_f:6.2f}% {zh_f:6.2f}%"
                 )
 
@@ -168,7 +168,7 @@ def main() -> None:
             for corp in ("ami_sdm", "ami_ihm", "voxconverse", "aishell4"):
                 c = st["by_corpus"][corp]
                 parts.append(
-                    f"{corp}={c['strict']['der']*100:.1f}%/{c['forgiving']['der']*100:.1f}%(mae={c['strict']['speaker_count_mae']:.1f})"
+                    f"{corp}={c['strict']['der'] * 100:.1f}%/{c['forgiving']['der'] * 100:.1f}%(mae={c['strict']['speaker_count_mae']:.1f})"
                 )
             print(f"{v} {emb:25s} (thr={thr:.2f}): " + " | ".join(parts))
 

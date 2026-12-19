@@ -8,8 +8,8 @@ Mirrors:
 from __future__ import annotations
 
 import math
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
-from typing import Callable, Sequence
 
 SAMPLE_RATE_HZ = 16_000
 WINDOW_SAMPLES = 10 * 60 * SAMPLE_RATE_HZ  # 9_600_000 (~38 MB as float32)
@@ -34,6 +34,9 @@ class DetectedSpeakerSegment:
 class SpeakerMergePolicy:
     min_speech_share: float = 0.05
     merge_similarity: float = 0.6
+
+
+DEFAULT_MERGE_POLICY = SpeakerMergePolicy()
 
 
 def cosine(a: Sequence[float], b: Sequence[float]) -> float:
@@ -167,7 +170,7 @@ def _fold_into_kept(
 def merge_speaker_clusters(
     segments: Sequence[DetectedSpeakerSegment],
     centroids: dict[int, Sequence[float]],
-    policy: SpeakerMergePolicy = SpeakerMergePolicy(),
+    policy: SpeakerMergePolicy = DEFAULT_MERGE_POLICY,
 ) -> list[DetectedSpeakerSegment]:
     speech: dict[int, float] = {}
     for seg in segments:
@@ -180,14 +183,11 @@ def merge_speaker_clusters(
         key=lambda spk: speech[spk],
         reverse=True,
     )
-    kept = (
-        [
-            spk
-            for spk in voiced
-            if total_speech > 0.0 and speech[spk] / total_speech >= policy.min_speech_share
-        ]
-        or voiced
-    )
+    kept = [
+        spk
+        for spk in voiced
+        if total_speech > 0.0 and speech[spk] / total_speech >= policy.min_speech_share
+    ] or voiced
     if total_speech <= 0.0 or not kept:
         return _renumber_by_first_speech(segments)
     return _renumber_by_first_speech(
@@ -198,7 +198,7 @@ def merge_speaker_clusters(
 def stitch_speaker_clusters(
     segments: Sequence[DetectedSpeakerSegment],
     centroids: dict[int, Sequence[float]],
-    policy: SpeakerMergePolicy = SpeakerMergePolicy(),
+    policy: SpeakerMergePolicy = DEFAULT_MERGE_POLICY,
 ) -> list[DetectedSpeakerSegment]:
     joined = merge_speaker_clusters(
         segments,

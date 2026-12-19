@@ -47,7 +47,9 @@ def plan_release_mirror(release_data: dict[str, Any]) -> list[MirrorAssetPlan]:
             # Ensure upstream URL is immutable
             for ref in MUTABLE_REFS:
                 if f"/resolve/{ref}/" in url or f"/{ref}/" in url:
-                    raise ValueError(f"Mirror upstream URL for '{model_id}:{name}' uses mutable ref '{ref}': {url}")
+                    raise ValueError(
+                        f"Mirror upstream URL for '{model_id}:{name}' uses mutable ref '{ref}': {url}"
+                    )
 
             if "huggingface.co" in url and "/resolve/" in url:
                 parts = url.split("/resolve/")[1].split("/")

@@ -87,14 +87,24 @@ def _wer_bucket_scores(
     punct_hyps: list[str],
 ) -> dict[str, Any]:
     """Split clips into low-error (<20%) vs high-error (>=20%) buckets to inspect noisy CTC impact."""
-    low = [(r["rawHyp"], p, r["rawTranscription"]) for r, p in zip(rows, punct_hyps) if r["clipErrorPercent"] < 20.0]
-    high = [(r["rawHyp"], p, r["rawTranscription"]) for r, p in zip(rows, punct_hyps) if r["clipErrorPercent"] >= 20.0]
+    low = [
+        (r["rawHyp"], p, r["rawTranscription"])
+        for r, p in zip(rows, punct_hyps)
+        if r["clipErrorPercent"] < 20.0
+    ]
+    high = [
+        (r["rawHyp"], p, r["rawTranscription"])
+        for r, p in zip(rows, punct_hyps)
+        if r["clipErrorPercent"] >= 20.0
+    ]
     buckets: dict[str, Any] = {}
     for name, items in (("errorLt20", low), ("errorGe20", high)):
         if not items:
             buckets[name] = None
             continue
-        s = score_language(lang, [x[0] for x in items], [x[1] for x in items], [x[2] for x in items])
+        s = score_language(
+            lang, [x[0] for x in items], [x[1] for x in items], [x[2] for x in items]
+        )
         buckets[name] = {
             "clips": s["clips"],
             "punctF1": s["punctF1"],
@@ -230,13 +240,17 @@ def main() -> None:
             print(
                 f"{model_id:34s} {lang}: punctF1={scored['punctF1']:.3f} "
                 f"caseAcc={scored['truecaseAccuracy']!s:6s} "
-                f"wordAlt={scored['wordAlterationUtteranceRate']*100:.2f}% "
+                f"wordAlt={scored['wordAlterationUtteranceRate'] * 100:.2f}% "
                 f"30s_p50={scored['latency30sP50Ms']:.1f}ms",
                 flush=True,
             )
 
         punct_f1s = [v["punctF1"] for v in lang_results.values()]
-        case_accs = [v["truecaseAccuracy"] for k, v in lang_results.items() if k in CASED_LANGS and v["truecaseAccuracy"] is not None]
+        case_accs = [
+            v["truecaseAccuracy"]
+            for k, v in lang_results.items()
+            if k in CASED_LANGS and v["truecaseAccuracy"] is not None
+        ]
         word_alt_utts = sum(v["alteredUtterances"] for v in lang_results.values())
         total_clips = sum(v["clips"] for v in lang_results.values())
 

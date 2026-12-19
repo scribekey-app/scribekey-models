@@ -42,6 +42,4 @@ def test_load_json_rejects_non_object(tmp_path: Path, content: str) -> None:
 def test_render_json_formats_utf8_with_two_space_indent_and_trailing_newline() -> None:
     rendered = render_json({"label": "café → 100%", "nested": {"ok": True}})
 
-    assert rendered == (
-        '{\n  "label": "café → 100%",\n  "nested": {\n    "ok": true\n  }\n}\n'
-    )
+    assert rendered == ('{\n  "label": "café → 100%",\n  "nested": {\n    "ok": true\n  }\n}\n')

@@ -226,8 +226,16 @@ class LangMetrics:
     native_script_total: int
 
     def to_summary(self) -> dict[str, Any]:
-        p = self.punct_tp / (self.punct_tp + self.punct_fp) if (self.punct_tp + self.punct_fp) else 0.0
-        r = self.punct_tp / (self.punct_tp + self.punct_fn) if (self.punct_tp + self.punct_fn) else 0.0
+        p = (
+            self.punct_tp / (self.punct_tp + self.punct_fp)
+            if (self.punct_tp + self.punct_fp)
+            else 0.0
+        )
+        r = (
+            self.punct_tp / (self.punct_tp + self.punct_fn)
+            if (self.punct_tp + self.punct_fn)
+            else 0.0
+        )
         f1 = (2 * p * r / (p + r)) if (p + r) else 0.0
 
         case_acc = (
@@ -384,6 +392,9 @@ class PassGates:
     min_truecase_accuracy: float = 0.85
 
 
+DEFAULT_PASS_GATES = PassGates()
+
+
 def evaluate_gates(
     *,
     word_alteration_rate: float,
@@ -391,7 +402,7 @@ def evaluate_gates(
     mean_truecase_accuracy: float | None,
     latency_30s_ms: float,
     pss_delta_mb: float,
-    gates: PassGates = PassGates(),
+    gates: PassGates = DEFAULT_PASS_GATES,
 ) -> dict[str, Any]:
     """Evaluate a candidate against the Go / No-Go pass gates."""
     checks = {

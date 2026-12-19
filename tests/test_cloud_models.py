@@ -15,9 +15,15 @@ from scribekey_models.catalog import (
 from scribekey_models.promotion import build_channel_distribution_manifest, create_release_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURE = json.loads((ROOT / "tests" / "fixtures" / "models_dev_snapshot.json").read_text(encoding="utf-8"))
-SNAPSHOT_SCHEMA = json.loads((ROOT / "schemas" / "models_dev_snapshot.schema.json").read_text(encoding="utf-8"))
-PROFILE_SCHEMA = json.loads((ROOT / "schemas" / "cloud_models.schema.json").read_text(encoding="utf-8"))
+FIXTURE = json.loads(
+    (ROOT / "tests" / "fixtures" / "models_dev_snapshot.json").read_text(encoding="utf-8")
+)
+SNAPSHOT_SCHEMA = json.loads(
+    (ROOT / "schemas" / "models_dev_snapshot.schema.json").read_text(encoding="utf-8")
+)
+PROFILE_SCHEMA = json.loads(
+    (ROOT / "schemas" / "cloud_models.schema.json").read_text(encoding="utf-8")
+)
 
 
 def errors(schema: dict[str, Any], doc: dict[str, Any]) -> list[str]:
@@ -32,7 +38,16 @@ def test_trimmed_snapshot_generates_generic_profiles() -> None:
     assert validate_cloud_models(generated) == []
     assert len(json.dumps(generated).encode("utf-8")) < MAX_CLOUD_MODELS_BYTES
     assert set(generated["providers"]) == {
-        "openai", "anthropic", "gemini", "groq", "cerebras", "openrouter", "mistral", "alibabacloud", "nvidia", "foundry"
+        "openai",
+        "anthropic",
+        "gemini",
+        "groq",
+        "cerebras",
+        "openrouter",
+        "mistral",
+        "alibabacloud",
+        "nvidia",
+        "foundry",
     }
     assert generated["providers"]["openai"]["models"] == {
         "reason-effort": {
@@ -248,7 +263,9 @@ def test_nvidia_effort_models_ask_for_their_lowest_effort_and_toggles_still_win(
     )
     models = generate_cloud_models(snapshot)["providers"]["nvidia"]["models"]
     assert models["vendor/effort-only"]["reasoningOff"] == {"reasoning_effort": "low"}
-    assert models["vendor/toggle"]["reasoningOff"] == {"chat_template_kwargs": {"enable_thinking": False}}
+    assert models["vendor/toggle"]["reasoningOff"] == {
+        "chat_template_kwargs": {"enable_thinking": False}
+    }
 
 
 def test_foundry_anthropic_route_and_reasoning_token_fields_are_profiled() -> None:
@@ -293,25 +310,32 @@ def test_reasoning_token_fields_follow_each_provider_shim() -> None:
         )
         assert model["tokenField"] == token_field
     actual = generate_cloud_models()
-    assert actual["providers"]["foundry"]["models"]["gpt-5-mini"]["tokenField"] == "max_completion_tokens"
+    assert (
+        actual["providers"]["foundry"]["models"]["gpt-5-mini"]["tokenField"]
+        == "max_completion_tokens"
+    )
 
 
 def test_latest_probe_rejection_drops_parameter_for_provider(tmp_path: Path) -> None:
     provider_dir = tmp_path / "openai"
     provider_dir.mkdir()
     (provider_dir / "older.json").write_text(
-        json.dumps({"verifiedAt": "2026-11-01T00:00:00Z", "params": {"reasoning_effort": "accepted"}}),
+        json.dumps(
+            {"verifiedAt": "2026-11-01T00:00:00Z", "params": {"reasoning_effort": "accepted"}}
+        ),
         encoding="utf-8",
     )
     (provider_dir / "newer.json").write_text(
-        json.dumps({
-            "verifiedAt": "2026-11-03T00:00:00Z",
-            "params": {
-                "reasoning_effort": "rejected",
-                "temperature": "rejected",
-                "max_completion_tokens": "rejected",
-            },
-        }),
+        json.dumps(
+            {
+                "verifiedAt": "2026-11-03T00:00:00Z",
+                "params": {
+                    "reasoning_effort": "rejected",
+                    "temperature": "rejected",
+                    "max_completion_tokens": "rejected",
+                },
+            }
+        ),
         encoding="utf-8",
     )
     generated = generate_cloud_models(FIXTURE, tmp_path)

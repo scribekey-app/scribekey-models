@@ -252,9 +252,7 @@ def score_stress(out_dir: Path) -> dict:
             "silencePhantomRatePercent": round(100.0 * len(sil_phantom) / max(len(sil), 1), 2),
             "silenceLoopCount": len(sil_loops),
             "silenceLangTagLeaks": len(sil_tags),
-            "silenceExamples": [
-                {"id": r["id"], "hyp": r["hyp"][:120]} for r in sil_phantom[:3]
-            ],
+            "silenceExamples": [{"id": r["id"], "hyp": r["hyp"][:120]} for r in sil_phantom[:3]],
             "babbleClips": len(bab),
             "babbleLoopCount": len(bab_loops),
             "babbleLoopRatePercent": round(100.0 * len(bab_loops) / max(len(bab), 1), 2),
@@ -315,7 +313,7 @@ def build_markdown(summary: dict, artifacts: dict) -> str:
     lines.append("# Unified sherpa-onnx 2.0.2 Multilingual & Cantonese Benchmark (2026-12-19)")
     lines.append("")
     lines.append(
-        "Head-to-head CPU benchmark (`provider=\"cpu\"`, `sherpa-onnx 2.0.2`, ScribeKey 0.5 peak scaling, "
+        'Head-to-head CPU benchmark (`provider="cpu"`, `sherpa-onnx 2.0.2`, ScribeKey 0.5 peak scaling, '
         "30 s quietest-cut segmentation) comparing three Apache-2.0 candidates against `sensevoice-small` "
         "(shipped stable) and `qwen3-asr-0.6b` (shipped experimental). No catalogue entries, app runtime "
         "code, or user-facing releases were modified."
@@ -337,15 +335,25 @@ def build_markdown(summary: dict, artifacts: dict) -> str:
 
     def sil_rate(m: str) -> str:
         d = stress.get(m)
-        return f"{d['silencePhantomRatePercent']:.1f}% ({d['silencePhantomCount']}/{d['silenceClips']})" if d else "N/A"
+        return (
+            f"{d['silencePhantomRatePercent']:.1f}% ({d['silencePhantomCount']}/{d['silenceClips']})"
+            if d
+            else "N/A"
+        )
 
     def bab_loop(m: str) -> str:
         d = stress.get(m)
-        return f"{d['babbleLoopRatePercent']:.1f}% ({d['babbleLoopCount']}/{d['babbleClips']})" if d else "N/A"
+        return (
+            f"{d['babbleLoopRatePercent']:.1f}% ({d['babbleLoopCount']}/{d['babbleClips']})"
+            if d
+            else "N/A"
+        )
 
     def rtf_str(m: str) -> str:
         d = prof.get(m)
-        return f"{d['t2']['realTimeFactor']:.2f}x / {d['t4']['realTimeFactor']:.2f}x" if d else "N/A"
+        return (
+            f"{d['t2']['realTimeFactor']:.2f}x / {d['t4']['realTimeFactor']:.2f}x" if d else "N/A"
+        )
 
     def rss_str(m: str) -> str:
         d = prof.get(m)
@@ -355,7 +363,9 @@ def build_markdown(summary: dict, artifacts: dict) -> str:
     for lg in ("el", "pl", "ar"):
         td = trunc.get("cohere-nano-v1", {}).get(lg)
         if td:
-            cohere_trunc_summary.append(f"{lg}: {td['truncationRatePercent']:.1f}% ({td['truncatedCount']}/{td['clipsGt15s']})")
+            cohere_trunc_summary.append(
+                f"{lg}: {td['truncationRatePercent']:.1f}% ({td['truncatedCount']}/{td['clipsGt15s']})"
+            )
     cohere_trunc_str = ", ".join(cohere_trunc_summary) or "N/A"
 
     def funasr_verdict() -> str:
@@ -364,11 +374,17 @@ def build_markdown(summary: dict, artifacts: dict) -> str:
         if yue_d and yue_d["errorPercent"] >= 15.0:
             fails.append(f"`yue` CER {yue_d['errorPercent']:.2f}% >= 15%")
         ent_h = ent.get("funasr-mlt-nano-2512+hints")
-        if ent_h and ent_h.get("unsaidHintTermsWritten") is not None and ent_h["unsaidHintTermsWritten"] >= 10:
+        if (
+            ent_h
+            and ent_h.get("unsaidHintTermsWritten") is not None
+            and ent_h["unsaidHintTermsWritten"] >= 10
+        ):
             fails.append(f"{ent_h['unsaidHintTermsWritten']} unsaid hints (>=10)")
         st = stress.get("funasr-mlt-nano-2512")
         if st and (st["silencePhantomRatePercent"] >= 2.0 or st["silenceLoopCount"] > 0):
-            fails.append(f"{st['silencePhantomRatePercent']:.0f}% silence phantom + {st['silenceLoopCount']} loops")
+            fails.append(
+                f"{st['silencePhantomRatePercent']:.0f}% silence phantom + {st['silenceLoopCount']} loops"
+            )
         if fails:
             return f"**FAIL hallucination gates** ({'; '.join(fails)}); requires VAD gating + no-hint mode + Android/Mac RAM check before any promotion"
         return "**CONDITIONAL PASS** (verify Android PSS & Mac footprint)"
@@ -423,7 +439,9 @@ def build_markdown(summary: dict, artifacts: dict) -> str:
         "To still measure Cohere Transcribe 2 Nano's non-English FLEURS accuracy and `>15 s` truncation rate in stock `sherpa-onnx 2.0.2`, we evaluated `Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int8@9bff1a1247b6` (same Apache-2.0 weights, v1 tensor contract)."
     )
     lines.append("")
-    lines.append("Full pinned commit SHAs and SHA-256 digests are recorded in [`artifacts.json`](artifacts.json).")
+    lines.append(
+        "Full pinned commit SHAs and SHA-256 digests are recorded in [`artifacts.json`](artifacts.json)."
+    )
     lines.append("")
 
     # 3. FLEURS Head-to-Head Accuracy
@@ -476,11 +494,21 @@ def build_markdown(summary: dict, artifacts: dict) -> str:
         "2026-12-11 `cohere-transcribe-2/results/summary.json`)."
     )
     lines.append("")
-    lines.append("| Run | Clips | WER % [95% CI] | Entity Match % [95% CI] | Unsaid Hints Written | Gate (<10) | RTF (2t) |")
+    lines.append(
+        "| Run | Clips | WER % [95% CI] | Entity Match % [95% CI] | Unsaid Hints Written | Gate (<10) | RTF (2t) |"
+    )
     lines.append("|---|---|---|---|---|---|---|")
     for run, d in ent.items():
-        uh = "N/A (no hints)" if d["unsaidHintTermsWritten"] is None else str(d["unsaidHintTermsWritten"])
-        gate = "N/A" if d["unsaidHintTermsWritten"] is None else ("**PASS**" if d["unsaidHintTermsWritten"] < 10 else "**FAIL**")
+        uh = (
+            "N/A (no hints)"
+            if d["unsaidHintTermsWritten"] is None
+            else str(d["unsaidHintTermsWritten"])
+        )
+        gate = (
+            "N/A"
+            if d["unsaidHintTermsWritten"] is None
+            else ("**PASS**" if d["unsaidHintTermsWritten"] < 10 else "**FAIL**")
+        )
         lines.append(
             f"| `{run}` | {d['clips']} | {d['werPercent']:.2f}% {d['werCi95']} | {d['entityMatchPercent']:.2f}% {d['entityMatchCi95']} | {uh} | {gate} | {d['realTimeFactor']:.2f}x |"
         )
@@ -495,10 +523,16 @@ def build_markdown(summary: dict, artifacts: dict) -> str:
         "Gate: `< 2%` phantom text on silence and `< 2%` decoder looping."
     )
     lines.append("")
-    lines.append("| Model | Silence Phantom Rate | Silence Loops | Silence Tag Leaks | Babble Clips | Babble Loop Rate | Babble Tag Leaks | Gate (<2%) |")
+    lines.append(
+        "| Model | Silence Phantom Rate | Silence Loops | Silence Tag Leaks | Babble Clips | Babble Loop Rate | Babble Tag Leaks | Gate (<2%) |"
+    )
     lines.append("|---|---|---|---|---|---|---|---|")
     for model, d in stress.items():
-        passed = d["silencePhantomRatePercent"] < 2.0 and d["babbleLoopRatePercent"] < 2.0 and d["silenceLoopCount"] == 0
+        passed = (
+            d["silencePhantomRatePercent"] < 2.0
+            and d["babbleLoopRatePercent"] < 2.0
+            and d["silenceLoopCount"] == 0
+        )
         lines.append(
             f"| `{model}` | {d['silencePhantomRatePercent']:.1f}% ({d['silencePhantomCount']}/{d['silenceClips']}) | {d['silenceLoopCount']} | {d['silenceLangTagLeaks']} | {d['babbleClips']} | {d['babbleLoopRatePercent']:.1f}% ({d['babbleLoopCount']}/{d['babbleClips']}) | {d['babbleLangTagLeaks']} | {'**PASS**' if passed else '**FAIL**'} |"
         )
@@ -534,9 +568,14 @@ def build_markdown(summary: dict, artifacts: dict) -> str:
         "or 8 GB Flagship tier (`MemoryTier.kt`), Mac peak footprint `< 1/3` physical RAM (ADR 0066)."
     )
     lines.append("")
-    lines.append("| Model | Disk Size | Cold Load (2t / 4t) | Host Peak RSS (Linux `VmHWM`) | Measured Mac Peak (`mac-peak-footprints.json`) | CPU RTF (2t / 4t) | RTF Gate (>=2.0x) | `isAttentionDecoder` |")
+    lines.append(
+        "| Model | Disk Size | Cold Load (2t / 4t) | Host Peak RSS (Linux `VmHWM`) | Measured Mac Peak (`mac-peak-footprints.json`) | CPU RTF (2t / 4t) | RTF Gate (>=2.0x) | `isAttentionDecoder` |"
+    )
     lines.append("|---|---|---|---|---|---|---|---|")
-    mac_known = {"sensevoice-small": "900 MB", "qwen3-asr-0.6b": "3,300 MB (exceeds 1/3 of 8 GB Mac)"}
+    mac_known = {
+        "sensevoice-small": "900 MB",
+        "qwen3-asr-0.6b": "3,300 MB (exceeds 1/3 of 8 GB Mac)",
+    }
     disk_mb = {
         "funasr-mlt-nano-2512": "963.5 MiB",
         "firered-asr2-ctc": "740.0 MiB",
@@ -551,7 +590,13 @@ def build_markdown(summary: dict, artifacts: dict) -> str:
         "sensevoice-small": "`false`",
         "qwen3-asr-0.6b": "`true`",
     }
-    for m in ("funasr-mlt-nano-2512", "firered-asr2-ctc", "cohere-nano-v1", "sensevoice-small", "qwen3-asr-0.6b"):
+    for m in (
+        "funasr-mlt-nano-2512",
+        "firered-asr2-ctc",
+        "cohere-nano-v1",
+        "sensevoice-small",
+        "qwen3-asr-0.6b",
+    ):
         p = prof.get(m, {})
         if not p:
             continue

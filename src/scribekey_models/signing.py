@@ -76,7 +76,9 @@ def load_private_key(
             raise TypeError(f"Expected SECP256R1 (P-256) curve, got {loaded.curve.name}")
         return loaded
 
-    raise ValueError("Unable to parse private key: expected PKCS#8 or SEC1 PEM format for P-256 EC key")
+    raise ValueError(
+        "Unable to parse private key: expected PKCS#8 or SEC1 PEM format for P-256 EC key"
+    )
 
 
 def load_public_key(
@@ -109,7 +111,9 @@ def load_public_key(
             raise TypeError(f"Expected SECP256R1 (P-256) curve, got {loaded.curve.name}")
         return loaded
 
-    raise ValueError("Unable to parse public key: expected SubjectPublicKeyInfo PEM format for P-256 EC key")
+    raise ValueError(
+        "Unable to parse public key: expected SubjectPublicKeyInfo PEM format for P-256 EC key"
+    )
 
 
 def create_signature_payload(
@@ -205,7 +209,10 @@ def verify_file(
         pub = load_public_key(public_key)
         pub.verify(sig_bytes, content, ec.ECDSA(hashes.SHA256()))
     except InvalidSignature:
-        return False, "Cryptographic signature verification failed: signature does not match target bytes"
+        return (
+            False,
+            "Cryptographic signature verification failed: signature does not match target bytes",
+        )
     except (ValueError, TypeError, OSError) as exc:
         return False, f"Public key verification error: {exc}"
 
