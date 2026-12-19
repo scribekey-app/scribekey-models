@@ -1,0 +1,181 @@
+{
+  "sherpaOnnxVersion": "2.0.2",
+  "verifiedOn": "2026-12-19",
+  "hostArch": "x86_64-avx2",
+  "models": {
+    "funasr-mlt-nano-2512": {
+      "role": "candidate",
+      "license": "Apache-2.0",
+      "sherpaConfigType": "funasr_nano",
+      "isAttentionDecoder": true,
+      "supportsHotwords": true,
+      "upstreamRepository": "FunAudioLLM/Fun-ASR-MLT-Nano-2512",
+      "upstreamRevision": "e668123854a5dd7678f1dbca905aa54ab6df475d",
+      "exportMethod": "Reproduced int8 (QUInt8 / u8u8 per-channel dynamic quantization) via Wasser1462/FunASR-nano-onnx + export_funasr_mlt_nano.py; avoids signed QInt8 AVX2 ORT saturation observed in lorneluo/sherpa-onnx-funasr-mlt-nano-int8-2512@b0ac9e090ba6",
+      "rejectedPersonalExport": {
+        "repository": "lorneluo/sherpa-onnx-funasr-mlt-nano-int8-2512",
+        "revision": "b0ac9e090ba6213c9c1620f23d8984725980b3fe",
+        "reason": "0-download personal repo; signed QInt8 LLM triggers ORT AVX2 saturation and emits garbage ('日本。') on Cantonese audio on AVX2-only x86_64 CPUs"
+      },
+      "stockSherpa202LoadOk": true,
+      "stockSherpa202DecodeOk": true,
+      "supportedBenchmarkLanguages": ["yue", "zh", "ar", "hi", "vi", "th", "id", "ja", "ko"],
+      "totalBytes": 1010247067,
+      "files": [
+        {
+          "name": "encoder_adaptor.u8u8.onnx",
+          "sizeBytes": 238457414,
+          "sha256": "a0f806a0fd416990e2459f0ca3c5d30cd865d552696a6540eb33e7f37c5b1ceb"
+        },
+        {
+          "name": "embedding.int8.onnx",
+          "sizeBytes": 155584030,
+          "sha256": "3bfefe8fe352e8a0d9b28bfcc5eccaacb2d5e57c696e7ba045b5b6586f926293"
+        },
+        {
+          "name": "llm.u8u8.onnx",
+          "sizeBytes": 600334283,
+          "sha256": "db5ce267324cbfb3dab7f260e567b127cc4a312c85e65a8c42dc072476562782"
+        },
+        {
+          "name": "Qwen3-0.6B/vocab.json",
+          "sizeBytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        {
+          "name": "Qwen3-0.6B/merges.txt",
+          "sizeBytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+        },
+        {
+          "name": "Qwen3-0.6B/tokenizer.json",
+          "sizeBytes": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        }
+      ]
+    },
+    "firered-asr2-ctc": {
+      "role": "candidate",
+      "license": "Apache-2.0",
+      "sherpaConfigType": "fire_red_asr_ctc",
+      "isAttentionDecoder": false,
+      "supportsHotwords": false,
+      "upstreamRepository": "csukuangfj2/sherpa-onnx-fire-red-asr2-ctc-zh_en-int8-2026-02-25",
+      "upstreamRevision": "423be1acfdc5d8aaa5a485fb6263fe4ea8570b06",
+      "stockSherpa202LoadOk": true,
+      "stockSherpa202DecodeOk": true,
+      "supportedBenchmarkLanguages": ["yue", "zh"],
+      "totalBytes": 775940592,
+      "files": [
+        {
+          "name": "model.int8.onnx",
+          "sizeBytes": 775861420,
+          "sha256": "ca3dbabd82170110cc0b343c2890866d449984bc9cd92b9a18371ff80a81bb99"
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 79172,
+          "sha256": "1bc613de2112d257e61a349c3e72d1b1a9cf19c33d3ca954197ad2171e5ea07b"
+        }
+      ]
+    },
+    "cohere-transcribe-2-nano-official": {
+      "role": "candidate",
+      "license": "Apache-2.0",
+      "sherpaConfigType": "cohere_transcribe",
+      "isAttentionDecoder": true,
+      "supportsHotwords": false,
+      "upstreamRepository": "csukuangfj/sherpa-onnx-cohere-transcribe-2.0-nano-int8",
+      "upstreamRevision": "e8087fbfca7657daa7b26e19b91f4c4ce4f366ac",
+      "stockSherpa202LoadOk": true,
+      "stockSherpa202DecodeOk": false,
+      "stockSherpa202FailureDetail": "Exported with scripts/cohere_transcribe/v2/export_onnx.py using 5D KV cache (4, batch, 4, S, 128). Stock sherpa-onnx 2.0.2 throws on every decode: 'Got invalid dimensions for input: in_n_layer_self_k_cache for the following indices index: 4 Got: 0 Expected: 128' and silently returns empty string.",
+      "supportedBenchmarkLanguages": ["ar", "zh", "ja", "ko", "vi", "el", "pl"],
+      "totalBytes": 954701982,
+      "files": [
+        {
+          "name": "cohere-encoder.int8.onnx",
+          "sizeBytes": 754558826,
+          "sha256": "7625f9d004119645e2060e4838ac89eeece62b7908d69b210a4d33af56723104"
+        },
+        {
+          "name": "cohere-decoder.int8.onnx",
+          "sizeBytes": 199935724,
+          "sha256": "2cf352c3c11f894d5bee528a5adbaa66751dd541655996085e3fb0d7a52ed706"
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 207432,
+          "sha256": "21ab6cd6f8e45f78021764f2e904e66434ff3a82508463a7f0a218eada320899"
+        }
+      ]
+    },
+    "cohere-transcribe-2-nano-v1": {
+      "role": "candidate-compat-proxy",
+      "license": "Apache-2.0",
+      "sherpaConfigType": "cohere_transcribe",
+      "isAttentionDecoder": true,
+      "supportsHotwords": false,
+      "upstreamRepository": "Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int8",
+      "upstreamRevision": "9bff1a1247b6d156ed361deecbebbc644faeba79",
+      "notes": "Same CohereLabs/cohere-transcribe-2.0-nano@5c711e69 Apache-2.0 weights exported to the sherpa-onnx 2.0.2 v1 tensor contract. Used to measure non-English FLEURS accuracy and >15s truncation rate in stock sherpa-onnx 2.0.2 because the official 2026-12-12 v2 export fails on decode in 2.0.2.",
+      "stockSherpa202LoadOk": true,
+      "stockSherpa202DecodeOk": true,
+      "supportedBenchmarkLanguages": ["ar", "zh", "ja", "ko", "vi", "el", "pl"],
+      "totalBytes": 517940087,
+      "files": [
+        {
+          "name": "encoder.onnx",
+          "sizeBytes": 2434985,
+          "sha256": "c4ef6ee9a3f15c99b3ee709de848e1336fc1cc4d64480ab2edae7abecf9bf76c"
+        },
+        {
+          "name": "encoder.onnx.data",
+          "sizeBytes": 371791872,
+          "sha256": "3598ea22525ec29c7a4f59b13833fd98c68efb9df9cb84702de1c848307ddece"
+        },
+        {
+          "name": "decoder.onnx",
+          "sizeBytes": 452998,
+          "sha256": "0550d6079c2e8e8dcf459efc915d31592a711d627bf4e480d1ae7bb74d160a4f"
+        },
+        {
+          "name": "decoder.onnx.data",
+          "sizeBytes": 143052800,
+          "sha256": "edcf36a57a2e885e1c1b0af3748481a068bc768226ec23b06d9307e14482a866"
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 207432,
+          "sha256": "21ab6cd6f8e45f78021764f2e904e66434ff3a82508463a7f0a218eada320899"
+        }
+      ]
+    },
+    "sensevoice-small": {
+      "role": "baseline-stable",
+      "license": "FunASR-Model-License",
+      "sherpaConfigType": "sense_voice",
+      "isAttentionDecoder": false,
+      "supportsHotwords": false,
+      "catalogueModelId": "sensevoice-small",
+      "upstreamRepository": "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+      "upstreamRevision": "2365baeacb507f821a0c8120fcee3d484dba7a07",
+      "stockSherpa202LoadOk": true,
+      "stockSherpa202DecodeOk": true,
+      "supportedBenchmarkLanguages": ["yue", "zh", "ja", "ko"]
+    },
+    "qwen3-asr-0.6b": {
+      "role": "baseline-experimental",
+      "license": "Apache-2.0",
+      "sherpaConfigType": "qwen3_asr",
+      "isAttentionDecoder": true,
+      "supportsHotwords": true,
+      "catalogueModelId": "qwen3-asr-0.6b",
+      "upstreamRepository": "csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25",
+      "upstreamRevision": "68818b2313fe77bd06f6a7c5068ff3ef59d02b8a",
+      "stockSherpa202LoadOk": true,
+      "stockSherpa202DecodeOk": true,
+      "supportedBenchmarkLanguages": ["yue", "zh", "ar", "hi", "vi", "th", "id", "ja", "ko", "el", "pl"]
+    }
+  }
+}

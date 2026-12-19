@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import datetime
 import hashlib
-import json
 import os
 import shutil
 import tempfile
@@ -14,6 +13,7 @@ import yaml
 from cryptography.hazmat.primitives.asymmetric import ec
 from jsonschema import Draft202012Validator
 
+from scribekey_models._io import load_json, load_yaml, render_json
 from scribekey_models.signing import (
     DEFAULT_KEY_ID,
     sign_file,
@@ -51,24 +51,6 @@ class PromotionResult:
     manifest_path: Path
     signature_path: Path | None
     message: str
-
-
-def _load_yaml(path: Path) -> dict[str, Any]:
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise TypeError(f"Expected mapping at {path}")
-    return data
-
-
-def _load_json(path: Path) -> dict[str, Any]:
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise TypeError(f"Expected JSON object at {path}")
-    return data
-
-
-def _render_json(data: dict[str, Any]) -> str:
-    return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
 def create_release_manifest(
@@ -270,15 +252,15 @@ def promote(
         raise FileNotFoundError(f"Channels file does not exist at {channels_file}")
 
     # 1. Load and validate release schema
-    release_data = _load_yaml(release_file)
-    rel_schema = _load_json(root / "schemas" / "release.schema.json")
+    release_data = load_yaml(release_file)
+    rel_schema = load_json(root / "schemas" / "release.schema.json")
     rel_validator = Draft202012Validator(rel_schema)
     rel_errors = list(rel_validator.iter_errors(release_data))
     if rel_errors:
         raise ValueError(f"Release '{release_id}' failed schema validation: {rel_errors[0].message}")
 
     # 2. Load existing channels
-    channels_data = _load_yaml(channels_file)
+    channels_data = load_yaml(channels_file)
     channel_info = channels_data.get("channels", {}).get(channel, {})
     current_release = str(channel_info.get("targetRelease", ""))
     current_sequence = int(channel_info.get("sequence", 0))
@@ -316,7 +298,7 @@ def promote(
                     "A changed publication requires a higher sequence."
                 )
             if channel_json_path.exists():
-                existing = _load_json(channel_json_path)
+                existing = load_json(channel_json_path)
                 if existing.get("notes") != target_notes:
                     raise ValueError(
                         f"Cannot modify notes at the same sequence {sequence}. "
@@ -335,7 +317,7 @@ def promote(
         if current_release == release_id:
             # Check if any metadata would change at same sequence
             if channel_json_path.exists():
-                existing = _load_json(channel_json_path)
+                existing = load_json(channel_json_path)
                 if existing.get("notes") != target_notes or existing.get("compatibility") != channel_comp:
                     # Metadata changed: requires higher sequence
                     target_seq = current_sequence + 1
@@ -353,7 +335,7 @@ def promote(
         and target_seq == current_sequence
         and channel_json_path.exists()
     ):
-        existing_manifest = _load_json(channel_json_path)
+        existing_manifest = load_json(channel_json_path)
         if (
             existing_manifest.get("releaseId") == release_id
             and existing_manifest.get("notes") == target_notes
@@ -404,10 +386,10 @@ def promote(
             compatibility=channel_comp,
             notes=target_notes,
         )
-        staged_channel_json.write_text(_render_json(dist_manifest), encoding="utf-8")
+        staged_channel_json.write_text(render_json(dist_manifest), encoding="utf-8")
 
         # Validate against channel distribution JSON schema
-        dist_schema = _load_json(root / "schemas" / "channel_distribution.schema.json")
+        dist_schema = load_json(root / "schemas" / "channel_distribution.schema.json")
         dist_validator = Draft202012Validator(dist_schema)
         dist_errors = list(dist_validator.iter_errors(dist_manifest))
         if dist_errors:
@@ -439,7 +421,7 @@ def promote(
         new_channels_data["channels"][channel] = new_channel_entry
 
         # Validate updated channels.yaml schema
-        chan_schema = _load_json(root / "schemas" / "channels.schema.json")
+        chan_schema = load_json(root / "schemas" / "channels.schema.json")
         chan_validator = Draft202012Validator(chan_schema)
         chan_errors = list(chan_validator.iter_errors(new_channels_data))
         if chan_errors:

@@ -13,6 +13,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
+from scribekey_models._io import load_json
 from scribekey_models.guardrails import is_scribekey_owned, release_version_tag
 
 REDIRECT_CODES = {301, 302, 303, 307, 308}
@@ -136,7 +137,7 @@ class HealthReport:
 
 def load_channel_targets(root: Path, channel: str = "stable") -> tuple[str, list[SourceTarget]]:
     channel_path = root / "generated" / "channels" / f"{channel}.json"
-    channel_data = _load_json(channel_path)
+    channel_data = load_json(channel_path)
     release_id = str(channel_data.get("releaseId", "")).strip()
     if not release_id:
         raise ValueError(f"Channel '{channel}' has no releaseId")
@@ -151,7 +152,7 @@ def load_channel_targets(root: Path, channel: str = "stable") -> tuple[str, list
         if not isinstance(catalog_ref, dict):
             raise TypeError(f"Channel '{channel}' is missing the {catalog_name} catalog reference")
         path = _resolve_catalog_path(root, channel_path, str(catalog_ref.get("path", "")), release_id)
-        data = _load_json(path)
+        data = load_json(path)
         catalog_targets = _targets_from_catalog(catalog_name, data)
         if not catalog_targets:
             raise ValueError(f"Published {catalog_name} catalog contains no model artifact sources")
@@ -161,7 +162,7 @@ def load_channel_targets(root: Path, channel: str = "stable") -> tuple[str, list
         catalog_ref = catalogs.get(catalog_name)
         if isinstance(catalog_ref, dict):
             path = _resolve_catalog_path(root, channel_path, str(catalog_ref.get("path", "")), release_id)
-            targets.extend(_targets_from_catalog(catalog_name, _load_json(path)))
+            targets.extend(_targets_from_catalog(catalog_name, load_json(path)))
     if not targets:
         raise ValueError(f"Channel '{channel}' contains no model artifact sources")
     return release_id, targets
@@ -459,10 +460,3 @@ def _sha256_from_headers(headers: Mapping[str, str]) -> str | None:
                 return decoded.lower()
 
     return None
-
-
-def _load_json(path: Path) -> dict[str, object]:
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise TypeError(f"Expected JSON object at {path}")
-    return data
