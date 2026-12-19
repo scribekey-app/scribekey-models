@@ -60,6 +60,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bench/asr/fleurs/requirements.txt
       - name: Measure
         env:
           BENCH_CACHE: ${{ runner.temp }}/fleurs
@@ -88,7 +90,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-          cache: pip
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
       # Every job that failed simply has no artifact; report.py lists those pairs.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
@@ -102,16 +107,16 @@ jobs:
           MATRIX: ${{ needs.plan.outputs.matrix }}
         run: |
           mkdir -p "$ARTIFACTS"
-          python -m pip install -e '.[dev]'
-          python bench/asr/fleurs/collect.py "$ARTIFACTS"
-          scribekey-models generate
+          uv sync --locked --extra dev
+          uv run --no-sync python bench/asr/fleurs/collect.py "$ARTIFACTS"
+          uv run --no-sync scribekey-models generate
           echo "$MATRIX" > "$RUNNER_TEMP/plan.json"
-          if scribekey-models validate > "$RUNNER_TEMP/validate.txt" 2>&1; then
+          if uv run --no-sync scribekey-models validate > "$RUNNER_TEMP/validate.txt" 2>&1; then
             echo "valid=true" >> "$GITHUB_OUTPUT"
-            python bench/asr/fleurs/report.py "$RUNNER_TEMP/plan.json" "$ARTIFACTS" > "$RUNNER_TEMP/body.md"
+            uv run --no-sync python bench/asr/fleurs/report.py "$RUNNER_TEMP/plan.json" "$ARTIFACTS" > "$RUNNER_TEMP/body.md"
           else
             echo "valid=false" >> "$GITHUB_OUTPUT"
-            python bench/asr/fleurs/report.py "$RUNNER_TEMP/plan.json" "$ARTIFACTS" "$RUNNER_TEMP/validate.txt" > "$RUNNER_TEMP/body.md"
+            uv run --no-sync python bench/asr/fleurs/report.py "$RUNNER_TEMP/plan.json" "$ARTIFACTS" "$RUNNER_TEMP/validate.txt" > "$RUNNER_TEMP/body.md"
           fi
           cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
       # The branch must not match measure/**, or the PR's own push would start another run.

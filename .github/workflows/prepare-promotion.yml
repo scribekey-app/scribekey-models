@@ -53,10 +53,15 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-          cache: pip
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
 
       - name: Install dependencies
-        run: python -m pip install -e '.[dev]'
+        run: uv sync --locked --extra dev
 
       - name: Promote channel
         env:
@@ -86,13 +91,13 @@ jobs:
           if [[ -n "$PROMOTION_MIN_APP_VERSION_CODE" ]]; then
             args+=(--min-app-version-code "$PROMOTION_MIN_APP_VERSION_CODE")
           fi
-          scribekey-models "${args[@]}"
+          uv run --no-sync scribekey-models "${args[@]}"
 
       - name: Generate and validate outputs
         run: |
-          scribekey-models generate --check
-          scribekey-models validate
-          pytest -q
+          uv run --no-sync scribekey-models generate --check
+          uv run --no-sync scribekey-models validate
+          uv run --no-sync pytest -q
 
       - name: Create Promotion Pull Request
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3

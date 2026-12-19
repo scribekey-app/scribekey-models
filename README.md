@@ -20,17 +20,17 @@ docs/         Operator guide, compatibility contracts, and contribution notes
 
 ## Developer & Operator Quickstart
 
-Install with development dependencies:
+Install locked development dependencies with `uv`:
 
 ```bash
-python -m pip install -e '.[dev]'
+uv sync --locked --extra dev
 ```
 
 Run test suite and lint checks:
 
 ```bash
-pytest -q
-ruff check src tests
+uv run --locked --extra dev pytest -q
+uv run --locked --extra dev ruff check src tests
 ```
 
 Generate runtime catalogues:
