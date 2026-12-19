@@ -95,6 +95,39 @@ _ENGLISH_STOPWORDS = frozenset(
 )
 
 
+def prompt_for(template: str, system_prompt: str, text: str) -> str:
+    system = system_prompt.strip()
+    if template == "quill_chatml":
+        return (
+            f"<|im_start|>system\n{system}<|im_end|>\n"
+            f"<|im_start|>user\n{text}<|im_end|>\n"
+            "<|im_start|>assistant\n<think>\n\n</think>\n"
+        )
+    if template == "qwen3_nothink":
+        head = f"<|im_start|>system\n{system}<|im_end|>\n" if system else ""
+        return (
+            f"{head}<|im_start|>user\n{text}<|im_end|>\n"
+            "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+        )
+    if template == "chatml":
+        head = f"<|im_start|>system\n{system}<|im_end|>\n" if system else ""
+        return f"{head}<|im_start|>user\n{text}<|im_end|>\n<|im_start|>assistant\n"
+    if template == "meeko_chatml":
+        return f"<|startoftext|><|im_start|>user\n{text}<|im_end|>\n<|im_start|>assistant\n"
+    if template == "lfm2_chatml":
+        return (
+            f"<|startoftext|><|im_start|>system\n{system}<|im_end|>\n"
+            f"<|im_start|>user\n{text}\n<|im_end|>\n<|im_start|>assistant\n"
+        )
+    if template == "spokenly_control_line":
+        head = f"{system}\n" if system else ""
+        return f"{head}text: {text}\nout:"
+    if template == "input_output_control_line":
+        controls = system or DEFAULT_INPUT_OUTPUT_CONTROL_LINE
+        return f"<|startoftext|>### Input:\n{controls}\n{text}\n\n### Output:\n"
+    raise ValueError(f"Unknown prompt template {template!r}")
+
+
 @dataclass(frozen=True)
 class Candidate:
     id: str
@@ -128,36 +161,10 @@ class Candidate:
         return list(STOP_SEQUENCES)
 
     def prompt_for(self, text: str) -> str:
-        system = self.system_prompt.strip()
-        if self.template == "quill_chatml":
-            return (
-                f"<|im_start|>system\n{system}<|im_end|>\n"
-                f"<|im_start|>user\n{text}<|im_end|>\n"
-                "<|im_start|>assistant\n<think>\n\n</think>\n"
-            )
-        if self.template == "qwen3_nothink":
-            head = f"<|im_start|>system\n{system}<|im_end|>\n" if system else ""
-            return (
-                f"{head}<|im_start|>user\n{text}<|im_end|>\n"
-                "<|im_start|>assistant\n<think>\n\n</think>\n\n"
-            )
-        if self.template == "chatml":
-            head = f"<|im_start|>system\n{system}<|im_end|>\n" if system else ""
-            return f"{head}<|im_start|>user\n{text}<|im_end|>\n<|im_start|>assistant\n"
-        if self.template == "meeko_chatml":
-            return f"<|startoftext|><|im_start|>user\n{text}<|im_end|>\n<|im_start|>assistant\n"
-        if self.template == "lfm2_chatml":
-            return (
-                f"<|startoftext|><|im_start|>system\n{system}<|im_end|>\n"
-                f"<|im_start|>user\n{text}\n<|im_end|>\n<|im_start|>assistant\n"
-            )
-        if self.template == "spokenly_control_line":
-            head = f"{system}\n" if system else ""
-            return f"{head}text: {text}\nout:"
-        if self.template == "input_output_control_line":
-            controls = system or DEFAULT_INPUT_OUTPUT_CONTROL_LINE
-            return f"<|startoftext|>### Input:\n{controls}\n{text}\n\n### Output:\n"
-        raise ValueError(f"Unknown prompt template {self.template!r} for {self.id}")
+        try:
+            return prompt_for(self.template, self.system_prompt, text)
+        except ValueError as exc:
+            raise ValueError(f"Unknown prompt template {self.template!r} for {self.id}") from exc
 
     def clean_output(self, raw: str) -> str:
         text = raw

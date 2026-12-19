@@ -10,6 +10,9 @@ from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
 from referencing import Registry, Resource
 
+from scribekey_models._io import load_json as _load_json
+from scribekey_models._io import load_yaml as _load_yaml
+from scribekey_models._io import render_json as _render_json
 from scribekey_models.guardrails import (
     validate_channel_and_release_pointers,
     validate_identities_and_integrity,
@@ -45,20 +48,6 @@ class ValidationIssue:
 class GenerationArtifact:
     filename: str
     content: str
-
-
-def _load_yaml(path: Path) -> dict[str, Any]:
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise TypeError(f"Expected mapping at {path}")
-    return data
-
-
-def _load_json(path: Path) -> dict[str, Any]:
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise TypeError(f"Expected JSON object at {path}")
-    return data
 
 
 def load_speech_catalog_data() -> dict[str, Any]:
@@ -719,10 +708,6 @@ def _project_models(raw: dict[str, Any]) -> dict[str, Any]:
             for model in raw.get("models", [])
         ],
     }
-
-
-def _render_json(data: dict[str, Any]) -> str:
-    return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
 def _render_cloud_models(data: dict[str, Any]) -> str:
