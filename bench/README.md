@@ -6,14 +6,41 @@ app's device qualification (`scripts/tests/run_smart_cleanup_qualification.sh` i
 
 ```bash
 python -m pip install -e '.[bench]'                  # llama-cpp-python builds from source, 3–10 min
-scribekey-models cleanbench                          # every candidate, all 240 cases
+scribekey-models cleanbench                          # v1: every candidate, all 240 English cases
 scribekey-models cleanbench --models quill,mumble-cleanup-2stage --limit 40   # quick look
 scribekey-models cleanbench --report-only            # rebuild summary.md from saved results
+
+# CleanBench v2 (390 cases: 240 English + 150 multilingual across de, es, fr, zh, ru, ja)
+scribekey-models cleanbench --corpus v2 --out bench/results/v2 \
+  --local-model spokenly-cleanup-1-q4km=/path/to/cleanup-1-q4_k_m.gguf
+scribekey-models cleanbench --corpus v2 --out bench/results/v2 --report-only
 ```
 
-Results go to `bench/results/`: one JSONL per model (every case with input, expected, output and
-scores) and `summary.md`. A model whose JSONL is complete is not re-run, so an interrupted run
-resumes; delete its JSONL to run it again.
+Results go to `bench/results/` (or `bench/results/v2/` for CleanBench v2): one JSONL per model
+(every case with input, expected, output and scores) and `summary.md`. A model whose JSONL is
+complete is not re-run, so an interrupted run resumes; delete its JSONL to run it again. You can
+also pass `--llama-server-bin /path/to/llama-server` to run against a native `llama.cpp` build.
+
+## CleanBench v2 multilingual split & admission guardrails
+
+- `cleanbench_corpus_v2_multilingual.jsonl` adds 150 synthetic, public, zero-PII cases across six
+  non-English languages (`de`, `es`, `fr`, `zh`, `ru`, `ja`; 25 cases per language) covering five
+  discriminating categories: `fillers_stutters`, `false_starts_corrections`, `protected_spans`
+  (numbers, dates, URLs, emails, code tokens), `already_clean_controls`, and
+  `prompt_injection_questions`. It is pinned by SHA-256 in `cleanbench.py` and validated in
+  `tests/test_cleanbench.py`.
+- Prompt adapters include `spokenly_control_line` (`key: value` lines + `out:` matching
+  `spokenly/cleanup-1`) and `input_output_control_line` (`InputOutputControlLine` matching
+  `scribekey-cleanup-fast`).
+- Automated admission checks (`check_candidate_admission`) enforce `sizeBytes <= 600_000_000`
+  (`MAX_CANDIDATE_BYTES`) and SPDX membership in `PERMISSIVE_LICENSES`, explicitly blocking
+  `superwhisper/s1-mini-GGUF` (mandatory competitor naming clause) and oversized `Q8_0` exports
+  (`spokenly/cleanup-1-gguf` at 639.4 MB, reference ceiling only) from any shippable slot.
+- Each non-English language must independently pass `>= 95%` protected-span retention with zero
+  answered prompt-injection questions and bounded added content (`ADDED_CONTENT_RATIO = 1.3`).
+- Candidates passing host gates in at least one non-English language advance to Android
+  `llama.cpp` `571cefad` profiling in `:smart_cleanup` (see
+  `bench/results/v2/android_qualification_protocol.md`).
 
 ## What it does
 
