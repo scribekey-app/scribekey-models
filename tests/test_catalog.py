@@ -88,7 +88,9 @@ def test_generation_preserves_optional_model_guidance(monkeypatch) -> None:
 
 
 @pytest.mark.parametrize("content", ["models: [", "models: null", None])
-def test_invalid_catalogue_returns_issues_instead_of_crashing(tmp_path, monkeypatch, content) -> None:
+def test_invalid_catalogue_returns_issues_instead_of_crashing(
+    tmp_path, monkeypatch, content
+) -> None:
     for filename in ("cleanup.yaml", "diarization.yaml"):
         (tmp_path / filename).write_bytes((catalog.CATALOG_DIR / filename).read_bytes())
     if content is not None:
@@ -175,7 +177,10 @@ def test_live_and_final_counterparts_and_language_codes_are_projected() -> None:
     assert models["canary-180m"]["languageCodes"] == ["en", "es", "de", "fr"]
     assert models["canary-180m"]["supportsLanguageDetection"] is False
     assert len(models["parakeet-ultra-0.6b"]["languageCodes"]) == 25
-    assert models["parakeet-redux-0.6b"]["languageCodes"] == models["parakeet-ultra-0.6b"]["languageCodes"]
+    assert (
+        models["parakeet-redux-0.6b"]["languageCodes"]
+        == models["parakeet-ultra-0.6b"]["languageCodes"]
+    )
     assert not models["parakeet-0.6b-v3"].get("deprecated")
     assert models["parakeet-ultra-0.6b"]["outcome"] == "MULTILINGUAL"
     assert "languageCodes" not in models["qwen3-asr-0.6b"]
@@ -183,8 +188,20 @@ def test_live_and_final_counterparts_and_language_codes_are_projected() -> None:
 
 @pytest.mark.parametrize(
     ("error", "grade"),
-    [(3.12, "A+"), (3.17, "A"), (3.99, "A-"), (5.04, "B+"), (6.3, "B"), (9.92, "B-"), (10.12, "C+"),
-     (12.61, "C"), (19.89, "C-"), (20.04, "D"), (29.94, "D"), (30.11, "F")],
+    [
+        (3.12, "A+"),
+        (3.17, "A"),
+        (3.99, "A-"),
+        (5.04, "B+"),
+        (6.3, "B"),
+        (9.92, "B-"),
+        (10.12, "C+"),
+        (12.61, "C"),
+        (19.89, "C-"),
+        (20.04, "D"),
+        (29.94, "D"),
+        (30.11, "F"),
+    ],
 )
 def test_accuracy_grades_match_handys_bands(error: float, grade: str) -> None:
     assert accuracy_grade(error) == grade
@@ -276,14 +293,24 @@ def test_runtime_catalogues_preserve_ordered_fallback_sources(monkeypatch) -> No
     ]
 
 
-
 def test_parakeet_tdt_ships_npu_builds_for_every_supported_snapdragon() -> None:
     models = {model["id"]: model for model in generate_speech_catalog()["models"]}
     for model_id in ("parakeet-0.6b-v3", "parakeet-0.6b-v2"):
         builds = models[model_id]["npuBuilds"]
-        assert [build["soc"] for build in builds] == ["SM8450", "SM8475", "SM8550", "SM8650", "SM8750", "SM8850"]
+        assert [build["soc"] for build in builds] == [
+            "SM8450",
+            "SM8475",
+            "SM8550",
+            "SM8650",
+            "SM8750",
+            "SM8850",
+        ]
         assert all(build["runtime"] == "qnn" and build["windowSeconds"] == 30 for build in builds)
-    assert all("npuBuilds" not in model for mid, model in models.items() if not mid.startswith("parakeet-0.6b-v"))
+    assert all(
+        "npuBuilds" not in model
+        for mid, model in models.items()
+        if not mid.startswith("parakeet-0.6b-v")
+    )
 
 
 def _notes_validator():
@@ -303,22 +330,33 @@ def test_notes_catalogue_projects_the_apps_model_with_its_limits() -> None:
     model = models[1]
     assert model["experimental"] is True and model["badge"] == "Experimental"
     assert model["capabilities"] == ["summary", "action_items", "ask"]
-    assert (model["pieceTokens"], model["maxInputTokens"], model["maxOutputTokens"], model["contextTokens"]) == (
-        700, 5600, 512, 8192,
+    assert (
+        model["pieceTokens"],
+        model["maxInputTokens"],
+        model["maxOutputTokens"],
+        model["contextTokens"],
+    ) == (
+        700,
+        5600,
+        512,
+        8192,
     )
     assert (model["maxAskPassages"], model["askPassageTokens"]) == (6, 80)
     assert list(_notes_validator().iter_errors(generate_notes_catalog())) == []
 
 
-@pytest.mark.parametrize("overrides", [
-    {"capabilities": ["summary", "translate"]},
-    {"capabilities": []},
-    {"pieceTokens": 0},
-    {"maxInputTokens": 0},
-    {"supportedAbis": ["armeabi-v7a"]},
-    {"bestFor": "x" * 49},
-    {"experimental": None},
-])
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"capabilities": ["summary", "translate"]},
+        {"capabilities": []},
+        {"pieceTokens": 0},
+        {"maxInputTokens": 0},
+        {"supportedAbis": ["armeabi-v7a"]},
+        {"bestFor": "x" * 49},
+        {"experimental": None},
+    ],
+)
 def test_notes_schema_rejects_bad_capabilities_limits_and_copy(overrides: dict) -> None:
     document = generate_notes_catalog()
     document["models"][0].update(overrides)
@@ -331,12 +369,19 @@ def test_notes_is_optional_in_releases_and_channels() -> None:
         create_release_manifest,
     )
 
-    plain = create_release_manifest("2026.11.9", "x", speech_content="s", diarization_content="d", cleanup_content="c")
+    plain = create_release_manifest(
+        "2026.11.9", "x", speech_content="s", diarization_content="d", cleanup_content="c"
+    )
     assert "notes" not in plain["catalogs"]
     assert "notes" not in build_channel_distribution_manifest("qa", plain, sequence=1)["catalogs"]
 
     release = create_release_manifest(
-        "2026.11.9", "x", speech_content="s", diarization_content="d", cleanup_content="c", notes_content="n"
+        "2026.11.9",
+        "x",
+        speech_content="s",
+        diarization_content="d",
+        cleanup_content="c",
+        notes_content="n",
     )
     channel = build_channel_distribution_manifest("qa", release, sequence=1)
     assert list(channel["catalogs"])[-1] == "notes"
@@ -345,7 +390,10 @@ def test_notes_is_optional_in_releases_and_channels() -> None:
 
     release["createdAt"] = "2026-11-11T00:00:00Z"
     channel["issuedAt"] = "2026-11-11T00:00:00Z"
-    for document, schema in ((release, "release.schema.json"), (channel, "channel_distribution.schema.json")):
+    for document, schema in (
+        (release, "release.schema.json"),
+        (channel, "channel_distribution.schema.json"),
+    ):
         validator = Draft202012Validator(json.loads((catalog.SCHEMA_DIR / schema).read_text()))
         assert list(validator.iter_errors(document)) == []
 
@@ -366,8 +414,15 @@ def test_search_catalogue_is_the_embedding_model_the_app_runs() -> None:
     model = models[0]
     assert model["runtimeFamily"] == "litert-lm" and model["backends"] == ["cpu"]
     assert model["supportedAbis"] == ["arm64-v8a", "x86_64"]
-    assert (model["embeddingDimensions"], model["normalizeEmbeddings"], model["passageTokens"]) == (256, True, 256)
-    assert (model["bundleFileName"], model["sizeBytes"]) == ("embeddinggemma-2-text-270m.litertlm", 164626432)
+    assert (model["embeddingDimensions"], model["normalizeEmbeddings"], model["passageTokens"]) == (
+        256,
+        True,
+        256,
+    )
+    assert (model["bundleFileName"], model["sizeBytes"]) == (
+        "embeddinggemma-2-text-270m.litertlm",
+        164626432,
+    )
     assert model["experimental"] is True and model["badge"] == "Experimental"
     assert list(_search_validator().iter_errors(generate_search_catalog())) == []
 
@@ -377,18 +432,21 @@ def test_generated_search_catalogue_matches_the_yaml() -> None:
     assert (GENERATED_DIR / "search_model_catalog.json").read_text(encoding="utf-8") == rendered
 
 
-@pytest.mark.parametrize("overrides", [
-    {"bundleFileName": "embeddinggemma-2-text-270m.gguf"},
-    {"bundleFileName": "embeddinggemma-2-text-270m.tflite"},
-    {"runtimeFamily": "gguf"},
-    {"runtimeFamily": "onnx"},
-    {"backends": ["tpu"]},
-    {"embeddingDimensions": 300},
-    {"passageTokens": 300},
-    {"supportedAbis": ["armeabi-v7a"]},
-    {"revision": "main"},
-    {"experimental": None},
-])
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"bundleFileName": "embeddinggemma-2-text-270m.gguf"},
+        {"bundleFileName": "embeddinggemma-2-text-270m.tflite"},
+        {"runtimeFamily": "gguf"},
+        {"runtimeFamily": "onnx"},
+        {"backends": ["tpu"]},
+        {"embeddingDimensions": 300},
+        {"passageTokens": 300},
+        {"supportedAbis": ["armeabi-v7a"]},
+        {"revision": "main"},
+        {"experimental": None},
+    ],
+)
 def test_search_schema_rejects_wrong_files_runtimes_and_shapes(overrides: dict) -> None:
     document = generate_search_catalog()
     document["models"][0].update(overrides)
@@ -403,20 +461,32 @@ def test_search_is_optional_in_releases_and_channels() -> None:
         create_release_manifest,
     )
 
-    plain = create_release_manifest("2026.11.9", "x", speech_content="s", diarization_content="d", cleanup_content="c")
+    plain = create_release_manifest(
+        "2026.11.9", "x", speech_content="s", diarization_content="d", cleanup_content="c"
+    )
     assert "search" not in plain["catalogs"]
     assert "search" not in build_channel_distribution_manifest("qa", plain, sequence=1)["catalogs"]
 
     release = create_release_manifest(
-        "2026.11.9", "x", speech_content="s", diarization_content="d", cleanup_content="c",
-        notes_content="n", search_content="e",
+        "2026.11.9",
+        "x",
+        speech_content="s",
+        diarization_content="d",
+        cleanup_content="c",
+        notes_content="n",
+        search_content="e",
     )
     channel = build_channel_distribution_manifest("qa", release, sequence=1)
     assert list(channel["catalogs"])[-1] == "search"
-    assert channel["catalogs"]["search"]["path"] == "../releases/2026.11.9/search_model_catalog.json"
+    assert (
+        channel["catalogs"]["search"]["path"] == "../releases/2026.11.9/search_model_catalog.json"
+    )
     release["createdAt"] = "2026-11-12T00:00:00Z"
     channel["issuedAt"] = "2026-11-12T00:00:00Z"
     assert "litert-lm" in channel["compatibility"]["supportedRuntimeFamilies"]
-    for document, schema in ((release, "release.schema.json"), (channel, "channel_distribution.schema.json")):
+    for document, schema in (
+        (release, "release.schema.json"),
+        (channel, "channel_distribution.schema.json"),
+    ):
         validator = Draft202012Validator(json.loads((catalog.SCHEMA_DIR / schema).read_text()))
         assert list(validator.iter_errors(document)) == []

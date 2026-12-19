@@ -53,7 +53,9 @@ def cross_check() -> str:
     sys.path.insert(0, str(Path(__file__).parents[1] / "references"))
     import compare
 
-    return "## Cross-check against published figures\n\n" + compare.report(compare.RESULTS, compare.REFERENCES)
+    return "## Cross-check against published figures\n\n" + compare.report(
+        compare.RESULTS, compare.REFERENCES
+    )
 
 
 if __name__ == "__main__":

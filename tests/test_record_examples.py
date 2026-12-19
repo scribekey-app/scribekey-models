@@ -24,6 +24,6 @@ def test_input_output_control_line_rejects_control_text(token):
 
 
 def test_input_output_control_line_output_is_cut_at_the_next_section():
-    assert record.clean_output("InputOutputControlLine", " Send it on Tuesday.\n\n### Input:\nmore") == (
-        "Send it on Tuesday."
-    )
+    assert record.clean_output(
+        "InputOutputControlLine", " Send it on Tuesday.\n\n### Input:\nmore"
+    ) == ("Send it on Tuesday.")

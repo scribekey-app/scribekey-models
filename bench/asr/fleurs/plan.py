@@ -22,7 +22,9 @@ FLEURS = set(re.findall(r'"([a-z]{2,3})": "[a-z0-9_]+"', (HERE / "measure.py").r
 
 
 def pinned_sherpa() -> str:
-    return re.search(r"^sherpa-onnx==(\S+)", (HERE / "requirements.txt").read_text(), re.MULTILINE).group(1)
+    return re.search(
+        r"^sherpa-onnx==(\S+)", (HERE / "requirements.txt").read_text(), re.MULTILINE
+    ).group(1)
 
 
 def export(model: dict) -> str:
@@ -32,7 +34,11 @@ def export(model: dict) -> str:
 
 def plan(wanted: list[str]) -> list[tuple[str, str]]:
     models = yaml.safe_load((ROOT / "catalog/speech.yaml").read_text())["models"]
-    every = {lang for m in models for lang in (m.get("languageCodes") or []) + list(m.get("accuracy") or {})}
+    every = {
+        lang
+        for m in models
+        for lang in (m.get("languageCodes") or []) + list(m.get("accuracy") or {})
+    }
     runtime, pairs = pinned_sherpa(), []
     for m in models:
         if wanted and m["id"] not in wanted:

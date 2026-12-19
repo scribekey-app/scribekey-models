@@ -225,12 +225,16 @@ def _llama_generator(candidate: Candidate, threads: int) -> Any:
     from llama_cpp import Llama
 
     model_path = hf_hub_download(candidate.repo, candidate.file, revision=candidate.revision)
-    llm = Llama(model_path=model_path, n_ctx=CONTEXT_TOKENS, n_threads=threads, seed=42, verbose=False)
+    llm = Llama(
+        model_path=model_path, n_ctx=CONTEXT_TOKENS, n_threads=threads, seed=42, verbose=False
+    )
 
     def generate(transcript: str) -> dict[str, Any]:
         llm.reset()  # fresh conversation per case, as on device
         transcript_tokens = len(llm.tokenize(transcript.encode(), add_bos=False))
-        prompt = llm.tokenize(candidate.prompt_for(transcript).encode(), add_bos=False, special=True)
+        prompt = llm.tokenize(
+            candidate.prompt_for(transcript).encode(), add_bos=False, special=True
+        )
         result = llm.create_completion(
             prompt,
             max_tokens=output_budget(transcript_tokens),
@@ -310,7 +314,9 @@ def summarize_model(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "empty": sum(r["empty"] for r in rows),
         "p50Ms": _percentile([r["latencyMs"] for r in rows], 50),
         "p95Ms": _percentile([r["latencyMs"] for r in rows], 95),
-        "tokensPerSecond": round(gen_tokens / (gen_ms / 1000), 1) if gen_ms and gen_tokens else None,
+        "tokensPerSecond": round(gen_tokens / (gen_ms / 1000), 1)
+        if gen_ms and gen_tokens
+        else None,
         "byCategory": {
             category: round(statistics.mean(r["similarity"] for r in group), 3)
             for category, group in _group(rows, "category").items()
@@ -383,7 +389,9 @@ def render_report(
     for model in ranked:
         c = by_id[model]
         source = c.archive_url if c.is_baseline else f"{c.repo}@{c.revision[:12]}"
-        lines.append(f"- `{model}`: `{source}` `{c.file}`, {c.size_bytes / 1e6:.0f} MB ({c.license})")
+        lines.append(
+            f"- `{model}`: `{source}` `{c.file}`, {c.size_bytes / 1e6:.0f} MB ({c.license})"
+        )
     return "\n".join(lines) + "\n"
 
 

@@ -225,7 +225,11 @@ def _cloud_probe_params(provider: str, qualifications_dir: Path) -> dict[str, st
         ):
             raise ValueError(f"Invalid params in cloud probe record {path}")
         timestamp = next(
-            (record[key] for key in ("verifiedAt", "recordedAt", "createdAt", "timestamp") if isinstance(record.get(key), str)),
+            (
+                record[key]
+                for key in ("verifiedAt", "recordedAt", "createdAt", "timestamp")
+                if isinstance(record.get(key), str)
+            ),
             path.name,
         )
         if timestamp >= latest_key:
@@ -235,7 +239,10 @@ def _cloud_probe_params(provider: str, qualifications_dir: Path) -> dict[str, st
 
 def _path_is_rejected(path: list[str], rejected: set[str]) -> bool:
     dotted = ".".join(path)
-    return any(field == dotted or dotted.startswith(f"{field}.") or field.startswith(f"{dotted}.") for field in rejected)
+    return any(
+        field == dotted or dotted.startswith(f"{field}.") or field.startswith(f"{dotted}.")
+        for field in rejected
+    )
 
 
 def _put_path(path: list[str], value: Any) -> dict[str, Any]:
@@ -257,7 +264,17 @@ def _reasoning_floor(model: dict[str, Any], protocol: dict[str, Any]) -> dict[st
         return None
     values = effort.get("values", [])
     priority = ["none", "minimal", "low", "medium", "high", "xhigh", "max"]
-    selected = min(values, key=lambda value: (priority.index(value) if value in priority else len(priority), str(value))) if values else None
+    selected = (
+        min(
+            values,
+            key=lambda value: (
+                priority.index(value) if value in priority else len(priority),
+                str(value),
+            ),
+        )
+        if values
+        else None
+    )
     if selected is None:
         return None
     return _put_path(path, selected)
@@ -332,12 +349,16 @@ def generate_cloud_models(
             value = protocol.get(key)
             path = list(value) if isinstance(value, list) else []
             if key == "reasoningToggleOff" and isinstance(value, dict):
+
                 def walk(node: dict[str, Any], prefix: list[str]) -> list[list[str]]:
                     leaves: list[list[str]] = []
                     for name, child in node.items():
                         child_path = [*prefix, name]
-                        leaves.extend(walk(child, child_path) if isinstance(child, dict) else [child_path])
+                        leaves.extend(
+                            walk(child, child_path) if isinstance(child, dict) else [child_path]
+                        )
                     return leaves
+
                 if any(_path_is_rejected(field_path, rejected) for field_path in walk(value, [])):
                     protocol.pop(key, None)
             elif path and _path_is_rejected(path, rejected):
@@ -398,8 +419,7 @@ def generate_cloud_models(
             if model.get("reasoning") is True:
                 floor = _reasoning_floor(model, model_protocol)
                 if floor is not None and any(
-                    _path_is_rejected(path, rejected)
-                    for path in _payload_paths(floor)
+                    _path_is_rejected(path, rejected) for path in _payload_paths(floor)
                 ):
                     floor = None
                 profile["reasoningOff"] = floor
@@ -421,7 +441,9 @@ def validate_cloud_models(data: dict[str, Any]) -> list[str]:
     problems: list[str] = []
     size = len(_render_cloud_models(data).encode("utf-8"))
     if size >= MAX_CLOUD_MODELS_BYTES:
-        problems.append(f"generated/cloud_models.json is {size} bytes; limit is {MAX_CLOUD_MODELS_BYTES - 1}")
+        problems.append(
+            f"generated/cloud_models.json is {size} bytes; limit is {MAX_CLOUD_MODELS_BYTES - 1}"
+        )
     for provider, entry in data.get("providers", {}).items():
         for model, profile in entry.get("models", {}).items():
             price = profile.get("price", {})
@@ -431,7 +453,9 @@ def validate_cloud_models(data: dict[str, Any]) -> list[str]:
                 or profile["outputLimit"] <= 0
                 or (price.get("output", 0) == 0 and price.get("input", 0) > 0)
             ):
-                problems.append(f"{provider}.{model}: profile must be a text generator, not input-priced only")
+                problems.append(
+                    f"{provider}.{model}: profile must be a text generator, not input-priced only"
+                )
     return problems
 
 
@@ -443,7 +467,9 @@ def validate_cloud_tiers(data: dict[str, Any]) -> list[str]:
     for task, block in data.get("tasks", {}).items():
         for provider, entry in block.get("providers", {}).items():
             if entry["recommended"] not in entry["tiers"]:
-                problems.append(f"{task}.{provider}: recommended tier '{entry['recommended']}' is missing")
+                problems.append(
+                    f"{task}.{provider}: recommended tier '{entry['recommended']}' is missing"
+                )
             for name, tier in entry["tiers"].items():
                 if tier["model"] in retired.get(provider, []):
                     problems.append(f"{task}.{provider}.{name}: '{tier['model']}' is retired")
@@ -521,7 +547,10 @@ def generate_speech_catalog() -> dict[str, Any]:
         if model.get("counterpartId"):
             entry["counterpartId"] = model["counterpartId"]
         if model.get("mac"):
-            entry["mac"] = {"peakFootprintMb": model["mac"]["peakFootprintMb"], "sherpaOnnx": model["mac"]["sherpaOnnx"]}
+            entry["mac"] = {
+                "peakFootprintMb": model["mac"]["peakFootprintMb"],
+                "sherpaOnnx": model["mac"]["sherpaOnnx"],
+            }
         if model.get("languageCodes"):
             entry["languageCodes"] = list(model["languageCodes"])
         if model.get("accuracy"):
@@ -535,11 +564,7 @@ def generate_speech_catalog() -> dict[str, Any]:
                 "downloadUrl": file["downloadUrl"],
                 "sizeBytes": file["sizeBytes"],
                 "sha256": file["sha256"],
-                **(
-                    {"downloadUrls": file["downloadUrls"]}
-                    if file.get("downloadUrls")
-                    else {}
-                ),
+                **({"downloadUrls": file["downloadUrls"]} if file.get("downloadUrls") else {}),
             }
             for file in model["files"]
         ]
@@ -587,11 +612,7 @@ def generate_diarization_manifest() -> dict[str, Any]:
                 "role": model["role"],
                 "fileName": model["fileName"],
                 "downloadUrl": model["downloadUrl"],
-                **(
-                    {"downloadUrls": model["downloadUrls"]}
-                    if model.get("downloadUrls")
-                    else {}
-                ),
+                **({"downloadUrls": model["downloadUrls"]} if model.get("downloadUrls") else {}),
                 "sizeBytes": model["sizeBytes"],
                 "sha256": model["sha256"],
                 "sourceRepository": model["sourceRepository"],
@@ -621,11 +642,7 @@ def _cleanup_entry(model: dict[str, Any]) -> dict[str, Any]:
         "revision": model["revision"],
         "bundleFileName": model["bundleFileName"],
         "downloadUrl": model["downloadUrl"],
-        **(
-            {"downloadUrls": model["downloadUrls"]}
-            if model.get("downloadUrls")
-            else {}
-        ),
+        **({"downloadUrls": model["downloadUrls"]} if model.get("downloadUrls") else {}),
         "sizeBytes": model["sizeBytes"],
         "sha256": model["sha256"],
         "minDeviceMemoryGb": model["minDeviceMemoryGb"],
@@ -697,7 +714,11 @@ def _project_models(raw: dict[str, Any]) -> dict[str, Any]:
     return {
         "schemaVersion": 1,
         "models": [
-            {**model, "experimental": bool(model.get("experimental", False)), "badge": model.get("badge", "")}
+            {
+                **model,
+                "experimental": bool(model.get("experimental", False)),
+                "badge": model.get("badge", ""),
+            }
             for model in raw.get("models", [])
         ],
     }
@@ -730,9 +751,15 @@ def _generate_artifacts(releases: dict[str, dict[str, Any]]) -> list[GenerationA
     cloud_tiers = generate_cloud_tiers()
     if cloud_tiers is not None:
         artifacts.append(GenerationArtifact("cloud_model_tiers.json", _render_json(cloud_tiers)))
-    artifacts.append(GenerationArtifact("cloud_models.json", _render_cloud_models(generate_cloud_models())))
-    artifacts.append(GenerationArtifact("notes_model_catalog.json", _render_json(generate_notes_catalog())))
-    artifacts.append(GenerationArtifact("search_model_catalog.json", _render_json(generate_search_catalog())))
+    artifacts.append(
+        GenerationArtifact("cloud_models.json", _render_cloud_models(generate_cloud_models()))
+    )
+    artifacts.append(
+        GenerationArtifact("notes_model_catalog.json", _render_json(generate_notes_catalog()))
+    )
+    artifacts.append(
+        GenerationArtifact("search_model_catalog.json", _render_json(generate_search_catalog()))
+    )
 
     # Release manifests are derived metadata. The catalogue files below each release are
     # deliberately NOT generated here: `release create` freezes them once and validation checks
@@ -800,7 +827,9 @@ def validate() -> list[ValidationIssue]:
         canonical_sources.append((CHANNELS_FILE, SCHEMA_DIR / "channels.schema.json"))
     if CLOUD_TIERS_FILE.exists():
         canonical_sources.append((CLOUD_TIERS_FILE, SCHEMA_DIR / "cloud_tiers.schema.json"))
-    canonical_sources.append((CLOUD_MODELS_SNAPSHOT_FILE, SCHEMA_DIR / "models_dev_snapshot.schema.json"))
+    canonical_sources.append(
+        (CLOUD_MODELS_SNAPSHOT_FILE, SCHEMA_DIR / "models_dev_snapshot.schema.json")
+    )
 
     if RELEASES_DIR.exists():
         for rel_file in RELEASES_DIR.glob("*.yaml"):
@@ -814,7 +843,9 @@ def validate() -> list[ValidationIssue]:
             for error in validator.iter_errors(sources[source]):
                 location = ".".join(str(part) for part in error.absolute_path)
                 prefix = f"{location}: " if location else ""
-                issues.append(ValidationIssue(str(source.relative_to(ROOT)), prefix + error.message))
+                issues.append(
+                    ValidationIssue(str(source.relative_to(ROOT)), prefix + error.message)
+                )
         except (OSError, TypeError, ValueError, yaml.YAMLError, SchemaError) as exc:
             issues.append(ValidationIssue(str(source.relative_to(ROOT)), str(exc)))
 
@@ -843,12 +874,16 @@ def validate() -> list[ValidationIssue]:
         entry_schema = _load_json(SCHEMA_DIR / f"{name}.schema.json")
         generated_validator = Draft202012Validator(
             _load_json(SCHEMA_DIR / f"{name}_model_catalog.schema.json"),
-            registry=Registry().with_resource(entry_schema["$id"], Resource.from_contents(entry_schema)),
+            registry=Registry().with_resource(
+                entry_schema["$id"], Resource.from_contents(entry_schema)
+            ),
         )
         for error in generated_validator.iter_errors(generated):
             location = ".".join(str(part) for part in error.absolute_path)
             prefix = f"{location}: " if location else ""
-            issues.append(ValidationIssue(f"generated/{name}_model_catalog.json", prefix + error.message))
+            issues.append(
+                ValidationIssue(f"generated/{name}_model_catalog.json", prefix + error.message)
+            )
         for g_issue in guardrail(raw):
             issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
@@ -876,12 +911,16 @@ def validate() -> list[ValidationIssue]:
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
     releases_data = _index_releases(sources)
-    for g_issue in validate_no_executable_payloads(speech_data, cleanup_data, diarization_data, releases_data):
+    for g_issue in validate_no_executable_payloads(
+        speech_data, cleanup_data, diarization_data, releases_data
+    ):
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
     if CHANNELS_FILE in sources:
         channels_data = sources[CHANNELS_FILE]
-        for g_issue in validate_channel_and_release_pointers(channels_data, RELEASES_DIR, GENERATED_DIR):
+        for g_issue in validate_channel_and_release_pointers(
+            channels_data, RELEASES_DIR, GENERATED_DIR
+        ):
             issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
     for rel_id, rel_data in releases_data.items():
@@ -899,7 +938,9 @@ def validate() -> list[ValidationIssue]:
                 for error in dist_validator.iter_errors(_load_json(chan_file)):
                     location = ".".join(str(part) for part in error.absolute_path)
                     prefix = f"{location}: " if location else ""
-                    issues.append(ValidationIssue(str(chan_file.relative_to(ROOT)), prefix + error.message))
+                    issues.append(
+                        ValidationIssue(str(chan_file.relative_to(ROOT)), prefix + error.message)
+                    )
             except (OSError, json.JSONDecodeError, TypeError, SchemaError) as exc:
                 issues.append(ValidationIssue(str(chan_file.relative_to(ROOT)), str(exc)))
 

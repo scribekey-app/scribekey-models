@@ -26,11 +26,12 @@ Install with development dependencies:
 python -m pip install -e '.[dev]'
 ```
 
-Run test suite and lint checks:
+Run test suite, lint, and format checks:
 
 ```bash
 pytest -q
-ruff check src tests
+ruff check src tests bench tools
+ruff format --check src tests bench tools
 ```
 
 Generate runtime catalogues:

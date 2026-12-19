@@ -15,7 +15,9 @@ def test_frozen_corpus_matches_the_app_identity_and_shape() -> None:
 
     assert len(cases) == 240
     assert len({case["id"] for case in cases}) == 240
-    assert all({"input", "expected", "protectedTokens", "category"} <= case.keys() for case in cases)
+    assert all(
+        {"input", "expected", "protectedTokens", "category"} <= case.keys() for case in cases
+    )
 
 
 def test_every_candidate_is_pinned_and_builds_a_prompt() -> None:

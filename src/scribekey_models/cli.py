@@ -161,12 +161,20 @@ def _parser() -> argparse.ArgumentParser:
     )
 
     # keygen
-    keygen_cmd = subparsers.add_parser("keygen", help="Generate a P-256 ECDSA keypair for release signing")
-    keygen_cmd.add_argument("--out-public", type=Path, default=None, help="Path to write public key PEM")
-    keygen_cmd.add_argument("--out-private", type=Path, default=None, help="Path to write private key PEM")
+    keygen_cmd = subparsers.add_parser(
+        "keygen", help="Generate a P-256 ECDSA keypair for release signing"
+    )
+    keygen_cmd.add_argument(
+        "--out-public", type=Path, default=None, help="Path to write public key PEM"
+    )
+    keygen_cmd.add_argument(
+        "--out-private", type=Path, default=None, help="Path to write private key PEM"
+    )
 
     # mirror
-    mirror_cmd = subparsers.add_parser("mirror", help="Inspect and dry-run redistribution-cleared mirror assets")
+    mirror_cmd = subparsers.add_parser(
+        "mirror", help="Inspect and dry-run redistribution-cleared mirror assets"
+    )
     mirror_subs = mirror_cmd.add_subparsers(dest="mirror_command", required=True)
     m_plan = mirror_subs.add_parser("plan", help="Plan mirror assets for a release")
     m_plan.add_argument("--release", required=True, help="Release ID (e.g. 2026.09.1)")
@@ -335,7 +343,9 @@ def main() -> None:
                     for command in commands:
                         subprocess.run(command, cwd=ROOT, check=True)
                 except subprocess.CalledProcessError as exc:
-                    print(f"Error: command failed with exit status {exc.returncode}: {shlex.join(exc.cmd)}")
+                    print(
+                        f"Error: command failed with exit status {exc.returncode}: {shlex.join(exc.cmd)}"
+                    )
                     raise SystemExit(exc.returncode) from exc
                 except OSError as exc:
                     print(f"Error: could not run {command[0]}: {exc}")
@@ -363,15 +373,19 @@ def main() -> None:
             raise SystemExit(1)
 
         speech_str = json.dumps(generate_speech_catalog(), indent=2, ensure_ascii=False) + "\n"
-        diarization_str = json.dumps(generate_diarization_manifest(), indent=2, ensure_ascii=False) + "\n"
+        diarization_str = (
+            json.dumps(generate_diarization_manifest(), indent=2, ensure_ascii=False) + "\n"
+        )
         cleanup_str = json.dumps(generate_cleanup_catalog(), indent=2, ensure_ascii=False) + "\n"
         cloud_tiers = generate_cloud_tiers()
         cloud_tiers_str = (
-            json.dumps(cloud_tiers, indent=2, ensure_ascii=False) + "\n" if cloud_tiers is not None else None
+            json.dumps(cloud_tiers, indent=2, ensure_ascii=False) + "\n"
+            if cloud_tiers is not None
+            else None
         )
-        cloud_models_str = json.dumps(
-            generate_cloud_models(), separators=(",", ":"), ensure_ascii=False
-        ) + "\n"
+        cloud_models_str = (
+            json.dumps(generate_cloud_models(), separators=(",", ":"), ensure_ascii=False) + "\n"
+        )
         notes_str = json.dumps(generate_notes_catalog(), indent=2, ensure_ascii=False) + "\n"
         search_str = json.dumps(generate_search_catalog(), indent=2, ensure_ascii=False) + "\n"
         git_commit, _ = _git_source_identity(root)
@@ -431,7 +445,9 @@ def main() -> None:
     if args.command == "sign":
         priv_key = _resolve_private_key(args)
         if priv_key is None:
-            print("Error: No signing key provided. Pass --key, --key-env, --key-file, or set MODEL_RELEASE_SIGNING_KEY.")
+            print(
+                "Error: No signing key provided. Pass --key, --key-env, --key-file, or set MODEL_RELEASE_SIGNING_KEY."
+            )
             raise SystemExit(1)
 
         target = args.target
