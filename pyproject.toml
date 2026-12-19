@@ -12,12 +12,12 @@ license = { text = "Apache-2.0" }
 dependencies = [
   "jsonschema>=4.23,<5",
   "PyYAML>=6.0,<7",
-  "cryptography>=42.0,<45",
+  "cryptography>=42.0,<51",
 ]
 
 [project.optional-dependencies]
 dev = [
-  "pytest>=8.3,<9",
+  "pytest>=8.3,<10",
   "ruff>=0.12,<1",
 ]
 bench = [
