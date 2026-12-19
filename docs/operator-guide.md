@@ -73,6 +73,17 @@ and are otherwise shown by revision.
 
 To require newer app code, pass `min_app_version_code` to the workflow (or `--min-app-version-code` to `promote`). It overrides only `compatibility.minAppVersionCode`, keeping the channel's other compatibility fields, and is omitted by default. Lowering the current value is refused, including during a rollback, because older apps would receive a catalogue they cannot decode. As with any compatibility change, it needs a new sequence.
 
+#### Website publication
+
+After **Validate model catalogue** passes on `main`, a change to `generated/channels/stable.json`
+across the push requests a model-only run of `docs-sync.yml` on `scribekey-app/scribekey-web`'s
+`main`. Adding the sender also requests one sync of the current stable release. QA-only changes skip it.
+
+Before merging the sender, restrict the `website-sync` environment to `main` and set its
+`WEBSITE_SYNC_TOKEN` secret with Actions write access scoped to the web repository. If dispatch
+fails, fix access if needed and re-run the failed job in Actions. Check the web run for verification
+and publication. A failed sync leaves the published channel in place.
+
 ### 3. Emergency Rollback
 
 To roll back a channel (e.g. `stable`) to an earlier known-good release `2026.08.1`:
