@@ -10,6 +10,9 @@ from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
 from referencing import Registry, Resource
 
+from scribekey_models._io import load_json as _load_json
+from scribekey_models._io import load_yaml as _load_yaml
+from scribekey_models._io import render_json as _render_json
 from scribekey_models.guardrails import (
     validate_channel_and_release_pointers,
     validate_identities_and_integrity,
@@ -45,20 +48,6 @@ class ValidationIssue:
 class GenerationArtifact:
     filename: str
     content: str
-
-
-def _load_yaml(path: Path) -> dict[str, Any]:
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise TypeError(f"Expected mapping at {path}")
-    return data
-
-
-def _load_json(path: Path) -> dict[str, Any]:
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise TypeError(f"Expected JSON object at {path}")
-    return data
 
 
 def load_speech_catalog_data() -> dict[str, Any]:
@@ -289,12 +278,21 @@ def _protocol_config(name: str, provider_config: dict[str, Any]) -> dict[str, An
     return {"name": name}
 
 
+def _is_openai_responses_only_model(provider: str, model_id: str) -> bool:
+    return provider == "openai" and (model_id.endswith("-pro") or "-codex" in model_id)
+
+
 def _model_protocol(
-    provider_config: dict[str, Any], source_provider: dict[str, Any], model: dict[str, Any]
+    provider_config: dict[str, Any],
+    source_provider: dict[str, Any],
+    model_id: str,
+    model: dict[str, Any],
 ) -> tuple[str, str | None]:
     """Resolve an upstream per-model adapter and account-scoped URL, if supplied."""
     model_provider = model.get("provider")
     if not isinstance(model_provider, dict):
+        if _is_openai_responses_only_model(provider_config["modelsDevId"], model_id):
+            return "openai-responses", None
         return provider_config["protocol"]["name"], None
     upstream = {
         key: source_provider.get(key)
@@ -309,6 +307,8 @@ def _model_protocol(
         protocol = "openai-responses"
     elif shape == "completions":
         protocol = "openai-chat-completions"
+    elif _is_openai_responses_only_model(provider_config["modelsDevId"], model_id):
+        protocol = "openai-responses"
     elif npm in {"@ai-sdk/anthropic", "@ai-sdk/google-vertex/anthropic"}:
         protocol = "anthropic-messages"
     elif npm in {"@ai-sdk/google", "@ai-sdk/google-vertex"}:
@@ -392,7 +392,9 @@ def generate_cloud_models(
             if output_price == 0 and isinstance(input_price, (int, float)) and input_price > 0:
                 continue
 
-            protocol_name, base_url = _model_protocol(provider_config, source_provider, model)
+            protocol_name, base_url = _model_protocol(
+                provider_config, source_provider, model_id, model
+            )
             supported = protocol_name in {"openai-chat-completions", "anthropic-messages"}
             model_protocol = _protocol_config(protocol_name, provider_config)
             token_field = (
@@ -447,6 +449,12 @@ def validate_cloud_models(data: dict[str, Any]) -> list[str]:
     for provider, entry in data.get("providers", {}).items():
         for model, profile in entry.get("models", {}).items():
             price = profile.get("price", {})
+            if _is_openai_responses_only_model(provider, model) and (
+                profile.get("protocol") == "openai-chat-completions" or profile.get("text") is True
+            ):
+                problems.append(
+                    f"{provider}.{model}: Responses-only OpenAI model must not use openai-chat-completions or text=true"
+                )
             if profile.get("text") is True and (
                 profile.get("protocol") not in {"openai-chat-completions", "anthropic-messages"}
                 or not isinstance(profile.get("outputLimit"), int)
@@ -722,10 +730,6 @@ def _project_models(raw: dict[str, Any]) -> dict[str, Any]:
             for model in raw.get("models", [])
         ],
     }
-
-
-def _render_json(data: dict[str, Any]) -> str:
-    return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
 def _render_cloud_models(data: dict[str, Any]) -> str:

@@ -100,3 +100,25 @@ def test_release_and_channel_carry_cloud_tiers_only_when_present() -> None:
         channel["catalogs"]["cloudTiers"]["path"] == "../releases/2026.10.1/cloud_model_tiers.json"
     )
     assert "cloud-model-tiers" in channel["compatibility"]["supportedConfigFamilies"]
+
+
+def test_canonical_cloud_tiers_includes_confirmed_retirements() -> None:
+    doc = json.loads((ROOT / "catalog" / "cloud_tiers.json").read_text(encoding="utf-8"))
+    assert doc["schemaVersion"] == 1
+    assert errors(doc) == []
+    assert validate_cloud_tiers(doc) == []
+
+    retired = doc["retired"]
+    assert {"voxtral-mini-2507", "voxtral-mini-latest"} <= set(retired["mistral"])
+    assert {
+        "MAI-Transcribe-2-Streaming",
+        "gpt-4.1-mini",
+        "gpt-5-mini",
+        "phi-4",
+        "phi-4-mini",
+    } <= set(retired["foundry"])
+    assert {
+        "meta/llama-3.3-70b-instruct",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+    } <= set(retired["nvidia"])

@@ -1,0 +1,30 @@
+{
+  "dataset": "google/fleurs test",
+  "loadSeconds": 3.282,
+  "maxClips": 100,
+  "measuredOn": "2026-12-19",
+  "mode": "offline",
+  "model": "sensevoice-small",
+  "provider": "cpu",
+  "results": {
+    "zh": {
+      "audioSeconds": 1169.8,
+      "clips": 100,
+      "decodeSeconds": 56.47,
+      "emptyClipRate": 0.0,
+      "emptyClips": 0,
+      "errorPercent": 8.46,
+      "language": "zh",
+      "metric": "cer",
+      "peak": "0.5",
+      "punctuationClipRate": 100.0,
+      "punctuationPer100Chars": 7.33,
+      "refPunctuationClipRate": 1.0,
+      "rtf": 0.0483,
+      "rtfx": 20.71,
+      "scoredClips": 100
+    }
+  },
+  "sherpaOnnx": "2.0.2",
+  "threads": 4
+}

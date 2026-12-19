@@ -1,0 +1,10 @@
+sherpa-onnx==2.0.2
+onnxruntime==1.32.0
+tokenizers==0.23.3
+jiwer==4.0.0
+whisper-normalizer==0.1.12
+soundfile==0.13.1
+pyarrow==23.0.1
+numpy==2.3.4
+huggingface_hub==1.1.2
+pyyaml==6.0.3
