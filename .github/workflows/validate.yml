@@ -13,9 +13,12 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
+    outputs:
+      sync: ${{ steps.detect.outputs.sync }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -26,3 +29,25 @@ jobs:
       - run: scribekey-models validate
       - run: pytest -q
       - run: ruff check src tests
+      - id: detect
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: bash .github/detect-website-sync.sh
+
+  website-sync:
+    needs: validate
+    if: >-
+      github.event_name == 'push' && github.repository == 'scribekey-app/scribekey-models' &&
+      github.ref == 'refs/heads/main' && needs.validate.outputs.sync == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: website-sync
+    steps:
+      - name: Request stable model publication
+        env:
+          GH_TOKEN: ${{ secrets.WEBSITE_SYNC_TOKEN }}
+        run: |
+          : "${GH_TOKEN:?Set WEBSITE_SYNC_TOKEN in the website-sync environment}"
+          gh workflow run docs-sync.yml --repo scribekey-app/scribekey-web --ref main -f models_only=true

@@ -93,6 +93,7 @@ A merged catalogue change needs an immutable release before it can ship. Publish
    release to `stable`. All Google Play tracks, including internal, closed, and production, use
    `stable`. Use **Prepare Release Promotion** and obtain the release owner's approval for signing
    and merging each promotion PR. The merge publishes the channel.
+   After validation, a stable manifest change also triggers [website publication](../../../docs/operator-guide.md#website-publication).
 
 An app with a verified remote channel uses that channel's catalogue ahead of its bundled copy.
 The public catalogue repository also contains QA manifests, so keep private material out of them.
