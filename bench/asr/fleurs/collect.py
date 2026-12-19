@@ -25,7 +25,10 @@ def merge(artifacts: Path) -> set[str]:
     for folder in sorted(artifacts.glob("fleurs-*")):
         for file in folder.glob("*.json"):
             incoming = json.loads(file.read_text())
-            model, lang = incoming["model"], folder.name.removeprefix(f"fleurs-{incoming['model']}-")
+            model, lang = (
+                incoming["model"],
+                folder.name.removeprefix(f"fleurs-{incoming['model']}-"),
+            )
             target = HERE / "results" / f"{model}.json"
             current = json.loads(target.read_text()) if target.exists() else {}
             if any(current.get(k) != incoming[k] for k in ("export", "sherpaOnnx")):
@@ -38,7 +41,9 @@ def merge(artifacts: Path) -> set[str]:
 
 
 def write_accuracy() -> None:
-    results = {p.stem: json.loads(p.read_text())["languages"] for p in (HERE / "results").glob("*.json")}
+    results = {
+        p.stem: json.loads(p.read_text())["languages"] for p in (HERE / "results").glob("*.json")
+    }
     lines, out, model = SPEECH.read_text().split("\n"), [], None
     i = 0
     while i < len(lines):
@@ -52,12 +57,16 @@ def write_accuracy() -> None:
             continue
         if line == "    files:" and model in results:
             out.append("    accuracy:")
-            out += [f"      {lang}: {r['errorPercent']}" for lang, r in sorted(results[model].items())]
+            out += [
+                f"      {lang}: {r['errorPercent']}" for lang, r in sorted(results[model].items())
+            ]
         out.append(line)
         i += 1
     SPEECH.write_text("\n".join(out))
 
 
 if __name__ == "__main__":
-    print("merged:", ", ".join(sorted(merge(Path(sys.argv[1])))) if len(sys.argv) > 1 else "nothing")
+    print(
+        "merged:", ", ".join(sorted(merge(Path(sys.argv[1])))) if len(sys.argv) > 1 else "nothing"
+    )
     write_accuracy()

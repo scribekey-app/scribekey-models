@@ -12,9 +12,12 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 
 from scribekey_models import catalog
+from scribekey_models._io import load_json, render_json
 
 MODELS_DEV_URL = "https://models.dev/api.json"
-APP_REGISTRY = Path("app/src/main/java/app/scribekey/enhancement/provider/EnhancementProviderRegistry.kt")
+APP_REGISTRY = Path(
+    "app/src/main/java/app/scribekey/enhancement/provider/EnhancementProviderRegistry.kt"
+)
 # Upstream fields the generator reads; a refresh that dropped one would silently change protocols.
 PROVIDER_FIELDS = ("id", "name", "npm", "api", "env")
 PROFILE_FIELDS = ("reasoningOff", "temperature", "price", "outputLimit")
@@ -36,10 +39,18 @@ def build_snapshot(raw: bytes, previous_snapshot: dict[str, Any] | None = None) 
         provider_id = config["modelsDevId"]
         models = upstream[provider_id]["models"]
         projected = {model_id: _snapshot_model(model) for model_id, model in models.items()}
-        previous = (previous_snapshot or {}).get("providers", {}).get(provider_id, {}).get("models", {})
+        previous = (
+            (previous_snapshot or {}).get("providers", {}).get(provider_id, {}).get("models", {})
+        )
         ordered = {model_id: projected[model_id] for model_id in previous if model_id in projected}
-        ordered.update({model_id: model for model_id, model in projected.items() if model_id not in previous})
-        provider = {key: upstream[provider_id][key] for key in PROVIDER_FIELDS if key in upstream[provider_id]}
+        ordered.update(
+            {model_id: model for model_id, model in projected.items() if model_id not in previous}
+        )
+        provider = {
+            key: upstream[provider_id][key]
+            for key in PROVIDER_FIELDS
+            if key in upstream[provider_id]
+        }
         providers[provider_id] = {**provider, "models": ordered}
     return {
         "schemaVersion": 1,
@@ -58,7 +69,16 @@ def build_snapshot(raw: bytes, previous_snapshot: dict[str, Any] | None = None) 
 
 def _snapshot_model(model: dict[str, Any]) -> dict[str, Any]:
     projected = {}
-    for field in ("type", "provider", "modalities", "cost", "limit", "temperature", "reasoning", "reasoning_options"):
+    for field in (
+        "type",
+        "provider",
+        "modalities",
+        "cost",
+        "limit",
+        "temperature",
+        "reasoning",
+        "reasoning_options",
+    ):
         if field not in model:
             continue
         value = model[field]
@@ -75,12 +95,20 @@ def _snapshot_model(model: dict[str, Any]) -> dict[str, Any]:
                 else value
             )
         elif field == "reasoning_options":
-            projected[field] = [
-                {key: value for key, value in option.items() if key in {"type", "values", "min", "max"}}
-                if isinstance(option, dict)
-                else option
-                for option in value
-            ] if isinstance(value, list) else value
+            projected[field] = (
+                [
+                    {
+                        key: value
+                        for key, value in option.items()
+                        if key in {"type", "values", "min", "max"}
+                    }
+                    if isinstance(option, dict)
+                    else option
+                    for option in value
+                ]
+                if isinstance(value, list)
+                else value
+            )
         else:
             projected[field] = value
     return projected
@@ -92,7 +120,7 @@ def validate_candidates(snapshot: dict[str, Any], profiles: dict[str, Any]) -> l
         ("models_dev_snapshot.schema.json", snapshot),
         ("cloud_models.schema.json", profiles),
     ):
-        schema = catalog._load_json(catalog.SCHEMA_DIR / filename)
+        schema = load_json(catalog.SCHEMA_DIR / filename)
         validator = Draft202012Validator(schema, format_checker=FormatChecker())
         problems.extend(f"{filename}: {error.message}" for error in validator.iter_errors(data))
     problems.extend(catalog.validate_cloud_models(profiles))
@@ -142,10 +170,14 @@ def summarize_changes(
                 old_value = old_models[model_id].get(field, _MISSING)
                 new_value = new_models[model_id].get(field, _MISSING)
                 if old_value != new_value:
-                    fields.append(f"{field}: {_format_value(old_value)} → {_format_value(new_value)}")
+                    fields.append(
+                        f"{field}: {_format_value(old_value)} → {_format_value(new_value)}"
+                    )
             if fields:
                 changed.append(f"`{model_id}` ({'; '.join(fields)})")
-        missing_defaults = sorted(model for model in defaults.get(provider, []) if model not in new_models)
+        missing_defaults = sorted(
+            model for model in defaults.get(provider, []) if model not in new_models
+        )
         lines.extend(
             [
                 f"### {provider}",
@@ -167,12 +199,16 @@ _MISSING = object()
 
 
 def _format_value(value: Any) -> str:
-    return "absent" if value is _MISSING else f"`{json.dumps(value, ensure_ascii=False, sort_keys=True)}`"
+    return (
+        "absent"
+        if value is _MISSING
+        else f"`{json.dumps(value, ensure_ascii=False, sort_keys=True)}`"
+    )
 
 
 def refresh_cloud_models() -> tuple[str, str] | None:
     raw = fetch_models_dev_api()
-    old_snapshot = catalog._load_json(catalog.CLOUD_MODELS_SNAPSHOT_FILE)
+    old_snapshot = load_json(catalog.CLOUD_MODELS_SNAPSHOT_FILE)
     if hashlib.sha256(raw).hexdigest() == old_snapshot["source"]["sha256"]:
         return None
     snapshot = build_snapshot(raw, old_snapshot)
@@ -187,7 +223,7 @@ def refresh_cloud_models() -> tuple[str, str] | None:
     summary = summarize_changes(old_profiles, profiles, defaults)
     snapshot_path = catalog.CLOUD_MODELS_SNAPSHOT_FILE
     profiles_path = catalog.GENERATED_DIR / "cloud_models.json"
-    snapshot_path.write_text(catalog._render_json(snapshot), encoding="utf-8")
+    snapshot_path.write_text(render_json(snapshot), encoding="utf-8")
     # The same compact form `generate` writes, so `generate --check` passes on a refresh PR.
     profiles_path.write_text(catalog._render_cloud_models(profiles), encoding="utf-8")
     return summary, snapshot["source"]["sha256"]

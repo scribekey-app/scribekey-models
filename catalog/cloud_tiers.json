@@ -476,7 +476,11 @@
    "zai-glm-4.7"
   ],
   "foundry": [
-   "MAI-Transcribe-2-Streaming"
+   "MAI-Transcribe-2-Streaming",
+   "gpt-4.1-mini",
+   "gpt-5-mini",
+   "phi-4",
+   "phi-4-mini"
   ],
   "gemini": [
    "gemini-3.5-flash",
@@ -487,9 +491,16 @@
    "llama-3.1-8b-instant",
    "llama-3.3-70b-versatile"
   ],
+  "mistral": [
+   "voxtral-mini-2507",
+   "voxtral-mini-latest"
+  ],
   "nvidia": [
+   "meta/llama-3.3-70b-instruct",
    "mistralai/mistral-large-2-instruct",
-   "nvidia/llama-3.1-nemotron-70b-instruct"
+   "nvidia/llama-3.1-nemotron-70b-instruct",
+   "openai/gpt-oss-120b",
+   "openai/gpt-oss-20b"
   ],
   "openai": [
    "gpt-4.1-mini",

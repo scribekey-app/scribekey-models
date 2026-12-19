@@ -13,6 +13,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
+from scribekey_models._io import load_json
 from scribekey_models.guardrails import is_scribekey_owned, release_version_tag
 
 REDIRECT_CODES = {301, 302, 303, 307, 308}
@@ -136,7 +137,7 @@ class HealthReport:
 
 def load_channel_targets(root: Path, channel: str = "stable") -> tuple[str, list[SourceTarget]]:
     channel_path = root / "generated" / "channels" / f"{channel}.json"
-    channel_data = _load_json(channel_path)
+    channel_data = load_json(channel_path)
     release_id = str(channel_data.get("releaseId", "")).strip()
     if not release_id:
         raise ValueError(f"Channel '{channel}' has no releaseId")
@@ -150,8 +151,10 @@ def load_channel_targets(root: Path, channel: str = "stable") -> tuple[str, list
         catalog_ref = catalogs.get(catalog_name)
         if not isinstance(catalog_ref, dict):
             raise TypeError(f"Channel '{channel}' is missing the {catalog_name} catalog reference")
-        path = _resolve_catalog_path(root, channel_path, str(catalog_ref.get("path", "")), release_id)
-        data = _load_json(path)
+        path = _resolve_catalog_path(
+            root, channel_path, str(catalog_ref.get("path", "")), release_id
+        )
+        data = load_json(path)
         catalog_targets = _targets_from_catalog(catalog_name, data)
         if not catalog_targets:
             raise ValueError(f"Published {catalog_name} catalog contains no model artifact sources")
@@ -160,8 +163,10 @@ def load_channel_targets(root: Path, channel: str = "stable") -> tuple[str, list
     for catalog_name in ("notes", "search"):
         catalog_ref = catalogs.get(catalog_name)
         if isinstance(catalog_ref, dict):
-            path = _resolve_catalog_path(root, channel_path, str(catalog_ref.get("path", "")), release_id)
-            targets.extend(_targets_from_catalog(catalog_name, _load_json(path)))
+            path = _resolve_catalog_path(
+                root, channel_path, str(catalog_ref.get("path", "")), release_id
+            )
+            targets.extend(_targets_from_catalog(catalog_name, load_json(path)))
     if not targets:
         raise ValueError(f"Channel '{channel}' contains no model artifact sources")
     return release_id, targets
@@ -234,7 +239,13 @@ def _check_target(
 ) -> SourceCheck:
     try:
         metadata = probe(target.url, timeout_seconds)
-    except (OSError, TimeoutError, ValueError, http.client.HTTPException, urllib.error.URLError) as error:
+    except (
+        OSError,
+        TimeoutError,
+        ValueError,
+        http.client.HTTPException,
+        urllib.error.URLError,
+    ) as error:
         return SourceCheck(target, False, f"source unavailable: {error}")
 
     if metadata.status_code not in {200, 206}:
@@ -284,7 +295,9 @@ def _targets_from_catalog(catalog: str, data: dict[str, object]) -> list[SourceT
             target
             for entry in (entries if isinstance(entries, list) else [])
             if isinstance(entry, dict)
-            for target in _file_targets(catalog, str(entry.get("modelId", "unknown")), entry, "bundleFileName")
+            for target in _file_targets(
+                catalog, str(entry.get("modelId", "unknown")), entry, "bundleFileName"
+            )
         ]
     return []
 
@@ -316,11 +329,18 @@ def _cleanup_targets(production: dict[str, object] | None) -> list[SourceTarget]
     return targets + _version_tag_targets(production, targets)
 
 
-def _version_tag_targets(model: dict[str, object], targets: list[SourceTarget]) -> list[SourceTarget]:
+def _version_tag_targets(
+    model: dict[str, object], targets: list[SourceTarget]
+) -> list[SourceTarget]:
     """A ScribeKey model's version tag must serve the pinned bytes, so `v1.1` and the revision agree."""
     version = model.get("version")
     provenance = model.get("provenance")
-    if not targets or not isinstance(version, str) or not isinstance(provenance, dict) or not is_scribekey_owned(model):
+    if (
+        not targets
+        or not isinstance(version, str)
+        or not isinstance(provenance, dict)
+        or not is_scribekey_owned(model)
+    ):
         return []
     file_name = targets[0].file_name
     tag = release_version_tag(version, file_name)
@@ -376,7 +396,9 @@ def _resolve_catalog_path(root: Path, channel_path: Path, raw_path: str, release
     candidate = (channel_path.parent / raw_path).resolve()
     expected_root = (root / "generated" / "releases" / release_id).resolve()
     if candidate.parent != expected_root:
-        raise ValueError(f"Channel catalog path escapes immutable release '{release_id}': {raw_path}")
+        raise ValueError(
+            f"Channel catalog path escapes immutable release '{release_id}': {raw_path}"
+        )
     return candidate
 
 
@@ -459,10 +481,3 @@ def _sha256_from_headers(headers: Mapping[str, str]) -> str | None:
                 return decoded.lower()
 
     return None
-
-
-def _load_json(path: Path) -> dict[str, object]:
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise TypeError(f"Expected JSON object at {path}")
-    return data

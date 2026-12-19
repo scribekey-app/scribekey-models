@@ -31,7 +31,8 @@ jobs:
       - run: uv run --no-sync scribekey-models generate --check
       - run: uv run --no-sync scribekey-models validate
       - run: uv run --no-sync pytest -q
-      - run: uv run --no-sync ruff check src tests
+      - run: uv run --no-sync ruff check src tests bench tools
+      - run: uv run --no-sync ruff format --check src tests bench tools
       - id: detect
         if: github.event_name == 'push'
         env:

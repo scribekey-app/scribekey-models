@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import datetime
 import hashlib
-import json
 import os
 import shutil
 import tempfile
@@ -14,6 +13,7 @@ import yaml
 from cryptography.hazmat.primitives.asymmetric import ec
 from jsonschema import Draft202012Validator
 
+from scribekey_models._io import load_json, load_yaml, render_json
 from scribekey_models.signing import (
     DEFAULT_KEY_ID,
     sign_file,
@@ -53,24 +53,6 @@ class PromotionResult:
     message: str
 
 
-def _load_yaml(path: Path) -> dict[str, Any]:
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise TypeError(f"Expected mapping at {path}")
-    return data
-
-
-def _load_json(path: Path) -> dict[str, Any]:
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise TypeError(f"Expected JSON object at {path}")
-    return data
-
-
-def _render_json(data: dict[str, Any]) -> str:
-    return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
-
-
 def create_release_manifest(
     release_id: str,
     description: str,
@@ -107,7 +89,9 @@ def create_release_manifest(
         },
     }
     if cloud_tiers_content is not None:
-        manifest["catalogs"]["cloudTiers"] = _file_info("cloud_model_tiers.json", cloud_tiers_content)
+        manifest["catalogs"]["cloudTiers"] = _file_info(
+            "cloud_model_tiers.json", cloud_tiers_content
+        )
     if cloud_models_content is not None:
         manifest["catalogs"]["cloudModels"] = _file_info("cloud_models.json", cloud_models_content)
     if notes_content is not None:
@@ -263,22 +247,26 @@ def promote(
     releases_dir = root / "catalog" / "releases"
     release_file = releases_dir / f"{release_id}.yaml"
     if not release_file.exists():
-        raise FileNotFoundError(f"Release '{release_id}' definition does not exist at {release_file}")
+        raise FileNotFoundError(
+            f"Release '{release_id}' definition does not exist at {release_file}"
+        )
 
     channels_file = root / "catalog" / "channels.yaml"
     if not channels_file.exists():
         raise FileNotFoundError(f"Channels file does not exist at {channels_file}")
 
     # 1. Load and validate release schema
-    release_data = _load_yaml(release_file)
-    rel_schema = _load_json(root / "schemas" / "release.schema.json")
+    release_data = load_yaml(release_file)
+    rel_schema = load_json(root / "schemas" / "release.schema.json")
     rel_validator = Draft202012Validator(rel_schema)
     rel_errors = list(rel_validator.iter_errors(release_data))
     if rel_errors:
-        raise ValueError(f"Release '{release_id}' failed schema validation: {rel_errors[0].message}")
+        raise ValueError(
+            f"Release '{release_id}' failed schema validation: {rel_errors[0].message}"
+        )
 
     # 2. Load existing channels
-    channels_data = _load_yaml(channels_file)
+    channels_data = load_yaml(channels_file)
     channel_info = channels_data.get("channels", {}).get(channel, {})
     current_release = str(channel_info.get("targetRelease", ""))
     current_sequence = int(channel_info.get("sequence", 0))
@@ -290,7 +278,9 @@ def promote(
     channel_comp = compatibility or channel_info.get("compatibility") or dict(DEFAULT_COMPATIBILITY)
     if min_app_version_code is not None:
         # Override starts from the channel's existing compatibility; lowering the floor would hand old apps a catalogue they reject.
-        current_min = int(channel_comp.get("minAppVersionCode", DEFAULT_COMPATIBILITY["minAppVersionCode"]))
+        current_min = int(
+            channel_comp.get("minAppVersionCode", DEFAULT_COMPATIBILITY["minAppVersionCode"])
+        )
         if min_app_version_code < current_min:
             raise ValueError(
                 f"Cannot lower minAppVersionCode from {current_min} to {min_app_version_code}: "
@@ -316,7 +306,7 @@ def promote(
                     "A changed publication requires a higher sequence."
                 )
             if channel_json_path.exists():
-                existing = _load_json(channel_json_path)
+                existing = load_json(channel_json_path)
                 if existing.get("notes") != target_notes:
                     raise ValueError(
                         f"Cannot modify notes at the same sequence {sequence}. "
@@ -335,8 +325,11 @@ def promote(
         if current_release == release_id:
             # Check if any metadata would change at same sequence
             if channel_json_path.exists():
-                existing = _load_json(channel_json_path)
-                if existing.get("notes") != target_notes or existing.get("compatibility") != channel_comp:
+                existing = load_json(channel_json_path)
+                if (
+                    existing.get("notes") != target_notes
+                    or existing.get("compatibility") != channel_comp
+                ):
                     # Metadata changed: requires higher sequence
                     target_seq = current_sequence + 1
                 else:
@@ -353,7 +346,7 @@ def promote(
         and target_seq == current_sequence
         and channel_json_path.exists()
     ):
-        existing_manifest = _load_json(channel_json_path)
+        existing_manifest = load_json(channel_json_path)
         if (
             existing_manifest.get("releaseId") == release_id
             and existing_manifest.get("notes") == target_notes
@@ -362,7 +355,11 @@ def promote(
             # Check signature validity
             sig_valid = False
             if sig_path.exists():
-                pub = private_key.public_key() if private_key else (root / "keys" / "release-signing.pub")
+                pub = (
+                    private_key.public_key()
+                    if private_key
+                    else (root / "keys" / "release-signing.pub")
+                )
                 sig_valid, _ = verify_file(channel_json_path, sig_path, public_key=pub)
 
             if sig_valid:
@@ -404,14 +401,16 @@ def promote(
             compatibility=channel_comp,
             notes=target_notes,
         )
-        staged_channel_json.write_text(_render_json(dist_manifest), encoding="utf-8")
+        staged_channel_json.write_text(render_json(dist_manifest), encoding="utf-8")
 
         # Validate against channel distribution JSON schema
-        dist_schema = _load_json(root / "schemas" / "channel_distribution.schema.json")
+        dist_schema = load_json(root / "schemas" / "channel_distribution.schema.json")
         dist_validator = Draft202012Validator(dist_schema)
         dist_errors = list(dist_validator.iter_errors(dist_manifest))
         if dist_errors:
-            raise ValueError(f"Generated channel manifest failed schema validation: {dist_errors[0].message}")
+            raise ValueError(
+                f"Generated channel manifest failed schema validation: {dist_errors[0].message}"
+            )
 
         # Sign candidate manifest in staging if private key provided
         has_sig = False
@@ -421,7 +420,9 @@ def promote(
             pub = private_key.public_key()
             ok, msg = verify_file(staged_channel_json, staged_sig_path, public_key=pub)
             if not ok:
-                raise RuntimeError(f"Signature verification failed immediately after signing: {msg}")
+                raise RuntimeError(
+                    f"Signature verification failed immediately after signing: {msg}"
+                )
             has_sig = True
 
         # Prepare updated channels.yaml
@@ -439,18 +440,22 @@ def promote(
         new_channels_data["channels"][channel] = new_channel_entry
 
         # Validate updated channels.yaml schema
-        chan_schema = _load_json(root / "schemas" / "channels.schema.json")
+        chan_schema = load_json(root / "schemas" / "channels.schema.json")
         chan_validator = Draft202012Validator(chan_schema)
         chan_errors = list(chan_validator.iter_errors(new_channels_data))
         if chan_errors:
-            raise ValueError(f"Updated channels.yaml failed schema validation: {chan_errors[0].message}")
+            raise ValueError(
+                f"Updated channels.yaml failed schema validation: {chan_errors[0].message}"
+            )
 
         # 4. ATOMIC COMMIT (only reached when all staging validation and signing succeeded)
         channel_dist_dir.mkdir(parents=True, exist_ok=True)
 
         # Atomic write to channels.yaml
         tmp_channels_file = channels_file.with_name(f".{channels_file.name}.tmp")
-        tmp_channels_file.write_text(yaml.safe_dump(new_channels_data, sort_keys=False), encoding="utf-8")
+        tmp_channels_file.write_text(
+            yaml.safe_dump(new_channels_data, sort_keys=False), encoding="utf-8"
+        )
         os.replace(tmp_channels_file, channels_file)
 
         # Atomic write to generated/channels/{channel}.json

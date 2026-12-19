@@ -24,8 +24,18 @@ def tiers(**overrides: Any) -> dict[str, Any]:
                     "openai": {
                         "recommended": "balanced",
                         "tiers": {
-                            "balanced": {"model": "gpt-5.6-luna", "score": 0.99, "p50Seconds": 1.1, "usdPer1k": 0.2},
-                            "budget": {"model": "gpt-6-luna", "score": 0.97, "p50Seconds": 1.1, "usdPer1k": 0.1},
+                            "balanced": {
+                                "model": "gpt-5.6-luna",
+                                "score": 0.99,
+                                "p50Seconds": 1.1,
+                                "usdPer1k": 0.2,
+                            },
+                            "budget": {
+                                "model": "gpt-6-luna",
+                                "score": 0.97,
+                                "p50Seconds": 1.1,
+                                "usdPer1k": 0.1,
+                            },
                         },
                     }
                 }
@@ -77,11 +87,38 @@ def test_release_and_channel_carry_cloud_tiers_only_when_present() -> None:
     common = {"speech_content": "{}\n", "diarization_content": "{}\n", "cleanup_content": "{}\n"}
     without = create_release_manifest("2026.10.1", "x", **common)
     assert "cloudTiers" not in without["catalogs"]
-    assert "cloudTiers" not in build_channel_distribution_manifest("qa", without, sequence=1)["catalogs"]
+    assert (
+        "cloudTiers"
+        not in build_channel_distribution_manifest("qa", without, sequence=1)["catalogs"]
+    )
 
     content = json.dumps(tiers(), indent=2) + "\n"
     release = create_release_manifest("2026.10.1", "x", cloud_tiers_content=content, **common)
     assert release["catalogs"]["cloudTiers"]["filename"] == "cloud_model_tiers.json"
     channel = build_channel_distribution_manifest("qa", release, sequence=1)
-    assert channel["catalogs"]["cloudTiers"]["path"] == "../releases/2026.10.1/cloud_model_tiers.json"
+    assert (
+        channel["catalogs"]["cloudTiers"]["path"] == "../releases/2026.10.1/cloud_model_tiers.json"
+    )
     assert "cloud-model-tiers" in channel["compatibility"]["supportedConfigFamilies"]
+
+
+def test_canonical_cloud_tiers_includes_confirmed_retirements() -> None:
+    doc = json.loads((ROOT / "catalog" / "cloud_tiers.json").read_text(encoding="utf-8"))
+    assert doc["schemaVersion"] == 1
+    assert errors(doc) == []
+    assert validate_cloud_tiers(doc) == []
+
+    retired = doc["retired"]
+    assert {"voxtral-mini-2507", "voxtral-mini-latest"} <= set(retired["mistral"])
+    assert {
+        "MAI-Transcribe-2-Streaming",
+        "gpt-4.1-mini",
+        "gpt-5-mini",
+        "phi-4",
+        "phi-4-mini",
+    } <= set(retired["foundry"])
+    assert {
+        "meta/llama-3.3-70b-instruct",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+    } <= set(retired["nvidia"])

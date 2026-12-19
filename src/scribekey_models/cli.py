@@ -26,7 +26,7 @@ from scribekey_models.catalog import (
     load_all_releases_data,
     validate,
 )
-from scribekey_models.cleanbench import BENCH_DIR
+from scribekey_models.cleanbench import BENCH_DIR, CANDIDATES_FILE, V2_CANDIDATES_FILE
 from scribekey_models.cleanbench import run as run_cleanbench
 from scribekey_models.health import DEFAULT_MAX_WORKERS, check_channel_sources, write_report
 from scribekey_models.mirror import (
@@ -161,12 +161,20 @@ def _parser() -> argparse.ArgumentParser:
     )
 
     # keygen
-    keygen_cmd = subparsers.add_parser("keygen", help="Generate a P-256 ECDSA keypair for release signing")
-    keygen_cmd.add_argument("--out-public", type=Path, default=None, help="Path to write public key PEM")
-    keygen_cmd.add_argument("--out-private", type=Path, default=None, help="Path to write private key PEM")
+    keygen_cmd = subparsers.add_parser(
+        "keygen", help="Generate a P-256 ECDSA keypair for release signing"
+    )
+    keygen_cmd.add_argument(
+        "--out-public", type=Path, default=None, help="Path to write public key PEM"
+    )
+    keygen_cmd.add_argument(
+        "--out-private", type=Path, default=None, help="Path to write private key PEM"
+    )
 
     # mirror
-    mirror_cmd = subparsers.add_parser("mirror", help="Inspect and dry-run redistribution-cleared mirror assets")
+    mirror_cmd = subparsers.add_parser(
+        "mirror", help="Inspect and dry-run redistribution-cleared mirror assets"
+    )
     mirror_subs = mirror_cmd.add_subparsers(dest="mirror_command", required=True)
     m_plan = mirror_subs.add_parser("plan", help="Plan mirror assets for a release")
     m_plan.add_argument("--release", required=True, help="Release ID (e.g. 2026.09.1)")
@@ -240,17 +248,51 @@ def _parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Rebuild summary.md from existing results without running any model",
     )
+    cleanbench_cmd.add_argument(
+        "--corpus",
+        choices=["v1", "multilingual", "v2"],
+        default="v1",
+        help="Corpus split: v1 (240 en), multilingual (150 de/es/fr/zh/ru/ja), or v2 (390 all)",
+    )
+    cleanbench_cmd.add_argument(
+        "--candidates",
+        type=Path,
+        default=None,
+        help="Candidates YAML path (defaults to cleanup_candidates.yaml for v1 or cleanbench_v2_candidates.yaml for v2/multilingual)",
+    )
+    cleanbench_cmd.add_argument(
+        "--local-model",
+        action="append",
+        default=[],
+        metavar="ID=PATH",
+        help="Override a candidate's GGUF with a local file path (repeatable)",
+    )
+    cleanbench_cmd.add_argument(
+        "--llama-server-bin",
+        type=Path,
+        default=None,
+        help="Optional path to a native llama.cpp llama-server binary (uses llama-cpp-python if omitted)",
+    )
 
     # bpe-vocab
     bpe_cmd = subparsers.add_parser(
         "bpe-vocab",
-        help="Build the hotwords bpe.vocab for a NeMo transducer from its upstream .nemo",
+        help="Build the hotwords bpe.vocab for a NeMo or Zipformer transducer",
     )
     bpe_cmd.add_argument("--model", required=True, help="Speech model id in catalog/speech.yaml")
     bpe_cmd.add_argument(
-        "--upstream-revision", required=True, help="Immutable commit of the sourceModel repo"
+        "--upstream-revision", required=True, help="Immutable commit of the upstream repo"
     )
-    bpe_cmd.add_argument("--nemo-file", required=True, help="The .nemo file in that repo")
+    bpe_cmd.add_argument(
+        "--upstream-repo",
+        default=None,
+        help="Hugging Face repo (owner/name); defaults to provenance.sourceModel",
+    )
+    bpe_source = bpe_cmd.add_mutually_exclusive_group(required=True)
+    bpe_source.add_argument("--nemo-file", default=None, help="The .nemo file in that repo")
+    bpe_source.add_argument(
+        "--bpe-model", default=None, help="The SentencePiece bpe.model in that repo"
+    )
     bpe_cmd.add_argument("--out", type=Path, default=ROOT / "assets" / "bpe-vocab")
 
     return parser
@@ -335,7 +377,9 @@ def main() -> None:
                     for command in commands:
                         subprocess.run(command, cwd=ROOT, check=True)
                 except subprocess.CalledProcessError as exc:
-                    print(f"Error: command failed with exit status {exc.returncode}: {shlex.join(exc.cmd)}")
+                    print(
+                        f"Error: command failed with exit status {exc.returncode}: {shlex.join(exc.cmd)}"
+                    )
                     raise SystemExit(exc.returncode) from exc
                 except OSError as exc:
                     print(f"Error: could not run {command[0]}: {exc}")
@@ -363,15 +407,19 @@ def main() -> None:
             raise SystemExit(1)
 
         speech_str = json.dumps(generate_speech_catalog(), indent=2, ensure_ascii=False) + "\n"
-        diarization_str = json.dumps(generate_diarization_manifest(), indent=2, ensure_ascii=False) + "\n"
+        diarization_str = (
+            json.dumps(generate_diarization_manifest(), indent=2, ensure_ascii=False) + "\n"
+        )
         cleanup_str = json.dumps(generate_cleanup_catalog(), indent=2, ensure_ascii=False) + "\n"
         cloud_tiers = generate_cloud_tiers()
         cloud_tiers_str = (
-            json.dumps(cloud_tiers, indent=2, ensure_ascii=False) + "\n" if cloud_tiers is not None else None
+            json.dumps(cloud_tiers, indent=2, ensure_ascii=False) + "\n"
+            if cloud_tiers is not None
+            else None
         )
-        cloud_models_str = json.dumps(
-            generate_cloud_models(), separators=(",", ":"), ensure_ascii=False
-        ) + "\n"
+        cloud_models_str = (
+            json.dumps(generate_cloud_models(), separators=(",", ":"), ensure_ascii=False) + "\n"
+        )
         notes_str = json.dumps(generate_notes_catalog(), indent=2, ensure_ascii=False) + "\n"
         search_str = json.dumps(generate_search_catalog(), indent=2, ensure_ascii=False) + "\n"
         git_commit, _ = _git_source_identity(root)
@@ -431,7 +479,9 @@ def main() -> None:
     if args.command == "sign":
         priv_key = _resolve_private_key(args)
         if priv_key is None:
-            print("Error: No signing key provided. Pass --key, --key-env, --key-file, or set MODEL_RELEASE_SIGNING_KEY.")
+            print(
+                "Error: No signing key provided. Pass --key, --key-env, --key-file, or set MODEL_RELEASE_SIGNING_KEY."
+            )
             raise SystemExit(1)
 
         target = args.target
@@ -508,17 +558,38 @@ def main() -> None:
         return
 
     if args.command == "bpe-vocab":
-        target = build_bpe_vocab(args.model, args.upstream_revision, args.nemo_file, args.out)
+        target = build_bpe_vocab(
+            args.model,
+            args.upstream_revision,
+            args.nemo_file,
+            args.out,
+            bpe_model=args.bpe_model,
+            upstream_repo=args.upstream_repo,
+        )
         print(f"Wrote {target}")
         return
 
     if args.command == "cleanbench":
+        local_models: dict[str, str] = {}
+        for spec in args.local_model:
+            if "=" not in spec:
+                print(f"Error: --local-model expects ID=PATH, got {spec!r}")
+                raise SystemExit(2)
+            model_id, path = spec.split("=", 1)
+            local_models[model_id] = path
+        candidates_path = args.candidates or (
+            V2_CANDIDATES_FILE if args.corpus in {"v2", "multilingual"} else CANDIDATES_FILE
+        )
         report = run_cleanbench(
             out_dir=args.out,
             model_ids=args.models.split(",") if args.models else None,
             limit=args.limit,
             threads=args.threads,
             report_only=args.report_only,
+            corpus=args.corpus,
+            candidates_path=candidates_path,
+            local_models=local_models or None,
+            llama_server_bin=args.llama_server_bin,
         )
         print(f"Wrote {report}")
         return

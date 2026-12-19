@@ -26,11 +26,12 @@ Install locked development dependencies with `uv`:
 uv sync --locked --extra dev
 ```
 
-Run test suite and lint checks:
+Run test suite, lint, and format checks:
 
 ```bash
 uv run --locked --extra dev pytest -q
-uv run --locked --extra dev ruff check src tests
+uv run --locked --extra dev ruff check src tests bench tools
+uv run --locked --extra dev ruff format --check src tests bench tools
 ```
 
 Generate runtime catalogues:

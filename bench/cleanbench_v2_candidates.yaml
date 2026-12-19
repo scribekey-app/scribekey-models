@@ -1,0 +1,43 @@
+# CleanBench v2 multilingual benchmark cohort.
+#
+# This file defines the models evaluated in CleanBench v2 (240 English + 150 multilingual cases):
+#   - spokenly-cleanup-1-q4km: locally requantized Q4_K_M (~397 MB, Apache-2.0) shippable candidate
+#   - spokenly-cleanup-1-q8_0: upstream Q8_0 (639.4 MB, Apache-2.0) quantization ceiling ONLY (exceeds 600 MB cap)
+#   - scribekey-cleanup-fast: production English anchor (379.2 MB, LFM2.5 Q8_0, non-permissive custom terms)
+#
+# Entries marked `referenceOnly: true` are quantization ceilings or anchors and never pass shippable
+# admission. Shippable candidates must pass `check_candidate_admission()` (sizeBytes <= 600_000_000
+# and license in PERMISSIVE_LICENSES).
+schema_version: 1
+candidates:
+  - id: spokenly-cleanup-1-q4km
+    repo: spokenly/cleanup-1
+    revision: cd95b5028cefd3a8cee4cefb4cdf159c88676f91
+    file: cleanup-1-q4_k_m.gguf
+    sizeBytes: 396707040
+    license: Apache-2.0
+    quantization: Q4_K_M
+    template: spokenly_control_line
+    systemPrompt: ""
+
+  - id: spokenly-cleanup-1-q8_0
+    repo: spokenly/cleanup-1-gguf
+    revision: 79936c95e5c0ea9162ae7a435e64cb3127020e36
+    file: cleanup-1-q8_0.gguf
+    sizeBytes: 639442784
+    license: Apache-2.0
+    quantization: Q8_0
+    referenceOnly: true
+    template: spokenly_control_line
+    systemPrompt: ""
+
+  - id: scribekey-cleanup-fast
+    repo: scribekey/scribekey-cleanup-fast-GGUF
+    revision: 4b3dce49913c15f6341393728b592a220c370efb
+    file: scribekey-cleanup-fast-350m-v1.1-Q8_0.gguf
+    sizeBytes: 379219904
+    license: ScribeKey Fast + LFM v1.0
+    quantization: Q8_0
+    referenceOnly: true
+    template: input_output_control_line
+    systemPrompt: ""

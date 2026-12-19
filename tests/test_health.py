@@ -39,7 +39,6 @@ def test_stable_targets_include_primary_and_fallback_sources_in_order(tmp_path: 
     assert {target.catalog for target in targets} == {"speech", "cleanup", "diarization"}
 
 
-
 def test_health_target_loading_fails_closed_for_empty_published_catalog(tmp_path: Path) -> None:
     _write_distribution(tmp_path)
     release_dir = tmp_path / "generated" / "releases" / "2026.09.1"
@@ -49,6 +48,7 @@ def test_health_target_loading_fails_closed_for_empty_published_catalog(tmp_path
 
     with pytest.raises(ValueError, match="speech catalog contains no model artifact sources"):
         load_channel_targets(tmp_path)
+
 
 def test_health_report_flags_size_and_checksum_mismatches(tmp_path: Path) -> None:
     _write_distribution(tmp_path)
@@ -76,8 +76,6 @@ def test_health_report_flags_size_and_checksum_mismatches(tmp_path: Path) -> Non
     assert "Distribution channel: `stable`" in report.incident_body()
 
 
-
-
 def test_health_report_rejects_empty_success_response(tmp_path: Path) -> None:
     _write_distribution(tmp_path)
 
@@ -89,6 +87,7 @@ def test_health_report_rejects_empty_success_response(tmp_path: Path) -> None:
     assert not report.healthy
     assert all("unexpected HTTP status 204" in failure.reason for failure in report.failures)
 
+
 def test_health_report_records_malformed_source_as_failure(tmp_path: Path) -> None:
     _write_distribution(tmp_path)
 
@@ -99,6 +98,7 @@ def test_health_report_records_malformed_source_as_failure(tmp_path: Path) -> No
 
     assert not report.healthy
     assert all("source unavailable: invalid URL" in failure.reason for failure in report.failures)
+
 
 def test_incident_identity_is_stable_when_failure_details_change(tmp_path: Path) -> None:
     _write_distribution(tmp_path)
@@ -121,9 +121,7 @@ def test_incident_identity_is_stable_when_failure_details_change(tmp_path: Path)
 def test_provider_checksum_headers_support_hugging_face_and_digest() -> None:
     assert _sha256_from_headers({"X-Linked-Etag": f'"{SHA_A}"'}) == SHA_A
     assert (
-        _sha256_from_headers(
-            {"Digest": "sha-256=qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo="}
-        )
+        _sha256_from_headers({"Digest": "sha-256=qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo="})
         == SHA_A
     )
     assert _sha256_from_headers({"ETag": SHA_B}) is None
@@ -161,9 +159,7 @@ def _write_distribution(root: Path) -> None:
             "catalogs": {
                 "speech": {"path": "../releases/2026.09.1/model_catalog.json"},
                 "cleanup": {"path": "../releases/2026.09.1/cleanup_model_catalog.json"},
-                "diarization": {
-                    "path": "../releases/2026.09.1/speaker_diarization_manifest.json"
-                },
+                "diarization": {"path": "../releases/2026.09.1/speaker_diarization_manifest.json"},
             },
         },
     )
@@ -262,13 +258,18 @@ def test_notes_sources_are_checked_only_when_the_release_has_them(tmp_path: Path
     _write_json(channel_path, channel)
     _write_json(
         tmp_path / "generated" / "releases" / "2026.09.1" / "notes_model_catalog.json",
-        {"schemaVersion": 1, "models": [{
-            "modelId": "notes-model",
-            "bundleFileName": "notes.gguf",
-            "downloadUrl": "https://official.example/notes.gguf",
-            "sizeBytes": 4,
-            "sha256": SHA_A,
-        }]},
+        {
+            "schemaVersion": 1,
+            "models": [
+                {
+                    "modelId": "notes-model",
+                    "bundleFileName": "notes.gguf",
+                    "downloadUrl": "https://official.example/notes.gguf",
+                    "sizeBytes": 4,
+                    "sha256": SHA_A,
+                }
+            ],
+        },
     )
     _, targets = load_channel_targets(tmp_path)
     notes = [target for target in targets if target.catalog == "notes"]
@@ -288,13 +289,18 @@ def test_search_sources_are_checked_only_when_the_release_has_them(tmp_path: Pat
     _write_json(channel_path, channel)
     _write_json(
         tmp_path / "generated" / "releases" / "2026.09.1" / "search_model_catalog.json",
-        {"schemaVersion": 1, "models": [{
-            "modelId": "search-model",
-            "bundleFileName": "search.litertlm",
-            "downloadUrl": "https://official.example/search.litertlm",
-            "sizeBytes": 4,
-            "sha256": SHA_A,
-        }]},
+        {
+            "schemaVersion": 1,
+            "models": [
+                {
+                    "modelId": "search-model",
+                    "bundleFileName": "search.litertlm",
+                    "downloadUrl": "https://official.example/search.litertlm",
+                    "sizeBytes": 4,
+                    "sha256": SHA_A,
+                }
+            ],
+        },
     )
     _, targets = load_channel_targets(tmp_path)
     search = [target for target in targets if target.catalog == "search"]
@@ -447,4 +453,3 @@ def test_health_cli_exposes_max_workers_option() -> None:
 
     custom_args = parser.parse_args(["health", "--max-workers", "4"])
     assert custom_args.max_workers == 4
-

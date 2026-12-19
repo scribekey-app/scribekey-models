@@ -15,9 +15,15 @@ from scribekey_models.catalog import (
 from scribekey_models.promotion import build_channel_distribution_manifest, create_release_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURE = json.loads((ROOT / "tests" / "fixtures" / "models_dev_snapshot.json").read_text(encoding="utf-8"))
-SNAPSHOT_SCHEMA = json.loads((ROOT / "schemas" / "models_dev_snapshot.schema.json").read_text(encoding="utf-8"))
-PROFILE_SCHEMA = json.loads((ROOT / "schemas" / "cloud_models.schema.json").read_text(encoding="utf-8"))
+FIXTURE = json.loads(
+    (ROOT / "tests" / "fixtures" / "models_dev_snapshot.json").read_text(encoding="utf-8")
+)
+SNAPSHOT_SCHEMA = json.loads(
+    (ROOT / "schemas" / "models_dev_snapshot.schema.json").read_text(encoding="utf-8")
+)
+PROFILE_SCHEMA = json.loads(
+    (ROOT / "schemas" / "cloud_models.schema.json").read_text(encoding="utf-8")
+)
 
 
 def errors(schema: dict[str, Any], doc: dict[str, Any]) -> list[str]:
@@ -32,7 +38,16 @@ def test_trimmed_snapshot_generates_generic_profiles() -> None:
     assert validate_cloud_models(generated) == []
     assert len(json.dumps(generated).encode("utf-8")) < MAX_CLOUD_MODELS_BYTES
     assert set(generated["providers"]) == {
-        "openai", "anthropic", "gemini", "groq", "cerebras", "openrouter", "mistral", "alibabacloud", "nvidia", "foundry"
+        "openai",
+        "anthropic",
+        "gemini",
+        "groq",
+        "cerebras",
+        "openrouter",
+        "mistral",
+        "alibabacloud",
+        "nvidia",
+        "foundry",
     }
     assert generated["providers"]["openai"]["models"] == {
         "reason-effort": {
@@ -90,6 +105,122 @@ def test_unsupported_upstream_shapes_are_profiled_but_not_admitted() -> None:
     assert validate_cloud_models(generated) == []
 
 
+def test_openai_pro_and_codex_models_without_shape_resolve_to_openai_responses() -> None:
+    snapshot = deepcopy(FIXTURE)
+    snapshot["providers"]["openai"]["models"].update(
+        {
+            "gpt-5.4-pro": {
+                "modalities": {"output": ["text"]},
+                "cost": {"input": 30, "output": 180},
+                "limit": {"output": 128000},
+                "temperature": False,
+                "reasoning": True,
+                "reasoning_options": [{"type": "effort", "values": ["medium", "high", "xhigh"]}],
+            },
+            "gpt-5.3-codex": {
+                "modalities": {"output": ["text"]},
+                "cost": {"input": 1.75, "output": 14},
+                "limit": {"output": 128000},
+                "temperature": True,
+                "reasoning": True,
+                "reasoning_options": [
+                    {"type": "effort", "values": ["none", "low", "medium", "high", "xhigh"]}
+                ],
+            },
+            "gpt-5.3-codex-spark": {
+                "modalities": {"output": ["text"]},
+                "cost": {"input": 1.75, "output": 14},
+                "limit": {"output": 32000},
+                "temperature": False,
+                "reasoning": True,
+                "reasoning_options": [{"type": "effort", "values": ["none", "low"]}],
+                "provider": {"npm": "@ai-sdk/openai"},
+            },
+        }
+    )
+    snapshot["providers"]["openrouter"]["models"]["openai/gpt-5.3-codex"] = {
+        "modalities": {"output": ["text"]},
+        "cost": {"input": 1.75, "output": 14},
+        "limit": {"output": 128000},
+        "temperature": True,
+        "reasoning": True,
+        "reasoning_options": [{"type": "effort", "values": ["low", "high"]}],
+    }
+
+    generated = generate_cloud_models(snapshot)
+    assert errors(PROFILE_SCHEMA, generated) == []
+    assert validate_cloud_models(generated) == []
+
+    openai_models = generated["providers"]["openai"]["models"]
+    for model_id in ("gpt-5.4-pro", "gpt-5.3-codex", "gpt-5.3-codex-spark"):
+        profile = openai_models[model_id]
+        assert profile["protocol"] == "openai-responses"
+        assert profile["text"] is False
+        assert profile["tokenField"] == "max_tokens"
+        assert profile["reasoningOff"] is None
+
+    # OpenRouter serves OpenAI pro/codex models over Chat Completions.
+    openrouter_codex = generated["providers"]["openrouter"]["models"]["openai/gpt-5.3-codex"]
+    assert openrouter_codex["protocol"] == "openai-chat-completions"
+    assert openrouter_codex["text"] is True
+
+
+def test_explicit_completions_shape_overrides_openai_pro_fallback() -> None:
+    snapshot = deepcopy(FIXTURE)
+    snapshot["providers"]["openai"]["models"]["gpt-future-pro"] = {
+        "modalities": {"output": ["text"]},
+        "cost": {"input": 1, "output": 2},
+        "limit": {"output": 100},
+        "temperature": True,
+        "reasoning": False,
+        "provider": {"shape": "completions"},
+    }
+    generated = generate_cloud_models(snapshot)
+    profile = generated["providers"]["openai"]["models"]["gpt-future-pro"]
+    assert profile["protocol"] == "openai-chat-completions"
+    assert profile["text"] is True
+
+
+def test_validate_cloud_models_rejects_chat_compatible_openai_pro_or_codex() -> None:
+    generated = generate_cloud_models(FIXTURE)
+    generated["providers"]["openai"]["models"]["gpt-5.4-pro"] = {
+        "text": True,
+        "protocol": "openai-chat-completions",
+        "tokenField": "max_completion_tokens",
+        "outputLimit": 128000,
+        "temperature": False,
+        "price": {"input": 30, "output": 180},
+    }
+    generated["providers"]["openai"]["models"]["gpt-5.3-codex"] = {
+        "text": False,
+        "protocol": "openai-chat-completions",
+        "tokenField": "max_tokens",
+        "outputLimit": 128000,
+        "temperature": True,
+        "price": {"input": 1.75, "output": 14},
+    }
+    problems = validate_cloud_models(generated)
+    assert any("openai.gpt-5.4-pro" in problem for problem in problems)
+    assert any("openai.gpt-5.3-codex" in problem for problem in problems)
+
+
+def test_real_generated_cloud_models_marks_openai_pro_and_codex_as_responses_only() -> None:
+    generated = generate_cloud_models()
+    assert errors(PROFILE_SCHEMA, generated) == []
+    assert validate_cloud_models(generated) == []
+
+    openai_models = generated["providers"]["openai"]["models"]
+    responses_only = [
+        model_id for model_id in openai_models if model_id.endswith("-pro") or "-codex" in model_id
+    ]
+    assert responses_only
+    for model_id in responses_only:
+        profile = openai_models[model_id]
+        assert profile["protocol"] == "openai-responses"
+        assert profile["text"] is False
+        assert profile.get("reasoningOff") is None
+
+
 def test_free_nvidia_embedding_and_rerank_models_are_not_profiles() -> None:
     snapshot = deepcopy(FIXTURE)
     snapshot["providers"]["nvidia"]["models"].update(
@@ -132,7 +263,9 @@ def test_nvidia_effort_models_ask_for_their_lowest_effort_and_toggles_still_win(
     )
     models = generate_cloud_models(snapshot)["providers"]["nvidia"]["models"]
     assert models["vendor/effort-only"]["reasoningOff"] == {"reasoning_effort": "low"}
-    assert models["vendor/toggle"]["reasoningOff"] == {"chat_template_kwargs": {"enable_thinking": False}}
+    assert models["vendor/toggle"]["reasoningOff"] == {
+        "chat_template_kwargs": {"enable_thinking": False}
+    }
 
 
 def test_foundry_anthropic_route_and_reasoning_token_fields_are_profiled() -> None:
@@ -177,25 +310,32 @@ def test_reasoning_token_fields_follow_each_provider_shim() -> None:
         )
         assert model["tokenField"] == token_field
     actual = generate_cloud_models()
-    assert actual["providers"]["foundry"]["models"]["gpt-5-mini"]["tokenField"] == "max_completion_tokens"
+    assert (
+        actual["providers"]["foundry"]["models"]["gpt-5-mini"]["tokenField"]
+        == "max_completion_tokens"
+    )
 
 
 def test_latest_probe_rejection_drops_parameter_for_provider(tmp_path: Path) -> None:
     provider_dir = tmp_path / "openai"
     provider_dir.mkdir()
     (provider_dir / "older.json").write_text(
-        json.dumps({"verifiedAt": "2026-11-01T00:00:00Z", "params": {"reasoning_effort": "accepted"}}),
+        json.dumps(
+            {"verifiedAt": "2026-11-01T00:00:00Z", "params": {"reasoning_effort": "accepted"}}
+        ),
         encoding="utf-8",
     )
     (provider_dir / "newer.json").write_text(
-        json.dumps({
-            "verifiedAt": "2026-11-03T00:00:00Z",
-            "params": {
-                "reasoning_effort": "rejected",
-                "temperature": "rejected",
-                "max_completion_tokens": "rejected",
-            },
-        }),
+        json.dumps(
+            {
+                "verifiedAt": "2026-11-03T00:00:00Z",
+                "params": {
+                    "reasoning_effort": "rejected",
+                    "temperature": "rejected",
+                    "max_completion_tokens": "rejected",
+                },
+            }
+        ),
         encoding="utf-8",
     )
     generated = generate_cloud_models(FIXTURE, tmp_path)

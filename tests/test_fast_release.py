@@ -17,11 +17,15 @@ def test_fast_release_evidence_keeps_identity_terms_and_qualification_together()
     q8 = provenance["artifacts"]["q8_0"]
     assert q8["sha256"] == evaluation["artifact_sha256"] == examples["q8_sha256"]
     assert provenance["model_id"] == "scribekey-cleanup-fast"
-    assert all(m["rows"] > provenance["training"]["replay_mix_rows"] for m in provenance["training"]["members"])
+    assert all(
+        m["rows"] > provenance["training"]["replay_mix_rows"]
+        for m in provenance["training"]["members"]
+    )
     assert provenance["production_promoted"] is False
     assert evaluation["final_artifact_phone"] == evaluation["midrange_phone"] == "not measured"
-    assert hashlib.sha256((ASSETS / "LICENSE").read_bytes()).hexdigest() == (
-        provenance["licensing"]["lfm_license_snapshot"]["sha256"]
+    assert (
+        hashlib.sha256((ASSETS / "LICENSE").read_bytes()).hexdigest()
+        == (provenance["licensing"]["lfm_license_snapshot"]["sha256"])
     )
     notice = (ASSETS / "NOTICE").read_text()
     assert "MIT License (applies to the Sotto fine-tune)" in notice
@@ -48,7 +52,9 @@ def test_fast_is_production_and_pins_the_verified_upload() -> None:
     assert model["promptTemplate"] == "InputOutputControlLine"
     assert model["license"] == "ScribeKey Fast + LFM v1.0"
     assert model["licenseUrl"].endswith(f"/{model['revision']}/ADDITIONAL_TERMS.md")
-    assert "Derived from ScribeKey Fast by ScribeKey" in (ASSETS / "ADDITIONAL_TERMS.md").read_text()
+    assert (
+        "Derived from ScribeKey Fast by ScribeKey" in (ASSETS / "ADDITIONAL_TERMS.md").read_text()
+    )
     app_examples = json.loads((ASSETS / "app-examples.json").read_text())
     assert app_examples["artifact_sha256"] == model["sha256"]
     assert app_examples["examples"] == model["examples"]

@@ -2,12 +2,15 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import pytest
 import yaml
 
-FLEURS_DIR = Path(__file__).resolve().parents[1] / "bench/asr/fleurs"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+FLEURS_DIR = REPO_ROOT / "bench/asr/fleurs"
+MEASURE_WORKFLOW = REPO_ROOT / ".github/workflows/measure-speech.yml"
 
 
 def _load(name: str):
@@ -119,3 +122,47 @@ def test_report_without_validate_failure_has_no_warning(tmp_path: Path) -> None:
     body = report.report([{"model": "m", "lang": "en"}], tmp_path)
     assert "| m | en | wer | 12.0 | C+ |" in body
     assert "Failed" not in body and "partial" not in body
+
+
+def _measure_workflow() -> dict:
+    return yaml.safe_load(MEASURE_WORKFLOW.read_text())
+
+
+def test_measure_speech_workflow_has_no_expression_in_run_blocks() -> None:
+    workflow = _measure_workflow()
+    run_steps = [
+        step for job in workflow["jobs"].values() for step in job.get("steps", []) if "run" in step
+    ]
+    assert run_steps
+    for step in run_steps:
+        assert "${{" not in step["run"], f"Direct expression interpolation in step: {step}"
+
+    measure_step = next(
+        step for step in workflow["jobs"]["measure"]["steps"] if step.get("name") == "Measure"
+    )
+    assert measure_step["env"]["MODEL_ID"] == "${{ matrix.model }}"
+    assert measure_step["env"]["LANG_CODE"] == "${{ matrix.lang }}"
+    assert 'measure.py "$MODEL_ID" "$LANG_CODE"' in measure_step["run"]
+
+
+def test_measure_speech_workflow_disables_persisted_credentials() -> None:
+    workflow = _measure_workflow()
+    checkout_steps = [
+        step
+        for job in workflow["jobs"].values()
+        for step in job.get("steps", [])
+        if str(step.get("uses", "")).startswith("actions/checkout@")
+    ]
+    assert len(checkout_steps) == len(workflow["jobs"])
+    for step in checkout_steps:
+        assert step.get("with", {}).get("persist-credentials") is False
+
+
+def test_measure_speech_workflow_splits_models_safely() -> None:
+    workflow = _measure_workflow()
+    plan_step = next(step for step in workflow["jobs"]["plan"]["steps"] if step.get("id") == "plan")
+    script = plan_step["run"]
+    assert "set -euo pipefail" in script
+    assert re.search(r'(?<!")\$MODELS\b', script) is None
+    assert 'read -r -a model_args <<< "$MODELS"' in script
+    assert 'plan.py --json "${model_args[@]}"' in script

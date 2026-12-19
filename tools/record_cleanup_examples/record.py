@@ -21,28 +21,29 @@ from pathlib import Path
 
 import yaml
 
+from scribekey_models import cleanbench
+
 ROOT = Path(__file__).resolve().parents[2]
 # The app's default controls for the fast tier outside chat and email apps; structure is always prose.
 DEFAULT_CONTROL_LINE = "[Styling: semi-casual] [Structure: prose] [Context: general]"
+_CHATML_TEMPLATES = {
+    "QuillChatMl": "quill_chatml",
+    "QwenChatMl": "chatml",
+}
 
 
 def prompt_for(template: str, system_prompt: str, text: str) -> str:
     # Mirrors SmartCleanupRuntime.promptFor in the app. Only the templates the catalogue uses are here.
-    if template == "QuillChatMl":
-        return (
-            f"<|im_start|>system\n{system_prompt.strip()}<|im_end|>\n"
-            f"<|im_start|>user\n{text}<|im_end|>\n"
-            "<|im_start|>assistant\n<think>\n\n</think>\n"
-        )
-    if template == "QwenChatMl":
-        system = f"<|im_start|>system\n{system_prompt.strip()}<|im_end|>\n" if system_prompt.strip() else ""
-        return f"{system}<|im_start|>user\n{text}<|im_end|>\n<|im_start|>assistant\n"
+    if template in _CHATML_TEMPLATES:
+        return cleanbench.prompt_for(_CHATML_TEMPLATES[template], system_prompt, text)
     if template == "SottoInputOutput":
         # The app writes the BOS itself: the native tokenizer adds no special tokens.
         return f"<|startoftext|>### Input:\n{text}\n\n### Output:\n"
     if template == "InputOutputControlLine":
         # The app rejects a transcript holding these (SmartCleanupRuntime.controlTokens).
-        if any(token in text for token in ("### Input:", "### Output:", "<|startoftext|>", "[Styling:")):
+        if any(
+            token in text for token in ("### Input:", "### Output:", "<|startoftext|>", "[Styling:")
+        ):
             raise SystemExit(f"Transcript contains prompt control text: {text!r}")
         return f"<|startoftext|>### Input:\n{DEFAULT_CONTROL_LINE}\n{text}\n\n### Output:\n"
     raise SystemExit(f"Prompt template {template} is not supported by the recorder yet")
@@ -73,8 +74,12 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--recorder", required=True)
     parser.add_argument("--model", required=True)
-    parser.add_argument("--runtime", required=True, help="llama.cpp commit the recorder was built from")
-    parser.add_argument("--model-id", help="catalogue modelId to record; the production model by default")
+    parser.add_argument(
+        "--runtime", required=True, help="llama.cpp commit the recorder was built from"
+    )
+    parser.add_argument(
+        "--model-id", help="catalogue modelId to record; the production model by default"
+    )
     parser.add_argument("inputs", nargs="+")
     args = parser.parse_args()
 
@@ -92,7 +97,9 @@ def main() -> None:
         cap = token_cap(profile, text)
         template = profile["promptTemplate"]
         first = run(args.recorder, args.model, template, prompt, int(profile["contextTokens"]), cap)
-        second = run(args.recorder, args.model, template, prompt, int(profile["contextTokens"]), cap)
+        second = run(
+            args.recorder, args.model, template, prompt, int(profile["contextTokens"]), cap
+        )
         if first != second:
             raise SystemExit(f"Output for {text!r} differs between runs")
         examples.append(
