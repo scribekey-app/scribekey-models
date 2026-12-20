@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 import json
-import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
-from scribekey_models.guardrails import ROOT, check_cloud_tiers_channel_drift
+from scribekey_models import cli
+from scribekey_models.guardrails import check_cloud_tiers_channel_drift
 
 
 def _write_drift_fixture(
@@ -78,37 +78,34 @@ def test_channel_drift_detects_unpromoted_retired_entries(tmp_path: Path) -> Non
     )
 
 
-def test_cli_check_drift_strict_fails_when_unpromoted_retirements_exist() -> None:
-    report = check_cloud_tiers_channel_drift(root=ROOT, channel="stable")
-    non_strict = subprocess.run(
-        [sys.executable, "-m", "scribekey_models", "check-drift", "--channel", "stable"],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
+@pytest.mark.parametrize("strict", [False, True])
+def test_cli_check_drift_after_rollback_to_release_without_tiers(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    strict: bool,
+) -> None:
+    _write_drift_fixture(
+        tmp_path,
+        generated_retired={"foundry": ["MAI-Transcribe-2-Streaming"]},
+        pinned_retired={},
     )
-    assert non_strict.returncode == 0
-
-    strict = subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "scribekey_models",
-            "check-drift",
-            "--channel",
-            "stable",
-            "--strict",
-        ],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if report.has_unpromoted_retirements:
-        assert strict.returncode == 1
-        assert "missing" in strict.stdout
+    manifest_path = tmp_path / "generated" / "channels" / "stable.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    del manifest["catalogs"]["cloudTiers"]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+    args = ["scribekey-models", "check-drift"]
+    if strict:
+        args.append("--strict")
+    monkeypatch.setattr(sys, "argv", args)
+    if strict:
+        with pytest.raises(SystemExit) as exc:
+            cli.main()
+        assert exc.value.code == 1
     else:
-        assert strict.returncode == 0
+        cli.main()
+    assert "missing 1 retired model(s)" in capsys.readouterr().out
 
 
 def test_channel_drift_raises_when_channel_missing(tmp_path: Path) -> None:
