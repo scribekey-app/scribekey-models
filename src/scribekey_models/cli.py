@@ -28,6 +28,7 @@ from scribekey_models.catalog import (
 )
 from scribekey_models.cleanbench import BENCH_DIR, CANDIDATES_FILE, V2_CANDIDATES_FILE
 from scribekey_models.cleanbench import run as run_cleanbench
+from scribekey_models.guardrails import check_cloud_tiers_channel_drift
 from scribekey_models.health import DEFAULT_MAX_WORKERS, check_channel_sources, write_report
 from scribekey_models.mirror import (
     check_mirror_configuration,
@@ -57,6 +58,23 @@ def _parser() -> argparse.ArgumentParser:
     subparsers.add_parser(
         "validate",
         help="Validate catalogues, channels, releases, signatures, and guardrails",
+    )
+
+    # check-drift
+    drift_cmd = subparsers.add_parser(
+        "check-drift",
+        help="Check for unpromoted retired models between generated/cloud_model_tiers.json and a channel",
+    )
+    drift_cmd.add_argument(
+        "--channel",
+        choices=["qa", "stable"],
+        default="stable",
+        help="Published channel manifest to compare against (default: stable)",
+    )
+    drift_cmd.add_argument(
+        "--strict",
+        action="store_true",
+        help="Exit non-zero when unpromoted retired models are detected",
     )
 
     # generate
@@ -592,6 +610,45 @@ def main() -> None:
             llama_server_bin=args.llama_server_bin,
         )
         print(f"Wrote {report}")
+        return
+
+    if args.command == "check-drift":
+        report = check_cloud_tiers_channel_drift(ROOT, channel=args.channel)
+        if report.has_unpromoted_retirements:
+            formatted = ", ".join(
+                f"{provider}/{model}" for provider, model in report.unpromoted_retired
+            )
+            message = (
+                f"Channel '{report.channel}' (release {report.release_id}) is missing "
+                f"{len(report.unpromoted_retired)} retired model(s) present in "
+                f"generated/cloud_model_tiers.json: {formatted}"
+            )
+            print(message)
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                print(f"::warning title=Unpromoted retired cloud models::{message}")
+            summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+            if summary_path:
+                with Path(summary_path).open("a", encoding="utf-8") as handle:
+                    handle.write(
+                        f"### Unpromoted retired cloud models (`{report.channel}` @ `{report.release_id}`)\n\n"
+                    )
+                    handle.writelines(
+                        f"- `{provider}/{model}`\n" for provider, model in report.unpromoted_retired
+                    )
+                    handle.write("\n")
+            if args.strict:
+                raise SystemExit(1)
+            return
+        if report.has_other_drift:
+            print(
+                f"Channel '{report.channel}' (release {report.release_id}) cloud_model_tiers.json "
+                "differs from generated/cloud_model_tiers.json (no new retired entries)"
+            )
+            return
+        print(
+            f"Channel '{report.channel}' (release {report.release_id}) cloud_model_tiers.json "
+            "is in sync with generated/cloud_model_tiers.json"
+        )
         return
 
     issues = validate()
