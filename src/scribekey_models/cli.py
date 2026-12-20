@@ -13,6 +13,7 @@ import yaml
 from scribekey_models import cloud_refresh
 from scribekey_models.bpe_vocab import build as build_bpe_vocab
 from scribekey_models.catalog import (
+    CLOUD_TIERS_MAX_AGE_DAYS,
     GENERATED_DIR,
     ROOT,
     export_generated,
@@ -24,7 +25,11 @@ from scribekey_models.catalog import (
     generate_search_catalog,
     generate_speech_catalog,
     load_all_releases_data,
+    load_cloud_tiers_data,
     validate,
+    validate_cloud_tiers,
+    validate_cloud_tiers_coverage,
+    validate_cloud_tiers_freshness,
 )
 from scribekey_models.cleanbench import BENCH_DIR, CANDIDATES_FILE, V2_CANDIDATES_FILE
 from scribekey_models.cleanbench import run as run_cleanbench
@@ -193,6 +198,26 @@ def _parser() -> argparse.ArgumentParser:
         "--yes",
         action="store_true",
         help="Run the printed git and gh commands (requires --open-pr)",
+    )
+    cloud_check_tiers_cmd = cloud_subs.add_parser(
+        "check-tiers",
+        help="Check cloud_tiers.json 14-slot provider coverage and 14-day freshness",
+    )
+    cloud_check_tiers_cmd.add_argument(
+        "--max-age-days",
+        type=int,
+        default=CLOUD_TIERS_MAX_AGE_DAYS,
+        help="Maximum allowed age in days for generatedAt and evaluated timestamps",
+    )
+    cloud_check_tiers_cmd.add_argument(
+        "--as-of",
+        default=None,
+        help="Reference ISO date (YYYY-MM-DD) for age checks; defaults to today (UTC)",
+    )
+    cloud_check_tiers_cmd.add_argument(
+        "--warn-on-stale",
+        action="store_true",
+        help="Emit warnings instead of failing when wall-clock freshness exceeds --max-age-days",
     )
 
     # health
@@ -384,6 +409,46 @@ def main() -> None:
                 except OSError as exc:
                     print(f"Error: could not run {command[0]}: {exc}")
                     raise SystemExit(1) from exc
+        return
+
+    if args.command == "cloud" and args.cloud_command == "check-tiers":
+        tiers_data = load_cloud_tiers_data()
+        if tiers_data is None:
+            print("Error: catalog/cloud_tiers.json is missing")
+            raise SystemExit(1)
+        try:
+            as_of = (
+                datetime.date.fromisoformat(args.as_of)
+                if args.as_of
+                else datetime.datetime.now(datetime.UTC).date()
+            )
+        except ValueError as exc:
+            print(f"Error: invalid --as-of date: {exc}")
+            raise SystemExit(2) from exc
+
+        hard_issues = [
+            *validate_cloud_tiers(tiers_data),
+            *validate_cloud_tiers_coverage(tiers_data),
+            *validate_cloud_tiers_freshness(tiers_data, max_age_days=args.max_age_days),
+        ]
+        stale_issues = [
+            msg
+            for msg in validate_cloud_tiers_freshness(
+                tiers_data, reference_date=as_of, max_age_days=args.max_age_days
+            )
+            if msg not in hard_issues
+        ]
+        for problem in hard_issues:
+            print(f"catalog/cloud_tiers.json: {problem}")
+        for problem in stale_issues:
+            prefix = "::warning::" if args.warn_on_stale else ""
+            print(f"{prefix}catalog/cloud_tiers.json: {problem}")
+        if hard_issues or (stale_issues and not args.warn_on_stale):
+            raise SystemExit(1)
+        print(
+            f"Cloud tiers coverage and freshness check passed "
+            f"(as of {as_of.isoformat()}, max age {args.max_age_days} days)"
+        )
         return
 
     if args.command == "generate":

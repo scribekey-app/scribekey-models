@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -484,6 +485,84 @@ def validate_cloud_tiers(data: dict[str, Any]) -> list[str]:
     return problems
 
 
+REQUIRED_LLM_PROVIDERS: frozenset[str] = frozenset(CLOUD_PROVIDER_PROTOCOLS.keys())
+REQUIRED_SPEECH_PROVIDERS: frozenset[str] = frozenset({"openai", "groq", "mistral", "foundry"})
+CLOUD_TIERS_MAX_AGE_DAYS = 14
+
+
+def _parse_iso_date(value: Any) -> datetime.date | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        return datetime.date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def validate_cloud_tiers_coverage(data: dict[str, Any]) -> list[str]:
+    """Verify all 14 built-in provider slots (10 LLM x enhance/studio + 4 speech) have tiers."""
+    problems: list[str] = []
+    tasks = data.get("tasks", {})
+    for task_name in ("enhance", "studio"):
+        providers = tasks.get(task_name, {}).get("providers", {})
+        for provider in sorted(REQUIRED_LLM_PROVIDERS):
+            tiers = providers.get(provider, {}).get("tiers", {})
+            if not tiers:
+                problems.append(f"{task_name}.{provider}: missing required LLM provider tiers")
+    speech_providers = tasks.get("transcription", {}).get("providers", {})
+    for provider in sorted(REQUIRED_SPEECH_PROVIDERS):
+        tiers = speech_providers.get(provider, {}).get("tiers", {})
+        if not tiers:
+            problems.append(f"transcription.{provider}: missing required speech preset tiers")
+    return problems
+
+
+def validate_cloud_tiers_freshness(
+    data: dict[str, Any],
+    *,
+    reference_date: datetime.date | None = None,
+    max_age_days: int = CLOUD_TIERS_MAX_AGE_DAYS,
+) -> list[str]:
+    """Verify every evaluated date is within max_age_days of generatedAt (and reference_date)."""
+    problems: list[str] = []
+    generated_at = _parse_iso_date(data.get("generatedAt"))
+    if generated_at is None:
+        return ["generatedAt: missing or invalid ISO date"]
+
+    if reference_date is not None:
+        gen_age = (reference_date - generated_at).days
+        if gen_age > max_age_days:
+            problems.append(
+                f"generatedAt ({generated_at.isoformat()}) is {gen_age} days old; "
+                f"limit is {max_age_days} days"
+            )
+
+    for task_name, block in data.get("tasks", {}).items():
+        for provider, entry in block.get("providers", {}).items():
+            for tier_name, tier in entry.get("tiers", {}).items():
+                evaluated = _parse_iso_date(tier.get("evaluated"))
+                if evaluated is None:
+                    problems.append(
+                        f"{task_name}.{provider}.{tier_name}: missing or invalid evaluated date"
+                    )
+                    continue
+                drift_days = (generated_at - evaluated).days
+                if drift_days > max_age_days:
+                    problems.append(
+                        f"{task_name}.{provider}.{tier_name}: evaluated {evaluated.isoformat()} is "
+                        f"{drift_days} days older than generatedAt {generated_at.isoformat()} "
+                        f"(limit {max_age_days})"
+                    )
+                if reference_date is not None:
+                    ref_age = (reference_date - evaluated).days
+                    if ref_age > max_age_days:
+                        problems.append(
+                            f"{task_name}.{provider}.{tier_name}: evaluated {evaluated.isoformat()} "
+                            f"is {ref_age} days old (limit {max_age_days})"
+                        )
+    return problems
+
+
 def load_channels_data() -> dict[str, Any]:
     return _load_yaml(CHANNELS_FILE)
 
@@ -860,6 +939,10 @@ def validate() -> list[ValidationIssue]:
     cloud_tiers = sources.get(CLOUD_TIERS_FILE)
     if cloud_tiers is not None:
         for problem in validate_cloud_tiers(cloud_tiers):
+            issues.append(ValidationIssue(str(CLOUD_TIERS_FILE.relative_to(ROOT)), problem))
+        for problem in validate_cloud_tiers_coverage(cloud_tiers):
+            issues.append(ValidationIssue(str(CLOUD_TIERS_FILE.relative_to(ROOT)), problem))
+        for problem in validate_cloud_tiers_freshness(cloud_tiers):
             issues.append(ValidationIssue(str(CLOUD_TIERS_FILE.relative_to(ROOT)), problem))
 
     cloud_models = generate_cloud_models(sources[CLOUD_MODELS_SNAPSHOT_FILE])
