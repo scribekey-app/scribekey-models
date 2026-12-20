@@ -584,6 +584,7 @@ FLEURS_LANGUAGES = frozenset(
     ]
 )
 SPEECH_BENCH_RESULTS = ROOT / "bench/asr/fleurs/results"
+SPEECH_TRANSLATION_BENCH_RESULTS = ROOT / "bench/ast/fleurs/results"
 
 
 # The sherpa-onnx both apps pin (scribekey's build.gradle.kts sherpaOnnxVersion and apple/project.yml). A Mac peak
@@ -604,6 +605,158 @@ def validate_speech_mac(
                     "catalog/speech.yaml",
                     f"Speech model '{model.get('id', 'unknown')}' mac.peakFootprintMb was measured on sherpa-onnx "
                     f"{mac.get('sherpaOnnx')}, not {pinned}; re-run scribekey's apple/SpeechRun/sherpa/catalogue.sh",
+                )
+            )
+    return issues
+
+
+def validate_speech_translation_pairs(
+    speech_data: dict[str, Any],
+    results_dir: Path = SPEECH_TRANSLATION_BENCH_RESULTS,
+    pinned: str = MAC_SHERPA_ONNX,
+) -> list[GuardrailIssue]:
+    return [
+        issue
+        for model in speech_data.get("models", [])
+        for issue in _speech_translation_pair_issues(model, results_dir=results_dir, pinned=pinned)
+    ]
+
+
+def _speech_translation_pair_issues(
+    model: dict[str, Any],
+    results_dir: Path = SPEECH_TRANSLATION_BENCH_RESULTS,
+    pinned: str = MAC_SHERPA_ONNX,
+) -> list[GuardrailIssue]:
+    """Every declared translation pair must stay within languageCodes, avoid self-pairs, and pass
+    a committed FLEURS AST benchmark on the shipped export and pinned sherpa-onnx version.
+    """
+    translation_pairs = model.get("translationPairs")
+    if not translation_pairs:
+        return []
+    mid = model.get("id", "unknown")
+
+    def issue(message: str) -> GuardrailIssue:
+        return GuardrailIssue("catalog/speech.yaml", f"Speech model '{mid}' {message}")
+
+    issues: list[GuardrailIssue] = []
+    language_codes = set(model.get("languageCodes") or [])
+    if not language_codes:
+        issues.append(issue("declares translationPairs without languageCodes"))
+
+    declared_pairs: list[tuple[str, str]] = []
+    for source, targets in translation_pairs.items():
+        if language_codes and source not in language_codes:
+            issues.append(issue(f"translationPairs source '{source}' is not in languageCodes"))
+        seen_targets: set[str] = set()
+        for target in targets:
+            if target == source:
+                issues.append(issue(f"translationPairs maps '{source}' to itself"))
+                continue
+            if target in seen_targets:
+                issues.append(
+                    issue(f"translationPairs repeats target '{target}' for source '{source}'")
+                )
+                continue
+            seen_targets.add(target)
+            if language_codes and target not in language_codes:
+                issues.append(
+                    issue(
+                        f"translationPairs target '{target}' for source '{source}' is not in languageCodes"
+                    )
+                )
+            declared_pairs.append((source, target))
+
+    path = results_dir / f"{mid}.json"
+    if not path.exists():
+        issues.append(
+            issue(
+                f"declares translationPairs without a committed AST benchmark at bench/ast/fleurs/results/{mid}.json"
+            )
+        )
+        return issues
+
+    try:
+        bench = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        issues.append(
+            issue(f"has unreadable AST benchmark bench/ast/fleurs/results/{mid}.json: {exc}")
+        )
+        return issues
+
+    provenance = model.get("provenance") or {}
+    expected_repo = provenance.get("exportRepository")
+    expected_rev = provenance.get("exportRevision")
+    if expected_repo and expected_rev:
+        expected_export = f"{expected_repo}@{expected_rev}"
+        if bench.get("export") != expected_export:
+            issues.append(
+                issue(
+                    f"AST benchmark export '{bench.get('export')}' does not match catalogue export '{expected_export}'"
+                )
+            )
+    if bench.get("sherpaOnnx") != pinned:
+        issues.append(
+            issue(
+                f"AST benchmark was measured on sherpa-onnx '{bench.get('sherpaOnnx')}', not '{pinned}'"
+            )
+        )
+
+    thresholds = bench.get("thresholds") or {}
+    measured_pairs = bench.get("pairs") or {}
+    for source, target in declared_pairs:
+        pair_key = f"{source}->{target}"
+        measured = measured_pairs.get(pair_key)
+        if not isinstance(measured, dict):
+            issues.append(
+                issue(
+                    f"translationPairs '{pair_key}' has no benchmark result in bench/ast/fleurs/results/{mid}.json"
+                )
+            )
+            continue
+        if measured.get("passed") is not True:
+            issues.append(
+                issue(
+                    f"translationPairs '{pair_key}' did not pass thresholds in bench/ast/fleurs/results/{mid}.json"
+                )
+            )
+            continue
+        bleu = measured.get("bleu")
+        chrf = measured.get("chrfPp")
+        comet = measured.get("comet")
+        rtf = measured.get("realTimeFactor")
+        chunked = measured.get("chunked30s") or {}
+        if (
+            not isinstance(bleu, (int, float))
+            or not isinstance(chrf, (int, float))
+            or not isinstance(comet, (int, float))
+            or not isinstance(rtf, (int, float))
+            or not isinstance(chunked.get("bleu"), (int, float))
+            or not isinstance(chunked.get("chrfPp"), (int, float))
+            or not isinstance(chunked.get("comet"), (int, float))
+        ):
+            issues.append(
+                issue(
+                    f"translationPairs '{pair_key}' is missing required metrics in bench/ast/fleurs/results/{mid}.json"
+                )
+            )
+            continue
+        if (
+            ("minBleu" in thresholds and bleu < thresholds["minBleu"])
+            or ("minChrfPp" in thresholds and chrf < thresholds["minChrfPp"])
+            or ("minComet" in thresholds and comet < thresholds["minComet"])
+            or ("maxRtf" in thresholds and rtf > thresholds["maxRtf"])
+            or ("minChunkedBleu" in thresholds and chunked["bleu"] < thresholds["minChunkedBleu"])
+            or (
+                "minChunkedChrfPp" in thresholds
+                and chunked["chrfPp"] < thresholds["minChunkedChrfPp"]
+            )
+            or (
+                "minChunkedComet" in thresholds and chunked["comet"] < thresholds["minChunkedComet"]
+            )
+        ):
+            issues.append(
+                issue(
+                    f"translationPairs '{pair_key}' fails recorded thresholds in bench/ast/fleurs/results/{mid}.json"
                 )
             )
     return issues
