@@ -1,7 +1,7 @@
 sherpa-onnx==2.0.2
 sacrebleu==2.6.0
 unbabel-comet==2.2.7
-setuptools<81
+setuptools<85
 soundfile==0.13.1
 pyarrow==23.0.1
 numpy==1.26.4
