@@ -169,13 +169,18 @@ def main() -> None:
             # Also save one 10-minute (600 s) canonical clip for Requirement 6 RTF/PSS
             if corpus == "ami_sdm" and not ten_min_written and total_dur >= WINDOW_SECONDS:
                 ten_min_wav = wav_dir / "window_10min_ami_sdm.wav"
-                sf.write(ten_min_wav, samples[: WINDOW_SECONDS * SAMPLE_RATE], SAMPLE_RATE, subtype="PCM_16")
+                sf.write(
+                    ten_min_wav,
+                    samples[: WINDOW_SECONDS * SAMPLE_RATE],
+                    SAMPLE_RATE,
+                    subtype="PCM_16",
+                )
                 ten_min_written = True
                 print(f"Wrote 10-min window clip: {ten_min_wav} (600.0 s)", flush=True)
 
             t0, t1 = _select_best_window(starts, ends, speakers, total_dur, args.max_seconds)
-            s0 = int(round(t0 * SAMPLE_RATE))
-            s1 = min(len(samples), int(round(t1 * SAMPLE_RATE)))
+            s0 = round(t0 * SAMPLE_RATE)
+            s1 = min(len(samples), round(t1 * SAMPLE_RATE))
             clip = samples[s0:s1]
             segs = _clip_segments(starts, ends, speakers, t0, t1)
             n_spk = len({s["speaker"] for s in segs})
@@ -205,7 +210,9 @@ def main() -> None:
     manifest_path = args.work_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest_items, indent=2), encoding="utf-8")
     total_sec = sum(float(i["duration_seconds"]) for i in manifest_items)
-    print(f"Saved {len(manifest_items)} clips ({total_sec:.1f}s total) to {manifest_path}", flush=True)
+    print(
+        f"Saved {len(manifest_items)} clips ({total_sec:.1f}s total) to {manifest_path}", flush=True
+    )
 
 
 if __name__ == "__main__":

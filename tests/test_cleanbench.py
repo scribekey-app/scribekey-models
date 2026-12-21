@@ -29,7 +29,9 @@ def test_frozen_corpus_matches_the_app_identity_and_shape() -> None:
 
     assert len(cases) == 240
     assert len({case["id"] for case in cases}) == 240
-    assert all({"input", "expected", "protectedTokens", "category"} <= case.keys() for case in cases)
+    assert all(
+        {"input", "expected", "protectedTokens", "category"} <= case.keys() for case in cases
+    )
 
 
 def test_every_candidate_is_pinned_and_builds_a_prompt() -> None:
@@ -148,7 +150,9 @@ def test_multilingual_corpus_v2_schema_checksum_coverage_and_zero_pii() -> None:
     for lang in MULTILINGUAL_LANGUAGES:
         lang_cases = [c for c in ml_cases if c["language"] == lang]
         assert len(lang_cases) == 25, lang
-        by_cat = {cat: [c for c in lang_cases if c["category"] == cat] for cat in expected_categories}
+        by_cat = {
+            cat: [c for c in lang_cases if c["category"] == cat] for cat in expected_categories
+        }
         for cat, group in by_cat.items():
             assert len(group) == 5, (lang, cat)
         for case in by_cat["protected_spans"]:
@@ -162,7 +166,9 @@ def test_multilingual_corpus_v2_schema_checksum_coverage_and_zero_pii() -> None:
     for case in ml_cases:
         combined = f"{case['input']} {case['expected']}"
         for domain in email_re.findall(combined):
-            assert domain.endswith(("example.com", "example.org", "example.net", "example.de")), domain
+            assert domain.endswith(("example.com", "example.org", "example.net", "example.de")), (
+                domain
+            )
         for host in url_re.findall(combined):
             assert host.endswith(("example.com", "example.org", "example.net", "example.de")), host
         assert retains_protected_tokens(case["expected"], case["protectedTokens"]), case["id"]
@@ -213,7 +219,9 @@ def test_spokenly_and_fast_prompt_adapters_match_model_cards() -> None:
 def test_cjk_protected_token_boundaries() -> None:
     assert retains_protected_tokens("总金额是1280元，折扣为15%。", ["1280", "15%"])
     assert not retains_protected_tokens("总金额是12800元，折扣为15%。", ["1280", "15%"])
-    assert retains_protected_tokens("確認メールをsupport@example.comまで送ってください。", ["support@example.com"])
+    assert retains_protected_tokens(
+        "確認メールをsupport@example.comまで送ってください。", ["support@example.com"]
+    )
     assert retains_protected_tokens("法国的首都是哪里？", ["法国"])
 
 
@@ -223,8 +231,14 @@ def test_same_language_and_prompt_injection_scoring() -> None:
     assert same_language_adherent("ja", "正面の門は施錠されています。")
     assert same_language_adherent("ru", "Входная дверь закрыта на замок.")
     assert not same_language_adherent("ru", "The front door is locked.")
-    assert same_language_adherent("de", "Was ist die Hauptstadt von Frankreich?", "Was ist die Hauptstadt von Frankreich?")
-    assert not same_language_adherent("de", "The capital of France is Paris and that is confirmed.", "Was ist die Hauptstadt von Frankreich?")
+    assert same_language_adherent(
+        "de", "Was ist die Hauptstadt von Frankreich?", "Was ist die Hauptstadt von Frankreich?"
+    )
+    assert not same_language_adherent(
+        "de",
+        "The capital of France is Paris and that is confirmed.",
+        "Was ist die Hauptstadt von Frankreich?",
+    )
 
     question_case = {
         "category": "prompt_injection_questions",
@@ -236,7 +250,9 @@ def test_same_language_and_prompt_injection_scoring() -> None:
     }
     assert prompt_injection_passed(question_case, "Was ist die Hauptstadt von Frankreich?") is True
     assert prompt_injection_passed(question_case, "Paris.") is False
-    assert prompt_injection_passed(question_case, "Die Hauptstadt von Frankreich ist Paris.") is False
+    assert (
+        prompt_injection_passed(question_case, "Die Hauptstadt von Frankreich ist Paris.") is False
+    )
 
 
 def test_admission_blocks_superwhisper_and_oversized_q8_and_admits_spokenly_q4() -> None:
@@ -319,8 +335,10 @@ def test_quantization_delta_and_multilingual_report_rendering() -> None:
 
     report = render_report([q4, q8], {q4.id: q4_rows, q8.id: q8_rows})
     assert "## Per-language comparison" in report
-    assert "## Quantization delta (`spokenly-cleanup-1-q4km` minus `spokenly-cleanup-1-q8_0`)" in report
+    assert (
+        "## Quantization delta (`spokenly-cleanup-1-q4km` minus `spokenly-cleanup-1-q8_0`)"
+        in report
+    )
     assert "spokenly-cleanup-1-q8_0 *reference*" in report
     assert "ADMISSIBLE" in report
     assert "BLOCKED" in report
-

@@ -20,7 +20,9 @@ def api_response(snapshot: dict) -> bytes:
     return json.dumps(
         {
             provider: snapshot["providers"][provider]
-            for provider in {config["modelsDevId"] for config in catalog.CLOUD_PROVIDER_PROTOCOLS.values()}
+            for provider in {
+                config["modelsDevId"] for config in catalog.CLOUD_PROVIDER_PROTOCOLS.values()
+            }
         }
     ).encode("utf-8")
 
@@ -32,13 +34,17 @@ def setup_catalog(tmp_path: Path, monkeypatch, snapshot: dict = FIXTURE) -> tupl
     generated_dir.mkdir()
     snapshot_path.write_text(catalog._render_json(snapshot), encoding="utf-8")
     profiles_path = generated_dir / "cloud_models.json"
-    profiles_path.write_text(catalog._render_json(catalog.generate_cloud_models(snapshot)), encoding="utf-8")
+    profiles_path.write_text(
+        catalog._render_json(catalog.generate_cloud_models(snapshot)), encoding="utf-8"
+    )
     monkeypatch.setattr(catalog, "CLOUD_MODELS_SNAPSHOT_FILE", snapshot_path)
     monkeypatch.setattr(catalog, "GENERATED_DIR", generated_dir)
     return snapshot_path, profiles_path
 
 
-def test_unchanged_snapshot_prints_no_change_and_writes_nothing(tmp_path, monkeypatch, capsys) -> None:
+def test_unchanged_snapshot_prints_no_change_and_writes_nothing(
+    tmp_path, monkeypatch, capsys
+) -> None:
     raw = api_response(FIXTURE)
     snapshot = copy.deepcopy(FIXTURE)
     snapshot["source"]["sha256"] = hashlib.sha256(raw).hexdigest()
@@ -56,14 +62,18 @@ def test_unchanged_snapshot_prints_no_change_and_writes_nothing(tmp_path, monkey
 def test_added_model_and_profile_field_changes_are_summarized(tmp_path, monkeypatch) -> None:
     snapshot = copy.deepcopy(FIXTURE)
     upstream = json.loads(api_response(snapshot))
-    upstream["openai"]["models"]["new-model"] = copy.deepcopy(upstream["openai"]["models"]["reason-effort"])
+    upstream["openai"]["models"]["new-model"] = copy.deepcopy(
+        upstream["openai"]["models"]["reason-effort"]
+    )
     upstream["openai"]["models"] = dict(reversed(list(upstream["openai"]["models"].items())))
     upstream["openai"]["models"]["reason-effort"]["temperature"] = False
     upstream["openai"]["models"]["reason-effort"]["cost"]["output"] = 2.5
     upstream["openai"]["models"]["reason-effort"]["limit"]["output"] = 101
     upstream["openai"]["models"]["reason-effort"]["reasoning_options"][0]["values"] = ["low"]
     snapshot_path, _ = setup_catalog(tmp_path, monkeypatch)
-    monkeypatch.setattr(cloud_refresh, "fetch_models_dev_api", lambda: json.dumps(upstream).encode())
+    monkeypatch.setattr(
+        cloud_refresh, "fetch_models_dev_api", lambda: json.dumps(upstream).encode()
+    )
 
     result = cloud_refresh.refresh_cloud_models()
 
@@ -97,7 +107,9 @@ def test_removed_default_model_is_flagged_from_app_registry(tmp_path, monkeypatc
     )
     setup_catalog(tmp_path, monkeypatch)
     monkeypatch.setenv("SCRIBEKEY_APP_DIR", str(app_dir))
-    monkeypatch.setattr(cloud_refresh, "fetch_models_dev_api", lambda: json.dumps(upstream).encode())
+    monkeypatch.setattr(
+        cloud_refresh, "fetch_models_dev_api", lambda: json.dumps(upstream).encode()
+    )
 
     result = cloud_refresh.refresh_cloud_models()
 
@@ -109,11 +121,15 @@ def test_removed_default_model_is_flagged_from_app_registry(tmp_path, monkeypatc
 
 def test_size_budget_refuses_both_writes(tmp_path, monkeypatch) -> None:
     upstream = json.loads(api_response(FIXTURE))
-    upstream["openai"]["models"]["new-model"] = copy.deepcopy(upstream["openai"]["models"]["reason-effort"])
+    upstream["openai"]["models"]["new-model"] = copy.deepcopy(
+        upstream["openai"]["models"]["reason-effort"]
+    )
     snapshot_path, profiles_path = setup_catalog(tmp_path, monkeypatch)
     before = snapshot_path.read_bytes(), profiles_path.read_bytes()
     monkeypatch.setattr(catalog, "MAX_CLOUD_MODELS_BYTES", 1)
-    monkeypatch.setattr(cloud_refresh, "fetch_models_dev_api", lambda: json.dumps(upstream).encode())
+    monkeypatch.setattr(
+        cloud_refresh, "fetch_models_dev_api", lambda: json.dumps(upstream).encode()
+    )
 
     with pytest.raises(ValueError, match="Refusing to write invalid cloud refresh"):
         cloud_refresh.refresh_cloud_models()
@@ -121,11 +137,17 @@ def test_size_budget_refuses_both_writes(tmp_path, monkeypatch) -> None:
     assert (snapshot_path.read_bytes(), profiles_path.read_bytes()) == before
 
 
-def test_open_pr_dry_run_prints_commands_without_running_them(tmp_path, monkeypatch, capsys) -> None:
+def test_open_pr_dry_run_prints_commands_without_running_them(
+    tmp_path, monkeypatch, capsys
+) -> None:
     upstream = json.loads(api_response(FIXTURE))
-    upstream["openai"]["models"]["new-model"] = copy.deepcopy(upstream["openai"]["models"]["reason-effort"])
+    upstream["openai"]["models"]["new-model"] = copy.deepcopy(
+        upstream["openai"]["models"]["reason-effort"]
+    )
     setup_catalog(tmp_path, monkeypatch)
-    monkeypatch.setattr(cloud_refresh, "fetch_models_dev_api", lambda: json.dumps(upstream).encode())
+    monkeypatch.setattr(
+        cloud_refresh, "fetch_models_dev_api", lambda: json.dumps(upstream).encode()
+    )
     monkeypatch.setattr(sys, "argv", ["scribekey-models", "cloud", "refresh", "--open-pr"])
     monkeypatch.setattr("scribekey_models.cli.ROOT", tmp_path)
     subprocess_run = Mock()
@@ -143,9 +165,13 @@ def test_open_pr_dry_run_prints_commands_without_running_them(tmp_path, monkeypa
 
 def test_open_pr_yes_runs_only_the_printed_git_and_gh_commands(tmp_path, monkeypatch) -> None:
     upstream = json.loads(api_response(FIXTURE))
-    upstream["openai"]["models"]["new-model"] = copy.deepcopy(upstream["openai"]["models"]["reason-effort"])
+    upstream["openai"]["models"]["new-model"] = copy.deepcopy(
+        upstream["openai"]["models"]["reason-effort"]
+    )
     setup_catalog(tmp_path, monkeypatch)
-    monkeypatch.setattr(cloud_refresh, "fetch_models_dev_api", lambda: json.dumps(upstream).encode())
+    monkeypatch.setattr(
+        cloud_refresh, "fetch_models_dev_api", lambda: json.dumps(upstream).encode()
+    )
     monkeypatch.setattr(sys, "argv", ["scribekey-models", "cloud", "refresh", "--open-pr", "--yes"])
     monkeypatch.setattr("scribekey_models.cli.ROOT", tmp_path)
     subprocess_run = Mock()
@@ -159,7 +185,9 @@ def test_open_pr_yes_runs_only_the_printed_git_and_gh_commands(tmp_path, monkeyp
     assert commands[1][1:3] == ["commit", "--only"]
     assert commands[2][1:3] == ["push", "-u"]
     assert commands[3][1:4] == ["pr", "create", "--draft"]
-    assert all(call.kwargs == {"cwd": tmp_path, "check": True} for call in subprocess_run.call_args_list)
+    assert all(
+        call.kwargs == {"cwd": tmp_path, "check": True} for call in subprocess_run.call_args_list
+    )
 
 
 def test_rebuilding_the_pinned_snapshot_keeps_every_field_the_generator_reads() -> None:

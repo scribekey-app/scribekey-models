@@ -428,7 +428,10 @@ def cmd_truncation(args: argparse.Namespace) -> None:
         all_rows = load_fleurs_clips(lang, args.cache_dir, max_clips=0)
         long_rows = [(cid, a, ref) for cid, a, ref in all_rows if len(a) / RATE > 15.0]
         if out_path.exists() and sum(1 for _ in out_path.open()) == len(long_rows):
-            print(f"truncation {args.model} {lang}: already complete ({len(long_rows)} clips)", flush=True)
+            print(
+                f"truncation {args.model} {lang}: already complete ({len(long_rows)} clips)",
+                flush=True,
+            )
             continue
         rec = build_recognizer(args.model, args.models_dir, language=lang, threads=args.threads)
         if long_rows:
@@ -534,7 +537,9 @@ def cmd_profile(args: argparse.Namespace) -> None:
             proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
             m = re.search(r"PROFILE_JSON:(\{.*\})", proc.stdout)
             if not m:
-                raise SystemExit(f"Profile failed for {model} t={threads}: {proc.stdout}\n{proc.stderr}")
+                raise SystemExit(
+                    f"Profile failed for {model} t={threads}: {proc.stdout}\n{proc.stderr}"
+                )
             info = json.loads(m.group(1))
             results[model][f"t{threads}"] = info
             print(f"profile {model} t={threads}: {info}", flush=True)

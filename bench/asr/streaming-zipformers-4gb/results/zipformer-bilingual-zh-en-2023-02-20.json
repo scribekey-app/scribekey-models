@@ -1,0 +1,152 @@
+{
+  "chunkMs": 100,
+  "dataset": "google/fleurs test",
+  "decodingMethod": "greedy_search",
+  "enableEndpointDetection": false,
+  "license": "Apache-2.0",
+  "loadSeconds": 2.432,
+  "maxClips": 100,
+  "measuredOn": "2026-12-20",
+  "mode": "streaming",
+  "model": "zipformer-bilingual-zh-en-2023-02-20",
+  "provider": "cpu",
+  "repo": "csukuangfj/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20",
+  "results": {
+    "en@0.5": {
+      "audioSeconds": 1021.7,
+      "clips": 100,
+      "decodeSeconds": 162.4,
+      "emptyClipRate": 1.0,
+      "emptyClips": 1,
+      "errorPercent": 22.48,
+      "language": "en",
+      "metric": "wer",
+      "peak": "0.5",
+      "punctuationClipRate": 0.0,
+      "punctuationPer100Chars": 0.0,
+      "refPunctuationClipRate": 6.0,
+      "rtf": 0.159,
+      "rtfx": 6.29,
+      "sampleTranscripts": [
+        "HOWEVER DUE TO THE SLOW COMMUNICATION CHANNELS STYLES IN THE WEST COULD LAG BEHIND BY TWENTY FIVE TO THIRTY YEARS",
+        "THE NORTHERN MARIANNAS EMERGENCY MANAGEMENT OFFICE SAID THAT THERE WERE NO DAMAGES REPORTED IN THE NATION",
+        "THE CITY IS ALSO THE BASE TO CLIMB THAT YRAGAN GO VOLCANO ALONG WITH SOME OF THE CHEAPEST MOUNTAIN GUERILLA TRAFFICKING IN AFRICA"
+      ],
+      "scoredClips": 100
+    },
+    "en@0.9": {
+      "audioSeconds": 1021.7,
+      "clips": 100,
+      "decodeSeconds": 153.59,
+      "emptyClipRate": 0.0,
+      "emptyClips": 0,
+      "errorPercent": 21.91,
+      "language": "en",
+      "metric": "wer",
+      "peak": "0.9",
+      "punctuationClipRate": 0.0,
+      "punctuationPer100Chars": 0.0,
+      "refPunctuationClipRate": 6.0,
+      "rtf": 0.1503,
+      "rtfx": 6.65,
+      "sampleTranscripts": [
+        "HOWEVER DUE TO THE SLOW COMMUNICATION CHANNELS STYLES IN THE WEST COULD LAG BEHIND BY TWENTY FIVE TO THIRTY YEARS",
+        "THE NORTHERN MARIANNAS EMERGENCY MANAGEMENT OFFICE SAID THAT THERE WERE NO DAMAGES REPORTED IN THE NATION",
+        "THE CITY IS ALSO THE BASE TO CLIMB THAT YRAGAN GO VOLCANO ALONG WITH SOME OF THE CHEAPEST MOUNTAIN GUERILLA TRAFFICKING IN AFRICA"
+      ],
+      "scoredClips": 100
+    },
+    "en@raw": {
+      "audioSeconds": 1021.7,
+      "clips": 100,
+      "decodeSeconds": 150.97,
+      "emptyClipRate": 58.0,
+      "emptyClips": 58,
+      "errorPercent": 70.08,
+      "language": "en",
+      "metric": "wer",
+      "peak": "raw",
+      "punctuationClipRate": 0.0,
+      "punctuationPer100Chars": 0.0,
+      "refPunctuationClipRate": 6.0,
+      "rtf": 0.1478,
+      "rtfx": 6.77,
+      "sampleTranscripts": [
+        "STYLES IN THE WEST COULD LAG BEHIND BY TWENTY FIVE TO THIRTY YEARS",
+        "WOMEN TRAVELERS SO THE THEY ARE MARRIED REGARDLESS OF ACTUAL MARITAL STATUS",
+        "CAPITAL EACH YEAR THE WEBSITE GETS REMODELED BUT OLDERIANS ARE KEPT ONLINE TO SERVICES GRAPBOOK"
+      ],
+      "scoredClips": 100
+    },
+    "zh@0.5": {
+      "audioSeconds": 1169.8,
+      "clips": 100,
+      "decodeSeconds": 183.4,
+      "emptyClipRate": 0.0,
+      "emptyClips": 0,
+      "errorPercent": 46.18,
+      "language": "zh",
+      "metric": "cer",
+      "peak": "0.5",
+      "punctuationClipRate": 0.0,
+      "punctuationPer100Chars": 0.0,
+      "refPunctuationClipRate": 1.0,
+      "rtf": 0.1568,
+      "rtfx": 6.38,
+      "sampleTranscripts": [
+        "\u8fd9\u5e76\u4e0d\u662f\u544a\u522b\u522b\u8fd9\u662f\u4e00\u4e2a\u7bc7\u7ae0\u5f20\u7684\u7ed3\u675f\u4e5f\u662f\u65b0\u65b0\u7bc7\u7bc7\u7ae0\u5f20\u5f20\u7684\u5f00\u59cb",
+        "\u8fd9\u91cc\u51e0\u4e4e\u90fd\u662f\u6c99\u6ee9\u6e38\u6cf3\u5f88\u5b89\u5168\u5927\u90e8\u5206\u5730\u65b9\u90fd\u6709\u4fe1\u606f\u65b0\u897f\u897f\u5170\u751f\u751f\u96be\u53d7\u6714\u7855\u7684\u6811\u6811\u6811\u836b\u8335\u8335",
+        "\u56e0\u6b64\u5f88\u53ef\u80fd\u8fd9\u4e2a\u7b26\u53f7\u53ea\u662f\u4f5c\u4e3a\u4e00\u4e2a\u6807\u7b7e\u6dfb\u52a0\u7684"
+      ],
+      "scoredClips": 100
+    },
+    "zh@0.9": {
+      "audioSeconds": 1169.8,
+      "clips": 100,
+      "decodeSeconds": 175.82,
+      "emptyClipRate": 0.0,
+      "emptyClips": 0,
+      "errorPercent": 44.62,
+      "language": "zh",
+      "metric": "cer",
+      "peak": "0.9",
+      "punctuationClipRate": 0.0,
+      "punctuationPer100Chars": 0.0,
+      "refPunctuationClipRate": 1.0,
+      "rtf": 0.1503,
+      "rtfx": 6.65,
+      "sampleTranscripts": [
+        "\u8fd9\u5e76\u4e0d\u662f\u544a\u522b\u8fd9\u662f\u4e00\u4e2a\u7bc7\u7ae0\u5f20\u5f20\u7684\u7ed3\u675f\u4e5f\u662f\u65b0\u65b0\u7bc7\u7bc7\u7ae0\u6c5f\u7684\u5f00\u59cb",
+        "\u8fd9\u91cc\u51e0\u4e4e\u90fd\u662f\u6c99\u6c99\u6ee9\u6e38\u6cf3\u5f88\u5b89\u5168\u5927\u90e8\u5206\u5730\u65b9\u90fd\u6709\u4fe1\u606f\u65b0\u897f\u897f\u5170\u751f\u96be\u5885\u7684\u6811\u6811\u6811\u6811\u836b\u8335\u8335",
+        "\u56e0\u6b64\u5f88\u53ef\u80fd\u8fd9\u4e2a\u7b26\u53f7\u53ea\u662f\u4f5c\u4e3a\u4e00\u4e2a\u6807\u7b7e\u6dfb\u52a0\u7684"
+      ],
+      "scoredClips": 100
+    },
+    "zh@raw": {
+      "audioSeconds": 1169.8,
+      "clips": 100,
+      "decodeSeconds": 175.27,
+      "emptyClipRate": 0.0,
+      "emptyClips": 0,
+      "errorPercent": 48.46,
+      "language": "zh",
+      "metric": "cer",
+      "peak": "raw",
+      "punctuationClipRate": 0.0,
+      "punctuationPer100Chars": 0.0,
+      "refPunctuationClipRate": 1.0,
+      "rtf": 0.1498,
+      "rtfx": 6.67,
+      "sampleTranscripts": [
+        "\u8fd9\u5e76\u4e0d\u4e0d\u662f\u544a\u522b\u522b\u8fd9\u662f\u4e00\u4e2a\u7bc7\u7bc7\u7ae0\u5f20\u7684\u7ed3\u675f\u4e5f\u662f\u65b0\u65b0\u7bc7\u7bc7\u7ae0\u5f20\u826f\u7684\u5f00\u59cb",
+        "\u8fd9\u91cc\u51e0\u4e4e\u90fd\u662f\u6c99\u6c99\u6ee9\u9910\u6e38\u6cf3\u5f88\u5b89\u5168\u5927\u90e8\u5206\u5730\u65b9\u90fd\u6709\u4fe1\u606f\u65b0\u897f\u5170\u751f\u751f\u5723\u8bde\u5927\u96be\u86cb\u672f\u517d\u7684\u6811\u7761\u6811\u6811\u836b\u8335\u8335",
+        "\u56e0\u6b64\u5f88\u53ef\u80fd\u8fd9\u4e2a\u7b26\u53f7\u53ea\u662f\u4f5c\u4e3a\u4e00\u4e2a\u6807\u7b7e\u6dfb\u52a0\u7684"
+      ],
+      "scoredClips": 100
+    }
+  },
+  "revision": "98590b7ed6443e77b714204da2757d75e1a642f4",
+  "sherpaOnnx": "2.0.2",
+  "tailSilenceMs": 800,
+  "threads": 1
+}

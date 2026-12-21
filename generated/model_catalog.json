@@ -472,6 +472,22 @@
         "de",
         "fr"
       ],
+      "translationPairs": {
+        "en": [
+          "de",
+          "es",
+          "fr"
+        ],
+        "de": [
+          "en"
+        ],
+        "es": [
+          "en"
+        ],
+        "fr": [
+          "en"
+        ]
+      },
       "accuracy": {
         "de": {
           "grade": "B-",

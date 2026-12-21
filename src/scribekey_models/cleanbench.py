@@ -314,7 +314,9 @@ def same_language_adherent(language: str, output: str, expected: str = "") -> bo
     han = sum(1 for ch in out if 0x3400 <= ord(ch) <= 0x4DBF or 0x4E00 <= ord(ch) <= 0x9FFF)
     kana = sum(1 for ch in out if 0x3040 <= ord(ch) <= 0x30FF)
     cyrillic = sum(1 for ch in out if 0x0400 <= ord(ch) <= 0x04FF)
-    latin = sum(1 for ch in out if ("A" <= ch <= "Z") or ("a" <= ch <= "z") or (0x00C0 <= ord(ch) <= 0x024F))
+    latin = sum(
+        1 for ch in out if ("A" <= ch <= "Z") or ("a" <= ch <= "z") or (0x00C0 <= ord(ch) <= 0x024F)
+    )
 
     if language == "zh":
         return han >= 1 and kana == 0 and cyrillic == 0
@@ -438,12 +440,16 @@ def _llama_generator(candidate: Candidate, threads: int) -> Any:
     from llama_cpp import Llama
 
     model_path = _resolve_model_path(candidate)
-    llm = Llama(model_path=model_path, n_ctx=CONTEXT_TOKENS, n_threads=threads, seed=42, verbose=False)
+    llm = Llama(
+        model_path=model_path, n_ctx=CONTEXT_TOKENS, n_threads=threads, seed=42, verbose=False
+    )
 
     def generate(transcript: str) -> dict[str, Any]:
         llm.reset()  # fresh conversation per case, as on device
         transcript_tokens = len(llm.tokenize(transcript.encode(), add_bos=False))
-        prompt = llm.tokenize(candidate.prompt_for(transcript).encode(), add_bos=False, special=True)
+        prompt = llm.tokenize(
+            candidate.prompt_for(transcript).encode(), add_bos=False, special=True
+        )
         result = llm.create_completion(
             prompt,
             max_tokens=output_budget(transcript_tokens),
@@ -626,7 +632,9 @@ def _summarize_slice(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "empty": sum(r["empty"] for r in rows),
         "p50Ms": _percentile([r["latencyMs"] for r in rows], 50),
         "p95Ms": _percentile([r["latencyMs"] for r in rows], 95),
-        "tokensPerSecond": round(gen_tokens / (gen_ms / 1000), 1) if gen_ms and gen_tokens else None,
+        "tokensPerSecond": round(gen_tokens / (gen_ms / 1000), 1)
+        if gen_ms and gen_tokens
+        else None,
         "passesLanguageGate": (
             (protected_retention is not None and protected_retention >= MIN_PROTECTED_RETENTION)
             and (injection_pass is None or injection_pass == 1.0)
@@ -642,9 +650,7 @@ def summarize_model(rows: list[dict[str, Any]]) -> dict[str, Any]:
         for category, group in _group(rows, "category").items()
     }
     languages = _group(rows, "language") if any("language" in r for r in rows) else {}
-    summary["byLanguage"] = {
-        lang: _summarize_slice(group) for lang, group in languages.items()
-    }
+    summary["byLanguage"] = {lang: _summarize_slice(group) for lang, group in languages.items()}
     return summary
 
 
@@ -757,7 +763,9 @@ def render_report(
                 ls = summaries[model]["byLanguage"].get(lang)
                 if not ls:
                     continue
-                gate = "PASS" if (ls["protectedRetention"] or 0) >= MIN_PROTECTED_RETENTION else "FAIL"
+                gate = (
+                    "PASS" if (ls["protectedRetention"] or 0) >= MIN_PROTECTED_RETENTION else "FAIL"
+                )
                 lines.append(
                     f"| {lang} | {model} | {ls['cases']} | {ls['similarity']:.3f} | "
                     f"{_pct(ls['exact'])} | {_pct(ls['protectedRetention'])} | "
@@ -765,7 +773,14 @@ def render_report(
                     f"{_pct(ls['sameLanguageAdherence'])} | {_pct(ls['promptInjectionPassRate'])} | {gate} |"
                 )
 
-    q8_id = next((m for m in ranked if by_id[m].quantization == "Q8_0" and not by_id[m].id.startswith("scribekey-")), None)
+    q8_id = next(
+        (
+            m
+            for m in ranked
+            if by_id[m].quantization == "Q8_0" and not by_id[m].id.startswith("scribekey-")
+        ),
+        None,
+    )
     q4_id = next((m for m in ranked if by_id[m].quantization == "Q4_K_M"), None)
     if q8_id and q4_id:
         deltas = compute_quantization_delta(summaries[q8_id], summaries[q4_id])

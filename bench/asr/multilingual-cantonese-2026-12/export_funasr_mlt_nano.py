@@ -84,7 +84,9 @@ def quantize_encoder_adaptor_u8u8(fp32_path: Path, out_path: Path, scripts_dir: 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", type=Path, required=True)
-    parser.add_argument("--src-dir", type=Path, default=Path("/tmp/bench-cache/funasr-mlt-nano-src"))
+    parser.add_argument(
+        "--src-dir", type=Path, default=Path("/tmp/bench-cache/funasr-mlt-nano-src")
+    )
     parser.add_argument("--exporter-dir", type=Path, default=Path("/tmp/FunASR-nano-onnx"))
     args = parser.parse_args()
 
@@ -173,7 +175,9 @@ def main() -> None:
         ],
         cwd=scripts_dir,
     )
-    shutil.move(str(llm_tmp / "llm_int8_compat" / "llm.int8_u8u8.onnx"), str(args.out_dir / "llm.u8u8.onnx"))
+    shutil.move(
+        str(llm_tmp / "llm_int8_compat" / "llm.int8_u8u8.onnx"), str(args.out_dir / "llm.u8u8.onnx")
+    )
     shutil.rmtree(llm_tmp, ignore_errors=True)
 
     # 4. Copy Qwen3-0.6B tokenizer

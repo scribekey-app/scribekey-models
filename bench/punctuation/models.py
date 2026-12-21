@@ -57,12 +57,14 @@ def _mark_for(lab: str, prev_char: str) -> str:
 
 def _strip_marks(text: str) -> str:
     return _MARKS.sub(
-        lambda m: m.group()
-        if m.group() in ".,:"
-        and 0 < m.start() < len(text) - 1
-        and text[m.start() - 1].isdigit()
-        and text[m.start() + 1].isdigit()
-        else "",
+        lambda m: (
+            m.group()
+            if m.group() in ".,:"
+            and 0 < m.start() < len(text) - 1
+            and text[m.start() - 1].isdigit()
+            and text[m.start() + 1].isdigit()
+            else ""
+        ),
         text,
     )
 
@@ -121,15 +123,23 @@ class HorizonOnnxPunctuator:
     id = "horizon-mmbert-small-int8"
     supported_langs = ("en", "es", "de", "zh", "ja", "hi", "ar", "el", "ru")
 
-    def __init__(self, num_threads: int = THREADS, chunk_tokens: int = 400, overlap_tokens: int = 50):
+    def __init__(
+        self, num_threads: int = THREADS, chunk_tokens: int = 400, overlap_tokens: int = 50
+    ):
         import onnxruntime as ort
         from huggingface_hub import hf_hub_download
         from tokenizers import Tokenizer
 
         hf_cache = CACHE / "hf"
-        onnx_path = hf_hub_download(HORIZON_REPO, HORIZON_ONNX_FILE, revision=HORIZON_REV, cache_dir=hf_cache)
-        tok_path = hf_hub_download(HORIZON_REPO, "tokenizer.json", revision=HORIZON_REV, cache_dir=hf_cache)
-        cfg_path = hf_hub_download(HORIZON_REPO, "config.json", revision=HORIZON_REV, cache_dir=hf_cache)
+        onnx_path = hf_hub_download(
+            HORIZON_REPO, HORIZON_ONNX_FILE, revision=HORIZON_REV, cache_dir=hf_cache
+        )
+        tok_path = hf_hub_download(
+            HORIZON_REPO, "tokenizer.json", revision=HORIZON_REV, cache_dir=hf_cache
+        )
+        cfg_path = hf_hub_download(
+            HORIZON_REPO, "config.json", revision=HORIZON_REV, cache_dir=hf_cache
+        )
 
         cfg = json.loads(Path(cfg_path).read_text(encoding="utf-8"))
         self.id2label = {int(k): v for k, v in cfg["id2label"].items()}
@@ -148,7 +158,9 @@ class HorizonOnnxPunctuator:
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = num_threads
         opts.inter_op_num_threads = 1
-        self.session = ort.InferenceSession(onnx_path, sess_options=opts, providers=["CPUExecutionProvider"])
+        self.session = ort.InferenceSession(
+            onnx_path, sess_options=opts, providers=["CPUExecutionProvider"]
+        )
         self.input_names = {inp.name for inp in self.session.get_inputs()}
 
     def _labels(self, text: str) -> dict[int, str]:

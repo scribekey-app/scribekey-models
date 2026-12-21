@@ -28,6 +28,27 @@ The reasoning column is the provider's wire form. Each model's own floor comes f
 - **Responses-only models**, such as OpenAI's pro and codex models. They need a Responses adapter, which is deferred for lack of eval evidence. Route them through OpenRouter, which serves them over Chat Completions. (#1664)
 - **Gemini native `generateContent` models.** The OpenAI-compatible endpoint already serves all of them, so a native adapter adds no models. (#1664)
 
+## Data retention and production-readiness notes
+
+Tier selection and evaluation workflows must respect each provider's data-retention posture and service-level limits. Do not make unverified ZDR claims in in-app copy.
+
+| Provider | Default retention & ZDR posture | Production readiness & benchmark notes |
+| --- | --- | --- |
+| groq | Self-serve Zero Data Retention (ZDR) available in Groq Data Controls settings. | Speech preset `whisper-large-v3-turbo` ($0.04/hr, 10 s minimum) and `whisper-large-v3` ($0.111/hr). |
+| mistral | 30-day default abuse-monitoring retention; ZDR is approval-gated on paid pay-as-you-go stateless APIs. | Speech preset `voxtral-mini-transcribe-latest` (Voxtral Mini Transcribe 3, $0.21/hr); `mistral-small-2603` ($0.15/$0.60 per 1M tokens, 256K context). |
+| alibabacloud | Up to 30-day default inference prompt retention; ZDR is enterprise-only (requires approved enterprise account). | Evaluates `qwen3.8-flash`, `qwen3.7-plus`, and `qwen3.7-flash` for `enhance` and `studio` tasks. |
+| nvidia | Hosted endpoints at `integrate.api.nvidia.com/v1` are free, rate-limited prototyping endpoints. | Prototype-only limits; production use requires NVIDIA AI Enterprise. Scheduled eval runs isolate HTTP 429 throttling (`run_provider_with_rate_limit_fallback`) so NVIDIA rate limits do not block publication of the other 13 provider slots. |
+| foundry | Customer-owned regional Azure deployments inherit the account's Azure compliance boundary. | Speech preset `MAI-Transcribe-2` ($0.10/hr, diarization, 60 languages) alongside GPT deployments (`gpt-6.1-terra`, `gpt-5.6-luna`, `gpt-6-luna`). |
+
+## Cloud tiers coverage and freshness
+
+`catalog/cloud_tiers.json` (`schemaVersion: 1`) publishes measured tiers for all 14 built-in provider slots:
+
+- 10 built-in LLM providers under both `enhance` (short dictation) and `studio` (400+ word Studio documents up to 8,192 output tokens and Rewrite Selection up to 4,000 characters).
+- 4 built-in speech presets (`openai`, `groq`, `mistral`, `foundry`) under `transcription`.
+
+Run `scribekey-models cloud check-tiers --max-age-days 14` to verify 14-slot coverage and ensure `generatedAt` and every `evaluated` timestamp remain within the two-week refresh target.
+
 ## How a provider becomes verified
 
 1. In `scribekey-model-research`, run `skmodels cloud probe` for the provider.

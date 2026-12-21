@@ -27,6 +27,7 @@
       "properties": {
         "enhance": { "$ref": "#/$defs/task" },
         "cleanup": { "$ref": "#/$defs/task" },
+        "studio": { "$ref": "#/$defs/task" },
         "transcription": { "$ref": "#/$defs/task" }
       }
     }

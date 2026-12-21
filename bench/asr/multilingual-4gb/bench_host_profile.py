@@ -121,7 +121,9 @@ def load_model(model_kind: str, model_dir: Path, threads: int) -> tuple[object, 
     raise SystemExit(f"Unsupported model: {model_kind}")
 
 
-def profile_single(model_kind: str, model_dir: Path, wav_path: Path, threads: int, repeats: int) -> dict:
+def profile_single(
+    model_kind: str, model_dir: Path, wav_path: Path, threads: int, repeats: int
+) -> dict:
     audio, sr = sf.read(str(wav_path), dtype="float32")
     if audio.ndim > 1:
         audio = audio.mean(axis=1)

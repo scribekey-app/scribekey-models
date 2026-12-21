@@ -1,0 +1,86 @@
+{
+  "chunkMs": 100,
+  "dataset": "google/fleurs test",
+  "decodingMethod": "greedy_search",
+  "enableEndpointDetection": false,
+  "license": "Apache-2.0",
+  "loadSeconds": 2.005,
+  "maxClips": 100,
+  "measuredOn": "2026-12-20",
+  "mode": "streaming",
+  "model": "zipformer-fr-2023-04-14",
+  "provider": "cpu",
+  "repo": "shaojieli/sherpa-onnx-streaming-zipformer-fr-2023-04-14",
+  "results": {
+    "fr@0.5": {
+      "audioSeconds": 1059.6,
+      "clips": 100,
+      "decodeSeconds": 153.59,
+      "emptyClipRate": 0.0,
+      "emptyClips": 0,
+      "errorPercent": 14.55,
+      "language": "fr",
+      "metric": "wer",
+      "peak": "0.5",
+      "punctuationClipRate": 0.0,
+      "punctuationPer100Chars": 0.0,
+      "refPunctuationClipRate": 5.0,
+      "rtf": 0.1449,
+      "rtfx": 6.9,
+      "sampleTranscripts": [
+        "L'ACCIDENT A EU LIEU EN TERRAIN MONTAGNEUX ET IL SEMBLERAIT QUE CELA AIT \u00c9T\u00c9 CAUS\u00c9 PAR UN INCENDIE MALVEILLANT",
+        "MALGR\u00c9 LE NETTE AVANTAGE DE DELP\u00d4T TROP PENDANT LE DEUXI\u00c8ME SEC IL A FALLU PASSER PAR UN TIE BREAK UNE FOIS QUE LE SCORE ATTEINT SIX SIX",
+        "LES TROUPES DE LYON AGISSENT COMME DES MEUTES DE LOUP OU DE CHIN DES ANIMAUX \u00c9TONNAMMENT SEMBLABLES AUX LIONS MAIS PAS AUX AUTRES GRANDS F\u00c9LINS DANS LEUR COMPORTEMENT ET AUSSI TR\u00c8S MORTEL POUR LEURS PROIES"
+      ],
+      "scoredClips": 100
+    },
+    "fr@0.9": {
+      "audioSeconds": 1059.6,
+      "clips": 100,
+      "decodeSeconds": 151.55,
+      "emptyClipRate": 0.0,
+      "emptyClips": 0,
+      "errorPercent": 14.73,
+      "language": "fr",
+      "metric": "wer",
+      "peak": "0.9",
+      "punctuationClipRate": 0.0,
+      "punctuationPer100Chars": 0.0,
+      "refPunctuationClipRate": 5.0,
+      "rtf": 0.143,
+      "rtfx": 6.99,
+      "sampleTranscripts": [
+        "L'ACCIDENT A EU LIEU EN TERRAIN MONTAGNEUX ET IL SEMBLERAIT QUE CELA AIT \u00c9T\u00c9 CAUS\u00c9 PAR UN INCENDIE MALVEILLANT",
+        "MALGR\u00c9 LE NETTE AVANTAGE DE DELP\u00d4T TROP PENDANT LE DEUXI\u00c8ME SEC IL A FALLU PASSER PAR UN TIE BREAK UNE FOIS QUE LE SCORE ATTEINT SIX SIX",
+        "LES TROUPES DE LYON AGISSENT COMME DES MEUTES DE LOUP OU DE CHIN DES ANIMAUX \u00c9TONNAMMENT SEMBLABLES AUX LIONS MAIS PAS AUX AUTRES GRANDS F\u00c9LINS DANS LEUR COMPORTEMENT ET AUSSI TR\u00c8S MORTEL POUR LEURS PROIES"
+      ],
+      "scoredClips": 100
+    },
+    "fr@raw": {
+      "audioSeconds": 1059.6,
+      "clips": 100,
+      "decodeSeconds": 160.22,
+      "emptyClipRate": 0.0,
+      "emptyClips": 0,
+      "errorPercent": 14.95,
+      "language": "fr",
+      "metric": "wer",
+      "peak": "raw",
+      "punctuationClipRate": 0.0,
+      "punctuationPer100Chars": 0.0,
+      "refPunctuationClipRate": 5.0,
+      "rtf": 0.1512,
+      "rtfx": 6.61,
+      "sampleTranscripts": [
+        "L'ACCIDENT A EU LIEU EN TERRAIN MONTAGNEUX ET IL SEMBLERAIT QUE CELA AIT \u00c9T\u00c9 CAUS\u00c9 PAR UN INCENDIE MALVEILLANT",
+        "MALGR\u00c9 LE NETTE AVANTAGE DE DELP\u00d4T TROP PENDANT LE DEUXI\u00c8ME SET IL A FALLU PASSER PAR UN TIE BREAK UNE FOIS QUE LE SCORE ATTEINT SIX SIX",
+        "LES TROUPES DE LYON AGISSENT COMME DES MEUTES DE LOUP OU DE CHIN DES ANIMAUX \u00c9TONNAMMENT SEMBLABLES AUX LIONS MAIS PAS AUX AUTRES GRANDS F\u00c9LINS DANS LEUR COMPORTEMENT ET AUSSI TR\u00c8S MORTEL POUR LEURS PROIES"
+      ],
+      "scoredClips": 100
+    }
+  },
+  "revision": "3db9565d9633758d6b87b9a7b3dc09ebfb6b2c73",
+  "sherpaOnnx": "2.0.2",
+  "tailSilenceMs": 800,
+  "threads": 1
+}
