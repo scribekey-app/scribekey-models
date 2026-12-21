@@ -311,9 +311,5 @@ def vad_gate_audio(
             keep[start : idx + 1] = True
     if not np.any(keep):
         return np.zeros(0, dtype=np.float32)
-    chunks = [
-        audio[i * window_samples : (i + 1) * window_samples]
-        for i in range(n_win)
-        if keep[i]
-    ]
+    chunks = [audio[i * window_samples : (i + 1) * window_samples] for i in range(n_win) if keep[i]]
     return np.concatenate(chunks).astype(np.float32)

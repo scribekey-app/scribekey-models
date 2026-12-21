@@ -208,7 +208,9 @@ def validate_immutable_source_refs(
             for url in urls:
                 issues.extend(validate_download_url("catalog/speech.yaml", url, model_id))
         for build in model.get("npuBuilds", []):
-            issues.extend(validate_download_url("catalog/speech.yaml", build.get("downloadUrl", ""), model_id))
+            issues.extend(
+                validate_download_url("catalog/speech.yaml", build.get("downloadUrl", ""), model_id)
+            )
 
     # Check cleanup models
     prod = cleanup_data.get("production")
@@ -217,7 +219,10 @@ def validate_immutable_source_refs(
         rev = prod.get("revision", "")
         if rev.lower() in MUTABLE_REFS:
             issues.append(
-                GuardrailIssue("catalog/cleanup.yaml", f"Cleanup model '{model_id}' revision cannot be mutable ref '{rev}'")
+                GuardrailIssue(
+                    "catalog/cleanup.yaml",
+                    f"Cleanup model '{model_id}' revision cannot be mutable ref '{rev}'",
+                )
             )
         urls = [prod.get("downloadUrl", ""), *prod.get("downloadUrls", [])]
         for url in urls:
@@ -228,7 +233,10 @@ def validate_immutable_source_refs(
         rev = cand.get("revision", "")
         if rev.lower() in MUTABLE_REFS:
             issues.append(
-                GuardrailIssue("catalog/cleanup.yaml", f"Cleanup candidate '{model_id}' revision cannot be mutable ref '{rev}'")
+                GuardrailIssue(
+                    "catalog/cleanup.yaml",
+                    f"Cleanup candidate '{model_id}' revision cannot be mutable ref '{rev}'",
+                )
             )
         urls = [cand.get("downloadUrl", ""), *cand.get("downloadUrls", [])]
         for url in urls:
@@ -240,7 +248,10 @@ def validate_immutable_source_refs(
         rev = model.get("sourceRevision", "")
         if rev.lower() in MUTABLE_REFS:
             issues.append(
-                GuardrailIssue("catalog/diarization.yaml", f"Diarization model '{role}' sourceRevision cannot be mutable ref '{rev}'")
+                GuardrailIssue(
+                    "catalog/diarization.yaml",
+                    f"Diarization model '{role}' sourceRevision cannot be mutable ref '{rev}'",
+                )
             )
         urls = [model.get("downloadUrl", ""), *model.get("downloadUrls", [])]
         for url in urls:
@@ -265,22 +276,35 @@ def validate_identities_and_integrity(
             issues.append(GuardrailIssue("catalog/speech.yaml", "Speech model missing id"))
             continue
         if m_id in seen_speech_ids:
-            issues.append(GuardrailIssue("catalog/speech.yaml", f"Duplicate speech model id: '{m_id}'"))
+            issues.append(
+                GuardrailIssue("catalog/speech.yaml", f"Duplicate speech model id: '{m_id}'")
+            )
         seen_speech_ids.add(m_id)
         all_speech_ids.add(m_id)
 
         for f in model.get("files", []):
             sha = f.get("sha256", "")
             if not HEX64_RE.match(sha):
-                issues.append(GuardrailIssue("catalog/speech.yaml", f"Model '{m_id}' invalid sha256: '{sha}'"))
+                issues.append(
+                    GuardrailIssue("catalog/speech.yaml", f"Model '{m_id}' invalid sha256: '{sha}'")
+                )
             size = f.get("sizeBytes")
             if not isinstance(size, int) or size <= 0:
-                issues.append(GuardrailIssue("catalog/speech.yaml", f"Model '{m_id}' invalid sizeBytes: '{size}'"))
+                issues.append(
+                    GuardrailIssue(
+                        "catalog/speech.yaml", f"Model '{m_id}' invalid sizeBytes: '{size}'"
+                    )
+                )
 
     for model in speech_data.get("models", []):
         repl = model.get("replacementId")
         if repl and repl not in all_speech_ids:
-            issues.append(GuardrailIssue("catalog/speech.yaml", f"Model '{model.get('id')}' replacementId '{repl}' not found in catalogue"))
+            issues.append(
+                GuardrailIssue(
+                    "catalog/speech.yaml",
+                    f"Model '{model.get('id')}' replacementId '{repl}' not found in catalogue",
+                )
+            )
 
     issues.extend(_validate_speech_presentation(speech_data.get("models", [])))
 
@@ -289,10 +313,20 @@ def validate_identities_and_integrity(
         role = model.get("role", "unknown")
         sha = model.get("sha256", "")
         if not HEX64_RE.match(sha):
-            issues.append(GuardrailIssue("catalog/diarization.yaml", f"Diarization model '{role}' invalid sha256: '{sha}'"))
+            issues.append(
+                GuardrailIssue(
+                    "catalog/diarization.yaml",
+                    f"Diarization model '{role}' invalid sha256: '{sha}'",
+                )
+            )
         size = model.get("sizeBytes")
         if not isinstance(size, int) or size <= 0:
-            issues.append(GuardrailIssue("catalog/diarization.yaml", f"Diarization model '{role}' invalid sizeBytes: '{size}'"))
+            issues.append(
+                GuardrailIssue(
+                    "catalog/diarization.yaml",
+                    f"Diarization model '{role}' invalid sizeBytes: '{size}'",
+                )
+            )
 
     # Cleanup digests
     all_cleanup = []
@@ -304,10 +338,18 @@ def validate_identities_and_integrity(
         m_id = model.get("modelId", "unknown")
         sha = model.get("sha256", "")
         if not HEX64_RE.match(sha):
-            issues.append(GuardrailIssue("catalog/cleanup.yaml", f"Cleanup model '{m_id}' invalid sha256: '{sha}'"))
+            issues.append(
+                GuardrailIssue(
+                    "catalog/cleanup.yaml", f"Cleanup model '{m_id}' invalid sha256: '{sha}'"
+                )
+            )
         size = model.get("sizeBytes")
         if not isinstance(size, int) or size <= 0:
-            issues.append(GuardrailIssue("catalog/cleanup.yaml", f"Cleanup model '{m_id}' invalid sizeBytes: '{size}'"))
+            issues.append(
+                GuardrailIssue(
+                    "catalog/cleanup.yaml", f"Cleanup model '{m_id}' invalid sizeBytes: '{size}'"
+                )
+            )
         issues.extend(_validate_cleanup_examples(model))
 
     return issues
@@ -326,7 +368,10 @@ def _validate_cleanup_examples(model: dict[str, Any]) -> list[GuardrailIssue]:
     issues: list[GuardrailIssue] = []
     if not model.get("deterministicDecoding", True) or float(model.get("temperature", 0.0)) != 0.0:
         issues.append(
-            GuardrailIssue("catalog/cleanup.yaml", f"Cleanup model '{m_id}' has examples but samples its output")
+            GuardrailIssue(
+                "catalog/cleanup.yaml",
+                f"Cleanup model '{m_id}' has examples but samples its output",
+            )
         )
     seen_inputs: set[str] = set()
     for example in examples:
@@ -341,11 +386,18 @@ def _validate_cleanup_examples(model: dict[str, Any]) -> list[GuardrailIssue]:
             )
         text = str(example.get("input", "")).strip()
         if text in seen_inputs:
-            issues.append(GuardrailIssue("catalog/cleanup.yaml", f"Cleanup model '{m_id}' repeats example '{text}'"))
+            issues.append(
+                GuardrailIssue(
+                    "catalog/cleanup.yaml", f"Cleanup model '{m_id}' repeats example '{text}'"
+                )
+            )
         seen_inputs.add(text)
         if len(text) > int(model.get("maxInputCharacters", 0) or 0):
             issues.append(
-                GuardrailIssue("catalog/cleanup.yaml", f"Cleanup model '{m_id}' example exceeds maxInputCharacters")
+                GuardrailIssue(
+                    "catalog/cleanup.yaml",
+                    f"Cleanup model '{m_id}' example exceeds maxInputCharacters",
+                )
             )
     return issues
 
@@ -396,7 +448,9 @@ def _validate_speech_presentation(models: list[dict[str, Any]]) -> list[Guardrai
         issues.extend(_experimental_issues("catalog/speech.yaml", f"Speech model '{mid}'", model))
         issues.extend(_card_copy_issues("catalog/speech.yaml", f"Speech model '{mid}'", model))
         if not model.get("provenance"):
-            issues.append(GuardrailIssue("catalog/speech.yaml", f"Speech model '{mid}' is missing provenance"))
+            issues.append(
+                GuardrailIssue("catalog/speech.yaml", f"Speech model '{mid}' is missing provenance")
+            )
 
         counterpart_id = model.get("counterpartId")
         if not counterpart_id:
@@ -417,7 +471,9 @@ def _validate_speech_presentation(models: list[dict[str, Any]]) -> list[Guardrai
                     f"Speech model '{mid}' counterpart '{counterpart_id}' does not point back",
                 )
             )
-        if counterpart.get("transcriptionMode", "SEGMENTED") == model.get("transcriptionMode", "SEGMENTED"):
+        if counterpart.get("transcriptionMode", "SEGMENTED") == model.get(
+            "transcriptionMode", "SEGMENTED"
+        ):
             issues.append(
                 GuardrailIssue(
                     "catalog/speech.yaml",
@@ -437,9 +493,98 @@ def _validate_speech_presentation(models: list[dict[str, Any]]) -> list[Guardrai
 # FLEURS test-split languages (transcribe.cpp scripts/wer/languages.py, canonical spellings). A
 # listed language FLEURS has must be measured; one it lacks cannot be, so it is not required.
 FLEURS_LANGUAGES = frozenset(
-    ["af", "am", "ar", "as", "ast", "az", "be", "bg", "bn", "bs", "ca", "ceb", "ckb", "cs", "cy", "da", "de", "el", "en", "es", "et", "fa", "fi", "fil", "fr", "ga", "gl", "gu", "ha", "he", "hi", "hr", "hu", "hy", "id", "ig", "is", "it", "ja", "jv", "ka", "kk", "km", "kn", "ko", "ky", "lb", "lo", "lt", "lv", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "nb", "ne", "nl", "pa", "pl", "ps", "pt", "ro", "ru", "sd", "sk", "sl", "sr", "sv", "sw", "ta", "te", "tg", "th", "tr", "uk", "ur", "uz", "vi", "xh", "yo", "yue", "zh", "zu"]
+    [
+        "af",
+        "am",
+        "ar",
+        "as",
+        "ast",
+        "az",
+        "be",
+        "bg",
+        "bn",
+        "bs",
+        "ca",
+        "ceb",
+        "ckb",
+        "cs",
+        "cy",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fa",
+        "fi",
+        "fil",
+        "fr",
+        "ga",
+        "gl",
+        "gu",
+        "ha",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "hy",
+        "id",
+        "ig",
+        "is",
+        "it",
+        "ja",
+        "jv",
+        "ka",
+        "kk",
+        "km",
+        "kn",
+        "ko",
+        "ky",
+        "lb",
+        "lo",
+        "lt",
+        "lv",
+        "mi",
+        "mk",
+        "ml",
+        "mn",
+        "mr",
+        "ms",
+        "mt",
+        "my",
+        "nb",
+        "ne",
+        "nl",
+        "pa",
+        "pl",
+        "ps",
+        "pt",
+        "ro",
+        "ru",
+        "sd",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "sw",
+        "ta",
+        "te",
+        "tg",
+        "th",
+        "tr",
+        "uk",
+        "ur",
+        "uz",
+        "vi",
+        "xh",
+        "yo",
+        "yue",
+        "zh",
+        "zu",
+    ]
 )
 SPEECH_BENCH_RESULTS = ROOT / "bench/asr/fleurs/results"
+SPEECH_TRANSLATION_BENCH_RESULTS = ROOT / "bench/ast/fleurs/results"
 
 
 # The sherpa-onnx both apps pin (scribekey's build.gradle.kts sherpaOnnxVersion and apple/project.yml). A Mac peak
@@ -447,7 +592,9 @@ SPEECH_BENCH_RESULTS = ROOT / "bench/asr/fleurs/results"
 MAC_SHERPA_ONNX = "2.0.2"
 
 
-def validate_speech_mac(speech_data: dict[str, Any], pinned: str = MAC_SHERPA_ONNX) -> list[GuardrailIssue]:
+def validate_speech_mac(
+    speech_data: dict[str, Any], pinned: str = MAC_SHERPA_ONNX
+) -> list[GuardrailIssue]:
     """A Mac peak is measured at the runtime the apps pin, the same staleness rule the grades follow."""
     issues: list[GuardrailIssue] = []
     for model in speech_data.get("models", []):
@@ -463,11 +610,167 @@ def validate_speech_mac(speech_data: dict[str, Any], pinned: str = MAC_SHERPA_ON
     return issues
 
 
+def validate_speech_translation_pairs(
+    speech_data: dict[str, Any],
+    results_dir: Path = SPEECH_TRANSLATION_BENCH_RESULTS,
+    pinned: str = MAC_SHERPA_ONNX,
+) -> list[GuardrailIssue]:
+    return [
+        issue
+        for model in speech_data.get("models", [])
+        for issue in _speech_translation_pair_issues(model, results_dir=results_dir, pinned=pinned)
+    ]
+
+
+def _speech_translation_pair_issues(
+    model: dict[str, Any],
+    results_dir: Path = SPEECH_TRANSLATION_BENCH_RESULTS,
+    pinned: str = MAC_SHERPA_ONNX,
+) -> list[GuardrailIssue]:
+    """Every declared translation pair must stay within languageCodes, avoid self-pairs, and pass
+    a committed FLEURS AST benchmark on the shipped export and pinned sherpa-onnx version.
+    """
+    translation_pairs = model.get("translationPairs")
+    if not translation_pairs:
+        return []
+    mid = model.get("id", "unknown")
+
+    def issue(message: str) -> GuardrailIssue:
+        return GuardrailIssue("catalog/speech.yaml", f"Speech model '{mid}' {message}")
+
+    issues: list[GuardrailIssue] = []
+    language_codes = set(model.get("languageCodes") or [])
+    if not language_codes:
+        issues.append(issue("declares translationPairs without languageCodes"))
+
+    declared_pairs: list[tuple[str, str]] = []
+    for source, targets in translation_pairs.items():
+        if language_codes and source not in language_codes:
+            issues.append(issue(f"translationPairs source '{source}' is not in languageCodes"))
+        seen_targets: set[str] = set()
+        for target in targets:
+            if target == source:
+                issues.append(issue(f"translationPairs maps '{source}' to itself"))
+                continue
+            if target in seen_targets:
+                issues.append(
+                    issue(f"translationPairs repeats target '{target}' for source '{source}'")
+                )
+                continue
+            seen_targets.add(target)
+            if language_codes and target not in language_codes:
+                issues.append(
+                    issue(
+                        f"translationPairs target '{target}' for source '{source}' is not in languageCodes"
+                    )
+                )
+            declared_pairs.append((source, target))
+
+    path = results_dir / f"{mid}.json"
+    if not path.exists():
+        issues.append(
+            issue(
+                f"declares translationPairs without a committed AST benchmark at bench/ast/fleurs/results/{mid}.json"
+            )
+        )
+        return issues
+
+    try:
+        bench = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        issues.append(
+            issue(f"has unreadable AST benchmark bench/ast/fleurs/results/{mid}.json: {exc}")
+        )
+        return issues
+
+    provenance = model.get("provenance") or {}
+    expected_repo = provenance.get("exportRepository")
+    expected_rev = provenance.get("exportRevision")
+    if expected_repo and expected_rev:
+        expected_export = f"{expected_repo}@{expected_rev}"
+        if bench.get("export") != expected_export:
+            issues.append(
+                issue(
+                    f"AST benchmark export '{bench.get('export')}' does not match catalogue export '{expected_export}'"
+                )
+            )
+    if bench.get("sherpaOnnx") != pinned:
+        issues.append(
+            issue(
+                f"AST benchmark was measured on sherpa-onnx '{bench.get('sherpaOnnx')}', not '{pinned}'"
+            )
+        )
+
+    thresholds = bench.get("thresholds") or {}
+    measured_pairs = bench.get("pairs") or {}
+    for source, target in declared_pairs:
+        pair_key = f"{source}->{target}"
+        measured = measured_pairs.get(pair_key)
+        if not isinstance(measured, dict):
+            issues.append(
+                issue(
+                    f"translationPairs '{pair_key}' has no benchmark result in bench/ast/fleurs/results/{mid}.json"
+                )
+            )
+            continue
+        if measured.get("passed") is not True:
+            issues.append(
+                issue(
+                    f"translationPairs '{pair_key}' did not pass thresholds in bench/ast/fleurs/results/{mid}.json"
+                )
+            )
+            continue
+        bleu = measured.get("bleu")
+        chrf = measured.get("chrfPp")
+        comet = measured.get("comet")
+        rtf = measured.get("realTimeFactor")
+        chunked = measured.get("chunked30s") or {}
+        if (
+            not isinstance(bleu, (int, float))
+            or not isinstance(chrf, (int, float))
+            or not isinstance(comet, (int, float))
+            or not isinstance(rtf, (int, float))
+            or not isinstance(chunked.get("bleu"), (int, float))
+            or not isinstance(chunked.get("chrfPp"), (int, float))
+            or not isinstance(chunked.get("comet"), (int, float))
+        ):
+            issues.append(
+                issue(
+                    f"translationPairs '{pair_key}' is missing required metrics in bench/ast/fleurs/results/{mid}.json"
+                )
+            )
+            continue
+        if (
+            ("minBleu" in thresholds and bleu < thresholds["minBleu"])
+            or ("minChrfPp" in thresholds and chrf < thresholds["minChrfPp"])
+            or ("minComet" in thresholds and comet < thresholds["minComet"])
+            or ("maxRtf" in thresholds and rtf > thresholds["maxRtf"])
+            or ("minChunkedBleu" in thresholds and chunked["bleu"] < thresholds["minChunkedBleu"])
+            or (
+                "minChunkedChrfPp" in thresholds
+                and chunked["chrfPp"] < thresholds["minChunkedChrfPp"]
+            )
+            or (
+                "minChunkedComet" in thresholds and chunked["comet"] < thresholds["minChunkedComet"]
+            )
+        ):
+            issues.append(
+                issue(
+                    f"translationPairs '{pair_key}' fails recorded thresholds in bench/ast/fleurs/results/{mid}.json"
+                )
+            )
+    return issues
+
+
 def validate_speech_accuracy(speech_data: dict[str, Any]) -> list[GuardrailIssue]:
-    return [issue for model in speech_data.get("models", []) for issue in _speech_accuracy_issues(model)]
+    return [
+        issue for model in speech_data.get("models", []) for issue in _speech_accuracy_issues(model)
+    ]
 
 
-def _speech_accuracy_issues(model: dict[str, Any], results_dir: Path = SPEECH_BENCH_RESULTS) -> list[GuardrailIssue]:
+def _speech_accuracy_issues(
+    model: dict[str, Any], results_dir: Path = SPEECH_BENCH_RESULTS
+) -> list[GuardrailIssue]:
     """Every speech model carries a grade the app can show, measured by ``bench/asr/fleurs``.
 
     Each number must equal the committed harness result for that model, so a figure nobody measured
@@ -489,7 +792,11 @@ def _speech_accuracy_issues(model: dict[str, Any], results_dir: Path = SPEECH_BE
     measured = json.loads(path.read_text())["languages"] if path.exists() else {}
     for language, error in accuracy.items():
         if measured.get(language, {}).get("errorPercent") != error:
-            issues.append(issue(f"accuracy.{language} {error} does not match bench/asr/fleurs/results/{mid}.json"))
+            issues.append(
+                issue(
+                    f"accuracy.{language} {error} does not match bench/asr/fleurs/results/{mid}.json"
+                )
+            )
     return issues
 
 
@@ -501,7 +808,9 @@ def _experimental_issues(source: str, label: str, model: dict[str, Any]) -> list
     if (str(model.get("badge", "")).strip().casefold() == "experimental") != experimental:
         issues.append(GuardrailIssue(source, f"{label} badge and experimental flag disagree"))
     if experimental and (model.get("retired") or model.get("deprecated")):
-        issues.append(GuardrailIssue(source, f"{label} is experimental and also retired or deprecated"))
+        issues.append(
+            GuardrailIssue(source, f"{label} is experimental and also retired or deprecated")
+        )
     return issues
 
 
@@ -517,25 +826,38 @@ def _card_copy_issues(source: str, label: str, model: dict[str, Any]) -> list[Gu
     for field, text in (("bestFor", best_for_text), ("description", description_text)):
         claims = _speech_copy_claims(text)
         if claims:
-            issues.append(GuardrailIssue(source, f"{label} {field} uses unsupported wording: {', '.join(claims)}"))
+            issues.append(
+                GuardrailIssue(
+                    source, f"{label} {field} uses unsupported wording: {', '.join(claims)}"
+                )
+            )
     if description_text:
         sentences = [part for part in re.split(r"(?<=[.!?])\s+", description_text) if part]
         if len(sentences) > 2:
-            issues.append(GuardrailIssue(source, f"{label} description must be one or two sentences"))
+            issues.append(
+                GuardrailIssue(source, f"{label} description must be one or two sentences")
+            )
     return issues
 
 
-def _hugging_face_identity_issues(source: str, label: str, model: dict[str, Any]) -> list[GuardrailIssue]:
+def _hugging_face_identity_issues(
+    source: str, label: str, model: dict[str, Any]
+) -> list[GuardrailIssue]:
     """A GGUF's download URL must name the pinned revision and the repository its provenance names."""
     issues: list[GuardrailIssue] = []
     rev = model.get("revision")
-    hf_match = re.match(r"^https://huggingface\.co/([^/]+/[^/]+)/resolve/([^/]+)/", model.get("downloadUrl", ""))
+    hf_match = re.match(
+        r"^https://huggingface\.co/([^/]+/[^/]+)/resolve/([^/]+)/", model.get("downloadUrl", "")
+    )
     if not hf_match:
         return issues
     url_repo, url_rev = hf_match.group(1), hf_match.group(2)
     if rev and url_rev != rev:
         issues.append(
-            GuardrailIssue(source, f"{label} download URL does not match Hugging Face revision ({url_rev} vs {rev})")
+            GuardrailIssue(
+                source,
+                f"{label} download URL does not match Hugging Face revision ({url_rev} vs {rev})",
+            )
         )
     provenance = model.get("provenance")
     if isinstance(provenance, dict):
@@ -589,7 +911,9 @@ def _validate_cleanup_presentation(models: list[dict[str, Any]]) -> list[Guardra
         best_for = str(model.get("bestFor", "")).strip().casefold()
         if best_for and best_for == str(model.get("description", "")).strip().casefold():
             issues.append(
-                GuardrailIssue("catalog/cleanup.yaml", f"Cleanup model '{mid}' repeats description as bestFor")
+                GuardrailIssue(
+                    "catalog/cleanup.yaml", f"Cleanup model '{mid}' repeats description as bestFor"
+                )
             )
         replacement = model.get("replacementId")
         if replacement and replacement not in ids:
@@ -661,7 +985,15 @@ def validate_release_safety(root: Path = ROOT) -> list[GuardrailIssue]:
     issues: list[GuardrailIssue] = []
 
     # Excluded directories
-    excluded_dirs = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", ".ruff_cache", "fixtures"}
+    excluded_dirs = {
+        ".git",
+        ".venv",
+        "venv",
+        "__pycache__",
+        ".pytest_cache",
+        ".ruff_cache",
+        "fixtures",
+    }
 
     for path in root.rglob("*"):
         if any(part in excluded_dirs for part in path.parts):
@@ -671,13 +1003,23 @@ def validate_release_safety(root: Path = ROOT) -> list[GuardrailIssue]:
 
         # Check binary extensions
         if path.suffix.lower() in BINARY_EXTENSIONS:
-            issues.append(GuardrailIssue(str(path.relative_to(root)), f"Forbidden model binary file tracked in repo: {path.name}"))
+            issues.append(
+                GuardrailIssue(
+                    str(path.relative_to(root)),
+                    f"Forbidden model binary file tracked in repo: {path.name}",
+                )
+            )
 
         # Check file size limit
         try:
             stat = path.stat()
             if stat.st_size > MAX_TRACKED_FILE_BYTES:
-                issues.append(GuardrailIssue(str(path.relative_to(root)), f"File exceeds maximum allowed size ({stat.st_size} > {MAX_TRACKED_FILE_BYTES} bytes)"))
+                issues.append(
+                    GuardrailIssue(
+                        str(path.relative_to(root)),
+                        f"File exceeds maximum allowed size ({stat.st_size} > {MAX_TRACKED_FILE_BYTES} bytes)",
+                    )
+                )
         except OSError:
             pass
 
@@ -692,13 +1034,28 @@ def validate_release_safety(root: Path = ROOT) -> list[GuardrailIssue]:
                     "-----" + "BEGIN " + "RSA PRIVATE KEY-----",
                 ]
                 if any(marker in content for marker in pem_markers):
-                    issues.append(GuardrailIssue(str(path.relative_to(root)), "Private signing key found in file! Private keys must only live in CI secrets."))
+                    issues.append(
+                        GuardrailIssue(
+                            str(path.relative_to(root)),
+                            "Private signing key found in file! Private keys must only live in CI secrets.",
+                        )
+                    )
                 # Detect HuggingFace user tokens: hf_ followed by 34 alphanumeric chars
                 if re.search(r"\bhf_[A-Za-z0-9]{34}\b", content):
-                    issues.append(GuardrailIssue(str(path.relative_to(root)), "Potential Hugging Face authentication token found! Tokens must not be committed."))
+                    issues.append(
+                        GuardrailIssue(
+                            str(path.relative_to(root)),
+                            "Potential Hugging Face authentication token found! Tokens must not be committed.",
+                        )
+                    )
                 # Detect GitHub PATs: ghp_ followed by 36 alphanumeric chars
                 if re.search(r"\bghp_[A-Za-z0-9]{36}\b", content):
-                    issues.append(GuardrailIssue(str(path.relative_to(root)), "Potential GitHub Personal Access Token found! Tokens must not be committed."))
+                    issues.append(
+                        GuardrailIssue(
+                            str(path.relative_to(root)),
+                            "Potential GitHub Personal Access Token found! Tokens must not be committed.",
+                        )
+                    )
             except (OSError, UnicodeDecodeError):
                 continue
 
@@ -714,7 +1071,12 @@ def validate_redistribution_clearance(release_data: dict[str, Any]) -> list[Guar
     for item in recovery.get("clearedModels", []):
         model_id = item.get("modelId", "unknown")
         if not item.get("cleared"):
-            issues.append(GuardrailIssue("recoveryAssets", f"Model '{model_id}' is listed in recoveryAssets but cleared is false"))
+            issues.append(
+                GuardrailIssue(
+                    "recoveryAssets",
+                    f"Model '{model_id}' is listed in recoveryAssets but cleared is false",
+                )
+            )
         lic = item.get("licenseId", "")
         if lic not in PERMISSIVE_LICENSES:
             issues.append(
@@ -728,7 +1090,12 @@ def validate_redistribution_clearance(release_data: dict[str, Any]) -> list[Guar
             fname = f.get("name", "")
             sha = f.get("sha256", "")
             if not HEX64_RE.match(sha):
-                issues.append(GuardrailIssue("recoveryAssets", f"Model '{model_id}' file '{fname}' invalid sha256: '{sha}'"))
+                issues.append(
+                    GuardrailIssue(
+                        "recoveryAssets",
+                        f"Model '{model_id}' file '{fname}' invalid sha256: '{sha}'",
+                    )
+                )
             url = f.get("upstreamUrl", "")
             issues.extend(validate_download_url("recoveryAssets", url, f"{model_id}:{fname}"))
 
@@ -784,11 +1151,19 @@ def validate_channel_and_release_pointers(
     for chan_name in ["qa", "stable"]:
         chan = channels.get(chan_name)
         if not chan:
-            issues.append(GuardrailIssue("catalog/channels.yaml", f"Missing channel pointer for '{chan_name}'"))
+            issues.append(
+                GuardrailIssue(
+                    "catalog/channels.yaml", f"Missing channel pointer for '{chan_name}'"
+                )
+            )
             continue
         rel_id = chan.get("targetRelease")
         if not rel_id:
-            issues.append(GuardrailIssue("catalog/channels.yaml", f"Channel '{chan_name}' missing targetRelease"))
+            issues.append(
+                GuardrailIssue(
+                    "catalog/channels.yaml", f"Channel '{chan_name}' missing targetRelease"
+                )
+            )
             continue
 
         rel_file = releases_dir / f"{rel_id}.yaml"
@@ -909,12 +1284,22 @@ def validate_signatures(
         target_name = sig_file.name[:-4] if sig_file.name.endswith(".sig") else sig_file.stem
         target_file = sig_file.with_name(target_name)
         if not target_file.exists():
-            issues.append(GuardrailIssue(str(sig_file.relative_to(ROOT)), f"Orphaned signature file without target: {target_file.name}"))
+            issues.append(
+                GuardrailIssue(
+                    str(sig_file.relative_to(ROOT)),
+                    f"Orphaned signature file without target: {target_file.name}",
+                )
+            )
             continue
 
         ok, msg = verify_file(target_file, sig_file, public_key=public_key_path)
         if not ok:
-            issues.append(GuardrailIssue(str(sig_file.relative_to(ROOT)), f"Signature verification failed for {target_file.name}: {msg}"))
+            issues.append(
+                GuardrailIssue(
+                    str(sig_file.relative_to(ROOT)),
+                    f"Signature verification failed for {target_file.name}: {msg}",
+                )
+            )
 
     return issues
 
@@ -961,7 +1346,11 @@ def _validate_npu_builds(model: dict[str, Any]) -> list[GuardrailIssue]:
     for build in builds:
         soc = build.get("soc", "")
         if soc in seen_socs:
-            issues.append(GuardrailIssue("catalog/speech.yaml", f"Speech model '{mid}' lists NPU build {soc} twice"))
+            issues.append(
+                GuardrailIssue(
+                    "catalog/speech.yaml", f"Speech model '{mid}' lists NPU build {soc} twice"
+                )
+            )
         seen_socs.add(soc)
         match = NPU_RELEASE_URL_RE.match(build.get("downloadUrl", ""))
         if not match:
@@ -987,7 +1376,9 @@ def _validate_npu_builds(model: dict[str, Any]) -> list[GuardrailIssue]:
             )
         if not HEX64_RE.match(build.get("sha256", "")):
             issues.append(
-                GuardrailIssue("catalog/speech.yaml", f"Speech model '{mid}' NPU build {soc} needs a sha256")
+                GuardrailIssue(
+                    "catalog/speech.yaml", f"Speech model '{mid}' NPU build {soc} needs a sha256"
+                )
             )
     return issues
 
@@ -1031,14 +1422,20 @@ def validate_model_configuration(
             )
 
         # CACHE_AWARE_ONLINE support
-        if model.get("transcriptionMode") != "CACHE_AWARE_ONLINE" and runtime in STREAMING_ONLY_RUNTIMES:
+        if (
+            model.get("transcriptionMode") != "CACHE_AWARE_ONLINE"
+            and runtime in STREAMING_ONLY_RUNTIMES
+        ):
             issues.append(
                 GuardrailIssue(
                     "catalog/speech.yaml",
                     f"Speech model '{mid}' with runtime '{runtime}' must use transcriptionMode CACHE_AWARE_ONLINE",
                 )
             )
-        if model.get("transcriptionMode") == "CACHE_AWARE_ONLINE" and runtime not in STREAMING_RUNTIMES:
+        if (
+            model.get("transcriptionMode") == "CACHE_AWARE_ONLINE"
+            and runtime not in STREAMING_RUNTIMES
+        ):
             issues.append(
                 GuardrailIssue(
                     "catalog/speech.yaml",
@@ -1100,7 +1497,9 @@ def validate_model_configuration(
                 hf_match = re.match(r"^https://huggingface\.co/([^/]+/[^/]+)/resolve/([^/]+)/", url)
                 if hf_match:
                     url_repo, url_rev = hf_match.group(1), hf_match.group(2)
-                    if (export_repo and url_repo != export_repo) or (export_rev and url_rev != export_rev):
+                    if (export_repo and url_repo != export_repo) or (
+                        export_rev and url_rev != export_rev
+                    ):
                         issues.append(
                             GuardrailIssue(
                                 "catalog/speech.yaml",
@@ -1140,7 +1539,9 @@ def validate_model_configuration(
                 )
             )
 
-        issues.extend(_hugging_face_identity_issues("catalog/cleanup.yaml", f"Cleanup model '{cm_id}'", cm))
+        issues.extend(
+            _hugging_face_identity_issues("catalog/cleanup.yaml", f"Cleanup model '{cm_id}'", cm)
+        )
 
         ctx_tokens = cm.get("contextTokens")
         max_out_tokens = cm.get("maxOutputTokens")
@@ -1152,7 +1553,9 @@ def validate_model_configuration(
                 )
             )
 
-        issues.extend(_greedy_decoding_issues("catalog/cleanup.yaml", f"Cleanup model '{cm_id}'", cm))
+        issues.extend(
+            _greedy_decoding_issues("catalog/cleanup.yaml", f"Cleanup model '{cm_id}'", cm)
+        )
 
     # 3. Diarization configuration
     diarization_models = diarization_data.get("models", [])
@@ -1206,7 +1609,8 @@ def is_scribekey_owned(model: dict[str, Any]) -> bool:
     """ScribeKey publishes the model itself, on the scribekey Hugging Face namespace."""
     provenance = model.get("provenance") or {}
     return any(
-        str(provenance.get(key, "")).startswith(SCRIBEKEY_HF_OWNER) for key in ("sourceModel", "exportRepository")
+        str(provenance.get(key, "")).startswith(SCRIBEKEY_HF_OWNER)
+        for key in ("sourceModel", "exportRepository")
     )
 
 
@@ -1227,11 +1631,18 @@ def validate_model_versions(cleanup_data: dict[str, Any]) -> list[GuardrailIssue
         version = model.get("version")
         if version is None:
             if owned and not model.get("retired"):
-                issues.append(GuardrailIssue("catalog/cleanup.yaml", f"ScribeKey model '{mid}' needs a version"))
+                issues.append(
+                    GuardrailIssue(
+                        "catalog/cleanup.yaml", f"ScribeKey model '{mid}' needs a version"
+                    )
+                )
             continue
         if not isinstance(version, str) or not VERSION_RE.match(version):
             issues.append(
-                GuardrailIssue("catalog/cleanup.yaml", f"Cleanup model '{mid}' version '{version}' is not like 1.1")
+                GuardrailIssue(
+                    "catalog/cleanup.yaml",
+                    f"Cleanup model '{mid}' version '{version}' is not like 1.1",
+                )
             )
         elif owned and release_version_tag(version, str(model.get("bundleFileName", ""))) is None:
             issues.append(
@@ -1241,7 +1652,6 @@ def validate_model_versions(cleanup_data: dict[str, Any]) -> list[GuardrailIssue
                 )
             )
     return issues
-
 
 
 NOTES_SOURCE = "catalog/notes.yaml"
@@ -1263,7 +1673,9 @@ def validate_notes_catalog(notes_data: dict[str, Any]) -> list[GuardrailIssue]:
         seen_ids.add(mid)
         name = str(model.get("displayName", "")).strip().casefold()
         if name in seen_names:
-            issues.append(GuardrailIssue(NOTES_SOURCE, f"{label} reuses display name of '{seen_names[name]}'"))
+            issues.append(
+                GuardrailIssue(NOTES_SOURCE, f"{label} reuses display name of '{seen_names[name]}'")
+            )
         elif name:
             seen_names[name] = mid
 
@@ -1273,14 +1685,20 @@ def validate_notes_catalog(notes_data: dict[str, Any]) -> list[GuardrailIssue]:
     return issues
 
 
-def _single_file_model_issues(source: str, label: str, model: dict[str, Any]) -> list[GuardrailIssue]:
+def _single_file_model_issues(
+    source: str, label: str, model: dict[str, Any]
+) -> list[GuardrailIssue]:
     """Pinning, integrity and card copy shared by every catalogue whose entry is one downloaded file."""
     issues: list[GuardrailIssue] = []
     mid = model.get("modelId", "unknown")
     if not HEX40_RE.match(str(model.get("revision", ""))):
-        issues.append(GuardrailIssue(source, f"{label} revision must be a 40-character commit hash"))
+        issues.append(
+            GuardrailIssue(source, f"{label} revision must be a 40-character commit hash")
+        )
     if not HEX64_RE.match(str(model.get("sha256", ""))):
-        issues.append(GuardrailIssue(source, f"{label} invalid sha256: '{model.get('sha256', '')}'"))
+        issues.append(
+            GuardrailIssue(source, f"{label} invalid sha256: '{model.get('sha256', '')}'")
+        )
     size = model.get("sizeBytes")
     if not isinstance(size, int) or isinstance(size, bool) or size <= 0:
         issues.append(GuardrailIssue(source, f"{label} invalid sizeBytes: '{size}'"))
@@ -1289,10 +1707,18 @@ def _single_file_model_issues(source: str, label: str, model: dict[str, Any]) ->
         issues.append(GuardrailIssue(source, f"{label} references an executable payload"))
     bundle = str(model.get("bundleFileName", ""))
     if not _is_safe_filename(bundle):
-        issues.append(GuardrailIssue(source, f"{label} has unsafe install path '{model.get('bundleFileName')}'"))
+        issues.append(
+            GuardrailIssue(
+                source, f"{label} has unsafe install path '{model.get('bundleFileName')}'"
+            )
+        )
     elif download_url.rsplit("/", 1)[-1] != bundle:
         # The app installs under bundleFileName, so the URL must serve that file, not another one in the repo.
-        issues.append(GuardrailIssue(source, f"{label} download URL does not end in bundleFileName '{bundle}'"))
+        issues.append(
+            GuardrailIssue(
+                source, f"{label} download URL does not end in bundleFileName '{bundle}'"
+            )
+        )
     for url in [download_url, *model.get("downloadUrls", [])]:
         issues.extend(validate_download_url(source, url, mid))
     issues.extend(_hugging_face_identity_issues(source, label, model))
@@ -1303,18 +1729,31 @@ def _single_file_model_issues(source: str, label: str, model: dict[str, Any]) ->
 
 def _notes_limit_issues(label: str, model: dict[str, Any]) -> list[GuardrailIssue]:
     issues: list[GuardrailIssue] = []
-    limits = ("pieceTokens", "maxInputTokens", "maxOutputTokens", "contextTokens", "maxAskPassages", "askPassageTokens")
+    limits = (
+        "pieceTokens",
+        "maxInputTokens",
+        "maxOutputTokens",
+        "contextTokens",
+        "maxAskPassages",
+        "askPassageTokens",
+    )
     for field in limits:
         value = model.get(field)
-        if value is not None and (not isinstance(value, int) or isinstance(value, bool) or value <= 0):
-            issues.append(GuardrailIssue(NOTES_SOURCE, f"{label} {field} must be a positive integer"))
+        if value is not None and (
+            not isinstance(value, int) or isinstance(value, bool) or value <= 0
+        ):
+            issues.append(
+                GuardrailIssue(NOTES_SOURCE, f"{label} {field} must be a positive integer")
+            )
     if issues:
         return issues
     piece = model.get("pieceTokens", 0)
     output = model.get("maxOutputTokens", 0)
     context = model.get("contextTokens", 0)
     if model.get("maxInputTokens", 0) < piece:
-        issues.append(GuardrailIssue(NOTES_SOURCE, f"{label} maxInputTokens is smaller than pieceTokens"))
+        issues.append(
+            GuardrailIssue(NOTES_SOURCE, f"{label} maxInputTokens is smaller than pieceTokens")
+        )
     if piece + output + NOTES_PROMPT_HEADROOM_TOKENS > context:
         issues.append(
             GuardrailIssue(
@@ -1326,7 +1765,11 @@ def _notes_limit_issues(label: str, model: dict[str, Any]) -> list[GuardrailIssu
     if "ask" in model.get("capabilities", []):
         passages, passage_tokens = model.get("maxAskPassages"), model.get("askPassageTokens")
         if passages is None or passage_tokens is None:
-            issues.append(GuardrailIssue(NOTES_SOURCE, f"{label} offers ask without maxAskPassages and askPassageTokens"))
+            issues.append(
+                GuardrailIssue(
+                    NOTES_SOURCE, f"{label} offers ask without maxAskPassages and askPassageTokens"
+                )
+            )
         elif passages * passage_tokens + output + NOTES_PROMPT_HEADROOM_TOKENS > context:
             issues.append(
                 GuardrailIssue(
@@ -1354,16 +1797,95 @@ def validate_search_catalog(search_data: dict[str, Any]) -> list[GuardrailIssue]
         seen_ids.add(mid)
         name = str(model.get("displayName", "")).strip().casefold()
         if name in seen_names:
-            issues.append(GuardrailIssue(SEARCH_SOURCE, f"{label} reuses display name of '{seen_names[name]}'"))
+            issues.append(
+                GuardrailIssue(
+                    SEARCH_SOURCE, f"{label} reuses display name of '{seen_names[name]}'"
+                )
+            )
         elif name:
             seen_names[name] = mid
 
         if not str(model.get("bundleFileName", "")).endswith(".litertlm"):
-            issues.append(GuardrailIssue(SEARCH_SOURCE, f"{label} bundleFileName is not a .litertlm file"))
+            issues.append(
+                GuardrailIssue(SEARCH_SOURCE, f"{label} bundleFileName is not a .litertlm file")
+            )
         family = model.get("runtimeFamily")
         if family not in KNOWN_RUNTIME_FAMILIES:
-            issues.append(GuardrailIssue(SEARCH_SOURCE, f"{label} has unknown runtime family '{family}'"))
+            issues.append(
+                GuardrailIssue(SEARCH_SOURCE, f"{label} has unknown runtime family '{family}'")
+            )
         elif family != SEARCH_RUNTIME_FAMILY:
-            issues.append(GuardrailIssue(SEARCH_SOURCE, f"{label} must use runtime family '{SEARCH_RUNTIME_FAMILY}'"))
+            issues.append(
+                GuardrailIssue(
+                    SEARCH_SOURCE, f"{label} must use runtime family '{SEARCH_RUNTIME_FAMILY}'"
+                )
+            )
         issues.extend(_single_file_model_issues(SEARCH_SOURCE, label, model))
     return issues
+
+
+@dataclass(frozen=True)
+class CloudTiersDriftReport:
+    channel: str
+    release_id: str
+    unpromoted_retired: tuple[tuple[str, str], ...]
+    has_other_drift: bool
+
+    @property
+    def has_unpromoted_retirements(self) -> bool:
+        return bool(self.unpromoted_retired)
+
+
+def _retired_pairs(tiers_payload: dict[str, Any]) -> set[tuple[str, str]]:
+    retired = tiers_payload.get("retired")
+    if not isinstance(retired, dict):
+        return set()
+    pairs: set[tuple[str, str]] = set()
+    for provider, models in retired.items():
+        if not isinstance(provider, str) or not isinstance(models, list):
+            continue
+        provider_key = provider.strip().lower()
+        for model in models:
+            if isinstance(model, str) and model.strip():
+                pairs.add((provider_key, model.strip()))
+    return pairs
+
+
+def check_cloud_tiers_channel_drift(
+    root: Path = ROOT,
+    channel: str = "stable",
+) -> CloudTiersDriftReport:
+    """Compare generated/cloud_model_tiers.json against the cloudTiers release pinned by channel."""
+    generated_tiers_path = root / "generated" / "cloud_model_tiers.json"
+    channel_manifest_path = root / "generated" / "channels" / f"{channel}.json"
+    if not generated_tiers_path.is_file():
+        raise FileNotFoundError(f"Generated cloud tiers file not found: {generated_tiers_path}")
+    if not channel_manifest_path.is_file():
+        raise FileNotFoundError(f"Channel manifest not found: {channel_manifest_path}")
+
+    channel_manifest = json.loads(channel_manifest_path.read_text(encoding="utf-8"))
+    release_id = str(channel_manifest.get("releaseId", ""))
+    catalogs = channel_manifest["catalogs"]
+    pinned_text = None
+    pinned_data = {}
+    if "cloudTiers" in catalogs:
+        cloud_tiers_ref = catalogs["cloudTiers"]
+        if not isinstance(cloud_tiers_ref, dict) or not cloud_tiers_ref.get("path"):
+            raise ValueError(f"Channel '{channel}' manifest has an invalid cloudTiers reference")
+        pinned_tiers_path = (channel_manifest_path.parent / cloud_tiers_ref["path"]).resolve()
+        if not pinned_tiers_path.is_file():
+            raise FileNotFoundError(
+                f"Pinned cloudTiers release file for channel '{channel}' not found: {pinned_tiers_path}"
+            )
+        pinned_text = pinned_tiers_path.read_text(encoding="utf-8")
+        pinned_data = json.loads(pinned_text)
+
+    generated_text = generated_tiers_path.read_text(encoding="utf-8")
+    generated_data = json.loads(generated_text)
+    unpromoted = tuple(sorted(_retired_pairs(generated_data) - _retired_pairs(pinned_data)))
+    return CloudTiersDriftReport(
+        channel=channel,
+        release_id=release_id,
+        unpromoted_retired=unpromoted,
+        has_other_drift=generated_text != pinned_text and not unpromoted,
+    )

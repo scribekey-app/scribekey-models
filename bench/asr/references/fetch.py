@@ -17,7 +17,7 @@ import math
 import re
 import sys
 import urllib.request
-from datetime import date
+from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
@@ -119,7 +119,7 @@ def entry(model: str, name: str, source: str, dataset: str, revision: str, langu
         "source": source,
         "url": f"{SPACE_REPO}?version={VERSION}",
         "revision": f"leaderboard {VERSION}; space {SPACE_REVISION}; dataset {revision}",
-        "fetched": date.today().isoformat(),
+        "fetched": datetime.now(UTC).date().isoformat(),
         "upstream": f"{name} (the leaderboard names no revision)",
         "build": BUILD,
         "dataset": dataset,

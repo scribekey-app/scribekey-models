@@ -1,0 +1,158 @@
+{
+  "cometModel": "Unbabel/wmt22-comet-da",
+  "dataset": "google/fleurs test",
+  "export": "csukuangfj/sherpa-onnx-nemo-canary-180m-flash-en-es-de-fr-int8@9077164e0d3dd1d5353743e89ceaa1d3a770838c",
+  "model": "canary-180m",
+  "pairs": {
+    "de->en": {
+      "audioSeconds": 676.4,
+      "bleu": 28.68,
+      "chrfPp": 56.36,
+      "chunked30s": {
+        "audioSeconds": 412.3,
+        "avgSegments": 2.0,
+        "bleu": 25.62,
+        "chrfPp": 50.96,
+        "comet": 67.34,
+        "realTimeFactor": 0.28,
+        "utterances": 10
+      },
+      "clips": 50,
+      "comet": 82.57,
+      "decodeSeconds": 102.0,
+      "measuredOn": "2026-12-20",
+      "passed": true,
+      "realTimeFactor": 0.151,
+      "realtimeSpeedup": 6.63,
+      "src": "de",
+      "tgt": "en"
+    },
+    "en->de": {
+      "audioSeconds": 494.5,
+      "bleu": 23.13,
+      "chrfPp": 54.26,
+      "chunked30s": {
+        "audioSeconds": 411.9,
+        "avgSegments": 2.0,
+        "bleu": 25.12,
+        "chrfPp": 55.72,
+        "comet": 61.82,
+        "realTimeFactor": 0.25,
+        "utterances": 10
+      },
+      "clips": 50,
+      "comet": 79.96,
+      "decodeSeconds": 97.6,
+      "measuredOn": "2026-12-20",
+      "passed": true,
+      "realTimeFactor": 0.197,
+      "realtimeSpeedup": 5.06,
+      "src": "en",
+      "tgt": "de"
+    },
+    "en->es": {
+      "audioSeconds": 497.1,
+      "bleu": 21.51,
+      "chrfPp": 50.14,
+      "chunked30s": {
+        "audioSeconds": 426.7,
+        "avgSegments": 2.0,
+        "bleu": 20.07,
+        "chrfPp": 51.8,
+        "comet": 66.86,
+        "realTimeFactor": 0.236,
+        "utterances": 10
+      },
+      "clips": 50,
+      "comet": 78.55,
+      "decodeSeconds": 88.4,
+      "measuredOn": "2026-12-20",
+      "passed": true,
+      "realTimeFactor": 0.178,
+      "realtimeSpeedup": 5.62,
+      "src": "en",
+      "tgt": "es"
+    },
+    "en->fr": {
+      "audioSeconds": 488.8,
+      "bleu": 35.78,
+      "chrfPp": 60.14,
+      "chunked30s": {
+        "audioSeconds": 431.3,
+        "avgSegments": 2.0,
+        "bleu": 33.27,
+        "chrfPp": 60.5,
+        "comet": 64.5,
+        "realTimeFactor": 0.255,
+        "utterances": 10
+      },
+      "clips": 50,
+      "comet": 78.53,
+      "decodeSeconds": 96.9,
+      "measuredOn": "2026-12-20",
+      "passed": true,
+      "realTimeFactor": 0.198,
+      "realtimeSpeedup": 5.04,
+      "src": "en",
+      "tgt": "fr"
+    },
+    "es->en": {
+      "audioSeconds": 602.3,
+      "bleu": 20.53,
+      "chrfPp": 50.21,
+      "chunked30s": {
+        "audioSeconds": 409.6,
+        "avgSegments": 2.0,
+        "bleu": 19.84,
+        "chrfPp": 50.02,
+        "comet": 73.2,
+        "realTimeFactor": 0.198,
+        "utterances": 10
+      },
+      "clips": 50,
+      "comet": 81.0,
+      "decodeSeconds": 98.3,
+      "measuredOn": "2026-12-20",
+      "passed": true,
+      "realTimeFactor": 0.163,
+      "realtimeSpeedup": 6.13,
+      "src": "es",
+      "tgt": "en"
+    },
+    "fr->en": {
+      "audioSeconds": 548.3,
+      "bleu": 28.61,
+      "chrfPp": 57.23,
+      "chunked30s": {
+        "audioSeconds": 407.4,
+        "avgSegments": 2.0,
+        "bleu": 24.43,
+        "chrfPp": 50.25,
+        "comet": 70.59,
+        "realTimeFactor": 0.195,
+        "utterances": 10
+      },
+      "clips": 50,
+      "comet": 82.83,
+      "decodeSeconds": 95.5,
+      "measuredOn": "2026-12-20",
+      "passed": true,
+      "realTimeFactor": 0.174,
+      "realtimeSpeedup": 5.74,
+      "src": "fr",
+      "tgt": "en"
+    }
+  },
+  "segmentBoundarySeconds": 30,
+  "sherpaOnnx": "2.0.2",
+  "threads": 4,
+  "thresholds": {
+    "maxRtf": 0.5,
+    "minBleu": 18.0,
+    "minChrfPp": 45.0,
+    "minChunkedBleu": 15.0,
+    "minChunkedChrfPp": 45.0,
+    "minChunkedComet": 60.0,
+    "minComet": 70.0
+  }
+}

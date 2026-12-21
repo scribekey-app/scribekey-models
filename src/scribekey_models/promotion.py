@@ -89,7 +89,9 @@ def create_release_manifest(
         },
     }
     if cloud_tiers_content is not None:
-        manifest["catalogs"]["cloudTiers"] = _file_info("cloud_model_tiers.json", cloud_tiers_content)
+        manifest["catalogs"]["cloudTiers"] = _file_info(
+            "cloud_model_tiers.json", cloud_tiers_content
+        )
     if cloud_models_content is not None:
         manifest["catalogs"]["cloudModels"] = _file_info("cloud_models.json", cloud_models_content)
     if notes_content is not None:
@@ -245,7 +247,9 @@ def promote(
     releases_dir = root / "catalog" / "releases"
     release_file = releases_dir / f"{release_id}.yaml"
     if not release_file.exists():
-        raise FileNotFoundError(f"Release '{release_id}' definition does not exist at {release_file}")
+        raise FileNotFoundError(
+            f"Release '{release_id}' definition does not exist at {release_file}"
+        )
 
     channels_file = root / "catalog" / "channels.yaml"
     if not channels_file.exists():
@@ -257,7 +261,9 @@ def promote(
     rel_validator = Draft202012Validator(rel_schema)
     rel_errors = list(rel_validator.iter_errors(release_data))
     if rel_errors:
-        raise ValueError(f"Release '{release_id}' failed schema validation: {rel_errors[0].message}")
+        raise ValueError(
+            f"Release '{release_id}' failed schema validation: {rel_errors[0].message}"
+        )
 
     # 2. Load existing channels
     channels_data = load_yaml(channels_file)
@@ -272,7 +278,9 @@ def promote(
     channel_comp = compatibility or channel_info.get("compatibility") or dict(DEFAULT_COMPATIBILITY)
     if min_app_version_code is not None:
         # Override starts from the channel's existing compatibility; lowering the floor would hand old apps a catalogue they reject.
-        current_min = int(channel_comp.get("minAppVersionCode", DEFAULT_COMPATIBILITY["minAppVersionCode"]))
+        current_min = int(
+            channel_comp.get("minAppVersionCode", DEFAULT_COMPATIBILITY["minAppVersionCode"])
+        )
         if min_app_version_code < current_min:
             raise ValueError(
                 f"Cannot lower minAppVersionCode from {current_min} to {min_app_version_code}: "
@@ -318,7 +326,10 @@ def promote(
             # Check if any metadata would change at same sequence
             if channel_json_path.exists():
                 existing = load_json(channel_json_path)
-                if existing.get("notes") != target_notes or existing.get("compatibility") != channel_comp:
+                if (
+                    existing.get("notes") != target_notes
+                    or existing.get("compatibility") != channel_comp
+                ):
                     # Metadata changed: requires higher sequence
                     target_seq = current_sequence + 1
                 else:
@@ -344,7 +355,11 @@ def promote(
             # Check signature validity
             sig_valid = False
             if sig_path.exists():
-                pub = private_key.public_key() if private_key else (root / "keys" / "release-signing.pub")
+                pub = (
+                    private_key.public_key()
+                    if private_key
+                    else (root / "keys" / "release-signing.pub")
+                )
                 sig_valid, _ = verify_file(channel_json_path, sig_path, public_key=pub)
 
             if sig_valid:
@@ -393,7 +408,9 @@ def promote(
         dist_validator = Draft202012Validator(dist_schema)
         dist_errors = list(dist_validator.iter_errors(dist_manifest))
         if dist_errors:
-            raise ValueError(f"Generated channel manifest failed schema validation: {dist_errors[0].message}")
+            raise ValueError(
+                f"Generated channel manifest failed schema validation: {dist_errors[0].message}"
+            )
 
         # Sign candidate manifest in staging if private key provided
         has_sig = False
@@ -403,7 +420,9 @@ def promote(
             pub = private_key.public_key()
             ok, msg = verify_file(staged_channel_json, staged_sig_path, public_key=pub)
             if not ok:
-                raise RuntimeError(f"Signature verification failed immediately after signing: {msg}")
+                raise RuntimeError(
+                    f"Signature verification failed immediately after signing: {msg}"
+                )
             has_sig = True
 
         # Prepare updated channels.yaml
@@ -425,14 +444,18 @@ def promote(
         chan_validator = Draft202012Validator(chan_schema)
         chan_errors = list(chan_validator.iter_errors(new_channels_data))
         if chan_errors:
-            raise ValueError(f"Updated channels.yaml failed schema validation: {chan_errors[0].message}")
+            raise ValueError(
+                f"Updated channels.yaml failed schema validation: {chan_errors[0].message}"
+            )
 
         # 4. ATOMIC COMMIT (only reached when all staging validation and signing succeeded)
         channel_dist_dir.mkdir(parents=True, exist_ok=True)
 
         # Atomic write to channels.yaml
         tmp_channels_file = channels_file.with_name(f".{channels_file.name}.tmp")
-        tmp_channels_file.write_text(yaml.safe_dump(new_channels_data, sort_keys=False), encoding="utf-8")
+        tmp_channels_file.write_text(
+            yaml.safe_dump(new_channels_data, sort_keys=False), encoding="utf-8"
+        )
         os.replace(tmp_channels_file, channels_file)
 
         # Atomic write to generated/channels/{channel}.json

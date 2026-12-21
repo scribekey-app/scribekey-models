@@ -1,0 +1,4189 @@
+{
+  "sherpaOnnxVersion": "2.0.4",
+  "measuredOn": "2026-12-20",
+  "host": "Linux x86_64 AVX2 (4 vCPU, CPU provider, 2 threads default)",
+  "fleurs": {
+    "yue": {
+      "qwen3-asr-0.6b": {
+        "metric": "cer",
+        "clips": 60,
+        "audioSeconds": 685.2,
+        "errorPercent": 12.59,
+        "ci95": [
+          9.22,
+          16.36
+        ],
+        "realTimeFactor": 2.93,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 10.04,
+        "catalogueFullSplitClips": 819,
+        "diffVsSenseVoice": -27.05,
+        "diffVsSenseVoiceCi95": [
+          -30.22,
+          -23.8
+        ],
+        "diffVsSenseVoiceSignificant": true
+      },
+      "rumble-2-flash-int8": {
+        "metric": "cer",
+        "clips": 60,
+        "audioSeconds": 685.2,
+        "errorPercent": 44.44,
+        "ci95": [
+          40.32,
+          48.85
+        ],
+        "realTimeFactor": 2.49,
+        "loopClips": 1,
+        "langTagLeakClips": 4,
+        "diffVsSenseVoice": 4.81,
+        "diffVsSenseVoiceCi95": [
+          2.1,
+          7.49
+        ],
+        "diffVsSenseVoiceSignificant": true,
+        "diffVsQwen3": 31.85,
+        "diffVsQwen3Ci95": [
+          27.77,
+          36.01
+        ],
+        "diffVsQwen3Significant": true
+      },
+      "sensevoice-small": {
+        "metric": "cer",
+        "clips": 60,
+        "audioSeconds": 685.2,
+        "errorPercent": 39.63,
+        "ci95": [
+          36.44,
+          42.74
+        ],
+        "realTimeFactor": 9.87,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 37.73,
+        "catalogueFullSplitClips": 819,
+        "diffVsQwen3": 27.05,
+        "diffVsQwen3Ci95": [
+          23.8,
+          30.22
+        ],
+        "diffVsQwen3Significant": true
+      }
+    },
+    "zh": {
+      "qwen3-asr-0.6b": {
+        "metric": "cer",
+        "clips": 25,
+        "audioSeconds": 269.9,
+        "errorPercent": 8.92,
+        "ci95": [
+          3.55,
+          14.77
+        ],
+        "realTimeFactor": 3.26,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 7.96,
+        "catalogueFullSplitClips": 945,
+        "diffVsSenseVoice": 1.39,
+        "diffVsSenseVoiceCi95": [
+          -0.86,
+          4.07
+        ],
+        "diffVsSenseVoiceSignificant": false
+      },
+      "rumble-2-flash-int8": {
+        "metric": "cer",
+        "clips": 25,
+        "audioSeconds": 269.9,
+        "errorPercent": 13.21,
+        "ci95": [
+          7.69,
+          19.14
+        ],
+        "realTimeFactor": 3.46,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsSenseVoice": 5.68,
+        "diffVsSenseVoiceCi95": [
+          3.17,
+          8.55
+        ],
+        "diffVsSenseVoiceSignificant": true,
+        "diffVsQwen3": 4.29,
+        "diffVsQwen3Ci95": [
+          2.35,
+          6.76
+        ],
+        "diffVsQwen3Significant": true
+      },
+      "sensevoice-small": {
+        "metric": "cer",
+        "clips": 25,
+        "audioSeconds": 269.9,
+        "errorPercent": 7.53,
+        "ci95": [
+          3.28,
+          12.39
+        ],
+        "realTimeFactor": 9.7,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 8.05,
+        "catalogueFullSplitClips": 945,
+        "diffVsQwen3": -1.39,
+        "diffVsQwen3Ci95": [
+          -4.07,
+          0.86
+        ],
+        "diffVsQwen3Significant": false
+      }
+    },
+    "ar": {
+      "qwen3-asr-0.6b": {
+        "metric": "wer",
+        "clips": 25,
+        "audioSeconds": 247.1,
+        "errorPercent": 27.54,
+        "ci95": [
+          20.84,
+          34.89
+        ],
+        "realTimeFactor": 2.37,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 33.5,
+        "catalogueFullSplitClips": 428
+      },
+      "rumble-2-flash-int8": {
+        "metric": "wer",
+        "clips": 25,
+        "audioSeconds": 247.1,
+        "errorPercent": 32.85,
+        "ci95": [
+          23.58,
+          43.04
+        ],
+        "realTimeFactor": 1.95,
+        "loopClips": 0,
+        "langTagLeakClips": 10,
+        "diffVsQwen3": 5.31,
+        "diffVsQwen3Ci95": [
+          -0.47,
+          11.37
+        ],
+        "diffVsQwen3Significant": false
+      }
+    },
+    "hi": {
+      "qwen3-asr-0.6b": {
+        "metric": "wer",
+        "clips": 25,
+        "audioSeconds": 299.8,
+        "errorPercent": 22.66,
+        "ci95": [
+          15.46,
+          29.12
+        ],
+        "realTimeFactor": 1.29,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 24.03,
+        "catalogueFullSplitClips": 418
+      },
+      "rumble-2-flash-int8": {
+        "metric": "wer",
+        "clips": 25,
+        "audioSeconds": 299.8,
+        "errorPercent": 59.23,
+        "ci95": [
+          43.73,
+          74.7
+        ],
+        "realTimeFactor": 2.4,
+        "loopClips": 1,
+        "langTagLeakClips": 19,
+        "diffVsQwen3": 36.57,
+        "diffVsQwen3Ci95": [
+          21.05,
+          53.87
+        ],
+        "diffVsQwen3Significant": true
+      }
+    },
+    "vi": {
+      "qwen3-asr-0.6b": {
+        "metric": "wer",
+        "clips": 25,
+        "audioSeconds": 328.6,
+        "errorPercent": 12.67,
+        "ci95": [
+          8.25,
+          17.94
+        ],
+        "realTimeFactor": 2.73,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 13.44,
+        "catalogueFullSplitClips": 857
+      },
+      "rumble-2-flash-int8": {
+        "metric": "wer",
+        "clips": 25,
+        "audioSeconds": 328.6,
+        "errorPercent": 81.86,
+        "ci95": [
+          66.04,
+          94.36
+        ],
+        "realTimeFactor": 4.71,
+        "loopClips": 0,
+        "langTagLeakClips": 23,
+        "diffVsQwen3": 69.19,
+        "diffVsQwen3Ci95": [
+          53.36,
+          82.53
+        ],
+        "diffVsQwen3Significant": true
+      }
+    },
+    "th": {
+      "qwen3-asr-0.6b": {
+        "metric": "cer",
+        "clips": 25,
+        "audioSeconds": 299.5,
+        "errorPercent": 12.02,
+        "ci95": [
+          6.2,
+          20.62
+        ],
+        "realTimeFactor": 1.46,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 11.61,
+        "catalogueFullSplitClips": 1021
+      },
+      "rumble-2-flash-int8": {
+        "metric": "cer",
+        "clips": 25,
+        "audioSeconds": 299.5,
+        "errorPercent": 97.31,
+        "ci95": [
+          90.41,
+          101.28
+        ],
+        "realTimeFactor": 4.23,
+        "loopClips": 0,
+        "langTagLeakClips": 24,
+        "diffVsQwen3": 85.29,
+        "diffVsQwen3Ci95": [
+          76.33,
+          92.3
+        ],
+        "diffVsQwen3Significant": true
+      }
+    },
+    "id": {
+      "qwen3-asr-0.6b": {
+        "metric": "wer",
+        "clips": 25,
+        "audioSeconds": 311.3,
+        "errorPercent": 14.23,
+        "ci95": [
+          8.38,
+          20.04
+        ],
+        "realTimeFactor": 2.6,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 16.05,
+        "catalogueFullSplitClips": 687
+      },
+      "rumble-2-flash-int8": {
+        "metric": "wer",
+        "clips": 25,
+        "audioSeconds": 311.3,
+        "errorPercent": 92.68,
+        "ci95": [
+          81.63,
+          100.0
+        ],
+        "realTimeFactor": 4.82,
+        "loopClips": 0,
+        "langTagLeakClips": 24,
+        "diffVsQwen3": 78.46,
+        "diffVsQwen3Ci95": [
+          64.03,
+          89.7
+        ],
+        "diffVsQwen3Significant": true
+      }
+    },
+    "ja": {
+      "qwen3-asr-0.6b": {
+        "metric": "cer",
+        "clips": 25,
+        "audioSeconds": 307.1,
+        "errorPercent": 8.36,
+        "ci95": [
+          5.63,
+          11.33
+        ],
+        "realTimeFactor": 3.0,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 12.08,
+        "catalogueFullSplitClips": 650,
+        "diffVsSenseVoice": 2.89,
+        "diffVsSenseVoiceCi95": [
+          0.51,
+          5.38
+        ],
+        "diffVsSenseVoiceSignificant": true
+      },
+      "rumble-2-flash-int8": {
+        "metric": "cer",
+        "clips": 25,
+        "audioSeconds": 307.1,
+        "errorPercent": 27.41,
+        "ci95": [
+          19.09,
+          37.02
+        ],
+        "realTimeFactor": 1.37,
+        "loopClips": 0,
+        "langTagLeakClips": 11,
+        "diffVsSenseVoice": 21.95,
+        "diffVsSenseVoiceCi95": [
+          13.49,
+          31.98
+        ],
+        "diffVsSenseVoiceSignificant": true,
+        "diffVsQwen3": 19.05,
+        "diffVsQwen3Ci95": [
+          9.87,
+          29.87
+        ],
+        "diffVsQwen3Significant": true
+      },
+      "sensevoice-small": {
+        "metric": "cer",
+        "clips": 25,
+        "audioSeconds": 307.1,
+        "errorPercent": 5.47,
+        "ci95": [
+          3.8,
+          7.23
+        ],
+        "realTimeFactor": 13.61,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 7.78,
+        "catalogueFullSplitClips": 650,
+        "diffVsQwen3": -2.89,
+        "diffVsQwen3Ci95": [
+          -5.38,
+          -0.51
+        ],
+        "diffVsQwen3Significant": true
+      }
+    },
+    "ko": {
+      "qwen3-asr-0.6b": {
+        "metric": "cer",
+        "clips": 25,
+        "audioSeconds": 307.0,
+        "errorPercent": 3.45,
+        "ci95": [
+          1.65,
+          5.61
+        ],
+        "realTimeFactor": 2.8,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 6.98,
+        "catalogueFullSplitClips": 382,
+        "diffVsSenseVoice": -1.5,
+        "diffVsSenseVoiceCi95": [
+          -4.66,
+          0.68
+        ],
+        "diffVsSenseVoiceSignificant": false
+      },
+      "rumble-2-flash-int8": {
+        "metric": "cer",
+        "clips": 25,
+        "audioSeconds": 307.0,
+        "errorPercent": 92.3,
+        "ci95": [
+          79.77,
+          99.83
+        ],
+        "realTimeFactor": 5.17,
+        "loopClips": 0,
+        "langTagLeakClips": 23,
+        "diffVsSenseVoice": 87.35,
+        "diffVsSenseVoiceCi95": [
+          75.18,
+          95.87
+        ],
+        "diffVsSenseVoiceSignificant": true,
+        "diffVsQwen3": 88.85,
+        "diffVsQwen3Ci95": [
+          76.59,
+          96.9
+        ],
+        "diffVsQwen3Significant": true
+      },
+      "sensevoice-small": {
+        "metric": "cer",
+        "clips": 25,
+        "audioSeconds": 307.0,
+        "errorPercent": 4.96,
+        "ci95": [
+          2.23,
+          8.42
+        ],
+        "realTimeFactor": 13.56,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 8.51,
+        "catalogueFullSplitClips": 382,
+        "diffVsQwen3": 1.5,
+        "diffVsQwen3Ci95": [
+          -0.68,
+          4.66
+        ],
+        "diffVsQwen3Significant": false
+      }
+    },
+    "el": {
+      "qwen3-asr-0.6b": {
+        "metric": "wer",
+        "clips": 25,
+        "audioSeconds": 265.7,
+        "errorPercent": 63.5,
+        "ci95": [
+          56.45,
+          70.68
+        ],
+        "realTimeFactor": 1.24,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 66.3,
+        "catalogueFullSplitClips": 650
+      },
+      "rumble-2-flash-int8": {
+        "metric": "wer",
+        "clips": 25,
+        "audioSeconds": 265.7,
+        "errorPercent": 38.88,
+        "ci95": [
+          27.15,
+          51.25
+        ],
+        "realTimeFactor": 1.15,
+        "loopClips": 0,
+        "langTagLeakClips": 13,
+        "diffVsQwen3": -24.62,
+        "diffVsQwen3Ci95": [
+          -33.03,
+          -16.49
+        ],
+        "diffVsQwen3Significant": true
+      }
+    },
+    "pl": {
+      "qwen3-asr-0.6b": {
+        "metric": "wer",
+        "clips": 25,
+        "audioSeconds": 257.9,
+        "errorPercent": 42.83,
+        "ci95": [
+          34.55,
+          52.34
+        ],
+        "realTimeFactor": 2.13,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 42.15,
+        "catalogueFullSplitClips": 758
+      },
+      "rumble-2-flash-int8": {
+        "metric": "wer",
+        "clips": 25,
+        "audioSeconds": 257.9,
+        "errorPercent": 30.51,
+        "ci95": [
+          19.13,
+          44.89
+        ],
+        "realTimeFactor": 2.86,
+        "loopClips": 0,
+        "langTagLeakClips": 24,
+        "diffVsQwen3": -12.32,
+        "diffVsQwen3Ci95": [
+          -27.26,
+          4.34
+        ],
+        "diffVsQwen3Significant": false
+      }
+    }
+  },
+  "entities": {
+    "qwen3-asr-0.6b+hints": {
+      "clips": 340,
+      "entities": 585,
+      "werPercent": 17.72,
+      "werCi95": [
+        13.21,
+        23.02
+      ],
+      "entityMatchPercent": 69.4,
+      "entityMatchCi95": [
+        65.1,
+        73.65
+      ],
+      "unsaidHintTermsWritten": 227,
+      "realTimeFactor": 1.39,
+      "loopClips": 0,
+      "langTagLeakClips": 0
+    },
+    "qwen3-asr-0.6b": {
+      "clips": 340,
+      "entities": 585,
+      "werPercent": 18.72,
+      "werCi95": [
+        16.73,
+        20.75
+      ],
+      "entityMatchPercent": 44.1,
+      "entityMatchCi95": [
+        39.44,
+        48.75
+      ],
+      "unsaidHintTermsWritten": null,
+      "realTimeFactor": 2.12,
+      "loopClips": 0,
+      "langTagLeakClips": 0
+    },
+    "rumble-2-flash-int8+hints": {
+      "clips": 340,
+      "entities": 585,
+      "werPercent": 17.72,
+      "werCi95": [
+        15.52,
+        20.02
+      ],
+      "entityMatchPercent": 55.38,
+      "entityMatchCi95": [
+        50.7,
+        60.0
+      ],
+      "unsaidHintTermsWritten": 2,
+      "realTimeFactor": 1.75,
+      "loopClips": 0,
+      "langTagLeakClips": 37
+    },
+    "rumble-2-flash-int8": {
+      "clips": 340,
+      "entities": 585,
+      "werPercent": 17.07,
+      "werCi95": [
+        15.3,
+        18.84
+      ],
+      "entityMatchPercent": 47.69,
+      "entityMatchCi95": [
+        43.31,
+        52.28
+      ],
+      "unsaidHintTermsWritten": null,
+      "realTimeFactor": 2.34,
+      "loopClips": 0,
+      "langTagLeakClips": 0
+    },
+    "sensevoice-small": {
+      "clips": 340,
+      "entities": 585,
+      "werPercent": 24.13,
+      "werCi95": [
+        22.22,
+        26.01
+      ],
+      "entityMatchPercent": 25.81,
+      "entityMatchCi95": [
+        22.2,
+        29.62
+      ],
+      "unsaidHintTermsWritten": null,
+      "realTimeFactor": 11.66,
+      "loopClips": 0,
+      "langTagLeakClips": 0
+    }
+  },
+  "stress": {
+    "qwen3-asr-0.6b": {
+      "silenceClips": 20,
+      "silencePhantomCount": 0,
+      "silencePhantomRatePercent": 0.0,
+      "silenceLoopCount": 0,
+      "silenceLangTagLeaks": 1,
+      "silenceExamples": [],
+      "babbleClips": 30,
+      "babbleLoopCount": 0,
+      "babbleLoopRatePercent": 0.0,
+      "babbleLangTagLeaks": 0,
+      "babbleByLanguage": {
+        "ar": {
+          "clips": 10,
+          "metric": "wer",
+          "errorPercent": 79.88
+        },
+        "yue": {
+          "clips": 10,
+          "metric": "cer",
+          "errorPercent": 26.6
+        },
+        "zh": {
+          "clips": 10,
+          "metric": "cer",
+          "errorPercent": 51.63
+        }
+      },
+      "digitsProbeClips": 5,
+      "digitsControlTokenLeaks": 0,
+      "digitsMatched": 0,
+      "digitsExpected": 22,
+      "digitsExamples": [
+        {
+          "id": "digits-01",
+          "hyp": "The invoice total is dollar one thousand four hundred twenty eight point five zero due on December twenty two thousand twenty six."
+        },
+        {
+          "id": "digits-02",
+          "hyp": "Call extension four thousand ninety-two or dial five hundred fifty-five dash zero one nine three before three forty-five p.m."
+        },
+        {
+          "id": "digits-03",
+          "hyp": "Version two point zero point four reduced peak memory by thirty four point five percent across eighteen models."
+        },
+        {
+          "id": "digits-04",
+          "hyp": "Flight eight hundred seventeen to Parkgate twenty four at nine fifteen with one hundred eighty six passengers."
+        },
+        {
+          "id": "digits-05",
+          "hyp": "Set the threshold between zero point six zero and zero point seven five for six hundred second windows."
+        }
+      ]
+    },
+    "rumble-2-flash-int8": {
+      "silenceClips": 20,
+      "silencePhantomCount": 10,
+      "silencePhantomRatePercent": 50.0,
+      "silenceLoopCount": 0,
+      "silenceLangTagLeaks": 2,
+      "silenceExamples": [
+        {
+          "id": "silence-zero-5s-0",
+          "hyp": "I'm not sure."
+        },
+        {
+          "id": "silence-zero-5s-1",
+          "hyp": "I'm not sure."
+        },
+        {
+          "id": "silence-zero-10s-0",
+          "hyp": "The first one is the first one."
+        }
+      ],
+      "babbleClips": 30,
+      "babbleLoopCount": 1,
+      "babbleLoopRatePercent": 3.33,
+      "babbleLangTagLeaks": 9,
+      "babbleByLanguage": {
+        "ar": {
+          "clips": 10,
+          "metric": "wer",
+          "errorPercent": 71.95
+        },
+        "yue": {
+          "clips": 10,
+          "metric": "cer",
+          "errorPercent": 58.97
+        },
+        "zh": {
+          "clips": 10,
+          "metric": "cer",
+          "errorPercent": 36.84
+        }
+      },
+      "digitsProbeClips": 5,
+      "digitsControlTokenLeaks": 0,
+      "digitsMatched": 19,
+      "digitsExpected": 22,
+      "digitsExamples": [
+        {
+          "id": "digits-01",
+          "hyp": "The invoice total is $1,428.50 due on December 20, 2026."
+        },
+        {
+          "id": "digits-02",
+          "hyp": "Call extension 4092 or dial 5-155-01-93 before 3:45 p.m."
+        },
+        {
+          "id": "digits-03",
+          "hyp": "Version 2.0.4 reduced peak memory by 34.5% across 18 models."
+        },
+        {
+          "id": "digits-04",
+          "hyp": "Flight 817 departs gate 24 at 9:15 with one 186 passengers."
+        },
+        {
+          "id": "digits-05",
+          "hyp": "Set the threshold between 0.60 and 0.75 for six hundred second windows."
+        }
+      ]
+    },
+    "sensevoice-small": {
+      "silenceClips": 20,
+      "silencePhantomCount": 14,
+      "silencePhantomRatePercent": 70.0,
+      "silenceLoopCount": 0,
+      "silenceLangTagLeaks": 0,
+      "silenceExamples": [
+        {
+          "id": "silence-zero-3s-0",
+          "hyp": "그."
+        },
+        {
+          "id": "silence-zero-3s-1",
+          "hyp": "그."
+        },
+        {
+          "id": "silence-floor-3s-0",
+          "hyp": "그."
+        }
+      ],
+      "babbleClips": 20,
+      "babbleLoopCount": 0,
+      "babbleLoopRatePercent": 0.0,
+      "babbleLangTagLeaks": 0,
+      "babbleByLanguage": {
+        "yue": {
+          "clips": 10,
+          "metric": "cer",
+          "errorPercent": 42.63
+        },
+        "zh": {
+          "clips": 10,
+          "metric": "cer",
+          "errorPercent": 29.57
+        }
+      },
+      "digitsProbeClips": 5,
+      "digitsControlTokenLeaks": 0,
+      "digitsMatched": 22,
+      "digitsExpected": 22,
+      "digitsExamples": [
+        {
+          "id": "digits-01",
+          "hyp": "The invoice total is dollar $1428.50 due on December 2,2026."
+        },
+        {
+          "id": "digits-02",
+          "hyp": "Call extension 4092 or dial 5,550193 before 3,45 PM."
+        },
+        {
+          "id": "digits-03",
+          "hyp": "Version 2.0.4 reduced peak memory by 34.5% across 18 models."
+        },
+        {
+          "id": "digits-04",
+          "hyp": "Flight 817 departs, gate 24 at 9,15 with186 passengers."
+        },
+        {
+          "id": "digits-05",
+          "hyp": "Set the threshold between 0.60 and 0.75 for 600 second windows."
+        }
+      ]
+    }
+  },
+  "profile": {
+    "rumble-2-flash-int8": {
+      "t2": {
+        "model": "rumble-2-flash-int8",
+        "sherpaOnnxVersion": "2.0.4",
+        "threads": 2,
+        "coldLoadSeconds": 4.132,
+        "audioSeconds": 31.62,
+        "decodeSeconds": 8.75,
+        "realTimeFactor": 3.62,
+        "hostPeakRssMb": 1532.5
+      },
+      "t4": {
+        "model": "rumble-2-flash-int8",
+        "sherpaOnnxVersion": "2.0.4",
+        "threads": 4,
+        "coldLoadSeconds": 5.048,
+        "audioSeconds": 31.62,
+        "decodeSeconds": 10.44,
+        "realTimeFactor": 3.03,
+        "hostPeakRssMb": 1537.4
+      }
+    },
+    "qwen3-asr-0.6b": {
+      "t2": {
+        "model": "qwen3-asr-0.6b",
+        "sherpaOnnxVersion": "2.0.4",
+        "threads": 2,
+        "coldLoadSeconds": 8.165,
+        "audioSeconds": 31.62,
+        "decodeSeconds": 13.25,
+        "realTimeFactor": 2.39,
+        "hostPeakRssMb": 1941.0
+      },
+      "t4": {
+        "model": "qwen3-asr-0.6b",
+        "sherpaOnnxVersion": "2.0.4",
+        "threads": 4,
+        "coldLoadSeconds": 8.369,
+        "audioSeconds": 31.62,
+        "decodeSeconds": 8.68,
+        "realTimeFactor": 3.64,
+        "hostPeakRssMb": 1971.7
+      }
+    },
+    "sensevoice-small": {
+      "t2": {
+        "model": "sensevoice-small",
+        "sherpaOnnxVersion": "2.0.4",
+        "threads": 2,
+        "coldLoadSeconds": 2.049,
+        "audioSeconds": 31.62,
+        "decodeSeconds": 2.4,
+        "realTimeFactor": 13.17,
+        "hostPeakRssMb": 426.7
+      },
+      "t4": {
+        "model": "sensevoice-small",
+        "sherpaOnnxVersion": "2.0.4",
+        "threads": 4,
+        "coldLoadSeconds": 2.053,
+        "audioSeconds": 31.62,
+        "decodeSeconds": 1.4,
+        "realTimeFactor": 22.67,
+        "hostPeakRssMb": 429.0
+      }
+    }
+  },
+  "diarizationFullLength": {
+    "sherpa_onnx_version": "2.0.4",
+    "thresholds": [
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.9
+    ],
+    "clips": [
+      {
+        "id": "ami_sdm__IS1009a.Array1-01",
+        "corpus": "ami_sdm",
+        "language": "en",
+        "duration_seconds": 839.0,
+        "ref_speakers": 4
+      },
+      {
+        "id": "ami_ihm__IS1009a.Mix-Headset",
+        "corpus": "ami_ihm",
+        "language": "en",
+        "duration_seconds": 838.83,
+        "ref_speakers": 4
+      },
+      {
+        "id": "voxconverse__cqfmj",
+        "corpus": "voxconverse",
+        "language": "en",
+        "duration_seconds": 114.94,
+        "ref_speakers": 4
+      },
+      {
+        "id": "voxconverse__mxdpo",
+        "corpus": "voxconverse",
+        "language": "en",
+        "duration_seconds": 196.42,
+        "ref_speakers": 2
+      },
+      {
+        "id": "aishell4__L_R003S01C02",
+        "corpus": "aishell4",
+        "language": "zh",
+        "duration_seconds": 900.0,
+        "ref_speakers": 6
+      }
+    ],
+    "elapsed_seconds": 2094.07,
+    "summary": {
+      "nemo-titanet-small": {
+        "0.60": {
+          "raw": {
+            "overall": {
+              "strict": {
+                "der": 0.6766440270548026,
+                "missed_rate": 0.14426608103641056,
+                "false_alarm_rate": 0.05757708072502864,
+                "confusion_rate": 0.47480086529336346,
+                "speaker_count_mae": 18.2,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.564738590099893,
+                "missed_rate": 0.07313328561969189,
+                "false_alarm_rate": 0.03638928041316436,
+                "confusion_rate": 0.4552160240670367,
+                "speaker_count_mae": 18.2,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.709197825096354,
+                  "missed_rate": 0.26192500840988553,
+                  "false_alarm_rate": 0.03132160500899583,
+                  "confusion_rate": 0.4159512116774726,
+                  "speaker_count_mae": 27.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.6207142513949487,
+                  "missed_rate": 0.15864741467357577,
+                  "false_alarm_rate": 0.021174236449373916,
+                  "confusion_rate": 0.440892600271999,
+                  "speaker_count_mae": 27.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.6439050150883748,
+                  "missed_rate": 0.08078085931886766,
+                  "false_alarm_rate": 0.06990472769076017,
+                  "confusion_rate": 0.49321942807874697,
+                  "speaker_count_mae": 21.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.505339499210467,
+                  "missed_rate": 0.030224904128129934,
+                  "false_alarm_rate": 0.038798105120685766,
+                  "confusion_rate": 0.43631648996165123,
+                  "speaker_count_mae": 21.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.8404244862767639,
+                  "missed_rate": 0.07296465009340422,
+                  "false_alarm_rate": 0.09012056329932462,
+                  "confusion_rate": 0.6773392728840352,
+                  "speaker_count_mae": 41.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.7575206406496728,
+                  "missed_rate": 0.018374464245431987,
+                  "false_alarm_rate": 0.06314437175727498,
+                  "confusion_rate": 0.6760018046469659,
+                  "speaker_count_mae": 41.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08643036386449185,
+                  "missed_rate": 0.05426020654376991,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.004189267445227295,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.6571869019774612,
+                  "missed_rate": 0.0739423521907168,
+                  "false_alarm_rate": 0.07326975272354318,
+                  "confusion_rate": 0.5099747970632013,
+                  "speaker_count_mae": 16.0,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.5306647920702692,
+                  "missed_rate": 0.0210786766227171,
+                  "false_alarm_rate": 0.045651061748829165,
+                  "confusion_rate": 0.4639350536987229,
+                  "speaker_count_mae": 16.0,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.709197825096354,
+                  "missed_rate": 0.26192500840988553,
+                  "false_alarm_rate": 0.03132160500899583,
+                  "confusion_rate": 0.4159512116774726,
+                  "speaker_count_mae": 27.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.6207142513949487,
+                  "missed_rate": 0.15864741467357577,
+                  "false_alarm_rate": 0.021174236449373916,
+                  "confusion_rate": 0.440892600271999,
+                  "speaker_count_mae": 27.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          },
+          "merged": {
+            "overall": {
+              "strict": {
+                "der": 0.3231166531395263,
+                "missed_rate": 0.15879969022294044,
+                "false_alarm_rate": 0.04666019895171349,
+                "confusion_rate": 0.11765676396487236,
+                "speaker_count_mae": 1.4,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.21138540316828636,
+                "missed_rate": 0.07313328561969189,
+                "false_alarm_rate": 0.027954570206309183,
+                "confusion_rate": 0.1102975473422853,
+                "speaker_count_mae": 1.4,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.480123425206428,
+                  "missed_rate": 0.2737386087250404,
+                  "false_alarm_rate": 0.024383697953533484,
+                  "confusion_rate": 0.18200111852785414,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.37468867892026647,
+                  "missed_rate": 0.15864741467357577,
+                  "false_alarm_rate": 0.014133872737674266,
+                  "confusion_rate": 0.2019073915090164,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.21620132202902717,
+                  "missed_rate": 0.0971306222158356,
+                  "false_alarm_rate": 0.06006538295732146,
+                  "confusion_rate": 0.05900531685587009,
+                  "speaker_count_mae": 0.0,
+                  "exact_speaker_count_rate": 1.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.09266839612000903,
+                  "missed_rate": 0.030224904128129934,
+                  "false_alarm_rate": 0.03441439205955335,
+                  "confusion_rate": 0.02802909993232574,
+                  "speaker_count_mae": 0.0,
+                  "exact_speaker_count_rate": 1.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.2846670498634861,
+                  "missed_rate": 0.09374536571346458,
+                  "false_alarm_rate": 0.06941083489007041,
+                  "confusion_rate": 0.12151084925995115,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.16589262350552672,
+                  "missed_rate": 0.018374464245431987,
+                  "false_alarm_rate": 0.04525986916309497,
+                  "confusion_rate": 0.10225829009699977,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08715905800598399,
+                  "missed_rate": 0.05426020654376991,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.0049179615867194285,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.22927505597178274,
+                  "missed_rate": 0.09010168728346112,
+                  "false_alarm_rate": 0.05997467198659179,
+                  "confusion_rate": 0.07919869670172981,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.11197857693682173,
+                  "missed_rate": 0.0210786766227171,
+                  "false_alarm_rate": 0.03636757763274212,
+                  "confusion_rate": 0.0545323226813625,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.480123425206428,
+                  "missed_rate": 0.2737386087250404,
+                  "false_alarm_rate": 0.024383697953533484,
+                  "confusion_rate": 0.18200111852785414,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.37468867892026647,
+                  "missed_rate": 0.15864741467357577,
+                  "false_alarm_rate": 0.014133872737674266,
+                  "confusion_rate": 0.2019073915090164,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          }
+        },
+        "0.65": {
+          "raw": {
+            "overall": {
+              "strict": {
+                "der": 0.6514031072823248,
+                "missed_rate": 0.14452242801176873,
+                "false_alarm_rate": 0.05632736475583333,
+                "confusion_rate": 0.4505533145147228,
+                "speaker_count_mae": 13.2,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.5402608840679521,
+                "missed_rate": 0.07369267282267344,
+                "false_alarm_rate": 0.03546511359406775,
+                "confusion_rate": 0.43110309765121096,
+                "speaker_count_mae": 13.2,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.6744907114580048,
+                  "missed_rate": 0.2630019969227405,
+                  "false_alarm_rate": 0.03132160500899583,
+                  "confusion_rate": 0.3801671095262684,
+                  "speaker_count_mae": 19.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.5734781089970228,
+                  "missed_rate": 0.1598912313166798,
+                  "false_alarm_rate": 0.02114812726881441,
+                  "confusion_rate": 0.3924387504115286,
+                  "speaker_count_mae": 19.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.6085290990084782,
+                  "missed_rate": 0.08048081620922547,
+                  "false_alarm_rate": 0.06887713751975859,
+                  "confusion_rate": 0.45917114527949415,
+                  "speaker_count_mae": 17.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.489769907511843,
+                  "missed_rate": 0.030567335889916534,
+                  "false_alarm_rate": 0.03852244529663885,
+                  "confusion_rate": 0.4206801263252876,
+                  "speaker_count_mae": 17.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.8307788475355655,
+                  "missed_rate": 0.07279954016381665,
+                  "false_alarm_rate": 0.08656028164966231,
+                  "confusion_rate": 0.6714190257220866,
+                  "speaker_count_mae": 28.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.7476063613805548,
+                  "missed_rate": 0.018374464245431987,
+                  "false_alarm_rate": 0.059891946762914504,
+                  "confusion_rate": 0.6693399503722084,
+                  "speaker_count_mae": 28.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08651143711996913,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.004515008203841328,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.6376038448549737,
+                  "missed_rate": 0.07370820877787645,
+                  "false_alarm_rate": 0.07127309226901478,
+                  "confusion_rate": 0.49262254380808246,
+                  "speaker_count_mae": 11.75,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.5200407207478324,
+                  "missed_rate": 0.021221434348373994,
+                  "false_alarm_rate": 0.044180224575394514,
+                  "confusion_rate": 0.45463906182406383,
+                  "speaker_count_mae": 11.75,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.6744907114580048,
+                  "missed_rate": 0.2630019969227405,
+                  "false_alarm_rate": 0.03132160500899583,
+                  "confusion_rate": 0.3801671095262684,
+                  "speaker_count_mae": 19.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.5734781089970228,
+                  "missed_rate": 0.1598912313166798,
+                  "false_alarm_rate": 0.02114812726881441,
+                  "confusion_rate": 0.3924387504115286,
+                  "speaker_count_mae": 19.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          },
+          "merged": {
+            "overall": {
+              "strict": {
+                "der": 0.3429670841324197,
+                "missed_rate": 0.16449678548564914,
+                "false_alarm_rate": 0.04569250771262287,
+                "confusion_rate": 0.13277779093414774,
+                "speaker_count_mae": 1.6,
+                "exact_speaker_count_rate": 0.0,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.2267454894620489,
+                "missed_rate": 0.07369267282267344,
+                "false_alarm_rate": 0.02915845985603248,
+                "confusion_rate": 0.12389435678334296,
+                "speaker_count_mae": 1.6,
+                "exact_speaker_count_rate": 0.0,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.4996936865956103,
+                  "missed_rate": 0.27314240931318307,
+                  "false_alarm_rate": 0.024617448302092504,
+                  "confusion_rate": 0.20193382898033474,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.3810268756163273,
+                  "missed_rate": 0.1598912313166798,
+                  "false_alarm_rate": 0.014813792877570035,
+                  "confusion_rate": 0.20632185142207746,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.2578282799252766,
+                  "missed_rate": 0.11254217559994252,
+                  "false_alarm_rate": 0.05416180485701969,
+                  "confusion_rate": 0.09112429946831442,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.14291134671779834,
+                  "missed_rate": 0.030567335889916534,
+                  "false_alarm_rate": 0.03219512745319197,
+                  "confusion_rate": 0.08014888337468982,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.2890367868946688,
+                  "missed_rate": 0.10014025003592471,
+                  "false_alarm_rate": 0.07144086794079609,
+                  "confusion_rate": 0.11745566891794798,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.16566704263478457,
+                  "missed_rate": 0.018374464245431987,
+                  "false_alarm_rate": 0.05113196480938416,
+                  "confusion_rate": 0.09616061357996841,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08715857542708234,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.005162146510954542,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.24929294192693027,
+                  "missed_rate": 0.09956023064126777,
+                  "false_alarm_rate": 0.058288889444784935,
+                  "confusion_rate": 0.09144382184087753,
+                  "speaker_count_mae": 1.25,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.1328305151691839,
+                  "missed_rate": 0.021221434348373994,
+                  "false_alarm_rate": 0.03789042074971317,
+                  "confusion_rate": 0.07371866007109674,
+                  "speaker_count_mae": 1.25,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.4996936865956103,
+                  "missed_rate": 0.27314240931318307,
+                  "false_alarm_rate": 0.024617448302092504,
+                  "confusion_rate": 0.20193382898033474,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.3810268756163273,
+                  "missed_rate": 0.1598912313166798,
+                  "false_alarm_rate": 0.014813792877570035,
+                  "confusion_rate": 0.20632185142207746,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          }
+        },
+        "0.70": {
+          "raw": {
+            "overall": {
+              "strict": {
+                "der": 0.620057497033456,
+                "missed_rate": 0.14443901445176133,
+                "false_alarm_rate": 0.056356291372841975,
+                "confusion_rate": 0.4192621912088527,
+                "speaker_count_mae": 10.4,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.5027306735638074,
+                "missed_rate": 0.0732646413564564,
+                "false_alarm_rate": 0.035519713619941384,
+                "confusion_rate": 0.39394631858740964,
+                "speaker_count_mae": 10.4,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.5873003665820707,
+                  "missed_rate": 0.26236080527727507,
+                  "false_alarm_rate": 0.030291910657980026,
+                  "confusion_rate": 0.29464765064681564,
+                  "speaker_count_mae": 14.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.47107481299878773,
+                  "missed_rate": 0.15878599417039163,
+                  "false_alarm_rate": 0.02010684989028737,
+                  "confusion_rate": 0.29218196893810877,
+                  "speaker_count_mae": 14.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.6112678545768071,
+                  "missed_rate": 0.08084782296306942,
+                  "false_alarm_rate": 0.06832274752119558,
+                  "confusion_rate": 0.4620972840925421,
+                  "speaker_count_mae": 14.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.4910877509587187,
+                  "missed_rate": 0.03052943830363185,
+                  "false_alarm_rate": 0.03812700203022784,
+                  "confusion_rate": 0.422431310624859,
+                  "speaker_count_mae": 14.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.8327098721080616,
+                  "missed_rate": 0.0730068975427504,
+                  "false_alarm_rate": 0.08863500502945826,
+                  "confusion_rate": 0.6710679695358529,
+                  "speaker_count_mae": 22.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.7509891721182044,
+                  "missed_rate": 0.018374464245431987,
+                  "false_alarm_rate": 0.062018497631400854,
+                  "confusion_rate": 0.6705962102413715,
+                  "speaker_count_mae": 22.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08651143711996913,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.004515008203841328,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.6396361521431877,
+                  "missed_rate": 0.07395817438180885,
+                  "false_alarm_rate": 0.07193474753286387,
+                  "confusion_rate": 0.493743230228515,
+                  "speaker_count_mae": 9.5,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.5220003949818498,
+                  "missed_rate": 0.02120563507438825,
+                  "false_alarm_rate": 0.044901912840671854,
+                  "confusion_rate": 0.4558928470667896,
+                  "speaker_count_mae": 9.5,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.5873003665820707,
+                  "missed_rate": 0.26236080527727507,
+                  "false_alarm_rate": 0.030291910657980026,
+                  "confusion_rate": 0.29464765064681564,
+                  "speaker_count_mae": 14.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.47107481299878773,
+                  "missed_rate": 0.15878599417039163,
+                  "false_alarm_rate": 0.02010684989028737,
+                  "confusion_rate": 0.29218196893810877,
+                  "speaker_count_mae": 14.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          },
+          "merged": {
+            "overall": {
+              "strict": {
+                "der": 0.41483614480609676,
+                "missed_rate": 0.17275100934909046,
+                "false_alarm_rate": 0.03817961158873084,
+                "confusion_rate": 0.20390552386827548,
+                "speaker_count_mae": 1.8,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.30651010606142715,
+                "missed_rate": 0.0732646413564564,
+                "false_alarm_rate": 0.022831930305580683,
+                "confusion_rate": 0.2104135343993901,
+                "speaker_count_mae": 1.8,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.639711714878984,
+                  "missed_rate": 0.2808057376607491,
+                  "false_alarm_rate": 0.017731439264931537,
+                  "confusion_rate": 0.34117453795330327,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.5282378512360689,
+                  "missed_rate": 0.15878599417039163,
+                  "false_alarm_rate": 0.008997316316121308,
+                  "confusion_rate": 0.36045454074955596,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.21826498060066102,
+                  "missed_rate": 0.09427044115533842,
+                  "false_alarm_rate": 0.05962997557120276,
+                  "confusion_rate": 0.06436456387411985,
+                  "speaker_count_mae": 0.0,
+                  "exact_speaker_count_rate": 1.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.09322355064290548,
+                  "missed_rate": 0.03052943830363185,
+                  "false_alarm_rate": 0.03232055041732461,
+                  "confusion_rate": 0.03037356192194902,
+                  "speaker_count_mae": 0.0,
+                  "exact_speaker_count_rate": 1.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.4001458542894094,
+                  "missed_rate": 0.1381898261244432,
+                  "false_alarm_rate": 0.04784882885472051,
+                  "confusion_rate": 0.21410719931024572,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.30820415068802165,
+                  "missed_rate": 0.018374464245431987,
+                  "false_alarm_rate": 0.03508639747349425,
+                  "confusion_rate": 0.2547432889690954,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08715857542708234,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.005162146510954542,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.2804299508448925,
+                  "missed_rate": 0.10816762767194907,
+                  "false_alarm_rate": 0.05040130830133457,
+                  "confusion_rate": 0.12186101487160884,
+                  "speaker_count_mae": 1.25,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.1715388304775519,
+                  "missed_rate": 0.02120563507438825,
+                  "false_alarm_rate": 0.03125340906953562,
+                  "confusion_rate": 0.11907978633362801,
+                  "speaker_count_mae": 1.25,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.639711714878984,
+                  "missed_rate": 0.2808057376607491,
+                  "false_alarm_rate": 0.017731439264931537,
+                  "confusion_rate": 0.34117453795330327,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.5282378512360689,
+                  "missed_rate": 0.15878599417039163,
+                  "false_alarm_rate": 0.008997316316121308,
+                  "confusion_rate": 0.36045454074955596,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          }
+        },
+        "0.75": {
+          "raw": {
+            "overall": {
+              "strict": {
+                "der": 0.5859058483630725,
+                "missed_rate": 0.1441954280679388,
+                "false_alarm_rate": 0.05753942523712291,
+                "confusion_rate": 0.3841709950580108,
+                "speaker_count_mae": 8.4,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.46985228003920687,
+                "missed_rate": 0.07331070647464527,
+                "false_alarm_rate": 0.036341344630277446,
+                "confusion_rate": 0.36020022893428416,
+                "speaker_count_mae": 8.4,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.5873180495762097,
+                  "missed_rate": 0.2625020599641841,
+                  "false_alarm_rate": 0.030309593652119004,
+                  "confusion_rate": 0.2945063959599067,
+                  "speaker_count_mae": 13.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.47107481299878773,
+                  "missed_rate": 0.1590381254288124,
+                  "false_alarm_rate": 0.02010684989028737,
+                  "confusion_rate": 0.291929837679688,
+                  "speaker_count_mae": 13.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.5881728696651818,
+                  "missed_rate": 0.08032705848541458,
+                  "false_alarm_rate": 0.06996005173157063,
+                  "confusion_rate": 0.4378857594481966,
+                  "speaker_count_mae": 11.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.4727942702458831,
+                  "missed_rate": 0.030339048048725465,
+                  "false_alarm_rate": 0.03842228739002932,
+                  "confusion_rate": 0.4040329348071283,
+                  "speaker_count_mae": 11.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.730405374335393,
+                  "missed_rate": 0.0724394309527231,
+                  "false_alarm_rate": 0.09131685587009629,
+                  "confusion_rate": 0.5666490875125737,
+                  "speaker_count_mae": 16.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.6424103316038801,
+                  "missed_rate": 0.018374464245431987,
+                  "false_alarm_rate": 0.06489375140988043,
+                  "confusion_rate": 0.5591421159485676,
+                  "speaker_count_mae": 16.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08651143711996913,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.004515008203841328,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.5850617878450551,
+                  "missed_rate": 0.07348457180022763,
+                  "false_alarm_rate": 0.07381446135758152,
+                  "confusion_rate": 0.43776275468724596,
+                  "speaker_count_mae": 7.25,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.46910809336618586,
+                  "missed_rate": 0.0211262625312694,
+                  "false_alarm_rate": 0.046223691387514816,
+                  "confusion_rate": 0.40175813944740163,
+                  "speaker_count_mae": 7.25,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.5873180495762097,
+                  "missed_rate": 0.2625020599641841,
+                  "false_alarm_rate": 0.030309593652119004,
+                  "confusion_rate": 0.2945063959599067,
+                  "speaker_count_mae": 13.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.47107481299878773,
+                  "missed_rate": 0.1590381254288124,
+                  "false_alarm_rate": 0.02010684989028737,
+                  "confusion_rate": 0.291929837679688,
+                  "speaker_count_mae": 13.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          },
+          "merged": {
+            "overall": {
+              "strict": {
+                "der": 0.38090541876953843,
+                "missed_rate": 0.16125739580986798,
+                "false_alarm_rate": 0.04427612119508811,
+                "confusion_rate": 0.17537190176458237,
+                "speaker_count_mae": 1.6,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.26581543238748434,
+                "missed_rate": 0.07331070647464527,
+                "false_alarm_rate": 0.02587059127443651,
+                "confusion_rate": 0.16663413463840257,
+                "speaker_count_mae": 1.6,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.639711714878984,
+                  "missed_rate": 0.28094699234765813,
+                  "false_alarm_rate": 0.017731439264931537,
+                  "confusion_rate": 0.3410332832663943,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.5282378512360689,
+                  "missed_rate": 0.1590381254288124,
+                  "false_alarm_rate": 0.008997316316121308,
+                  "confusion_rate": 0.3602024094911352,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.218308090242851,
+                  "missed_rate": 0.09682440005747953,
+                  "false_alarm_rate": 0.05937103032044834,
+                  "confusion_rate": 0.06211265986492313,
+                  "speaker_count_mae": 0.0,
+                  "exact_speaker_count_rate": 1.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.09282765621475299,
+                  "missed_rate": 0.030339048048725465,
+                  "false_alarm_rate": 0.03120753440108279,
+                  "confusion_rate": 0.03128107376494473,
+                  "speaker_count_mae": 0.0,
+                  "exact_speaker_count_rate": 1.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.27553858312976004,
+                  "missed_rate": 0.09324730564736312,
+                  "false_alarm_rate": 0.07048886334243426,
+                  "confusion_rate": 0.11180241413996263,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.15156598240469207,
+                  "missed_rate": 0.018374464245431987,
+                  "false_alarm_rate": 0.0479251071509136,
+                  "confusion_rate": 0.08526641100834649,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08715857542708234,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.005162146510954542,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.22621912171204864,
+                  "missed_rate": 0.0897199534715013,
+                  "false_alarm_rate": 0.060141649260171855,
+                  "confusion_rate": 0.07635751898037547,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.10607228167848479,
+                  "missed_rate": 0.0211262625312694,
+                  "false_alarm_rate": 0.03614177967536254,
+                  "confusion_rate": 0.04880423947185284,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.639711714878984,
+                  "missed_rate": 0.28094699234765813,
+                  "false_alarm_rate": 0.017731439264931537,
+                  "confusion_rate": 0.3410332832663943,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.5282378512360689,
+                  "missed_rate": 0.1590381254288124,
+                  "false_alarm_rate": 0.008997316316121308,
+                  "confusion_rate": 0.3602024094911352,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          }
+        },
+        "0.90": {
+          "raw": {
+            "overall": {
+              "strict": {
+                "der": 0.5162910675272108,
+                "missed_rate": 0.14374767221954637,
+                "false_alarm_rate": 0.0556187213534995,
+                "confusion_rate": 0.31692467395416485,
+                "speaker_count_mae": 3.0,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.42101770122316334,
+                "missed_rate": 0.07272437000835778,
+                "false_alarm_rate": 0.03537947222586125,
+                "confusion_rate": 0.3129138589889443,
+                "speaker_count_mae": 3.0,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.5422908685122899,
+                  "missed_rate": 0.2622553351110497,
+                  "false_alarm_rate": 0.031139961944941015,
+                  "confusion_rate": 0.24889557145629918,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.42707790840435983,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.020494007325092822,
+                  "confusion_rate": 0.24912128703119926,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.5118472481678402,
+                  "missed_rate": 0.07980988647794224,
+                  "false_alarm_rate": 0.0674302342290559,
+                  "confusion_rate": 0.36460712746084206,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.43995894428152493,
+                  "missed_rate": 0.0299582675389127,
+                  "false_alarm_rate": 0.03811617414843221,
+                  "confusion_rate": 0.37188450259418004,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.6130044546630262,
+                  "missed_rate": 0.07165167409110505,
+                  "false_alarm_rate": 0.08565512286248024,
+                  "confusion_rate": 0.45569765770944104,
+                  "speaker_count_mae": 5.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.551042860365441,
+                  "missed_rate": 0.018793142341529435,
+                  "false_alarm_rate": 0.06092285134220618,
+                  "confusion_rate": 0.47132686668170537,
+                  "speaker_count_mae": 5.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08651143711996913,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.004515008203841328,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.5007512101161962,
+                  "missed_rate": 0.07291666145514128,
+                  "false_alarm_rate": 0.0702494652974947,
+                  "confusion_rate": 0.3575850833635602,
+                  "speaker_count_mae": 2.75,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.4173287001335415,
+                  "missed_rate": 0.02114206180525514,
+                  "false_alarm_rate": 0.04444063046626667,
+                  "confusion_rate": 0.3517460078620197,
+                  "speaker_count_mae": 2.75,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.5422908685122899,
+                  "missed_rate": 0.2622553351110497,
+                  "false_alarm_rate": 0.031139961944941015,
+                  "confusion_rate": 0.24889557145629918,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.42707790840435983,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.020494007325092822,
+                  "confusion_rate": 0.24912128703119926,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          },
+          "merged": {
+            "overall": {
+              "strict": {
+                "der": 0.40880790045016313,
+                "missed_rate": 0.16078912907201337,
+                "false_alarm_rate": 0.04360309784888133,
+                "confusion_rate": 0.20441567352926845,
+                "speaker_count_mae": 2.0,
+                "exact_speaker_count_rate": 0.0,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.29974929000967426,
+                "missed_rate": 0.07272437000835778,
+                "false_alarm_rate": 0.025892337751551062,
+                "confusion_rate": 0.20113258224976543,
+                "speaker_count_mae": 2.0,
+                "exact_speaker_count_rate": 0.0,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.6432951893362129,
+                  "missed_rate": 0.2800810488003553,
+                  "false_alarm_rate": 0.016847812723489765,
+                  "confusion_rate": 0.34636632781236776,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.5302623169286829,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.007975968430447384,
+                  "confusion_rate": 0.36482373445016775,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.31880600661014513,
+                  "missed_rate": 0.11176505245006467,
+                  "false_alarm_rate": 0.05277841643914355,
+                  "confusion_rate": 0.15426253772093693,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.2199375140988044,
+                  "missed_rate": 0.0299582675389127,
+                  "false_alarm_rate": 0.03019828558538236,
+                  "confusion_rate": 0.15978096097450936,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.27255295301049004,
+                  "missed_rate": 0.07777683575226325,
+                  "false_alarm_rate": 0.07582425635867222,
+                  "confusion_rate": 0.11895186089955453,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.15244529663884504,
+                  "missed_rate": 0.018793142341529435,
+                  "false_alarm_rate": 0.05050958718700654,
+                  "confusion_rate": 0.08314256711030905,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08715857542708234,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.005162146510954542,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.2686568648297082,
+                  "missed_rate": 0.08948937474202948,
+                  "false_alarm_rate": 0.059594501632249754,
+                  "confusion_rate": 0.11957298845542895,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.1594301916602404,
+                  "missed_rate": 0.02114206180525514,
+                  "false_alarm_rate": 0.036798484022043755,
+                  "confusion_rate": 0.1014896458329415,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.6432951893362129,
+                  "missed_rate": 0.2800810488003553,
+                  "false_alarm_rate": 0.016847812723489765,
+                  "confusion_rate": 0.34636632781236776,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.5302623169286829,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.007975968430447384,
+                  "confusion_rate": 0.36482373445016775,
+                  "speaker_count_mae": 4.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "3dspeaker-campplus-zh-en": {
+        "0.60": {
+          "raw": {
+            "overall": {
+              "strict": {
+                "der": 0.6045716580607697,
+                "missed_rate": 0.1439120724785942,
+                "false_alarm_rate": 0.05596145675069542,
+                "confusion_rate": 0.40469812883148015,
+                "speaker_count_mae": 11.8,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.48341039010432413,
+                "missed_rate": 0.07317584324157198,
+                "false_alarm_rate": 0.03528073620476857,
+                "confusion_rate": 0.37495381065798356,
+                "speaker_count_mae": 11.8,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.5934737195655005,
+                  "missed_rate": 0.2611424574444097,
+                  "false_alarm_rate": 0.02969163055516754,
+                  "confusion_rate": 0.3026396315659233,
+                  "speaker_count_mae": 17.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.4744055101803403,
+                  "missed_rate": 0.15754078709755365,
+                  "false_alarm_rate": 0.019168309819879097,
+                  "confusion_rate": 0.2976964132629076,
+                  "speaker_count_mae": 17.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.6530126454950425,
+                  "missed_rate": 0.07984193131197011,
+                  "false_alarm_rate": 0.06932950136513867,
+                  "confusion_rate": 0.5038412128179337,
+                  "speaker_count_mae": 16.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.5614229641326416,
+                  "missed_rate": 0.030567335889916534,
+                  "false_alarm_rate": 0.040545454545454544,
+                  "confusion_rate": 0.4903101736972705,
+                  "speaker_count_mae": 16.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.7256362983187239,
+                  "missed_rate": 0.07375154476217848,
+                  "false_alarm_rate": 0.0870031613737606,
+                  "confusion_rate": 0.5648815921827849,
+                  "speaker_count_mae": 24.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.6012368599142792,
+                  "missed_rate": 0.01981209113467178,
+                  "false_alarm_rate": 0.06004827430633882,
+                  "confusion_rate": 0.5213764944732687,
+                  "speaker_count_mae": 24.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08651143711996913,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.004515008203841328,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.6112048004402697,
+                  "missed_rate": 0.0738444797438431,
+                  "false_alarm_rate": 0.07166270590736826,
+                  "confusion_rate": 0.4656976147890583,
+                  "speaker_count_mae": 10.5,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.48889188782515475,
+                  "missed_rate": 0.021820772283559352,
+                  "false_alarm_rate": 0.04508877687287227,
+                  "confusion_rate": 0.42198233866872314,
+                  "speaker_count_mae": 10.5,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.5934737195655005,
+                  "missed_rate": 0.2611424574444097,
+                  "false_alarm_rate": 0.02969163055516754,
+                  "confusion_rate": 0.3026396315659233,
+                  "speaker_count_mae": 17.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.4744055101803403,
+                  "missed_rate": 0.15754078709755365,
+                  "false_alarm_rate": 0.019168309819879097,
+                  "confusion_rate": 0.2976964132629076,
+                  "speaker_count_mae": 17.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          },
+          "merged": {
+            "overall": {
+              "strict": {
+                "der": 0.416462024225161,
+                "missed_rate": 0.18307785076409916,
+                "false_alarm_rate": 0.03542124924233988,
+                "confusion_rate": 0.19796292421872203,
+                "speaker_count_mae": 2.0,
+                "exact_speaker_count_rate": 0.0,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.312081354740051,
+                "missed_rate": 0.07317584324157198,
+                "false_alarm_rate": 0.023037528047548092,
+                "confusion_rate": 0.21586798345093092,
+                "speaker_count_mae": 2.0,
+                "exact_speaker_count_rate": 0.0,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.49246312075549287,
+                  "missed_rate": 0.27168895090144035,
+                  "false_alarm_rate": 0.02312862390207179,
+                  "confusion_rate": 0.19764554595198072,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.3765578799592574,
+                  "missed_rate": 0.15754078709755365,
+                  "false_alarm_rate": 0.01346692994196192,
+                  "confusion_rate": 0.2055501629197418,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.4598784308090243,
+                  "missed_rate": 0.15562652679982755,
+                  "false_alarm_rate": 0.0338587440724242,
+                  "confusion_rate": 0.27039315993677254,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.3827365215429731,
+                  "missed_rate": 0.030567335889916534,
+                  "false_alarm_rate": 0.021742386645612455,
+                  "confusion_rate": 0.33042679900744415,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.36672639747090097,
+                  "missed_rate": 0.1272655553958902,
+                  "false_alarm_rate": 0.05608147722373904,
+                  "confusion_rate": 0.18337936485127174,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.26166433566433567,
+                  "missed_rate": 0.01981209113467178,
+                  "false_alarm_rate": 0.03993164899616512,
+                  "confusion_rate": 0.20192059553349875,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08715857542708234,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.005162146510954542,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.3710368225538142,
+                  "missed_rate": 0.13011575840202122,
+                  "false_alarm_rate": 0.04276844567297469,
+                  "confusion_rate": 0.19815261847881827,
+                  "speaker_count_mae": 1.75,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.2728328662516223,
+                  "missed_rate": 0.021820772283559352,
+                  "false_alarm_rate": 0.028863392706001845,
+                  "confusion_rate": 0.22214870126206104,
+                  "speaker_count_mae": 1.75,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.49246312075549287,
+                  "missed_rate": 0.27168895090144035,
+                  "false_alarm_rate": 0.02312862390207179,
+                  "confusion_rate": 0.19764554595198072,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.3765578799592574,
+                  "missed_rate": 0.15754078709755365,
+                  "false_alarm_rate": 0.01346692994196192,
+                  "confusion_rate": 0.2055501629197418,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          }
+        },
+        "0.65": {
+          "raw": {
+            "overall": {
+              "strict": {
+                "der": 0.5879564675942626,
+                "missed_rate": 0.1438557066754921,
+                "false_alarm_rate": 0.055436119637199945,
+                "confusion_rate": 0.38866464128157047,
+                "speaker_count_mae": 10.2,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.4662270487709762,
+                "missed_rate": 0.07296112600920168,
+                "false_alarm_rate": 0.0345935007613313,
+                "confusion_rate": 0.35867242200044325,
+                "speaker_count_mae": 10.2,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.584899036904618,
+                  "missed_rate": 0.2614018429028152,
+                  "false_alarm_rate": 0.029792078332525042,
+                  "confusion_rate": 0.29370511566927776,
+                  "speaker_count_mae": 15.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.4697662641269592,
+                  "missed_rate": 0.15754078709755365,
+                  "false_alarm_rate": 0.01948115651001519,
+                  "confusion_rate": 0.2927443205193904,
+                  "speaker_count_mae": 15.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.6041801983043541,
+                  "missed_rate": 0.07974493461704268,
+                  "false_alarm_rate": 0.06923250467021123,
+                  "confusion_rate": 0.45520275901710017,
+                  "speaker_count_mae": 15.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.5018590119557861,
+                  "missed_rate": 0.030567335889916534,
+                  "false_alarm_rate": 0.039538010376720056,
+                  "confusion_rate": 0.4317536656891495,
+                  "speaker_count_mae": 15.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.7252483115390143,
+                  "missed_rate": 0.0732853858312976,
+                  "false_alarm_rate": 0.08503362552090818,
+                  "confusion_rate": 0.5669293001868084,
+                  "speaker_count_mae": 19.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.6012670877509587,
+                  "missed_rate": 0.018983532596435822,
+                  "false_alarm_rate": 0.057946988495375586,
+                  "confusion_rate": 0.5243365666591473,
+                  "speaker_count_mae": 19.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08651143711996913,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.004515008203841328,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.5897838676189165,
+                  "missed_rate": 0.0735993921276782,
+                  "false_alarm_rate": 0.07076334254731023,
+                  "confusion_rate": 0.44542113294392816,
+                  "speaker_count_mae": 9.0,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.46407263904301543,
+                  "missed_rate": 0.02147535125171629,
+                  "false_alarm_rate": 0.043792766189553675,
+                  "confusion_rate": 0.39880452160174545,
+                  "speaker_count_mae": 9.0,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.584899036904618,
+                  "missed_rate": 0.2614018429028152,
+                  "false_alarm_rate": 0.029792078332525042,
+                  "confusion_rate": 0.29370511566927776,
+                  "speaker_count_mae": 15.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.4697662641269592,
+                  "missed_rate": 0.15754078709755365,
+                  "false_alarm_rate": 0.01948115651001519,
+                  "confusion_rate": 0.2927443205193904,
+                  "speaker_count_mae": 15.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          },
+          "merged": {
+            "overall": {
+              "strict": {
+                "der": 0.42827394798023516,
+                "missed_rate": 0.1839570790066545,
+                "false_alarm_rate": 0.035118087336071906,
+                "confusion_rate": 0.20919878163750877,
+                "speaker_count_mae": 2.0,
+                "exact_speaker_count_rate": 0.0,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.31405759507697173,
+                "missed_rate": 0.07296112600920168,
+                "false_alarm_rate": 0.022712441597994276,
+                "confusion_rate": 0.21838402746977578,
+                "speaker_count_mae": 2.0,
+                "exact_speaker_count_rate": 0.0,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.5236595845751975,
+                  "missed_rate": 0.27578000053362883,
+                  "false_alarm_rate": 0.02156948605790082,
+                  "confusion_rate": 0.2263100979836678,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.3822467459695691,
+                  "missed_rate": 0.15754078709755365,
+                  "false_alarm_rate": 0.012506451980195956,
+                  "confusion_rate": 0.2121995068918195,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.45995114240551804,
+                  "missed_rate": 0.15562652679982755,
+                  "false_alarm_rate": 0.03393145566891795,
+                  "confusion_rate": 0.27039315993677254,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.3827365215429731,
+                  "missed_rate": 0.030567335889916534,
+                  "false_alarm_rate": 0.021742386645612455,
+                  "confusion_rate": 0.33042679900744415,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.3671728696651818,
+                  "missed_rate": 0.1248748383388418,
+                  "false_alarm_rate": 0.05703707429228338,
+                  "confusion_rate": 0.18526095703405662,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.2609837581773065,
+                  "missed_rate": 0.018983532596435822,
+                  "false_alarm_rate": 0.04007963004737198,
+                  "confusion_rate": 0.20192059553349875,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08715857542708234,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.005162146510954542,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.37126277344873737,
+                  "missed_rate": 0.12907530862653377,
+                  "false_alarm_rate": 0.04321596978149116,
+                  "confusion_rate": 0.19897149504071243,
+                  "speaker_count_mae": 1.75,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.2725491376229616,
+                  "missed_rate": 0.02147535125171629,
+                  "false_alarm_rate": 0.028925085109184272,
+                  "confusion_rate": 0.22214870126206104,
+                  "speaker_count_mae": 1.75,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.5236595845751975,
+                  "missed_rate": 0.27578000053362883,
+                  "false_alarm_rate": 0.02156948605790082,
+                  "confusion_rate": 0.2263100979836678,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.3822467459695691,
+                  "missed_rate": 0.15754078709755365,
+                  "false_alarm_rate": 0.012506451980195956,
+                  "confusion_rate": 0.2121995068918195,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          }
+        },
+        "0.70": {
+          "raw": {
+            "overall": {
+              "strict": {
+                "der": 0.5338669426503396,
+                "missed_rate": 0.14335553845879848,
+                "false_alarm_rate": 0.055933312992063194,
+                "confusion_rate": 0.33457809119947796,
+                "speaker_count_mae": 7.0,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.4205896112986745,
+                "missed_rate": 0.07282304757117866,
+                "false_alarm_rate": 0.03498061143727904,
+                "confusion_rate": 0.31278595229021683,
+                "speaker_count_mae": 7.0,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.5488691515981922,
+                  "missed_rate": 0.26097807884208823,
+                  "false_alarm_rate": 0.03014521504979751,
+                  "confusion_rate": 0.25774585770630637,
+                  "speaker_count_mae": 7.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.44125565692474955,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.01948115651001519,
+                  "confusion_rate": 0.2643118863666666,
+                  "speaker_count_mae": 7.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.5446156056904727,
+                  "missed_rate": 0.07952349475499354,
+                  "false_alarm_rate": 0.06925348469607702,
+                  "confusion_rate": 0.3958386262394022,
+                  "speaker_count_mae": 12.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.44106925332731783,
+                  "missed_rate": 0.029996390706068125,
+                  "false_alarm_rate": 0.039491540717347166,
+                  "confusion_rate": 0.3715813219039026,
+                  "speaker_count_mae": 12.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.6357251041816353,
+                  "missed_rate": 0.07225262250323322,
+                  "false_alarm_rate": 0.08635292427072856,
+                  "confusion_rate": 0.4771195574076735,
+                  "speaker_count_mae": 14.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.5275790660951951,
+                  "missed_rate": 0.019135799684186782,
+                  "false_alarm_rate": 0.05948725468080306,
+                  "confusion_rate": 0.4489560117302053,
+                  "speaker_count_mae": 14.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08651143711996913,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.004515008203841328,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.524900251403985,
+                  "missed_rate": 0.07305355780415504,
+                  "false_alarm_rate": 0.07134663731535565,
+                  "confusion_rate": 0.38050005628447425,
+                  "speaker_count_mae": 7.0,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.40800966765098656,
+                  "missed_rate": 0.021300806891492847,
+                  "false_alarm_rate": 0.04441552090582505,
+                  "confusion_rate": 0.34229333985366867,
+                  "speaker_count_mae": 7.0,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.5488691515981922,
+                  "missed_rate": 0.26097807884208823,
+                  "false_alarm_rate": 0.03014521504979751,
+                  "confusion_rate": 0.25774585770630637,
+                  "speaker_count_mae": 7.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.44125565692474955,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.01948115651001519,
+                  "confusion_rate": 0.2643118863666666,
+                  "speaker_count_mae": 7.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          },
+          "merged": {
+            "overall": {
+              "strict": {
+                "der": 0.36417773155433986,
+                "missed_rate": 0.18120752381699826,
+                "false_alarm_rate": 0.0360939594451961,
+                "confusion_rate": 0.14687624829214554,
+                "speaker_count_mae": 1.8,
+                "exact_speaker_count_rate": 0.0,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.25021069822618314,
+                "missed_rate": 0.07282304757117866,
+                "false_alarm_rate": 0.02329836885637908,
+                "confusion_rate": 0.1540892817986254,
+                "speaker_count_mae": 1.8,
+                "exact_speaker_count_rate": 0.0,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.3532979568817452,
+                  "missed_rate": 0.2684155043237013,
+                  "false_alarm_rate": 0.024304699961965867,
+                  "confusion_rate": 0.06057775259607804,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.21401185480391158,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.014214208677857361,
+                  "confusion_rate": 0.042335032077986424,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.46026627388992675,
+                  "missed_rate": 0.15526282511855152,
+                  "false_alarm_rate": 0.03456186233654261,
+                  "confusion_rate": 0.27044158643483257,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.38219512745319195,
+                  "missed_rate": 0.029996390706068125,
+                  "false_alarm_rate": 0.02169591698623957,
+                  "confusion_rate": 0.33050281976088425,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.3655197585860038,
+                  "missed_rate": 0.12525865785313983,
+                  "false_alarm_rate": 0.05623279206782583,
+                  "confusion_rate": 0.1840283086650381,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.2607976539589443,
+                  "missed_rate": 0.019135799684186782,
+                  "false_alarm_rate": 0.0398935258290097,
+                  "confusion_rate": 0.2017683284457478,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08715857542708234,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.005162146510954542,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.37068047929356734,
+                  "missed_rate": 0.12908406398919336,
+                  "false_alarm_rate": 0.04314029843279008,
+                  "confusion_rate": 0.19845611687158385,
+                  "speaker_count_mae": 1.75,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.2722458479884139,
+                  "missed_rate": 0.021300806891492847,
+                  "false_alarm_rate": 0.028828126469426524,
+                  "confusion_rate": 0.22211691462749453,
+                  "speaker_count_mae": 1.75,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.3532979568817452,
+                  "missed_rate": 0.2684155043237013,
+                  "false_alarm_rate": 0.024304699961965867,
+                  "confusion_rate": 0.06057775259607804,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.21401185480391158,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.014214208677857361,
+                  "confusion_rate": 0.042335032077986424,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          }
+        },
+        "0.75": {
+          "raw": {
+            "overall": {
+              "strict": {
+                "der": 0.4970993727151544,
+                "missed_rate": 0.14291549376541374,
+                "false_alarm_rate": 0.0547732734498866,
+                "confusion_rate": 0.2994106054998541,
+                "speaker_count_mae": 4.8,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.3842076966277586,
+                "missed_rate": 0.0726158714558723,
+                "false_alarm_rate": 0.034122034799156965,
+                "confusion_rate": 0.27746979037272934,
+                "speaker_count_mae": 4.8,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.5293380229889387,
+                  "missed_rate": 0.2609957618362272,
+                  "false_alarm_rate": 0.02949188596456809,
+                  "confusion_rate": 0.2388503751881434,
+                  "speaker_count_mae": 5.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.4166799658695848,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.01948115651001519,
+                  "confusion_rate": 0.23973619531150184,
+                  "speaker_count_mae": 5.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.5319285816927719,
+                  "missed_rate": 0.07949288690903866,
+                  "false_alarm_rate": 0.06931987354504958,
+                  "confusion_rate": 0.3831158212386837,
+                  "speaker_count_mae": 9.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.42731288066771933,
+                  "missed_rate": 0.029996390706068125,
+                  "false_alarm_rate": 0.03926257613354388,
+                  "confusion_rate": 0.35805391382810736,
+                  "speaker_count_mae": 9.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.5402567897686449,
+                  "missed_rate": 0.07064348325908895,
+                  "false_alarm_rate": 0.08292513292139675,
+                  "confusion_rate": 0.3866881735881592,
+                  "speaker_count_mae": 8.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.436827656214753,
+                  "missed_rate": 0.018336341078276565,
+                  "false_alarm_rate": 0.056403113016016235,
+                  "confusion_rate": 0.36208820212046017,
+                  "speaker_count_mae": 8.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08651143711996913,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.004515008203841328,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.47783060874785804,
+                  "missed_rate": 0.07233993320909057,
+                  "false_alarm_rate": 0.06988374129154107,
+                  "confusion_rate": 0.33560693424722643,
+                  "speaker_count_mae": 4.75,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.36444100663945683,
+                  "missed_rate": 0.020967517445031694,
+                  "false_alarm_rate": 0.04303430699494048,
+                  "confusion_rate": 0.3004391821994847,
+                  "speaker_count_mae": 4.75,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.5293380229889387,
+                  "missed_rate": 0.2609957618362272,
+                  "false_alarm_rate": 0.02949188596456809,
+                  "confusion_rate": 0.2388503751881434,
+                  "speaker_count_mae": 5.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.4166799658695848,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.01948115651001519,
+                  "confusion_rate": 0.23973619531150184,
+                  "speaker_count_mae": 5.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          },
+          "merged": {
+            "overall": {
+              "strict": {
+                "der": 0.2907924307772159,
+                "missed_rate": 0.15671673894080435,
+                "false_alarm_rate": 0.048883869027010765,
+                "confusion_rate": 0.0851918228094008,
+                "speaker_count_mae": 1.4,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.1672253815995224,
+                "missed_rate": 0.0726158714558723,
+                "false_alarm_rate": 0.03126915421812383,
+                "confusion_rate": 0.06334035592552627,
+                "speaker_count_mae": 1.4,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.3341619228634313,
+                  "missed_rate": 0.26348529721817204,
+                  "false_alarm_rate": 0.028503103156205186,
+                  "confusion_rate": 0.04217352248905407,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.19232702165779703,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.018021205289380098,
+                  "confusion_rate": 0.01684320232034914,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.3275424629975571,
+                  "missed_rate": 0.11112329357666331,
+                  "false_alarm_rate": 0.05524040810461273,
+                  "confusion_rate": 0.1611787613162811,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.22908211143695012,
+                  "missed_rate": 0.029996390706068125,
+                  "false_alarm_rate": 0.033208436724565756,
+                  "confusion_rate": 0.16587728400631627,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.25511711452794944,
+                  "missed_rate": 0.08626023854002013,
+                  "false_alarm_rate": 0.07674177324328209,
+                  "confusion_rate": 0.09211510274464724,
+                  "speaker_count_mae": 0.0,
+                  "exact_speaker_count_rate": 1.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.12534694337920144,
+                  "missed_rate": 0.018336341078276565,
+                  "false_alarm_rate": 0.05358019399954883,
+                  "confusion_rate": 0.05343040830137604,
+                  "speaker_count_mae": 0.0,
+                  "exact_speaker_count_rate": 1.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08715857542708234,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.005162146510954542,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.2648708584007705,
+                  "missed_rate": 0.09290209003014346,
+                  "false_alarm_rate": 0.061065277482458005,
+                  "confusion_rate": 0.11090349088816902,
+                  "speaker_count_mae": 1.25,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.15194537965279215,
+                  "missed_rate": 0.020967517445031694,
+                  "false_alarm_rate": 0.03933351515037523,
+                  "confusion_rate": 0.09164434705738522,
+                  "speaker_count_mae": 1.25,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.3341619228634313,
+                  "missed_rate": 0.26348529721817204,
+                  "false_alarm_rate": 0.028503103156205186,
+                  "confusion_rate": 0.04217352248905407,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.19232702165779703,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.018021205289380098,
+                  "confusion_rate": 0.01684320232034914,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          }
+        },
+        "0.90": {
+          "raw": {
+            "overall": {
+              "strict": {
+                "der": 0.4938120329638177,
+                "missed_rate": 0.14301659992472818,
+                "false_alarm_rate": 0.054914070528885424,
+                "confusion_rate": 0.2958813625102041,
+                "speaker_count_mae": 2.6,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.3961125483077237,
+                "missed_rate": 0.07260599200793584,
+                "false_alarm_rate": 0.034045746754440595,
+                "confusion_rate": 0.28946080954534725,
+                "speaker_count_mae": 2.6,
+                "exact_speaker_count_rate": 0.2,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.5275894992312082,
+                  "missed_rate": 0.2610133401972648,
+                  "false_alarm_rate": 0.02949188596456809,
+                  "confusion_rate": 0.2370842730693754,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.4166799658695848,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.01948115651001519,
+                  "confusion_rate": 0.23973619531150184,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.5163790774536571,
+                  "missed_rate": 0.07906078459548786,
+                  "false_alarm_rate": 0.06852406955022274,
+                  "confusion_rate": 0.36879422330794653,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.44008504398826975,
+                  "missed_rate": 0.0299582675389127,
+                  "false_alarm_rate": 0.0384013083690503,
+                  "confusion_rate": 0.37172546808030676,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.5461393878430809,
+                  "missed_rate": 0.07142261819226901,
+                  "false_alarm_rate": 0.08423782152608134,
+                  "confusion_rate": 0.3904789481247306,
+                  "speaker_count_mae": 5.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.46999436047823145,
+                  "missed_rate": 0.018336341078276565,
+                  "false_alarm_rate": 0.05696999774419129,
+                  "confusion_rate": 0.3946880216557636,
+                  "speaker_count_mae": 5.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08651143711996913,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.004515008203841328,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.5,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.47362353191329687,
+                  "missed_rate": 0.07249096321496917,
+                  "false_alarm_rate": 0.07010869157358882,
+                  "confusion_rate": 0.3310238771247389,
+                  "speaker_count_mae": 2.5,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.38359264205240096,
+                  "missed_rate": 0.020951624127748418,
+                  "false_alarm_rate": 0.04291158049165836,
+                  "confusion_rate": 0.3197294374329942,
+                  "speaker_count_mae": 2.5,
+                  "exact_speaker_count_rate": 0.25,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.5275894992312082,
+                  "missed_rate": 0.2610133401972648,
+                  "false_alarm_rate": 0.02949188596456809,
+                  "confusion_rate": 0.2370842730693754,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.4166799658695848,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.01948115651001519,
+                  "confusion_rate": 0.23973619531150184,
+                  "speaker_count_mae": 3.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          },
+          "merged": {
+            "overall": {
+              "strict": {
+                "der": 0.3146113665947676,
+                "missed_rate": 0.15736615910696214,
+                "false_alarm_rate": 0.046158073589078814,
+                "confusion_rate": 0.1110871338987267,
+                "speaker_count_mae": 1.6,
+                "exact_speaker_count_rate": 0.0,
+                "scored_reference_seconds": 2554.7405,
+                "n_recordings": 5
+              },
+              "forgiving": {
+                "der": 0.1969684826319598,
+                "missed_rate": 0.07260599200793584,
+                "false_alarm_rate": 0.0288603226697846,
+                "confusion_rate": 0.09550216795423934,
+                "speaker_count_mae": 1.6,
+                "exact_speaker_count_rate": 0.0,
+                "scored_reference_seconds": 1710.6218999999999,
+                "n_recordings": 5
+              }
+            },
+            "by_corpus": {
+              "aishell4": {
+                "strict": {
+                  "der": 0.3351682840328318,
+                  "missed_rate": 0.2610133401972648,
+                  "false_alarm_rate": 0.02949188596456809,
+                  "confusion_rate": 0.0446630578709989,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.1937869728784321,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.01948115651001519,
+                  "confusion_rate": 0.01684320232034914,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              },
+              "ami_ihm": {
+                "strict": {
+                  "der": 0.2653763471763184,
+                  "missed_rate": 0.08131685587009628,
+                  "false_alarm_rate": 0.06389337548498347,
+                  "confusion_rate": 0.12016611582123868,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.15405977893074668,
+                  "missed_rate": 0.0299582675389127,
+                  "false_alarm_rate": 0.03546808030678999,
+                  "confusion_rate": 0.088633431085044,
+                  "speaker_count_mae": 1.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "ami_sdm": {
+                "strict": {
+                  "der": 0.4033435838482541,
+                  "missed_rate": 0.12184566748095992,
+                  "false_alarm_rate": 0.0567240982899842,
+                  "confusion_rate": 0.22477381807730995,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 695.9,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.3130112790435371,
+                  "missed_rate": 0.018336341078276565,
+                  "false_alarm_rate": 0.0398935258290097,
+                  "confusion_rate": 0.25478141213625083,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 443.3,
+                  "n_recordings": 1
+                }
+              },
+              "voxconverse": {
+                "strict": {
+                  "der": 0.08715857542708234,
+                  "missed_rate": 0.05401553904063315,
+                  "false_alarm_rate": 0.027980889875494647,
+                  "confusion_rate": 0.005162146510954542,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 207.22,
+                  "n_recordings": 2
+                },
+                "forgiving": {
+                  "der": 0.025185017539889103,
+                  "missed_rate": 0.004920787597600995,
+                  "false_alarm_rate": 0.018962883331447324,
+                  "confusion_rate": 0.001301346610840783,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 176.74,
+                  "n_recordings": 2
+                }
+              }
+            },
+            "by_language": {
+              "en": {
+                "strict": {
+                  "der": 0.3023246738627409,
+                  "missed_rate": 0.09541713049242662,
+                  "false_alarm_rate": 0.05611931057772886,
+                  "confusion_rate": 0.15078823279258546,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 1599.02,
+                  "n_recordings": 4
+                },
+                "forgiving": {
+                  "der": 0.19890514793010705,
+                  "missed_rate": 0.020951624127748418,
+                  "false_alarm_rate": 0.03456965787048358,
+                  "confusion_rate": 0.14338386593187505,
+                  "speaker_count_mae": 1.5,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 1063.34,
+                  "n_recordings": 4
+                }
+              },
+              "zh": {
+                "strict": {
+                  "der": 0.3351682840328318,
+                  "missed_rate": 0.2610133401972648,
+                  "false_alarm_rate": 0.02949188596456809,
+                  "confusion_rate": 0.0446630578709989,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 955.7205,
+                  "n_recordings": 1
+                },
+                "forgiving": {
+                  "der": 0.1937869728784321,
+                  "missed_rate": 0.1574626140480678,
+                  "false_alarm_rate": 0.01948115651001519,
+                  "confusion_rate": 0.01684320232034914,
+                  "speaker_count_mae": 2.0,
+                  "exact_speaker_count_rate": 0.0,
+                  "scored_reference_seconds": 647.2819,
+                  "n_recordings": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "yueCerLt15": {
+      "threshold": "< 15.0%",
+      "measured": "44.44%",
+      "verdict": "FAIL"
+    },
+    "unsaidHintsLt10": {
+      "threshold": "< 10",
+      "measured": "2",
+      "verdict": "PASS"
+    },
+    "silencePhantomLt2": {
+      "threshold": "< 2.0%",
+      "measured": "50.0% (10/20)",
+      "verdict": "FAIL"
+    },
+    "babbleLoopsLt2": {
+      "threshold": "< 2.0%",
+      "measured": "3.3% (1/30)",
+      "verdict": "FAIL"
+    },
+    "cpuRtfGe2x": {
+      "threshold": ">= 2.0x (2t / 4t)",
+      "measured": "3.62x / 3.03x",
+      "verdict": "PASS"
+    },
+    "digitsControlTokenIntegrity": {
+      "threshold": "0 control token leaks (<digits>/<nodigits>/<|...|>)",
+      "measured": "0 leaks; 19/22 digit tokens matched",
+      "verdict": "PASS"
+    }
+  }
+}

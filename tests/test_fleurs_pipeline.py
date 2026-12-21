@@ -131,10 +131,7 @@ def _measure_workflow() -> dict:
 def test_measure_speech_workflow_has_no_expression_in_run_blocks() -> None:
     workflow = _measure_workflow()
     run_steps = [
-        step
-        for job in workflow["jobs"].values()
-        for step in job.get("steps", [])
-        if "run" in step
+        step for job in workflow["jobs"].values() for step in job.get("steps", []) if "run" in step
     ]
     assert run_steps
     for step in run_steps:
@@ -163,9 +160,7 @@ def test_measure_speech_workflow_disables_persisted_credentials() -> None:
 
 def test_measure_speech_workflow_splits_models_safely() -> None:
     workflow = _measure_workflow()
-    plan_step = next(
-        step for step in workflow["jobs"]["plan"]["steps"] if step.get("id") == "plan"
-    )
+    plan_step = next(step for step in workflow["jobs"]["plan"]["steps"] if step.get("id") == "plan")
     script = plan_step["run"]
     assert "set -euo pipefail" in script
     assert re.search(r'(?<!")\$MODELS\b', script) is None

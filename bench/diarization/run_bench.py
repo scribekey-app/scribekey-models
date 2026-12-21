@@ -343,13 +343,17 @@ def _summarize_sweep(records: list[dict[str, Any]]) -> dict[str, Any]:
                     for corp in corpora:
                         c_items = [it for it in items if it["corpus"] == corp]
                         stage_data["by_corpus"].setdefault(corp, {})[metric_kind] = (
-                            aggregate_scores([_dict_to_der(it[stage][metric_kind]) for it in c_items])
+                            aggregate_scores(
+                                [_dict_to_der(it[stage][metric_kind]) for it in c_items]
+                            )
                         )
                     langs = sorted({it["language"] for it in items})
                     for lang in langs:
                         l_items = [it for it in items if it["language"] == lang]
                         stage_data["by_language"].setdefault(lang, {})[metric_kind] = (
-                            aggregate_scores([_dict_to_der(it[stage][metric_kind]) for it in l_items])
+                            aggregate_scores(
+                                [_dict_to_der(it[stage][metric_kind]) for it in l_items]
+                            )
                         )
                 entry[stage] = stage_data
             summary[emb_id][thr_str] = entry
@@ -365,9 +369,7 @@ def run_sweep(args: argparse.Namespace) -> None:
         if args.embeddings
         else EMBEDDING_MODELS
     )
-    thresholds = (
-        [float(x) for x in args.thresholds.split(",")] if args.thresholds else THRESHOLDS
-    )
+    thresholds = [float(x) for x in args.thresholds.split(",")] if args.thresholds else THRESHOLDS
 
     batches: list[dict[str, Any]] = []
     for emb in selected_embs:

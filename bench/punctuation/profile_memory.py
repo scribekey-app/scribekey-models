@@ -74,7 +74,9 @@ def _load_30s_audio_and_text() -> tuple[np.ndarray, str]:
     # Build a realistic ~30 s English raw CTC hypothesis from the generated slice.
     en_slice = CACHE / "slices" / "en.jsonl"
     if en_slice.exists():
-        rows = [json.loads(line) for line in en_slice.read_text(encoding="utf-8").splitlines() if line]
+        rows = [
+            json.loads(line) for line in en_slice.read_text(encoding="utf-8").splitlines() if line
+        ]
         buf: list[str] = []
         dur = 0.0
         for r in rows:
@@ -168,7 +170,14 @@ def main() -> None:
     profiles: dict[str, Any] = {}
     for cfg in CONFIGS:
         out = subprocess.check_output(
-            [sys.executable, str(Path(__file__).resolve()), "--worker", cfg, "--threads", str(args.threads)],
+            [
+                sys.executable,
+                str(Path(__file__).resolve()),
+                "--worker",
+                cfg,
+                "--threads",
+                str(args.threads),
+            ],
             text=True,
         )
         # Take the last JSON line in case sherpa-onnx prints log lines before it.
@@ -185,7 +194,9 @@ def main() -> None:
     base_rss = profiles["baseline-asr-only"]["memFinal"].get("peakRssMb", 0.0)
     for cfg, data in profiles.items():
         data["pssDeltaVsBaselineMb"] = round(data["memFinal"].get("pssMb", 0.0) - base_pss, 1)
-        data["peakRssDeltaVsBaselineMb"] = round(data["memFinal"].get("peakRssMb", 0.0) - base_rss, 1)
+        data["peakRssDeltaVsBaselineMb"] = round(
+            data["memFinal"].get("peakRssMb", 0.0) - base_rss, 1
+        )
 
     if RESULTS_PATH.exists():
         summary = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
@@ -199,7 +210,9 @@ def main() -> None:
         ),
         "configs": profiles,
     }
-    RESULTS_PATH.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    RESULTS_PATH.write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     print(f"Updated {RESULTS_PATH}", flush=True)
 
 

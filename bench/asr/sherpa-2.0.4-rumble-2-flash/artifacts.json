@@ -1,0 +1,133 @@
+{
+  "sherpaOnnxVersion": "2.0.4",
+  "verifiedOn": "2026-12-20",
+  "hostArch": "x86_64-avx2",
+  "models": {
+    "rumble-2-flash-int8": {
+      "role": "candidate",
+      "license": "Apache-2.0",
+      "sherpaConfigType": "qwen3_asr",
+      "isAttentionDecoder": true,
+      "supportsHotwords": true,
+      "upstreamModelRepository": "Reson8/Rumble-2-Flash",
+      "upstreamExportUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-rumble-2-flash-int8-2026-12-04.tar.bz2",
+      "tarballFile": "sherpa-onnx-rumble-2-flash-int8-2026-12-04.tar.bz2",
+      "tarballSizeBytes": 559668201,
+      "tarballSha256": "c79f486d5a042af4c1ab7b53e481422fa7692a02a5f3bc8985e2c984439d1c41",
+      "avx2Qint8Note": "The official tarball ships signed QInt8 (u8s8) MatMulInteger weights in encoder.int8.onnx (110 nodes) and decoder.int8.onnx (99 nodes). On AVX2-only x86_64 CPUs without AVX-512 VNNI, ORT's 16-bit VPMADDUBSW accumulator saturates and collapses decoding into repetition loops. Benchmark evaluation applies the exact lossless algebraic identity W_u8 = W_i8 + 128, b_zero_point = 128 (bit-identical weights, zero re-quantization) to match ARM64 / Apple Silicon / AVX-512 VNNI arithmetic.",
+      "sherpa204LoadOk": true,
+      "sherpa204DecodeOk": true,
+      "supportedBenchmarkLanguages": ["yue", "zh", "ar", "hi", "vi", "th", "id", "ja", "ko", "el", "pl"],
+      "extractedTotalBytes": 658225779,
+      "files": [
+        {
+          "name": "conv_frontend.onnx",
+          "sizeBytes": 44147300,
+          "sha256": "4d705c520fc7cd77faed8443ca62adb342378b64582d342a89d60a8b9567b0cd"
+        },
+        {
+          "name": "encoder.int8.onnx",
+          "sizeBytes": 177181270,
+          "sha256": "929b6873de1261ef9fa50a8c875fd0af44bb095d042ecb67c7d1db93c3254cae"
+        },
+        {
+          "name": "decoder.int8.onnx",
+          "sizeBytes": 426401381,
+          "sha256": "cce835bdd140e68fb1e7fdae13b54f39137c835545176418e9798cc60d7d1caa"
+        },
+        {
+          "name": "LICENSE",
+          "sizeBytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "name": "tokenizer/added_tokens.json",
+          "sizeBytes": 1639,
+          "sha256": "ca825ba68681938616256c9a740b1bf1a5c226b64f0c65fb1abec023eeb6145e"
+        },
+        {
+          "name": "tokenizer/config.json",
+          "sizeBytes": 2710,
+          "sha256": "d26bf65930f3a74b44a781ddb007cd206cacb080b618f9ec96ce05392cb7f166"
+        },
+        {
+          "name": "tokenizer/generation_config.json",
+          "sizeBytes": 162,
+          "sha256": "14c323ea60f6cb2638bb5a9265aee48a12856df12bdd18a18e86c4642f05e117"
+        },
+        {
+          "name": "tokenizer/merges.txt",
+          "sizeBytes": 1075910,
+          "sha256": "ca57770275b525f8766ed68bf4b2d1d66b85adc41b06d8b5686cc3ca2b808aa9"
+        },
+        {
+          "name": "tokenizer/special_tokens_map.json",
+          "sizeBytes": 4264,
+          "sha256": "ced5ccb5336053ae8516dfb0dbab8498dfff3150d67d5a29f403471bba8d988"
+        },
+        {
+          "name": "tokenizer/tokenizer.json",
+          "sizeBytes": 7422837,
+          "sha256": "60d63d6d615abcf61470a29a74b8c7434a96f87f2e97bca710cb767e076c0040"
+        },
+        {
+          "name": "tokenizer/tokenizer_config.json",
+          "sizeBytes": 13640,
+          "sha256": "aff598d797fad6076b5cae243cdec760d3502f20aa5754f3c7f55ae4877fc5cb"
+        },
+        {
+          "name": "tokenizer/vocab.json",
+          "sizeBytes": 1961918,
+          "sha256": "c5e356c0638515539c196bca5da724fcf35a91fceaf1a2204c2a7193adc21059"
+        }
+      ]
+    },
+    "sensevoice-small": {
+      "role": "baseline-stable",
+      "license": "FunASR-Model-License",
+      "sherpaConfigType": "sense_voice",
+      "isAttentionDecoder": false,
+      "supportsHotwords": false,
+      "catalogueModelId": "sensevoice-small",
+      "upstreamRepository": "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+      "upstreamRevision": "2365baeacb507f821a0c8120fcee3d484dba7a07",
+      "sherpa204LoadOk": true,
+      "sherpa204DecodeOk": true,
+      "supportedBenchmarkLanguages": ["yue", "zh", "ja", "ko"]
+    },
+    "qwen3-asr-0.6b": {
+      "role": "baseline-experimental",
+      "license": "Apache-2.0",
+      "sherpaConfigType": "qwen3_asr",
+      "isAttentionDecoder": true,
+      "supportsHotwords": true,
+      "catalogueModelId": "qwen3-asr-0.6b",
+      "upstreamRepository": "csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25",
+      "upstreamRevision": "68818b2313fe77bd06f6a7c5068ff3ef59d02b8a",
+      "sherpa204LoadOk": true,
+      "sherpa204DecodeOk": true,
+      "supportedBenchmarkLanguages": ["yue", "zh", "ar", "hi", "vi", "th", "id", "ja", "ko", "el", "pl"]
+    },
+    "diarization-segmentation": {
+      "role": "diarization-segmentation",
+      "license": "MIT",
+      "fileName": "pyannote-segmentation-3.0-int8.onnx",
+      "sizeBytes": 1540514,
+      "sha256": "10a438c2e0d90ed5f5da545cec2244d887315f6dbbbf1d3d564d00745b01952e"
+    },
+    "nemo-titanet-small": {
+      "role": "diarization-embedding-shipped",
+      "license": "Apache-2.0",
+      "fileName": "nemo_en_titanet_small.onnx",
+      "sizeBytes": 40257283,
+      "sha256": "ad4a1802485d8b34c722d2a9d04249662f2ece5d28a7a039063ca22f515a789e"
+    },
+    "3dspeaker-campplus-zh-en": {
+      "role": "diarization-embedding-candidate",
+      "license": "Apache-2.0",
+      "fileName": "3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+      "sizeBytes": 28281165,
+      "sha256": "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b"
+    }
+  }
+}

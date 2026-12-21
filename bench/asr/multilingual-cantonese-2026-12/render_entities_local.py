@@ -57,7 +57,9 @@ def main() -> None:
         for voice_name, sid in VOICES:
             for i, s in enumerate(cases.SENTENCES):
                 wav_path = out_dir / "entities" / f"{voice_name}-{i:02d}.wav"
-                chunks = list(voice.synthesize(cases.spoken(s), syn_config=SynthesisConfig(speaker_id=sid)))
+                chunks = list(
+                    voice.synthesize(cases.spoken(s), syn_config=SynthesisConfig(speaker_id=sid))
+                )
                 raw = np.concatenate([c.audio_float_array for c in chunks]).astype(np.float32)
                 src_rate = chunks[0].sample_rate
                 x = resample_linear(raw, src_rate, RATE)

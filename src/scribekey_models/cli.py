@@ -13,6 +13,7 @@ import yaml
 from scribekey_models import cloud_refresh
 from scribekey_models.bpe_vocab import build as build_bpe_vocab
 from scribekey_models.catalog import (
+    CLOUD_TIERS_MAX_AGE_DAYS,
     GENERATED_DIR,
     ROOT,
     export_generated,
@@ -24,10 +25,15 @@ from scribekey_models.catalog import (
     generate_search_catalog,
     generate_speech_catalog,
     load_all_releases_data,
+    load_cloud_tiers_data,
     validate,
+    validate_cloud_tiers,
+    validate_cloud_tiers_coverage,
+    validate_cloud_tiers_freshness,
 )
 from scribekey_models.cleanbench import BENCH_DIR, CANDIDATES_FILE, V2_CANDIDATES_FILE
 from scribekey_models.cleanbench import run as run_cleanbench
+from scribekey_models.guardrails import check_cloud_tiers_channel_drift
 from scribekey_models.health import DEFAULT_MAX_WORKERS, check_channel_sources, write_report
 from scribekey_models.mirror import (
     check_mirror_configuration,
@@ -57,6 +63,23 @@ def _parser() -> argparse.ArgumentParser:
     subparsers.add_parser(
         "validate",
         help="Validate catalogues, channels, releases, signatures, and guardrails",
+    )
+
+    # check-drift
+    drift_cmd = subparsers.add_parser(
+        "check-drift",
+        help="Check for unpromoted retired models between generated/cloud_model_tiers.json and a channel",
+    )
+    drift_cmd.add_argument(
+        "--channel",
+        choices=["qa", "stable"],
+        default="stable",
+        help="Published channel manifest to compare against (default: stable)",
+    )
+    drift_cmd.add_argument(
+        "--strict",
+        action="store_true",
+        help="Exit non-zero when unpromoted retired models are detected",
     )
 
     # generate
@@ -161,12 +184,20 @@ def _parser() -> argparse.ArgumentParser:
     )
 
     # keygen
-    keygen_cmd = subparsers.add_parser("keygen", help="Generate a P-256 ECDSA keypair for release signing")
-    keygen_cmd.add_argument("--out-public", type=Path, default=None, help="Path to write public key PEM")
-    keygen_cmd.add_argument("--out-private", type=Path, default=None, help="Path to write private key PEM")
+    keygen_cmd = subparsers.add_parser(
+        "keygen", help="Generate a P-256 ECDSA keypair for release signing"
+    )
+    keygen_cmd.add_argument(
+        "--out-public", type=Path, default=None, help="Path to write public key PEM"
+    )
+    keygen_cmd.add_argument(
+        "--out-private", type=Path, default=None, help="Path to write private key PEM"
+    )
 
     # mirror
-    mirror_cmd = subparsers.add_parser("mirror", help="Inspect and dry-run redistribution-cleared mirror assets")
+    mirror_cmd = subparsers.add_parser(
+        "mirror", help="Inspect and dry-run redistribution-cleared mirror assets"
+    )
     mirror_subs = mirror_cmd.add_subparsers(dest="mirror_command", required=True)
     m_plan = mirror_subs.add_parser("plan", help="Plan mirror assets for a release")
     m_plan.add_argument("--release", required=True, help="Release ID (e.g. 2026.09.1)")
@@ -185,6 +216,26 @@ def _parser() -> argparse.ArgumentParser:
         "--yes",
         action="store_true",
         help="Run the printed git and gh commands (requires --open-pr)",
+    )
+    cloud_check_tiers_cmd = cloud_subs.add_parser(
+        "check-tiers",
+        help="Check cloud_tiers.json 14-slot provider coverage and 14-day freshness",
+    )
+    cloud_check_tiers_cmd.add_argument(
+        "--max-age-days",
+        type=int,
+        default=CLOUD_TIERS_MAX_AGE_DAYS,
+        help="Maximum allowed age in days for generatedAt and evaluated timestamps",
+    )
+    cloud_check_tiers_cmd.add_argument(
+        "--as-of",
+        default=None,
+        help="Reference ISO date (YYYY-MM-DD) for age checks; defaults to today (UTC)",
+    )
+    cloud_check_tiers_cmd.add_argument(
+        "--warn-on-stale",
+        action="store_true",
+        help="Emit warnings instead of failing when wall-clock freshness exceeds --max-age-days",
     )
 
     # health
@@ -282,7 +333,9 @@ def _parser() -> argparse.ArgumentParser:
     )
     bpe_source = bpe_cmd.add_mutually_exclusive_group(required=True)
     bpe_source.add_argument("--nemo-file", default=None, help="The .nemo file in that repo")
-    bpe_source.add_argument("--bpe-model", default=None, help="The SentencePiece bpe.model in that repo")
+    bpe_source.add_argument(
+        "--bpe-model", default=None, help="The SentencePiece bpe.model in that repo"
+    )
     bpe_cmd.add_argument("--out", type=Path, default=ROOT / "assets" / "bpe-vocab")
 
     return parser
@@ -367,11 +420,53 @@ def main() -> None:
                     for command in commands:
                         subprocess.run(command, cwd=ROOT, check=True)
                 except subprocess.CalledProcessError as exc:
-                    print(f"Error: command failed with exit status {exc.returncode}: {shlex.join(exc.cmd)}")
+                    print(
+                        f"Error: command failed with exit status {exc.returncode}: {shlex.join(exc.cmd)}"
+                    )
                     raise SystemExit(exc.returncode) from exc
                 except OSError as exc:
                     print(f"Error: could not run {command[0]}: {exc}")
                     raise SystemExit(1) from exc
+        return
+
+    if args.command == "cloud" and args.cloud_command == "check-tiers":
+        tiers_data = load_cloud_tiers_data()
+        if tiers_data is None:
+            print("Error: catalog/cloud_tiers.json is missing")
+            raise SystemExit(1)
+        try:
+            as_of = (
+                datetime.date.fromisoformat(args.as_of)
+                if args.as_of
+                else datetime.datetime.now(datetime.UTC).date()
+            )
+        except ValueError as exc:
+            print(f"Error: invalid --as-of date: {exc}")
+            raise SystemExit(2) from exc
+
+        hard_issues = [
+            *validate_cloud_tiers(tiers_data),
+            *validate_cloud_tiers_coverage(tiers_data),
+            *validate_cloud_tiers_freshness(tiers_data, max_age_days=args.max_age_days),
+        ]
+        stale_issues = [
+            msg
+            for msg in validate_cloud_tiers_freshness(
+                tiers_data, reference_date=as_of, max_age_days=args.max_age_days
+            )
+            if msg not in hard_issues
+        ]
+        for problem in hard_issues:
+            print(f"catalog/cloud_tiers.json: {problem}")
+        for problem in stale_issues:
+            prefix = "::warning::" if args.warn_on_stale else ""
+            print(f"{prefix}catalog/cloud_tiers.json: {problem}")
+        if hard_issues or (stale_issues and not args.warn_on_stale):
+            raise SystemExit(1)
+        print(
+            f"Cloud tiers coverage and freshness check passed "
+            f"(as of {as_of.isoformat()}, max age {args.max_age_days} days)"
+        )
         return
 
     if args.command == "generate":
@@ -395,15 +490,19 @@ def main() -> None:
             raise SystemExit(1)
 
         speech_str = json.dumps(generate_speech_catalog(), indent=2, ensure_ascii=False) + "\n"
-        diarization_str = json.dumps(generate_diarization_manifest(), indent=2, ensure_ascii=False) + "\n"
+        diarization_str = (
+            json.dumps(generate_diarization_manifest(), indent=2, ensure_ascii=False) + "\n"
+        )
         cleanup_str = json.dumps(generate_cleanup_catalog(), indent=2, ensure_ascii=False) + "\n"
         cloud_tiers = generate_cloud_tiers()
         cloud_tiers_str = (
-            json.dumps(cloud_tiers, indent=2, ensure_ascii=False) + "\n" if cloud_tiers is not None else None
+            json.dumps(cloud_tiers, indent=2, ensure_ascii=False) + "\n"
+            if cloud_tiers is not None
+            else None
         )
-        cloud_models_str = json.dumps(
-            generate_cloud_models(), separators=(",", ":"), ensure_ascii=False
-        ) + "\n"
+        cloud_models_str = (
+            json.dumps(generate_cloud_models(), separators=(",", ":"), ensure_ascii=False) + "\n"
+        )
         notes_str = json.dumps(generate_notes_catalog(), indent=2, ensure_ascii=False) + "\n"
         search_str = json.dumps(generate_search_catalog(), indent=2, ensure_ascii=False) + "\n"
         git_commit, _ = _git_source_identity(root)
@@ -463,7 +562,9 @@ def main() -> None:
     if args.command == "sign":
         priv_key = _resolve_private_key(args)
         if priv_key is None:
-            print("Error: No signing key provided. Pass --key, --key-env, --key-file, or set MODEL_RELEASE_SIGNING_KEY.")
+            print(
+                "Error: No signing key provided. Pass --key, --key-env, --key-file, or set MODEL_RELEASE_SIGNING_KEY."
+            )
             raise SystemExit(1)
 
         target = args.target
@@ -574,6 +675,45 @@ def main() -> None:
             llama_server_bin=args.llama_server_bin,
         )
         print(f"Wrote {report}")
+        return
+
+    if args.command == "check-drift":
+        report = check_cloud_tiers_channel_drift(ROOT, channel=args.channel)
+        if report.has_unpromoted_retirements:
+            formatted = ", ".join(
+                f"{provider}/{model}" for provider, model in report.unpromoted_retired
+            )
+            message = (
+                f"Channel '{report.channel}' (release {report.release_id}) is missing "
+                f"{len(report.unpromoted_retired)} retired model(s) present in "
+                f"generated/cloud_model_tiers.json: {formatted}"
+            )
+            print(message)
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                print(f"::warning title=Unpromoted retired cloud models::{message}")
+            summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+            if summary_path:
+                with Path(summary_path).open("a", encoding="utf-8") as handle:
+                    handle.write(
+                        f"### Unpromoted retired cloud models (`{report.channel}` @ `{report.release_id}`)\n\n"
+                    )
+                    handle.writelines(
+                        f"- `{provider}/{model}`\n" for provider, model in report.unpromoted_retired
+                    )
+                    handle.write("\n")
+            if args.strict:
+                raise SystemExit(1)
+            return
+        if report.has_other_drift:
+            print(
+                f"Channel '{report.channel}' (release {report.release_id}) cloud_model_tiers.json "
+                "differs from generated/cloud_model_tiers.json (no new retired entries)"
+            )
+            return
+        print(
+            f"Channel '{report.channel}' (release {report.release_id}) cloud_model_tiers.json "
+            "is in sync with generated/cloud_model_tiers.json"
+        )
         return
 
     issues = validate()

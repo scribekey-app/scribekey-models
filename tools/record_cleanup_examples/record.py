@@ -41,7 +41,9 @@ def prompt_for(template: str, system_prompt: str, text: str) -> str:
         return f"<|startoftext|>### Input:\n{text}\n\n### Output:\n"
     if template == "InputOutputControlLine":
         # The app rejects a transcript holding these (SmartCleanupRuntime.controlTokens).
-        if any(token in text for token in ("### Input:", "### Output:", "<|startoftext|>", "[Styling:")):
+        if any(
+            token in text for token in ("### Input:", "### Output:", "<|startoftext|>", "[Styling:")
+        ):
             raise SystemExit(f"Transcript contains prompt control text: {text!r}")
         return f"<|startoftext|>### Input:\n{DEFAULT_CONTROL_LINE}\n{text}\n\n### Output:\n"
     raise SystemExit(f"Prompt template {template} is not supported by the recorder yet")
@@ -72,8 +74,12 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--recorder", required=True)
     parser.add_argument("--model", required=True)
-    parser.add_argument("--runtime", required=True, help="llama.cpp commit the recorder was built from")
-    parser.add_argument("--model-id", help="catalogue modelId to record; the production model by default")
+    parser.add_argument(
+        "--runtime", required=True, help="llama.cpp commit the recorder was built from"
+    )
+    parser.add_argument(
+        "--model-id", help="catalogue modelId to record; the production model by default"
+    )
     parser.add_argument("inputs", nargs="+")
     args = parser.parse_args()
 
@@ -91,7 +97,9 @@ def main() -> None:
         cap = token_cap(profile, text)
         template = profile["promptTemplate"]
         first = run(args.recorder, args.model, template, prompt, int(profile["contextTokens"]), cap)
-        second = run(args.recorder, args.model, template, prompt, int(profile["contextTokens"]), cap)
+        second = run(
+            args.recorder, args.model, template, prompt, int(profile["contextTokens"]), cap
+        )
         if first != second:
             raise SystemExit(f"Output for {text!r} differs between runs")
         examples.append(
