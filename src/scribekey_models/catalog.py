@@ -28,6 +28,7 @@ from scribekey_models.guardrails import (
     validate_signatures,
     validate_speech_accuracy,
     validate_speech_mac,
+    validate_speech_translation_pairs,
 )
 from scribekey_models.promotion import build_channel_distribution_manifest
 
@@ -640,6 +641,10 @@ def generate_speech_catalog() -> dict[str, Any]:
             }
         if model.get("languageCodes"):
             entry["languageCodes"] = list(model["languageCodes"])
+        if model.get("translationPairs"):
+            entry["translationPairs"] = {
+                source: list(targets) for source, targets in model["translationPairs"].items()
+            }
         if model.get("accuracy"):
             entry["accuracy"] = {
                 language: {"grade": accuracy_grade(error), "errorPercent": error}
@@ -986,6 +991,9 @@ def validate() -> list[ValidationIssue]:
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
     for g_issue in validate_speech_mac(speech_data):
+        issues.append(ValidationIssue(g_issue.source, g_issue.message))
+
+    for g_issue in validate_speech_translation_pairs(speech_data):
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
     for g_issue in validate_identities_and_integrity(speech_data, cleanup_data, diarization_data):
