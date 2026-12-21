@@ -31,6 +31,7 @@ jobs:
       - run: python -m pip install -e '.[dev]'
       - run: scribekey-models generate --check
       - run: scribekey-models validate
+      - run: scribekey-models check-drift --channel stable
       - run: scribekey-models cloud check-tiers --max-age-days 14 --warn-on-stale
       - run: pytest -q
       - run: ruff check src tests bench tools

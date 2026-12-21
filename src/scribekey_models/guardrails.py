@@ -1822,3 +1822,70 @@ def validate_search_catalog(search_data: dict[str, Any]) -> list[GuardrailIssue]
             )
         issues.extend(_single_file_model_issues(SEARCH_SOURCE, label, model))
     return issues
+
+
+@dataclass(frozen=True)
+class CloudTiersDriftReport:
+    channel: str
+    release_id: str
+    unpromoted_retired: tuple[tuple[str, str], ...]
+    has_other_drift: bool
+
+    @property
+    def has_unpromoted_retirements(self) -> bool:
+        return bool(self.unpromoted_retired)
+
+
+def _retired_pairs(tiers_payload: dict[str, Any]) -> set[tuple[str, str]]:
+    retired = tiers_payload.get("retired")
+    if not isinstance(retired, dict):
+        return set()
+    pairs: set[tuple[str, str]] = set()
+    for provider, models in retired.items():
+        if not isinstance(provider, str) or not isinstance(models, list):
+            continue
+        provider_key = provider.strip().lower()
+        for model in models:
+            if isinstance(model, str) and model.strip():
+                pairs.add((provider_key, model.strip()))
+    return pairs
+
+
+def check_cloud_tiers_channel_drift(
+    root: Path = ROOT,
+    channel: str = "stable",
+) -> CloudTiersDriftReport:
+    """Compare generated/cloud_model_tiers.json against the cloudTiers release pinned by channel."""
+    generated_tiers_path = root / "generated" / "cloud_model_tiers.json"
+    channel_manifest_path = root / "generated" / "channels" / f"{channel}.json"
+    if not generated_tiers_path.is_file():
+        raise FileNotFoundError(f"Generated cloud tiers file not found: {generated_tiers_path}")
+    if not channel_manifest_path.is_file():
+        raise FileNotFoundError(f"Channel manifest not found: {channel_manifest_path}")
+
+    channel_manifest = json.loads(channel_manifest_path.read_text(encoding="utf-8"))
+    release_id = str(channel_manifest.get("releaseId", ""))
+    catalogs = channel_manifest["catalogs"]
+    pinned_text = None
+    pinned_data = {}
+    if "cloudTiers" in catalogs:
+        cloud_tiers_ref = catalogs["cloudTiers"]
+        if not isinstance(cloud_tiers_ref, dict) or not cloud_tiers_ref.get("path"):
+            raise ValueError(f"Channel '{channel}' manifest has an invalid cloudTiers reference")
+        pinned_tiers_path = (channel_manifest_path.parent / cloud_tiers_ref["path"]).resolve()
+        if not pinned_tiers_path.is_file():
+            raise FileNotFoundError(
+                f"Pinned cloudTiers release file for channel '{channel}' not found: {pinned_tiers_path}"
+            )
+        pinned_text = pinned_tiers_path.read_text(encoding="utf-8")
+        pinned_data = json.loads(pinned_text)
+
+    generated_text = generated_tiers_path.read_text(encoding="utf-8")
+    generated_data = json.loads(generated_text)
+    unpromoted = tuple(sorted(_retired_pairs(generated_data) - _retired_pairs(pinned_data)))
+    return CloudTiersDriftReport(
+        channel=channel,
+        release_id=release_id,
+        unpromoted_retired=unpromoted,
+        has_other_drift=generated_text != pinned_text and not unpromoted,
+    )
