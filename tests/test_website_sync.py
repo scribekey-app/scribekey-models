@@ -5,7 +5,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-JOBS = yaml.safe_load((ROOT / ".github/workflows/validate.yml").read_text())["jobs"]
+WORKFLOW = yaml.safe_load((ROOT / ".github/workflows/validate.yml").read_text())
+JOBS = WORKFLOW["jobs"]
 
 
 def test_sync_compares_push_endpoints(tmp_path):
@@ -74,3 +75,14 @@ def test_only_validated_main_push_can_dispatch():
     assert dispatch == (
         "gh workflow run docs-sync.yml --repo scribekey-app/scribekey-web --ref main -f models_only=true"
     )
+
+
+def test_validate_workflow_concurrency():
+    concurrency = WORKFLOW["concurrency"]
+    assert concurrency == {
+        "group": (
+            "validate-${{ github.event.pull_request.number && "
+            "format('refs/pull/{0}/merge', github.event.pull_request.number) || github.ref }}"
+        ),
+        "cancel-in-progress": "${{ github.ref != 'refs/heads/main' }}",
+    }
