@@ -1,0 +1,86 @@
+{
+  "chunkMs": 100,
+  "dataset": "google/fleurs test",
+  "decodingMethod": "greedy_search",
+  "enableEndpointDetection": false,
+  "license": "Apache-2.0",
+  "loadSeconds": 3.419,
+  "maxClips": 100,
+  "measuredOn": "2026-12-20",
+  "mode": "streaming",
+  "model": "zipformer-korean-2024-06-16",
+  "provider": "cpu",
+  "repo": "k2-fsa/sherpa-onnx-streaming-zipformer-korean-2024-06-16",
+  "results": {
+    "ko@0.5": {
+      "audioSeconds": 1289.1,
+      "clips": 100,
+      "decodeSeconds": 193.41,
+      "emptyClipRate": 0.0,
+      "emptyClips": 0,
+      "errorPercent": 27.48,
+      "language": "ko",
+      "metric": "cer",
+      "peak": "0.5",
+      "punctuationClipRate": 88.0,
+      "punctuationPer100Chars": 2.41,
+      "refPunctuationClipRate": 10.0,
+      "rtf": 0.15,
+      "rtfx": 6.67,
+      "sampleTranscripts": [
+        "\ub2e4\ub9ac\ubbf8 \uc218\uc9c1 \uac04\uaca9\uc740 15\ubbf8\ud130\uc774\uba74 \uacf5\uc0ac\ub294 2011\ub144 8\uc6d4\uc5d0 \ub9c8\ubb34\ub9ac\ub418\uc5c8\uc73c\uba70 \ud574\ub2f9 \ub2e4\ub9ac\uc5d0 \ud1b5\ud589 \uae08\uc9c0\ub294 2017\ub144, 3\uc6d4\uae4c\uc9c0\ub2e4.",
+        "\uaca8\uc6b8 F \ubc1c\ud2b8 \uac74\ub110 \uacbd\uc6b0\uc5d0\ub294 \ube59\ud310\uc5d0 \ud1b5\uacfc\ud558\uba74\uc11c \uaf64 \ub054\ucc0d \ubc1c\uc0dd\ud558\uae30 \ub54c\ubb38\uc5d0 \uac1d\uc2e4\uc758 \uc704\uce58\ub97c \ud655\uc778\ud558\ub294 \uac83\uc774 \uc88b\ub2e4.",
+        "\uadf8\ub798\ub3c4 \uad00\uacc4\uc790\uc5d0 \uc870\uc5b8\uc744 \ub4e3\uace0 \ubaa8\ub4e0 \ud45c\uc9c0\ud310\uc744 \uc2dc\ud0a4\uace0 \uc548\uc804 \uacbd\uace0\uc5d0 \uc138\uc2dc\ub9cc \uc8fc\uc758\ub97c \uae30\uc6b8\uc5ec\uc57c \ud569\ub2c8\ub2e4."
+      ],
+      "scoredClips": 100
+    },
+    "ko@0.9": {
+      "audioSeconds": 1289.1,
+      "clips": 100,
+      "decodeSeconds": 194.18,
+      "emptyClipRate": 0.0,
+      "emptyClips": 0,
+      "errorPercent": 25.17,
+      "language": "ko",
+      "metric": "cer",
+      "peak": "0.9",
+      "punctuationClipRate": 93.0,
+      "punctuationPer100Chars": 2.41,
+      "refPunctuationClipRate": 10.0,
+      "rtf": 0.1506,
+      "rtfx": 6.64,
+      "sampleTranscripts": [
+        "\ub2e4\ub9ac\ubbf8 \uc218\uc9c1 \uac04\uaca9\uc740 15\ubbf8\ud130\uc774\uba74 \uacf5\uc0ac\ub294 2011\ub144 8\uc6d4\uc5d0 \ub9c8\ubb34\ub9ac\ub418\uc5c8\uc73c\uba70 \ud574\ub2f9 \ub2e4\ub9ac\uc5d0 \ud1b5\ud589 \uae08\uc9c0\ub294 2017\ub144, 3\uc6d4\uae4c\uc9c0\ub2e4.",
+        "\uaca8\uc6b8 F \ubc1c\ud2b8 \uac74\ub110 \uacbd\uc6b0\uc5d0\ub294 \ube59\ud310\uc5d0 \ud1b5\uacfc\ud558\uba74\uc11c \ub054\ucc0d\ud568\uc774 \ubc1c\uc0dd\ud558\uae30 \ub54c\ubb38\uc5d0 \uac1d\uc2e4\uc758 \uc704\uce58\ub97c \ud655\uc778\ud558\ub294 \uac83\uc774 \uc88b\ub2e4.",
+        "\uadf8\ub798\ub3c4 \uad00\uacc4\uc790\uc5d0 \uc870\uc5b8\uc744 \ub4e3\uace0 \ubaa8\ub4e0 \ud45c\uc9c0\ud310\uc744 \uc2dc\ud0a4\uace0 \uc548\uc804 \uacbd\uace0\uc5d0 \uc138\uc2dc\ub9cc \uc8fc\uc758\ub97c \uae30\uc6b8\uc5ec\uc57c \ud569\ub2c8\ub2e4."
+      ],
+      "scoredClips": 100
+    },
+    "ko@raw": {
+      "audioSeconds": 1289.1,
+      "clips": 100,
+      "decodeSeconds": 216.89,
+      "emptyClipRate": 46.0,
+      "emptyClips": 46,
+      "errorPercent": 60.87,
+      "language": "ko",
+      "metric": "cer",
+      "peak": "raw",
+      "punctuationClipRate": 49.0,
+      "punctuationPer100Chars": 2.78,
+      "refPunctuationClipRate": 10.0,
+      "rtf": 0.1682,
+      "rtfx": 5.94,
+      "sampleTranscripts": [
+        "\ub2e4\ub9ac\ubbf8 \uc218\uc9c1 \uac04\uaca9\uc740 15\ubbf8\ud130\uc774\uba74 \uacf5\uc0ac\ub294 2011\ub144, 8\uc6d4\uc5d0 \ub9c8\ubb34\ub9ac\ub418\uc5c8\uc73c\uba70 \ud574\ub2f9 \ub2e4\ub9ac\uc5d0 \ud1b5\ud589 \uae08\uc9c0\ub294 2017\ub144, 3\uc6d4\uae4c\uc9c0\ub2e4.",
+        "\uacbd\uc6b0\uc5d0\ub294 \ube59\ud310\uc5d0 \ud1b5\uacfc\ud558\uba74\uc11c",
+        "\uadf8\ub798\ub3c4 \uad00\uacc4\uc790\uc5d0 \uc870\uc5b8\uc744 \ub4e3\uace0 \ubaa8\ub4e0 \ud45c\uc9c0\ud310\uc744 \uc9c0\ud0a4\uace0 \uc548\uc804 \uacbd\uace0\uc5d0 \uc138\uc2dc\ub9cc \uc8fc\uc758\ub97c \uae30\uc6b8\uc5ec\uc57c \ud569\ub2c8\ub2e4."
+      ],
+      "scoredClips": 100
+    }
+  },
+  "revision": "84fd200583460a3adb7f68b8dd6a740359a775ff",
+  "sherpaOnnx": "2.0.2",
+  "tailSilenceMs": 800,
+  "threads": 1
+}
