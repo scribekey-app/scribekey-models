@@ -63,4 +63,5 @@ jobs:
           if [ -d app-checkout ]; then export SCRIBEKEY_APP_DIR="$PWD/app-checkout"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          uv run --no-sync scribekey-models cloud check-tiers --max-age-days 14 --warn-on-stale
           uv run --no-sync scribekey-models cloud refresh --open-pr --yes

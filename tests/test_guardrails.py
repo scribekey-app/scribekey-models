@@ -10,6 +10,7 @@ from scribekey_models.guardrails import (
     PUNCTUATION_FILE_SHA256,
     ROOT,
     _speech_accuracy_issues,
+    _speech_translation_pair_issues,
     validate_channel_and_release_pointers,
     validate_identities_and_integrity,
     validate_immutable_source_refs,
@@ -22,6 +23,7 @@ from scribekey_models.guardrails import (
     validate_search_catalog,
     validate_speech_accuracy,
     validate_speech_mac,
+    validate_speech_translation_pairs,
 )
 
 
@@ -1098,3 +1100,136 @@ def test_the_catalogues_mac_peaks_are_at_the_pinned_sherpa_onnx() -> None:
 
     assert [i.message for i in validate_speech_mac({"models": models})] == []
     assert sum(1 for model in models if model.get("mac")) == 18
+
+
+def _ast_bench_payload(
+    *,
+    export: str = "org/canary@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    sherpa_onnx: str = "2.0.2",
+    passed: bool = True,
+    bleu: float = 28.0,
+    chrf_pp: float = 55.0,
+    comet: float = 80.0,
+    rtf: float = 0.2,
+    chunked_bleu: float = 25.0,
+    chunked_chrf_pp: float = 52.0,
+    chunked_comet: float = 76.0,
+) -> str:
+    import json
+
+    return json.dumps(
+        {
+            "model": "canary-180m",
+            "export": export,
+            "sherpaOnnx": sherpa_onnx,
+            "thresholds": {
+                "minBleu": 18.0,
+                "minChrfPp": 45.0,
+                "minComet": 70.0,
+                "maxRtf": 0.5,
+                "minChunkedBleu": 15.0,
+                "minChunkedChrfPp": 45.0,
+                "minChunkedComet": 60.0,
+            },
+            "pairs": {
+                "en->de": {
+                    "src": "en",
+                    "tgt": "de",
+                    "bleu": bleu,
+                    "chrfPp": chrf_pp,
+                    "comet": comet,
+                    "realTimeFactor": rtf,
+                    "chunked30s": {
+                        "bleu": chunked_bleu,
+                        "chrfPp": chunked_chrf_pp,
+                        "comet": chunked_comet,
+                    },
+                    "passed": passed,
+                }
+            },
+        }
+    )
+
+
+def _canary_model(**overrides: object) -> dict:
+    return {
+        "id": "canary-180m",
+        "languageCodes": ["en", "de", "es", "fr"],
+        "provenance": {
+            "exportRepository": "org/canary",
+            "exportRevision": "a" * 40,
+        },
+        "translationPairs": {"en": ["de"]},
+        **overrides,
+    }
+
+
+def test_translation_pairs_guardrail_accepts_verified_passing_pairs(tmp_path: Path) -> None:
+    (tmp_path / "canary-180m.json").write_text(_ast_bench_payload(), encoding="utf-8")
+    assert _speech_translation_pair_issues(_canary_model(), results_dir=tmp_path) == []
+    assert (
+        validate_speech_translation_pairs(
+            {"models": [{"id": "asr-only", "languageCodes": ["en"]}]}, results_dir=tmp_path
+        )
+        == []
+    )
+
+
+def test_translation_pairs_guardrail_rejects_unknown_languages_and_self_pairs(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "canary-180m.json").write_text(_ast_bench_payload(), encoding="utf-8")
+
+    missing_langs = _canary_model(languageCodes=[])
+    assert any(
+        "without languageCodes" in i.message
+        for i in _speech_translation_pair_issues(missing_langs, results_dir=tmp_path)
+    )
+
+    bad_pairs = _canary_model(translationPairs={"it": ["de"], "en": ["en", "pt"]})
+    messages = [i.message for i in _speech_translation_pair_issues(bad_pairs, results_dir=tmp_path)]
+    assert any("source 'it' is not in languageCodes" in m for m in messages)
+    assert any("maps 'en' to itself" in m for m in messages)
+    assert any("target 'pt' for source 'en' is not in languageCodes" in m for m in messages)
+
+
+def test_translation_pairs_guardrail_requires_matching_passing_benchmark(tmp_path: Path) -> None:
+    # Missing benchmark file
+    messages = [
+        i.message for i in _speech_translation_pair_issues(_canary_model(), results_dir=tmp_path)
+    ]
+    assert any("without a committed AST benchmark" in m for m in messages)
+
+    # Stale export and runtime
+    (tmp_path / "canary-180m.json").write_text(
+        _ast_bench_payload(export="org/canary@old", sherpa_onnx="1.13.8"), encoding="utf-8"
+    )
+    stale_messages = [
+        i.message for i in _speech_translation_pair_issues(_canary_model(), results_dir=tmp_path)
+    ]
+    assert any("does not match catalogue export" in m for m in stale_messages)
+    assert any("measured on sherpa-onnx '1.13.8'" in m for m in stale_messages)
+
+    # Pair missing from benchmark
+    (tmp_path / "canary-180m.json").write_text(_ast_bench_payload(), encoding="utf-8")
+    missing_pair = _canary_model(translationPairs={"en": ["es"]})
+    assert any(
+        "'en->es' has no benchmark result" in i.message
+        for i in _speech_translation_pair_issues(missing_pair, results_dir=tmp_path)
+    )
+
+    # Pair did not pass thresholds
+    (tmp_path / "canary-180m.json").write_text(_ast_bench_payload(passed=False), encoding="utf-8")
+    assert any(
+        "did not pass thresholds" in i.message
+        for i in _speech_translation_pair_issues(_canary_model(), results_dir=tmp_path)
+    )
+
+    # Pair marked passed=True but violates numeric threshold
+    (tmp_path / "canary-180m.json").write_text(
+        _ast_bench_payload(passed=True, bleu=10.0), encoding="utf-8"
+    )
+    assert any(
+        "fails recorded thresholds" in i.message
+        for i in _speech_translation_pair_issues(_canary_model(), results_dir=tmp_path)
+    )

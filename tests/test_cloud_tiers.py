@@ -1,12 +1,21 @@
 from __future__ import annotations
 
+import datetime
 import json
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from scribekey_models.catalog import validate_cloud_tiers
+from scribekey_models.catalog import (
+    REQUIRED_LLM_PROVIDERS,
+    REQUIRED_SPEECH_PROVIDERS,
+    validate_cloud_tiers,
+    validate_cloud_tiers_coverage,
+    validate_cloud_tiers_freshness,
+)
 from scribekey_models.promotion import build_channel_distribution_manifest, create_release_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -122,3 +131,121 @@ def test_canonical_cloud_tiers_includes_confirmed_retirements() -> None:
         "openai/gpt-oss-120b",
         "openai/gpt-oss-20b",
     } <= set(retired["nvidia"])
+
+
+def test_studio_task_schema_is_optional_and_rejects_unknown_tasks() -> None:
+    doc = tiers()
+    doc["tasks"]["studio"] = doc["tasks"]["enhance"]
+    assert errors(doc) == []
+
+    bad = tiers()
+    bad["tasks"]["unknown_task"] = bad["tasks"]["enhance"]
+    assert errors(bad)
+
+
+def test_canonical_cloud_tiers_covers_all_14_slots_fresh_dates_and_late_2026_models() -> None:
+    doc = json.loads((ROOT / "catalog" / "cloud_tiers.json").read_text(encoding="utf-8"))
+    assert doc["schemaVersion"] == 1
+    assert errors(doc) == []
+    assert validate_cloud_tiers(doc) == []
+    assert validate_cloud_tiers_coverage(doc) == []
+    assert validate_cloud_tiers_freshness(doc) == []
+
+    assert set(doc["tasks"]["enhance"]["providers"]) == REQUIRED_LLM_PROVIDERS
+    assert set(doc["tasks"]["studio"]["providers"]) == REQUIRED_LLM_PROVIDERS
+    assert set(doc["tasks"]["transcription"]["providers"]) == REQUIRED_SPEECH_PROVIDERS
+
+    all_studio_models = {
+        tier["model"]
+        for entry in doc["tasks"]["studio"]["providers"].values()
+        for tier in entry["tiers"].values()
+    }
+    expected_late_2026 = {
+        "gemini-4-hydrogen",
+        "gpt-6.1-terra",
+        "claude-sonnet-5-5",
+        "mistral-small-2603",
+        "qwen3.8-flash",
+        "z-ai/glm-5.3-flash",
+    }
+    assert expected_late_2026 <= all_studio_models
+
+
+def test_coverage_and_freshness_validators_flag_missing_slots_and_stale_dates() -> None:
+    minimal = tiers()
+    coverage_issues = validate_cloud_tiers_coverage(minimal)
+    assert any("studio.openai" in issue for issue in coverage_issues)
+    assert any("enhance.mistral" in issue for issue in coverage_issues)
+    assert any("transcription.groq" in issue for issue in coverage_issues)
+
+    stale = tiers(generatedAt="2026-12-20")
+    stale["tasks"]["enhance"]["providers"]["openai"]["tiers"]["balanced"]["evaluated"] = (
+        "2026-10-09"
+    )
+    stale["tasks"]["enhance"]["providers"]["openai"]["tiers"]["budget"]["evaluated"] = "2026-12-20"
+    freshness_issues = validate_cloud_tiers_freshness(
+        stale, reference_date=datetime.date(2026, 12, 20), max_age_days=14
+    )
+    assert any("72 days older than generatedAt" in issue for issue in freshness_issues)
+
+
+def test_cli_cloud_check_tiers_enforces_freshness_and_warn_on_stale() -> None:
+    ok = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "scribekey_models",
+            "cloud",
+            "check-tiers",
+            "--max-age-days",
+            "14",
+            "--as-of",
+            "2026-12-20",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert ok.returncode == 0, ok.stdout + ok.stderr
+
+    stale_fail = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "scribekey_models",
+            "cloud",
+            "check-tiers",
+            "--max-age-days",
+            "14",
+            "--as-of",
+            "2027-02-01",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert stale_fail.returncode == 1
+    assert "generatedAt" in stale_fail.stdout
+
+    stale_warn = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "scribekey_models",
+            "cloud",
+            "check-tiers",
+            "--max-age-days",
+            "14",
+            "--as-of",
+            "2027-02-01",
+            "--warn-on-stale",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert stale_warn.returncode == 0
+    assert "::warning::" in stale_warn.stdout

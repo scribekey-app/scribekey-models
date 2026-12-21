@@ -79,3 +79,18 @@ spans in at least 95% of cases.
 Add an entry to `cleanup_candidates.yaml` with an immutable revision, the exact GGUF path, the
 licence as the source states it, and the model card's prompt format. Run it with
 `--models <id>`, then `--report-only` to refresh the summary.
+
+## Studio & Rewrite Selection cloud evaluation corpus
+
+`bench/studio_corpus_v1.jsonl` is a synthetic, public, zero-PII dataset (pinned by SHA-256 in
+`src/scribekey_models/studio_bench.py` and validated in `tests/test_studio_bench.py`) for scoring
+the optional `studio` task in `catalog/cloud_tiers.json`:
+
+- `studio_long_context` (12 cases): documents of 400+ words matching `SkillLimits.LONG_TEXT_WORDS = 400`,
+  `LONG_TEXT_MAX_TOKENS = 8192`, and `LONG_TEXT_TIMEOUT_MS = 180_000`.
+- `selection_rewrite` (12 cases): in-place rewrites up to 4,000 characters matching
+  `SelectionRewrite.SELECTION_REWRITE_MAX_CHARS = 4_000`, including near-boundary passages,
+  protected-token preservation, and prompt-injection resistance.
+- Hosted prototyping endpoints such as NVIDIA NIM (`integrate.api.nvidia.com/v1`) are isolated via
+  `run_provider_with_rate_limit_fallback()` so HTTP 429 throttling does not block publication of the
+  other 13 provider slots.

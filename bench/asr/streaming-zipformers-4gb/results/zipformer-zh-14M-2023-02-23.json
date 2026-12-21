@@ -1,0 +1,86 @@
+{
+  "chunkMs": 100,
+  "dataset": "google/fleurs test",
+  "decodingMethod": "greedy_search",
+  "enableEndpointDetection": false,
+  "license": "Apache-2.0",
+  "loadSeconds": 1.135,
+  "maxClips": 100,
+  "measuredOn": "2026-12-20",
+  "mode": "streaming",
+  "model": "zipformer-zh-14M-2023-02-23",
+  "provider": "cpu",
+  "repo": "csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23",
+  "results": {
+    "zh@0.5": {
+      "audioSeconds": 1169.8,
+      "clips": 100,
+      "decodeSeconds": 58.03,
+      "emptyClipRate": 0.0,
+      "emptyClips": 0,
+      "errorPercent": 23.89,
+      "language": "zh",
+      "metric": "cer",
+      "peak": "0.5",
+      "punctuationClipRate": 0.0,
+      "punctuationPer100Chars": 0.0,
+      "refPunctuationClipRate": 1.0,
+      "rtf": 0.0496,
+      "rtfx": 20.16,
+      "sampleTranscripts": [
+        "\u8fd9\u5e76\u4e0d\u662f\u544a\u522b\u8fd9\u662f\u4e00\u4e2a\u7bc7\u7ae0\u7684\u7ed3\u675f\u4e5f\u662f\u65b0\u7bc7\u7ae0\u5730\u5f00\u59cb",
+        "\u8fd9\u91cc\u51e0\u4e4e\u90fd\u662f\u6c99\u6ee9\u6e38\u6cf3\u5f88\u5b89\u5168\u5927\u90e8\u5206\u5730\u65b9\u90fd\u6709\u4fe1\u606f\u6765\u5723\u96be\u53d7\u7684\u6811",
+        "\u56e0\u6b64\u5f88\u53ef\u80fd\u8fd9\u4e2a\u7b26\u53f7\u53ea\u662f\u4f5c\u4e3a\u4e00\u4e2a\u6807\u7b7e\u6dfb\u5bb6\u7684"
+      ],
+      "scoredClips": 100
+    },
+    "zh@0.9": {
+      "audioSeconds": 1169.8,
+      "clips": 100,
+      "decodeSeconds": 57.69,
+      "emptyClipRate": 0.0,
+      "emptyClips": 0,
+      "errorPercent": 23.75,
+      "language": "zh",
+      "metric": "cer",
+      "peak": "0.9",
+      "punctuationClipRate": 0.0,
+      "punctuationPer100Chars": 0.0,
+      "refPunctuationClipRate": 1.0,
+      "rtf": 0.0493,
+      "rtfx": 20.28,
+      "sampleTranscripts": [
+        "\u8fd9\u5e76\u4e0d\u662f\u544a\u522b\u8fd9\u662f\u4e00\u7bc7\u7bc7\u7ae0\u7684\u7ed3\u675f\u4e5f\u662f\u65b0\u7bc7\u7ae0\u5730\u5f00\u59cb",
+        "\u8fd9\u91cc\u51e0\u4e4e\u90fd\u662f\u6c99\u6ee9\u6e38\u6cf3\u5f88\u5b89\u5168\u5927\u90e8\u5206\u5730\u65b9\u90fd\u6709\u4fe1\u606f\u6765\u5723\u96be\u53d7\u7684\u6811",
+        "\u56e0\u6b64\u5f88\u53ef\u80fd\u8fd9\u4e2a\u7b26\u53f7\u53ea\u662f\u4f5c\u4e3a\u4e00\u4e2a\u6807\u7b7e\u6dfb\u5bb6\u7684"
+      ],
+      "scoredClips": 100
+    },
+    "zh@raw": {
+      "audioSeconds": 1169.8,
+      "clips": 100,
+      "decodeSeconds": 63.36,
+      "emptyClipRate": 0.0,
+      "emptyClips": 0,
+      "errorPercent": 24.15,
+      "language": "zh",
+      "metric": "cer",
+      "peak": "raw",
+      "punctuationClipRate": 0.0,
+      "punctuationPer100Chars": 0.0,
+      "refPunctuationClipRate": 1.0,
+      "rtf": 0.0542,
+      "rtfx": 18.46,
+      "sampleTranscripts": [
+        "\u8fd9\u5e76\u4e0d\u662f\u544a\u522b\u8fd9\u662f\u4e00\u7bc7\u7bc7\u7ae0\u7684\u7ed3\u675f\u4e5f\u662f\u65b0\u7bc7\u7ae0\u5730\u5f00\u59cb",
+        "\u90fd\u662f\u6c99\u6ee9\u6e38\u6cf3\u5f88\u5b89\u5168\u5927\u90e8\u5206\u5730\u65b9\u90fd\u6709\u4fe1\u606f\u6765\u5723\u96be\u53d7\u7684\u6811",
+        "\u56e0\u6b64\u5f88\u53ef\u80fd\u8fd9\u4e2a\u7b26\u53f7\u53ea\u662f\u4f5c\u4e3a\u4e00\u4e2a\u6807\u7b7e\u6dfb\u5bb6\u7684"
+      ],
+      "scoredClips": 100
+    }
+  },
+  "revision": "204ad334e2e683fd295359930cc16fc0432a23ac",
+  "sherpaOnnx": "2.0.2",
+  "tailSilenceMs": 800,
+  "threads": 1
+}
