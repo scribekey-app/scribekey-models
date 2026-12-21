@@ -179,6 +179,37 @@ CLOUD_PROVIDER_PROTOCOLS: dict[str, dict[str, Any]] = {
             "reasoningTokenField": "max_completion_tokens",
         },
     },
+    "deepinfra": {
+        "modelsDevId": "deepinfra",
+        "protocol": {
+            "name": "openai-chat-completions",
+            "temperatureField": "temperature",
+            "reasoningToggleOff": {"reasoning_effort": "none"},
+            "reasoningEffortPath": ["reasoning_effort"],
+            "reasoningTokenField": "max_tokens",
+        },
+    },
+    "fireworks": {
+        "modelsDevId": "fireworks-ai",
+        # Stateless /chat/completions only: Fireworks Responses API defaults to store=True (30-day retention).
+        "protocol": {
+            "name": "openai-chat-completions",
+            "temperatureField": "temperature",
+            "reasoningToggleOff": {"reasoning_effort": "none"},
+            "reasoningEffortPath": ["reasoning_effort"],
+            "reasoningTokenField": "max_tokens",
+        },
+    },
+    "together": {
+        "modelsDevId": "togetherai",
+        "protocol": {
+            "name": "openai-chat-completions",
+            "temperatureField": "temperature",
+            "reasoningToggleOff": {"reasoning_effort": "none"},
+            "reasoningEffortPath": ["reasoning_effort"],
+            "reasoningTokenField": "max_tokens",
+        },
+    },
 }
 
 
@@ -486,7 +517,22 @@ def validate_cloud_tiers(data: dict[str, Any]) -> list[str]:
     return problems
 
 
-REQUIRED_LLM_PROVIDERS: frozenset[str] = frozenset(CLOUD_PROVIDER_PROTOCOLS.keys())
+# The 10 built-in LLM slots that must carry tiers. A provider registered in CLOUD_PROVIDER_PROTOCOLS later
+# (deepinfra, fireworks, together) joins this set once its enhance and studio tiers are added.
+REQUIRED_LLM_PROVIDERS: frozenset[str] = frozenset(
+    {
+        "alibabacloud",
+        "anthropic",
+        "cerebras",
+        "foundry",
+        "gemini",
+        "groq",
+        "mistral",
+        "nvidia",
+        "openai",
+        "openrouter",
+    }
+)
 REQUIRED_SPEECH_PROVIDERS: frozenset[str] = frozenset({"openai", "groq", "mistral", "foundry"})
 CLOUD_TIERS_MAX_AGE_DAYS = 14
 
