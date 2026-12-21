@@ -490,3 +490,45 @@ def test_search_is_optional_in_releases_and_channels() -> None:
     ):
         validator = Draft202012Validator(json.loads((catalog.SCHEMA_DIR / schema).read_text()))
         assert list(validator.iter_errors(document)) == []
+
+
+def test_speech_schema_accepts_valid_translation_pairs_and_rejects_malformed_shapes() -> None:
+    from jsonschema import Draft202012Validator
+
+    validator = Draft202012Validator(
+        json.loads((catalog.SCHEMA_DIR / "speech.schema.json").read_text(encoding="utf-8"))
+    )
+    base = catalog.load_speech_catalog_data()
+    canary = next(m for m in base["models"] if m["id"] == "canary-180m")
+    canary["translationPairs"] = {
+        "en": ["de", "es", "fr"],
+        "de": ["en"],
+    }
+    assert list(validator.iter_errors(base)) == []
+
+    for bad_value in (
+        {},
+        {"en": []},
+        {"en": ["de", "de"]},
+        {"en": [123]},
+        {"EN": ["de"]},
+        {"en": ["de-DE"]},
+        ["en->de"],
+    ):
+        broken = catalog.load_speech_catalog_data()
+        target = next(m for m in broken["models"] if m["id"] == "canary-180m")
+        target["translationPairs"] = bad_value
+        assert list(validator.iter_errors(broken)), f"Expected schema error for {bad_value!r}"
+
+
+def test_generate_speech_catalog_projects_translation_pairs_only_when_present(monkeypatch) -> None:
+    data = catalog.load_speech_catalog_data()
+    canary = next(m for m in data["models"] if m["id"] == "canary-180m")
+    canary["translationPairs"] = {"en": ["de", "es"], "de": ["en"]}
+    other = next(m for m in data["models"] if m["id"] != "canary-180m")
+    other.pop("translationPairs", None)
+    monkeypatch.setattr(catalog, "load_speech_catalog_data", lambda: data)
+
+    generated = {m["id"]: m for m in generate_speech_catalog()["models"]}
+    assert generated["canary-180m"]["translationPairs"] == {"en": ["de", "es"], "de": ["en"]}
+    assert "translationPairs" not in generated[other["id"]]
