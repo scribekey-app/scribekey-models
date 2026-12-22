@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import datetime
 import json
 import subprocess
@@ -93,6 +94,49 @@ def test_retired_lists_ids_per_known_provider() -> None:
 def test_a_tier_may_not_name_a_retired_model() -> None:
     doc = tiers(retired={"openai": ["gpt-6-luna"]})
     assert validate_cloud_tiers(doc) == ["enhance.openai.budget: 'gpt-6-luna' is retired"]
+
+
+def test_shutdowns_are_optional_iso_dates_for_known_providers() -> None:
+    dated = tiers(
+        retired={"openai": ["whisper-1"]}, shutdowns={"openai": {"whisper-1": "2027-02-26"}}
+    )
+    assert errors(dated) == []
+    assert validate_cloud_tiers(dated) == []
+    for bad in ("26 Feb 2027", "2027-02-30", "20270226", None):
+        assert errors(tiers(shutdowns={"openai": {"whisper-1": bad}})), bad
+    assert errors(tiers(shutdowns={"evil": {"whisper-1": "2027-02-26"}}))
+
+
+def test_a_dated_model_must_be_retired_because_1_4_reads_only_that_list() -> None:
+    doc = tiers(retired={"openai": []}, shutdowns={"openai": {"whisper-1": "2027-02-26"}})
+    assert validate_cloud_tiers(doc) == ["shutdowns.openai: 'whisper-1' is missing from retired"]
+
+
+def test_foundry_takes_no_date_because_requests_name_a_deployment() -> None:
+    doc = tiers(retired={"foundry": ["phi-4"]}, shutdowns={"foundry": {"phi-4": "2027-01-17"}})
+    assert validate_cloud_tiers(doc) == [
+        "shutdowns.foundry: requests name a deployment, so give no date"
+    ]
+
+
+def test_verified_is_optional_per_provider_and_needs_a_date_and_a_record() -> None:
+    doc = tiers()
+    providers = doc["tasks"]["enhance"]["providers"]
+    providers["groq"] = copy.deepcopy(providers["openai"])
+    record = "qualifications/cloud/openai/2027-01-05.json"
+    providers["openai"]["verified"] = {"date": "2027-01-05", "record": record}
+    assert errors(doc) == []
+    assert validate_cloud_tiers(doc) == []
+
+    for bad in (
+        {"date": "2027-01-05"},
+        {"record": record},
+        {"date": "yesterday", "record": record},
+        {"date": "2027-01-05", "record": "trust me"},
+        {"date": "2027-01-05", "record": record, "verdict": "partial"},
+    ):
+        providers["openai"]["verified"] = bad
+        assert errors(doc), bad
 
 
 def test_release_and_channel_carry_cloud_tiers_only_when_present() -> None:

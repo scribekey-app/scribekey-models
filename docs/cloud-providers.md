@@ -6,12 +6,12 @@ The reasoning column is the provider's wire form. Each model's own floor comes f
 
 | Provider | Endpoint | Auth header | Token field | How reasoning is turned off | Speech preset | Known quirks | Last verified | Record |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| openai | `https://api.openai.com/v1` | `Authorization: Bearer` | `max_completion_tokens` | `reasoning_effort: "none"` (floor per model) | OpenAI (`gpt-transcribe`) | Sends `max_completion_tokens` only for gpt-5, gpt-6 and o* models (fix pending). Speech: no Dictionary keywords sent (UNCONFIRMED field name). Diarize model retires 2027-02-26. | not yet | |
-| anthropic | `https://api.anthropic.com/v1` | `x-api-key` plus `anthropic-version: 2023-06-01` | `max_tokens` | `thinking: {type: "disabled"}` where the model has a toggle, otherwise the lowest `output_config.effort` (Sonnet 5.5: `low`) | none | Adaptive thinking is on when `thinking` is unset, and its tokens count toward `max_tokens`. | not yet | |
+| openai | `https://api.openai.com/v1` | `Authorization: Bearer` | `max_completion_tokens` | `reasoning_effort: "none"` (floor per model) | OpenAI (`gpt-transcribe`) | Sends `max_completion_tokens` only for gpt-5, gpt-6 and o* models (fix pending). Speech: no Dictionary keywords sent (UNCONFIRMED field name). Diarize model retires 2027-02-26. | not yet | Partial: the [2026-11-04 API probe](https://github.com/scribekey-app/scribekey-model-research/blob/main/qualifications/cloud/openai/2026-11-04.json) passed; the check on a device is open |
+| anthropic | `https://api.anthropic.com/v1` | `x-api-key` plus `anthropic-version: 2023-06-01` | `max_tokens` | `thinking: {type: "disabled"}` where the model has a toggle, otherwise the lowest `output_config.effort` (Sonnet 5.5: `low`) | none | Adaptive thinking is on when `thinking` is unset, and its tokens count toward `max_tokens`. | not yet | Partial: the [2026-11-04 API probe](https://github.com/scribekey-app/scribekey-model-research/blob/main/qualifications/cloud/anthropic/2026-11-04.json) passed; the check on a device is open |
 | gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | `Authorization: Bearer` | `max_tokens` | `reasoning_effort: "none"` (Gemini 3.8 Flash floor `low` or `minimal`: UNCONFIRMED) | none | OpenAI-compatible endpoint, not `generateContent`. | not yet | |
 | groq | `https://api.groq.com/openai/v1` | `Authorization: Bearer` | `max_tokens` | `reasoning_effort: "none"` | Groq (`whisper-large-v3-turbo`) | The 8 s `Retry-After` cap is too short for the audio-hour limit. Speech `prompt` is capped at 500 bytes. | not yet | |
 | cerebras | `https://api.cerebras.ai/v1` | `Authorization: Bearer` | `max_tokens` | `reasoning_effort: "none"` | none | qwen-3.8 reasons at high by default. | not yet | |
-| openrouter | `https://openrouter.ai/api/v1` | `Authorization: Bearer` | `max_tokens` | `reasoning: {enabled: false}` | none | `max_tokens` with openai/gpt-5.x is UNCONFIRMED. | not yet | |
+| openrouter | `https://openrouter.ai/api/v1` | `Authorization: Bearer` | `max_tokens` | `reasoning: {enabled: false}` | none | `max_tokens` with openai/gpt-5.x is UNCONFIRMED. | not yet | Partial: the [2026-11-04 API probe](https://github.com/scribekey-app/scribekey-model-research/blob/main/qualifications/cloud/openrouter/2026-11-04.json) passed; the check on a device is open |
 | mistral | `https://api.mistral.ai/v1` | `Authorization: Bearer` | `max_tokens` | `reasoning_effort` where the profile lists effort values (Large has none, so nothing is sent) | Mistral (`voxtral-mini-latest`) | Whether small reasons by default is UNCONFIRMED. `voxtral-mini-latest` aliases a model deprecated 2026-10-31. A 400 from `context_bias` fails the segment. | not yet | |
 | alibabacloud | `https://dashscope-intl.aliyuncs.com/compatible-mode/v1` | `Authorization: Bearer` | `max_tokens` | `enable_thinking: false` | none | qwen3.8-max thinks by default and is slow; measure first. | not yet | |
 | nvidia | `https://integrate.api.nvidia.com/v1` | `Authorization: Bearer` | `max_tokens` | `chat_template_kwargs: {enable_thinking: false}` | none | Nemotron 3.5 thinks by default and can truncate. models.dev prices every model at $0. | not yet | |
@@ -50,9 +50,31 @@ Tier selection and evaluation workflows must respect each provider's data-retent
 
 Run `scribekey-models cloud check-tiers --max-age-days 14` to verify 14-slot coverage and ensure `generatedAt` and every `evaluated` timestamp remain within the two-week refresh target.
 
+## Retired models and shutdown dates
+
+`retired` in `catalog/cloud_tiers.json` lists models a provider has shut down or said it will. Every app version drops them from its suggestions. `shutdowns` gives the last day, and 1.5.0 and later refuse a request once that day is over in UTC. 1.4 ignores `shutdowns`.
+
+A wrong date blocks a model that still works. A missing date only means the provider answers with its own error. So give a date only when the provider states one for that exact id and it applies to every ScribeKey user.
+
+Checked on 2026-12-22:
+
+| Provider | Source | Dates |
+| --- | --- | --- |
+| openai | [Deprecations](https://developers.openai.com/api/docs/deprecations) | All dated |
+| anthropic | [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) | All dated |
+| mistral | [Models, "Deprecated & retired models"](https://docs.mistral.ai/models) | All dated. `voxtral-mini-latest` is listed by name; check before 2027-04-30 that Mistral has not moved the alias to a newer model. |
+| alibabacloud | [Model offline mechanism](https://www.alibabacloud.com/help/en/model-studio/model-depreciation) | All dated. `qwen-turbo` went offline in Beijing and Singapore only, and ScribeKey calls Singapore. |
+| nvidia | The notice on each model's [build.nvidia.com](https://build.nvidia.com/) page | All dated except `mistralai/mistral-large-2-instruct`, which has no page or listing left |
+| groq | [Deprecations](https://console.groq.com/docs/deprecations) | `distil-whisper-large-v3-en` only. Enterprise customers keep `llama-3.1-8b-instant` and `llama-3.3-70b-versatile`. |
+| openrouter | `expiration_date` in the [model list](https://openrouter.ai/api/v1/models) | Three have one. The other four are still served with no date, even where OpenAI's own has passed. |
+| gemini | [Deprecations](https://ai.google.dev/gemini-api/docs/deprecations) | None. Google says these endpoints are not shutting down and routes them to newer models. |
+| cerebras | [Deprecations](https://inference-docs.cerebras.ai/support/deprecation) | None. Both left Shared Inference, but [Dedicated Inference](https://inference-docs.cerebras.ai/dedicated/overview) still offers them. |
+| foundry | [Retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) | None, enforced by `validate`. Requests name a deployment, and Azure can [upgrade a deployment](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/working-with-models) in place when its model retires. |
+| scaleway | [Model lifecycle](https://www.scaleway.com/en/docs/generative-apis/reference-content/model-lifecycle/) | None. The page could not be read, so no date is recorded. |
+
 ## How a provider becomes verified
 
 1. In `scribekey-model-research`, run `skmodels cloud probe` for the provider.
 2. Commit the record under `qualifications/cloud/<provider>/`. The generator uses the latest record per provider.
 3. Run `scribekey-models generate`, then `scribekey-models validate`, and commit the regenerated `generated/cloud_models.json`.
-4. Set the provider's "Last verified" and "Record" cells in the table above to the date and the record file.
+4. Only when the record's `verdict` is `verified`, set the provider's "Last verified" and "Record" cells in the table above, and add `verified: {date, record}` to its entries in `catalog/cloud_tiers.json`. A `partial` record is linked under "Record" and leaves "Last verified" at "not yet".
