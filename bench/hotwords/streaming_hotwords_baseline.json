@@ -679,5 +679,50 @@
     "limitation": "One clip diagnostic. The full greedy run had no completed rows before it was stopped.",
     "beamConstructorExitCode": 255,
     "beamConstructorError": "Unsupported decoding method: modified_beam_search"
+  },
+  "zipformerTuning": {
+    "host": "Apple M4",
+    "status": "INCOMPLETE",
+    "silenceTrials": [
+      {
+        "decodingMethod": "modified_beam_search",
+        "blankPenalty": -1.0,
+        "maxActivePaths": 4,
+        "hotwordsScore": 1.5,
+        "hotwordCount": 0,
+        "silenceClips": 40,
+        "silenceClipsTested": 1,
+        "silenceNonEmptyClips": 1,
+        "hypotheses": {
+          "silence-zero-3s-0": "AND"
+        }
+      },
+      {
+        "decodingMethod": "modified_beam_search",
+        "blankPenalty": -1.0,
+        "maxActivePaths": 4,
+        "hotwordsScore": 1.5,
+        "hotwordCount": 20,
+        "silenceClips": 40,
+        "silenceClipsTested": 1,
+        "silenceNonEmptyClips": 1,
+        "hypotheses": {
+          "silence-zero-3s-0": "AND"
+        }
+      },
+      {
+        "decodingMethod": "modified_beam_search",
+        "blankPenalty": -1.0,
+        "maxActivePaths": 4,
+        "hotwordsScore": 1.5,
+        "hotwordCount": 100,
+        "silenceClips": 40,
+        "silenceClipsTested": 1,
+        "silenceNonEmptyClips": 1,
+        "hypotheses": {
+          "silence-zero-3s-0": "AND"
+        }
+      }
+    ]
   }
 }

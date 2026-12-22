@@ -38,6 +38,15 @@ The scored speech rows are the 22 Dec Linux measurements. The Zipformer status n
 - **Hint benefit**: FAIL for a hinted run with recall gain below 5 points or control WER more than 0.5 points above greedy.
 - **Repeated hotwords**: FAIL if consecutive repeated spoken hotword clips exceed the model's `greedy_search` baseline.
 
+## Zipformer tuning checkpoint
+
+`blankPenalty=-1.0`, `maxActivePaths=4`, and `hotwordsScore=1.5` produced `AND` on
+the first three-second digital-zero clip at 0, 20, and 100 hints. Greedy produced no
+text across all 40 extended clips. This beam setting fails the silence gate. The
+screen stops after the first non-empty result for a setting and hint count.
+
+The remaining tuning points and full expanded beam measurements are pending.
+
 ## Retired Parakeet Unified Live preview
 
 The catalogue pins a buffered streaming export with a matching Parakeet Unified vocabulary.
