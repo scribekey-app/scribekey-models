@@ -1,0 +1,230 @@
+{
+  "sherpaOnnxVersion": "2.0.4",
+  "verifiedOn": "2026-12-22",
+  "hostArch": "x86_64-avx2",
+  "androidAar204": {
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-2.0.4.aar",
+    "sizeBytes": 58117176,
+    "sha256": "1a0408dd0b315e20c2f7a340476c56e5581e923f44e0dc38e9f7750640905efc",
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "requiredScribeKeyAbis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "coversAllRequiredAbis": true,
+    "jniLibraries": [
+      "jni/arm64-v8a/libonnxruntime.so",
+      "jni/arm64-v8a/libsherpa-onnx-c-api.so",
+      "jni/arm64-v8a/libsherpa-onnx-cxx-api.so",
+      "jni/arm64-v8a/libsherpa-onnx-jni.so",
+      "jni/armeabi-v7a/libonnxruntime.so",
+      "jni/armeabi-v7a/libsherpa-onnx-c-api.so",
+      "jni/armeabi-v7a/libsherpa-onnx-cxx-api.so",
+      "jni/armeabi-v7a/libsherpa-onnx-jni.so",
+      "jni/x86/libonnxruntime.so",
+      "jni/x86/libsherpa-onnx-c-api.so",
+      "jni/x86/libsherpa-onnx-cxx-api.so",
+      "jni/x86/libsherpa-onnx-jni.so",
+      "jni/x86_64/libonnxruntime.so",
+      "jni/x86_64/libsherpa-onnx-c-api.so",
+      "jni/x86_64/libsherpa-onnx-cxx-api.so",
+      "jni/x86_64/libsherpa-onnx-jni.so"
+    ]
+  },
+  "datasets": {
+    "fleursJa": {
+      "repo": "google/fleurs",
+      "config": "ja_jp",
+      "split": "test",
+      "revision": "refs/convert/parquet",
+      "license": "CC-BY-4.0"
+    },
+    "reazonSpeechTest": {
+      "repo": "japanese-asr/ja_asr.reazonspeech_test",
+      "shard": "data/test-00000-of-00002.parquet",
+      "revision": "dd08bfb9dfc1cef4e4d0609fd78c3755d48b926f",
+      "license": "Apache-2.0 (ReazonSpeech corpus / CDLA-Sharing-1.0 research)"
+    }
+  },
+  "models": {
+    "haas-ja-v1.0-int8": {
+      "role": "candidate",
+      "license": "Apache-2.0",
+      "upstreamModelRepository": "third-intelligence/Haas-ja-v1.0",
+      "upstreamModelCommit": "7287c52262ae91634c3f9aacb4b99c3e3580d9c4",
+      "upstreamExportUrl": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-haas-ja-v1.0-int8.tar.bz2",
+      "tarballSizeBytes": 541464558,
+      "tarballSha256": "a5e4c4a05ea49587b4c3b1b269aad3e247f0f19d966f9df3d6813210a0f2edb1",
+      "sherpaConfigType": "nemo_transducer",
+      "transcriptionMode": "SEGMENTED",
+      "supportsStreaming": false,
+      "supportsHotwords": true,
+      "minSherpaOnnxVersion": "2.0.4",
+      "bpeVocabParity": {
+        "bpeVocabPieces": 3072,
+        "tokensTxtEntries": 3072,
+        "exactParity": true
+      },
+      "extractedCoreBytes": 659406101,
+      "files": [
+        {
+          "name": "encoder.int8.onnx",
+          "sizeBytes": 652283116,
+          "sha256": "3c9223f05eb8fb24901709c8b56cfe56459fa01f6702c824085ca16fd979e16f",
+          "onnxInfo": {
+            "metadata": {
+              "vocab_size": "3072",
+              "normalize_type": "per_feature",
+              "pred_rnn_layers": "2",
+              "pred_hidden": "640",
+              "decoder_state_dim": "20480",
+              "is_tdt": "1",
+              "subsampling_factor": "8",
+              "model_type": "EncDecRNNTBPEModel",
+              "version": "2",
+              "model_author": "Third Intelligence",
+              "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.0",
+              "comment": "TDT with a Kimi Delta Attention prediction network",
+              "feat_dim": "128"
+            },
+            "initializerDtypes": {
+              "FLOAT": 612,
+              "UINT8": 588,
+              "INT64": 29
+            },
+            "quantOps": {
+              "DynamicQuantizeLinear": 223,
+              "ConvInteger": 77,
+              "MatMulInteger": 217
+            }
+          }
+        },
+        {
+          "name": "decoder.int8.onnx",
+          "sizeBytes": 3999407,
+          "sha256": "908f927904f173b887df5c8b856a0111b813371f92971084ec8bc1eaff996dfa",
+          "onnxInfo": {
+            "metadata": {
+              "onnx.infer": "onnxruntime.quant"
+            },
+            "initializerDtypes": {
+              "FLOAT": 39,
+              "UINT8": 2,
+              "INT8": 36
+            },
+            "quantOps": {
+              "DynamicQuantizeLinear": 8,
+              "MatMulInteger": 18
+            }
+          }
+        },
+        {
+          "name": "joiner.int8.onnx",
+          "sizeBytes": 3057993,
+          "sha256": "bbd7583a0cad71cc5314d2076057cf7a36de62f9298f708211d9584a6dbbf196",
+          "onnxInfo": {
+            "metadata": {
+              "onnx.infer": "onnxruntime.quant"
+            },
+            "initializerDtypes": {
+              "FLOAT": 6,
+              "INT8": 6
+            },
+            "quantOps": {
+              "DynamicQuantizeLinear": 3,
+              "MatMulInteger": 3
+            }
+          }
+        },
+        {
+          "name": "bpe.vocab",
+          "sizeBytes": 36881,
+          "sha256": "8a2a038302c5d5e255cbd37aeac576270a243afd4ede582505a6601a04e8b16a"
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 28704,
+          "sha256": "ec78b13c5d9f156cf0d5fdbd6b5aec5785680f319c92630c11d5d11b14b83a84"
+        }
+      ]
+    },
+    "sensevoice-small": {
+      "role": "baseline-offline-shipped",
+      "license": "FunASR-Model-License",
+      "catalogueModelId": "sensevoice-small",
+      "catalogueJaFleursCer": 7.78,
+      "sherpaConfigType": "sense_voice",
+      "supportsHotwords": false,
+      "files": [
+        {
+          "name": "model.int8.onnx",
+          "sizeBytes": 239233841,
+          "sha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51"
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 315894,
+          "sha256": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc"
+        }
+      ]
+    },
+    "nemotron-3.5-0.6b-560ms": {
+      "role": "baseline-streaming-shipped",
+      "license": "NVIDIA-Open-Model-License",
+      "catalogueModelId": "nemotron-3.5-0.6b-560ms",
+      "catalogueJaFleursCer": 14.53,
+      "sherpaConfigType": "nemo_transducer",
+      "transcriptionMode": "CACHE_AWARE_ONLINE",
+      "supportsHotwords": false,
+      "files": [
+        {
+          "name": "encoder.int8.onnx",
+          "sizeBytes": 657601403,
+          "sha256": "012e9321373af99021415e0b0eb3ec827b4be3153be6f30d9b448fe65e896e68"
+        },
+        {
+          "name": "decoder.int8.onnx",
+          "sizeBytes": 14978075,
+          "sha256": "19f9c98fc6d0a2c33a65a43b36fdb2e914c26c0aa9764be3aebc502a1e982fb0"
+        },
+        {
+          "name": "joiner.int8.onnx",
+          "sizeBytes": 9504438,
+          "sha256": "4101c7c679a0bc30483794b27a059e34e79232aa2068d78d51231a22c8b0d7ce"
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 131440,
+          "sha256": "729cc103155bafa785f9cd45746cd41cabe97eab7182fc04d594129587958f8a"
+        }
+      ]
+    },
+    "granite-speech-5.0-470m-turboctc": {
+      "role": "baseline-candidate-no-hotwords",
+      "license": "Apache-2.0",
+      "upstreamModelRepository": "ibm-granite/granite-speech-5.0-470m-turboctc",
+      "onnxExportRepository": "qwertz92/granite-speech-5.0-470m-turboctc-multilingual-onnx",
+      "onnxExportRevision": "208430c2",
+      "priorLocalJaFleursCer": 4.68,
+      "supportsHotwords": false,
+      "files": [
+        {
+          "name": "onnx/model_int8.onnx",
+          "sizeBytes": 551294349,
+          "sha256": "373123d8250a65fe04a4465ab9b2c7b128f3f730831a65a75beee26bef31110f"
+        },
+        {
+          "name": "tokenizer.json",
+          "sizeBytes": 1699784,
+          "sha256": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e"
+        }
+      ]
+    }
+  }
+}

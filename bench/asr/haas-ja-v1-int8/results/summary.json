@@ -1,0 +1,677 @@
+{
+  "sherpaOnnxVersion": "2.0.4",
+  "verifiedOn": "2026-12-22",
+  "fleursJa": {
+    "haas-ja-v1.0-int8": {
+      "clips": 100,
+      "audioSeconds": 1322.5,
+      "cerPercent": 4.71,
+      "ci95": [
+        3.45,
+        6.14
+      ],
+      "rtf": 0.1512,
+      "rtfx": 6.61,
+      "loopClips": 0,
+      "pairedDeltaVs": {
+        "sensevoice-small": {
+          "diffPoints": -3.83,
+          "ci95": [
+            -5.12,
+            -2.59
+          ],
+          "significant": true
+        },
+        "nemotron-3.5-0.6b-560ms": {
+          "diffPoints": -10.99,
+          "ci95": [
+            -12.78,
+            -9.29
+          ],
+          "significant": true
+        },
+        "granite-speech-5.0-470m-turboctc": {
+          "diffPoints": -1.6,
+          "ci95": [
+            -2.67,
+            -0.69
+          ],
+          "significant": true
+        }
+      }
+    },
+    "sensevoice-small": {
+      "clips": 100,
+      "audioSeconds": 1322.5,
+      "cerPercent": 8.55,
+      "ci95": [
+        6.86,
+        10.36
+      ],
+      "rtf": 0.0752,
+      "rtfx": 13.29,
+      "loopClips": 0
+    },
+    "nemotron-3.5-0.6b-560ms": {
+      "clips": 100,
+      "audioSeconds": 1322.5,
+      "cerPercent": 15.7,
+      "ci95": [
+        13.54,
+        18.0
+      ],
+      "rtf": 0.4819,
+      "rtfx": 2.08,
+      "loopClips": 0
+    },
+    "granite-speech-5.0-470m-turboctc": {
+      "clips": 100,
+      "audioSeconds": 1322.5,
+      "cerPercent": 6.32,
+      "ci95": [
+        4.86,
+        7.97
+      ],
+      "rtf": 0.0847,
+      "rtfx": 11.81,
+      "loopClips": 0
+    }
+  },
+  "conversationalReazonSpeech": {
+    "haas-ja-v1.0-int8": {
+      "clips": 100,
+      "audioSeconds": 617.2,
+      "cerPercent": 4.74,
+      "ci95": [
+        2.78,
+        7.18
+      ],
+      "rtf": 0.2246,
+      "rtfx": 4.45,
+      "loopClips": 0,
+      "pairedDeltaVs": {
+        "sensevoice-small": {
+          "diffPoints": -24.09,
+          "ci95": [
+            -32.14,
+            -17.49
+          ],
+          "significant": true
+        },
+        "nemotron-3.5-0.6b-560ms": {
+          "diffPoints": -24.41,
+          "ci95": [
+            -31.67,
+            -18.09
+          ],
+          "significant": true
+        },
+        "granite-speech-5.0-470m-turboctc": {
+          "diffPoints": -6.06,
+          "ci95": [
+            -10.22,
+            -2.67
+          ],
+          "significant": true
+        }
+      }
+    },
+    "sensevoice-small": {
+      "clips": 100,
+      "audioSeconds": 617.2,
+      "cerPercent": 28.83,
+      "ci95": [
+        21.65,
+        37.73
+      ],
+      "rtf": 0.0907,
+      "rtfx": 11.03,
+      "loopClips": 0
+    },
+    "nemotron-3.5-0.6b-560ms": {
+      "clips": 100,
+      "audioSeconds": 617.2,
+      "cerPercent": 29.14,
+      "ci95": [
+        22.84,
+        36.59
+      ],
+      "rtf": 0.4328,
+      "rtfx": 2.31,
+      "loopClips": 0
+    },
+    "granite-speech-5.0-470m-turboctc": {
+      "clips": 100,
+      "audioSeconds": 617.2,
+      "cerPercent": 10.79,
+      "ci95": [
+        7.14,
+        15.47
+      ],
+      "rtf": 0.1103,
+      "rtfx": 9.07,
+      "loopClips": 0
+    }
+  },
+  "hotwords": {
+    "modes": {
+      "haas-greedy": {
+        "clips": 99,
+        "entities": 219,
+        "entityHits": 170,
+        "entityRecallPercent": 77.63,
+        "entityRecallCi95": [
+          70.63,
+          84.28
+        ],
+        "cerPercent": 5.15,
+        "cerCi95": [
+          3.67,
+          6.75
+        ],
+        "nonEntityCerPercent": 8.85,
+        "nonEntityCerCi95": [
+          6.49,
+          11.51
+        ],
+        "unsaidHintFalsePositives": null,
+        "nativeErrors": 0,
+        "rtf": 0.2481,
+        "rtfx": 4.03
+      },
+      "haas-beam-no-hotwords": {
+        "clips": 99,
+        "entities": 219,
+        "entityHits": 172,
+        "entityRecallPercent": 78.54,
+        "entityRecallCi95": [
+          71.69,
+          85.0
+        ],
+        "cerPercent": 5.26,
+        "cerCi95": [
+          3.74,
+          6.9
+        ],
+        "nonEntityCerPercent": 8.88,
+        "nonEntityCerCi95": [
+          6.42,
+          11.6
+        ],
+        "unsaidHintFalsePositives": null,
+        "nativeErrors": 0,
+        "rtf": 0.305,
+        "rtfx": 3.28
+      },
+      "haas-beam+hotwords": {
+        "clips": 99,
+        "entities": 219,
+        "entityHits": 177,
+        "entityRecallPercent": 80.82,
+        "entityRecallCi95": [
+          74.51,
+          86.7
+        ],
+        "cerPercent": 5.06,
+        "cerCi95": [
+          3.57,
+          6.68
+        ],
+        "nonEntityCerPercent": 8.09,
+        "nonEntityCerCi95": [
+          5.86,
+          10.59
+        ],
+        "unsaidHintFalsePositives": 0,
+        "nativeErrors": 0,
+        "rtf": 0.2896,
+        "rtfx": 3.45
+      },
+      "sensevoice-small": {
+        "clips": 99,
+        "entities": 219,
+        "entityHits": 139,
+        "entityRecallPercent": 63.47,
+        "entityRecallCi95": [
+          56.13,
+          70.77
+        ],
+        "cerPercent": 11.59,
+        "cerCi95": [
+          9.16,
+          14.49
+        ],
+        "nonEntityCerPercent": 17.08,
+        "nonEntityCerCi95": [
+          13.44,
+          21.42
+        ],
+        "unsaidHintFalsePositives": null,
+        "nativeErrors": 0,
+        "rtf": 0.0773,
+        "rtfx": 12.94
+      },
+      "nemotron-3.5-0.6b-560ms": {
+        "clips": 99,
+        "entities": 219,
+        "entityHits": 156,
+        "entityRecallPercent": 71.23,
+        "entityRecallCi95": [
+          64.78,
+          77.39
+        ],
+        "cerPercent": 17.56,
+        "cerCi95": [
+          14.82,
+          20.65
+        ],
+        "nonEntityCerPercent": 22.91,
+        "nonEntityCerCi95": [
+          19.27,
+          27.11
+        ],
+        "unsaidHintFalsePositives": null,
+        "nativeErrors": 0,
+        "rtf": 0.47,
+        "rtfx": 2.13
+      },
+      "granite-speech-5.0-470m-turboctc": {
+        "clips": 99,
+        "entities": 219,
+        "entityHits": 176,
+        "entityRecallPercent": 80.37,
+        "entityRecallCi95": [
+          74.35,
+          86.06
+        ],
+        "cerPercent": 7.16,
+        "cerCi95": [
+          5.4,
+          9.07
+        ],
+        "nonEntityCerPercent": 11.28,
+        "nonEntityCerCi95": [
+          8.73,
+          14.0
+        ],
+        "unsaidHintFalsePositives": null,
+        "nativeErrors": 0,
+        "rtf": 0.0875,
+        "rtfx": 11.43
+      }
+    },
+    "pairedDeltas": {
+      "beam+hotwords_vs_haas-greedy": {
+        "entityRecallDeltaPoints": 3.19,
+        "entityRecallDeltaCi95": [
+          1.08,
+          5.58
+        ],
+        "cerDeltaPoints": -0.09,
+        "cerDeltaCi95": [
+          -0.36,
+          0.19
+        ],
+        "nonEntityCerDeltaPoints": -0.76,
+        "nonEntityCerDeltaCi95": [
+          -1.71,
+          0.09
+        ]
+      },
+      "beam+hotwords_vs_haas-beam-no-hotwords": {
+        "entityRecallDeltaPoints": 2.28,
+        "entityRecallDeltaCi95": [
+          0.47,
+          4.37
+        ],
+        "cerDeltaPoints": -0.2,
+        "cerDeltaCi95": [
+          -0.4,
+          -0.04
+        ],
+        "nonEntityCerDeltaPoints": -0.79,
+        "nonEntityCerDeltaCi95": [
+          -1.59,
+          -0.13
+        ]
+      },
+      "beam_no_hotwords_vs_greedy": {
+        "entityRecallDeltaPoints": 0.91,
+        "entityRecallDeltaCi95": [
+          0.0,
+          2.44
+        ],
+        "cerDeltaPoints": 0.11,
+        "cerDeltaCi95": [
+          -0.06,
+          0.32
+        ],
+        "nonEntityCerDeltaPoints": 0.03,
+        "nonEntityCerDeltaCi95": [
+          -0.53,
+          0.61
+        ]
+      }
+    },
+    "edgeCases": [
+      {
+        "case": "empty",
+        "hotwords": "",
+        "ok": true,
+        "text": "くっ"
+      },
+      {
+        "case": "katakana_pair",
+        "hotwords": "スクライブキー/シェーパ",
+        "ok": true,
+        "text": ""
+      },
+      {
+        "case": "kanji_pair",
+        "hotwords": "東京タワー/渋谷区",
+        "ok": true,
+        "text": ""
+      },
+      {
+        "case": "mixed_jp_en",
+        "hotwords": "ScribeKey/シェーパ/FastConformer/日本語",
+        "ok": true,
+        "text": ""
+      },
+      {
+        "case": "max_100_hotwords",
+        "hotwords": "FastConformer/Kubernetes/PostgreSQL/ScribeKey/TensorFlow/TypeScript/apple/asus/c",
+        "ok": true,
+        "text": "クリス"
+      },
+      {
+        "case": "valid_boost_score",
+        "hotwords": "スクライブキー :2.0/シェーパ :1.5",
+        "ok": true,
+        "text": ""
+      },
+      {
+        "case": "malformed_colon_score",
+        "hotwords": "スクライブキー :abc",
+        "ok": false,
+        "errorType": "ValueError",
+        "error": "stof"
+      },
+      {
+        "case": "bare_colon_prefix",
+        "hotwords": ":2.0/スクライブキー",
+        "ok": true,
+        "text": ""
+      },
+      {
+        "case": "hash_prefix",
+        "hotwords": "#tag/スクライブキー",
+        "ok": true,
+        "text": ""
+      },
+      {
+        "case": "rare_kanji_oov",
+        "hotwords": "薔薇/檸檬/鬱病/麒麟",
+        "ok": true,
+        "text": ""
+      },
+      {
+        "case": "punctuation_emoji",
+        "hotwords": "テスト！/🚀テスト",
+        "ok": true,
+        "text": ""
+      },
+      {
+        "case": "trailing_slashes",
+        "hotwords": "スクライブキー//シェーパ/",
+        "ok": true,
+        "text": ""
+      }
+    ]
+  },
+  "stress": {
+    "haas-ja-v1.0-int8": {
+      "silenceClips": 20,
+      "silencePhantomCount": 2,
+      "silencePhantomRatePercent": 10.0,
+      "silenceLoops": 0,
+      "silenceExamples": [
+        {
+          "id": "silence_zero_3s_1",
+          "hyp": "g"
+        },
+        {
+          "id": "silence_zero_3s_2",
+          "hyp": "g"
+        }
+      ],
+      "babbleClips": 50,
+      "babbleCerPercent": 18.04,
+      "babbleCerCi95": [
+        13.77,
+        22.73
+      ],
+      "cleanMatchedCerPercent": 4.92,
+      "babbleDegradationPoints": 13.12,
+      "babbleLoops": 0
+    },
+    "sensevoice-small": {
+      "silenceClips": 20,
+      "silencePhantomCount": 14,
+      "silencePhantomRatePercent": 70.0,
+      "silenceLoops": 0,
+      "silenceExamples": [
+        {
+          "id": "silence_zero_3s_1",
+          "hyp": "그."
+        },
+        {
+          "id": "silence_floor60db_3s_1",
+          "hyp": "그."
+        },
+        {
+          "id": "silence_zero_3s_2",
+          "hyp": "그."
+        }
+      ],
+      "babbleClips": 50,
+      "babbleCerPercent": 24.22,
+      "babbleCerCi95": [
+        19.0,
+        30.06
+      ],
+      "cleanMatchedCerPercent": 9.04,
+      "babbleDegradationPoints": 15.18,
+      "babbleLoops": 0
+    },
+    "nemotron-3.5-0.6b-560ms": {
+      "silenceClips": 20,
+      "silencePhantomCount": 0,
+      "silencePhantomRatePercent": 0.0,
+      "silenceLoops": 0,
+      "silenceExamples": [],
+      "babbleClips": 50,
+      "babbleCerPercent": 42.51,
+      "babbleCerCi95": [
+        37.11,
+        48.37
+      ],
+      "cleanMatchedCerPercent": 17.54,
+      "babbleDegradationPoints": 24.97,
+      "babbleLoops": 0
+    },
+    "granite-speech-5.0-470m-turboctc": {
+      "silenceClips": 20,
+      "silencePhantomCount": 0,
+      "silencePhantomRatePercent": 0.0,
+      "silenceLoops": 0,
+      "silenceExamples": [],
+      "babbleClips": 50,
+      "babbleCerPercent": 27.8,
+      "babbleCerCi95": [
+        22.25,
+        33.91
+      ],
+      "cleanMatchedCerPercent": 7.23,
+      "babbleDegradationPoints": 20.57,
+      "babbleLoops": 0
+    }
+  },
+  "profile": {
+    "haas-ja-v1.0-int8": {
+      "t2": {
+        "profileId": "haas-ja-v1.0-int8",
+        "threads": 2,
+        "clips": 5,
+        "audioSeconds": 66.18,
+        "coldLoadSeconds": 6.06,
+        "decodeSeconds": 10.061,
+        "rtf": 0.152,
+        "rtfx": 6.58,
+        "vmHwmMb": 1055.9
+      },
+      "t4": {
+        "profileId": "haas-ja-v1.0-int8",
+        "threads": 4,
+        "clips": 5,
+        "audioSeconds": 66.18,
+        "coldLoadSeconds": 4.187,
+        "decodeSeconds": 6.965,
+        "rtf": 0.1052,
+        "rtfx": 9.5,
+        "vmHwmMb": 1060.9
+      }
+    },
+    "haas-ja-v1.0-int8+hotwords": {
+      "t2": {
+        "profileId": "haas-ja-v1.0-int8+hotwords",
+        "threads": 2,
+        "clips": 5,
+        "audioSeconds": 66.18,
+        "coldLoadSeconds": 4.032,
+        "decodeSeconds": 15.519,
+        "rtf": 0.2345,
+        "rtfx": 4.26,
+        "vmHwmMb": 1053.8
+      },
+      "t4": {
+        "profileId": "haas-ja-v1.0-int8+hotwords",
+        "threads": 4,
+        "clips": 5,
+        "audioSeconds": 66.18,
+        "coldLoadSeconds": 4.09,
+        "decodeSeconds": 16.061,
+        "rtf": 0.2427,
+        "rtfx": 4.12,
+        "vmHwmMb": 1052.2
+      }
+    },
+    "sensevoice-small": {
+      "t2": {
+        "profileId": "sensevoice-small",
+        "threads": 2,
+        "clips": 5,
+        "audioSeconds": 66.18,
+        "coldLoadSeconds": 1.955,
+        "decodeSeconds": 4.917,
+        "rtf": 0.0743,
+        "rtfx": 13.46,
+        "vmHwmMb": 461.2
+      },
+      "t4": {
+        "profileId": "sensevoice-small",
+        "threads": 4,
+        "clips": 5,
+        "audioSeconds": 66.18,
+        "coldLoadSeconds": 1.926,
+        "decodeSeconds": 2.895,
+        "rtf": 0.0437,
+        "rtfx": 22.86,
+        "vmHwmMb": 459.2
+      }
+    },
+    "nemotron-3.5-0.6b-560ms": {
+      "t2": {
+        "profileId": "nemotron-3.5-0.6b-560ms",
+        "threads": 2,
+        "clips": 5,
+        "audioSeconds": 66.18,
+        "coldLoadSeconds": 6.26,
+        "decodeSeconds": 27.506,
+        "rtf": 0.4156,
+        "rtfx": 2.41,
+        "vmHwmMb": 1044.6
+      },
+      "t4": {
+        "profileId": "nemotron-3.5-0.6b-560ms",
+        "threads": 4,
+        "clips": 5,
+        "audioSeconds": 66.18,
+        "coldLoadSeconds": 3.189,
+        "decodeSeconds": 28.352,
+        "rtf": 0.4284,
+        "rtfx": 2.33,
+        "vmHwmMb": 1057.3
+      }
+    },
+    "granite-speech-5.0-470m-turboctc": {
+      "t2": {
+        "profileId": "granite-speech-5.0-470m-turboctc",
+        "threads": 2,
+        "clips": 5,
+        "audioSeconds": 66.18,
+        "coldLoadSeconds": 6.525,
+        "decodeSeconds": 5.695,
+        "rtf": 0.0861,
+        "rtfx": 11.62,
+        "vmHwmMb": 1606.7
+      },
+      "t4": {
+        "profileId": "granite-speech-5.0-470m-turboctc",
+        "threads": 4,
+        "clips": 5,
+        "audioSeconds": 66.18,
+        "coldLoadSeconds": 7.564,
+        "decodeSeconds": 3.492,
+        "rtf": 0.0528,
+        "rtfx": 18.95,
+        "vmHwmMb": 1606.8
+      }
+    }
+  },
+  "androidAar204": {
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-2.0.4.aar",
+    "sizeBytes": 58117176,
+    "sha256": "1a0408dd0b315e20c2f7a340476c56e5581e923f44e0dc38e9f7750640905efc",
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "requiredScribeKeyAbis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "coversAllRequiredAbis": true,
+    "jniLibraries": [
+      "jni/arm64-v8a/libonnxruntime.so",
+      "jni/arm64-v8a/libsherpa-onnx-c-api.so",
+      "jni/arm64-v8a/libsherpa-onnx-cxx-api.so",
+      "jni/arm64-v8a/libsherpa-onnx-jni.so",
+      "jni/armeabi-v7a/libonnxruntime.so",
+      "jni/armeabi-v7a/libsherpa-onnx-c-api.so",
+      "jni/armeabi-v7a/libsherpa-onnx-cxx-api.so",
+      "jni/armeabi-v7a/libsherpa-onnx-jni.so",
+      "jni/x86/libonnxruntime.so",
+      "jni/x86/libsherpa-onnx-c-api.so",
+      "jni/x86/libsherpa-onnx-cxx-api.so",
+      "jni/x86/libsherpa-onnx-jni.so",
+      "jni/x86_64/libonnxruntime.so",
+      "jni/x86_64/libsherpa-onnx-c-api.so",
+      "jni/x86_64/libsherpa-onnx-cxx-api.so",
+      "jni/x86_64/libsherpa-onnx-jni.so"
+    ]
+  }
+}
