@@ -1,0 +1,1631 @@
+{
+  "sherpaOnnxVersion": "2.0.2",
+  "measuredOn": "2026-12-22",
+  "host": "Linux x86_64 AVX2 (4 vCPU, CPU provider, 4t FLEURS / 2t+4t profile)",
+  "fleurs": {
+    "en": {
+      "parakeet-ultra-0.6b": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 98.5,
+        "errorPercent": 5.63,
+        "ci95": [
+          3.03,
+          8.48
+        ],
+        "realTimeFactor": 8.0,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 5.0,
+        "catalogueFullSplitClips": 647,
+        "diffVsExplicit": -0.47,
+        "diffVsExplicitCi95": [
+          -1.86,
+          1.12
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": -0.47,
+        "diffVsQwen3Ci95": [
+          -2.45,
+          1.63
+        ],
+        "diffVsQwen3Significant": false,
+        "diffVsSenseVoice": -4.69,
+        "diffVsSenseVoiceCi95": [
+          -7.73,
+          -1.96
+        ],
+        "diffVsSenseVoiceSignificant": true
+      },
+      "qwen3-asr-0.6b": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 98.5,
+        "errorPercent": 6.1,
+        "ci95": [
+          3.38,
+          9.32
+        ],
+        "realTimeFactor": 2.94,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 5.47,
+        "catalogueFullSplitClips": 647,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          -1.83,
+          2.02
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsSenseVoice": -4.23,
+        "diffVsSenseVoiceCi95": [
+          -7.37,
+          -1.72
+        ],
+        "diffVsSenseVoiceSignificant": true,
+        "diffVsParakeet": 0.47,
+        "diffVsParakeetCi95": [
+          -1.63,
+          2.45
+        ],
+        "diffVsParakeetSignificant": false
+      },
+      "sensevoice-small": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 98.5,
+        "errorPercent": 10.33,
+        "ci95": [
+          6.42,
+          14.45
+        ],
+        "realTimeFactor": 19.17,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 7.5,
+        "catalogueFullSplitClips": 647,
+        "diffVsExplicit": 4.23,
+        "diffVsExplicitCi95": [
+          1.67,
+          7.51
+        ],
+        "diffVsExplicitSignificant": true,
+        "diffVsQwen3": 4.23,
+        "diffVsQwen3Ci95": [
+          1.72,
+          7.37
+        ],
+        "diffVsQwen3Significant": true,
+        "diffVsParakeet": 4.69,
+        "diffVsParakeetCi95": [
+          1.96,
+          7.73
+        ],
+        "diffVsParakeetSignificant": true
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 98.5,
+        "errorPercent": 6.1,
+        "ci95": [
+          3.27,
+          8.77
+        ],
+        "realTimeFactor": 1.29,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsQwen3": 0.0,
+        "diffVsQwen3Ci95": [
+          -2.02,
+          1.83
+        ],
+        "diffVsQwen3Significant": false,
+        "diffVsSenseVoice": -4.23,
+        "diffVsSenseVoiceCi95": [
+          -7.51,
+          -1.67
+        ],
+        "diffVsSenseVoiceSignificant": true,
+        "diffVsParakeet": 0.47,
+        "diffVsParakeetCi95": [
+          -1.12,
+          1.86
+        ],
+        "diffVsParakeetSignificant": false
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 98.5,
+        "errorPercent": 6.1,
+        "ci95": [
+          3.27,
+          8.77
+        ],
+        "realTimeFactor": 1.28,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": 0.0,
+        "diffVsQwen3Ci95": [
+          -2.02,
+          1.83
+        ],
+        "diffVsQwen3Significant": false,
+        "diffVsSenseVoice": -4.23,
+        "diffVsSenseVoiceCi95": [
+          -7.51,
+          -1.67
+        ],
+        "diffVsSenseVoiceSignificant": true,
+        "diffVsParakeet": 0.47,
+        "diffVsParakeetCi95": [
+          -1.12,
+          1.86
+        ],
+        "diffVsParakeetSignificant": false
+      }
+    },
+    "zh": {
+      "qwen3-asr-0.6b": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 127.9,
+        "errorPercent": 4.19,
+        "ci95": [
+          0.0,
+          8.92
+        ],
+        "realTimeFactor": 3.4,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 7.96,
+        "catalogueFullSplitClips": 945,
+        "diffVsExplicit": -0.28,
+        "diffVsExplicitCi95": [
+          -2.78,
+          2.09
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsSenseVoice": -2.23,
+        "diffVsSenseVoiceCi95": [
+          -5.1,
+          0.0
+        ],
+        "diffVsSenseVoiceSignificant": false
+      },
+      "sensevoice-small": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 127.9,
+        "errorPercent": 6.42,
+        "ci95": [
+          1.06,
+          12.58
+        ],
+        "realTimeFactor": 19.12,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 8.05,
+        "catalogueFullSplitClips": 945,
+        "diffVsExplicit": 1.96,
+        "diffVsExplicitCi95": [
+          -0.78,
+          6.73
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": 2.23,
+        "diffVsQwen3Ci95": [
+          0.0,
+          5.1
+        ],
+        "diffVsQwen3Significant": false
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 127.9,
+        "errorPercent": 4.47,
+        "ci95": [
+          1.17,
+          8.64
+        ],
+        "realTimeFactor": 1.26,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsQwen3": 0.28,
+        "diffVsQwen3Ci95": [
+          -2.09,
+          2.78
+        ],
+        "diffVsQwen3Significant": false,
+        "diffVsSenseVoice": -1.96,
+        "diffVsSenseVoiceCi95": [
+          -6.73,
+          0.78
+        ],
+        "diffVsSenseVoiceSignificant": false
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 127.9,
+        "errorPercent": 4.47,
+        "ci95": [
+          1.17,
+          8.64
+        ],
+        "realTimeFactor": 1.28,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": 0.28,
+        "diffVsQwen3Ci95": [
+          -2.09,
+          2.78
+        ],
+        "diffVsQwen3Significant": false,
+        "diffVsSenseVoice": -1.96,
+        "diffVsSenseVoiceCi95": [
+          -6.73,
+          0.78
+        ],
+        "diffVsSenseVoiceSignificant": false
+      }
+    },
+    "ar": {
+      "qwen3-asr-0.6b": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 107.6,
+        "errorPercent": 37.3,
+        "ci95": [
+          28.96,
+          46.2
+        ],
+        "realTimeFactor": 2.42,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 33.5,
+        "catalogueFullSplitClips": 428,
+        "diffVsExplicit": 23.78,
+        "diffVsExplicitCi95": [
+          14.62,
+          33.92
+        ],
+        "diffVsExplicitSignificant": true
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 107.6,
+        "errorPercent": 13.51,
+        "ci95": [
+          6.78,
+          20.78
+        ],
+        "realTimeFactor": 1.1,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsQwen3": -23.78,
+        "diffVsQwen3Ci95": [
+          -33.92,
+          -14.62
+        ],
+        "diffVsQwen3Significant": true
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 107.6,
+        "errorPercent": 13.51,
+        "ci95": [
+          6.78,
+          20.78
+        ],
+        "realTimeFactor": 1.1,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": -23.78,
+        "diffVsQwen3Ci95": [
+          -33.92,
+          -14.62
+        ],
+        "diffVsQwen3Significant": true
+      }
+    },
+    "hi": {
+      "qwen3-asr-0.6b": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 94.0,
+        "errorPercent": 9.6,
+        "ci95": [
+          5.91,
+          13.39
+        ],
+        "realTimeFactor": 1.25,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 24.03,
+        "catalogueFullSplitClips": 418,
+        "diffVsExplicit": -23.2,
+        "diffVsExplicitCi95": [
+          -29.03,
+          -16.62
+        ],
+        "diffVsExplicitSignificant": true
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 94.0,
+        "errorPercent": 32.8,
+        "ci95": [
+          24.59,
+          40.0
+        ],
+        "realTimeFactor": 1.04,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsQwen3": 23.2,
+        "diffVsQwen3Ci95": [
+          16.62,
+          29.03
+        ],
+        "diffVsQwen3Significant": true
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 94.0,
+        "errorPercent": 32.8,
+        "ci95": [
+          24.59,
+          40.0
+        ],
+        "realTimeFactor": 1.06,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": 23.2,
+        "diffVsQwen3Ci95": [
+          16.62,
+          29.03
+        ],
+        "diffVsQwen3Significant": true
+      }
+    },
+    "vi": {
+      "qwen3-asr-0.6b": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 153.5,
+        "errorPercent": 12.4,
+        "ci95": [
+          7.87,
+          16.92
+        ],
+        "realTimeFactor": 2.66,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 13.44,
+        "catalogueFullSplitClips": 857,
+        "diffVsExplicit": 7.44,
+        "diffVsExplicitCi95": [
+          4.22,
+          10.32
+        ],
+        "diffVsExplicitSignificant": true
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 153.5,
+        "errorPercent": 4.96,
+        "ci95": [
+          1.67,
+          9.39
+        ],
+        "realTimeFactor": 1.27,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsQwen3": -7.44,
+        "diffVsQwen3Ci95": [
+          -10.32,
+          -4.22
+        ],
+        "diffVsQwen3Significant": true
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 153.5,
+        "errorPercent": 4.96,
+        "ci95": [
+          1.67,
+          9.39
+        ],
+        "realTimeFactor": 1.24,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": -7.44,
+        "diffVsQwen3Ci95": [
+          -10.32,
+          -4.22
+        ],
+        "diffVsQwen3Significant": true
+      }
+    },
+    "th": {
+      "qwen3-asr-0.6b": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 138.4,
+        "errorPercent": 17.42,
+        "ci95": [
+          7.43,
+          35.74
+        ],
+        "realTimeFactor": 1.48,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 11.61,
+        "catalogueFullSplitClips": 1021,
+        "diffVsExplicit": -31.65,
+        "diffVsExplicitCi95": [
+          -41.2,
+          -20.34
+        ],
+        "diffVsExplicitSignificant": true
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 138.4,
+        "errorPercent": 49.06,
+        "ci95": [
+          37.23,
+          61.99
+        ],
+        "realTimeFactor": 1.06,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsQwen3": 31.65,
+        "diffVsQwen3Ci95": [
+          20.34,
+          41.2
+        ],
+        "diffVsQwen3Significant": true
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 138.4,
+        "errorPercent": 49.06,
+        "ci95": [
+          37.23,
+          61.99
+        ],
+        "realTimeFactor": 0.98,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": 31.65,
+        "diffVsQwen3Ci95": [
+          20.34,
+          41.2
+        ],
+        "diffVsQwen3Significant": true
+      }
+    },
+    "id": {
+      "qwen3-asr-0.6b": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 120.8,
+        "errorPercent": 14.43,
+        "ci95": [
+          8.51,
+          21.51
+        ],
+        "realTimeFactor": 2.36,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 16.05,
+        "catalogueFullSplitClips": 687,
+        "diffVsExplicit": 9.28,
+        "diffVsExplicitCi95": [
+          4.98,
+          15.38
+        ],
+        "diffVsExplicitSignificant": true
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 120.8,
+        "errorPercent": 5.15,
+        "ci95": [
+          2.5,
+          7.62
+        ],
+        "realTimeFactor": 1.25,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsQwen3": -9.28,
+        "diffVsQwen3Ci95": [
+          -15.38,
+          -4.98
+        ],
+        "diffVsQwen3Significant": true
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 120.8,
+        "errorPercent": 5.15,
+        "ci95": [
+          2.5,
+          7.62
+        ],
+        "realTimeFactor": 1.33,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": -9.28,
+        "diffVsQwen3Ci95": [
+          -15.38,
+          -4.98
+        ],
+        "diffVsQwen3Significant": true
+      }
+    },
+    "ja": {
+      "qwen3-asr-0.6b": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 123.0,
+        "errorPercent": 18.33,
+        "ci95": [
+          5.19,
+          40.1
+        ],
+        "realTimeFactor": 3.08,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 12.08,
+        "catalogueFullSplitClips": 650,
+        "diffVsExplicit": 15.95,
+        "diffVsExplicitCi95": [
+          3.42,
+          37.43
+        ],
+        "diffVsExplicitSignificant": true,
+        "diffVsSenseVoice": 13.1,
+        "diffVsSenseVoiceCi95": [
+          2.08,
+          34.13
+        ],
+        "diffVsSenseVoiceSignificant": true
+      },
+      "sensevoice-small": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 123.0,
+        "errorPercent": 5.24,
+        "ci95": [
+          2.03,
+          9.89
+        ],
+        "realTimeFactor": 19.4,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 7.78,
+        "catalogueFullSplitClips": 650,
+        "diffVsExplicit": 2.86,
+        "diffVsExplicitCi95": [
+          -0.54,
+          6.62
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": -13.1,
+        "diffVsQwen3Ci95": [
+          -34.13,
+          -2.08
+        ],
+        "diffVsQwen3Significant": true
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 123.0,
+        "errorPercent": 2.38,
+        "ci95": [
+          0.75,
+          4.35
+        ],
+        "realTimeFactor": 1.26,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsQwen3": -15.95,
+        "diffVsQwen3Ci95": [
+          -37.43,
+          -3.42
+        ],
+        "diffVsQwen3Significant": true,
+        "diffVsSenseVoice": -2.86,
+        "diffVsSenseVoiceCi95": [
+          -6.62,
+          0.54
+        ],
+        "diffVsSenseVoiceSignificant": false
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 123.0,
+        "errorPercent": 2.38,
+        "ci95": [
+          0.75,
+          4.35
+        ],
+        "realTimeFactor": 1.38,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": -15.95,
+        "diffVsQwen3Ci95": [
+          -37.43,
+          -3.42
+        ],
+        "diffVsQwen3Significant": true,
+        "diffVsSenseVoice": -2.86,
+        "diffVsSenseVoiceCi95": [
+          -6.62,
+          0.54
+        ],
+        "diffVsSenseVoiceSignificant": false
+      }
+    },
+    "ko": {
+      "qwen3-asr-0.6b": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 117.2,
+        "errorPercent": 4.88,
+        "ci95": [
+          2.01,
+          9.63
+        ],
+        "realTimeFactor": 2.55,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 6.98,
+        "catalogueFullSplitClips": 382,
+        "diffVsExplicit": 1.11,
+        "diffVsExplicitCi95": [
+          -0.8,
+          3.04
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsSenseVoice": -5.32,
+        "diffVsSenseVoiceCi95": [
+          -13.09,
+          1.9
+        ],
+        "diffVsSenseVoiceSignificant": false
+      },
+      "sensevoice-small": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 117.2,
+        "errorPercent": 10.2,
+        "ci95": [
+          3.52,
+          17.75
+        ],
+        "realTimeFactor": 19.41,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 8.51,
+        "catalogueFullSplitClips": 382,
+        "diffVsExplicit": 6.43,
+        "diffVsExplicitCi95": [
+          0.0,
+          13.06
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": 5.32,
+        "diffVsQwen3Ci95": [
+          -1.9,
+          13.09
+        ],
+        "diffVsQwen3Significant": false
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 117.2,
+        "errorPercent": 3.77,
+        "ci95": [
+          0.7,
+          9.17
+        ],
+        "realTimeFactor": 1.27,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsQwen3": -1.11,
+        "diffVsQwen3Ci95": [
+          -3.04,
+          0.8
+        ],
+        "diffVsQwen3Significant": false,
+        "diffVsSenseVoice": -6.43,
+        "diffVsSenseVoiceCi95": [
+          -13.06,
+          0.0
+        ],
+        "diffVsSenseVoiceSignificant": false
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "cer",
+        "clips": 10,
+        "audioSeconds": 117.2,
+        "errorPercent": 3.77,
+        "ci95": [
+          0.7,
+          9.17
+        ],
+        "realTimeFactor": 1.34,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": -1.11,
+        "diffVsQwen3Ci95": [
+          -3.04,
+          0.8
+        ],
+        "diffVsQwen3Significant": false,
+        "diffVsSenseVoice": -6.43,
+        "diffVsSenseVoiceCi95": [
+          -13.06,
+          0.0
+        ],
+        "diffVsSenseVoiceSignificant": false
+      }
+    },
+    "hu": {
+      "parakeet-ultra-0.6b": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 120.7,
+        "errorPercent": 22.4,
+        "ci95": [
+          15.05,
+          31.22
+        ],
+        "realTimeFactor": 8.36,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 21.09,
+        "catalogueFullSplitClips": 905,
+        "diffVsExplicit": 15.85,
+        "diffVsExplicitCi95": [
+          9.26,
+          24.52
+        ],
+        "diffVsExplicitSignificant": true,
+        "diffVsQwen3": -51.91,
+        "diffVsQwen3Ci95": [
+          -64.09,
+          -38.85
+        ],
+        "diffVsQwen3Significant": true
+      },
+      "qwen3-asr-0.6b": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 120.7,
+        "errorPercent": 74.32,
+        "ci95": [
+          60.34,
+          87.19
+        ],
+        "realTimeFactor": 2.06,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 72.67,
+        "catalogueFullSplitClips": 905,
+        "diffVsExplicit": 67.76,
+        "diffVsExplicitCi95": [
+          52.79,
+          82.06
+        ],
+        "diffVsExplicitSignificant": true,
+        "diffVsParakeet": 51.91,
+        "diffVsParakeetCi95": [
+          38.85,
+          64.09
+        ],
+        "diffVsParakeetSignificant": true
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 120.7,
+        "errorPercent": 6.56,
+        "ci95": [
+          3.45,
+          10.0
+        ],
+        "realTimeFactor": 1.15,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsQwen3": -67.76,
+        "diffVsQwen3Ci95": [
+          -82.06,
+          -52.79
+        ],
+        "diffVsQwen3Significant": true,
+        "diffVsParakeet": -15.85,
+        "diffVsParakeetCi95": [
+          -24.52,
+          -9.26
+        ],
+        "diffVsParakeetSignificant": true
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 120.7,
+        "errorPercent": 6.56,
+        "ci95": [
+          3.45,
+          10.0
+        ],
+        "realTimeFactor": 1.24,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": -67.76,
+        "diffVsQwen3Ci95": [
+          -82.06,
+          -52.79
+        ],
+        "diffVsQwen3Significant": true,
+        "diffVsParakeet": -15.85,
+        "diffVsParakeetCi95": [
+          -24.52,
+          -9.26
+        ],
+        "diffVsParakeetSignificant": true
+      }
+    },
+    "lv": {
+      "parakeet-ultra-0.6b": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 123.8,
+        "errorPercent": 34.38,
+        "ci95": [
+          26.78,
+          43.78
+        ],
+        "realTimeFactor": 8.03,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 25.76,
+        "catalogueFullSplitClips": 851,
+        "diffVsExplicit": 13.54,
+        "diffVsExplicitCi95": [
+          7.26,
+          19.53
+        ],
+        "diffVsExplicitSignificant": true
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 123.8,
+        "errorPercent": 20.83,
+        "ci95": [
+          13.51,
+          28.73
+        ],
+        "realTimeFactor": 1.17,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsParakeet": -13.54,
+        "diffVsParakeetCi95": [
+          -19.53,
+          -7.26
+        ],
+        "diffVsParakeetSignificant": true
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 123.8,
+        "errorPercent": 20.83,
+        "ci95": [
+          13.51,
+          28.73
+        ],
+        "realTimeFactor": 1.21,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsParakeet": -13.54,
+        "diffVsParakeetCi95": [
+          -19.53,
+          -7.26
+        ],
+        "diffVsParakeetSignificant": true
+      }
+    },
+    "el": {
+      "parakeet-ultra-0.6b": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 112.5,
+        "errorPercent": 34.47,
+        "ci95": [
+          27.43,
+          42.33
+        ],
+        "realTimeFactor": 8.24,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 37.53,
+        "catalogueFullSplitClips": 650,
+        "diffVsExplicit": 6.81,
+        "diffVsExplicitCi95": [
+          -3.61,
+          17.31
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": -25.96,
+        "diffVsQwen3Ci95": [
+          -37.87,
+          -12.17
+        ],
+        "diffVsQwen3Significant": true
+      },
+      "qwen3-asr-0.6b": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 112.5,
+        "errorPercent": 60.43,
+        "ci95": [
+          52.73,
+          68.03
+        ],
+        "realTimeFactor": 1.23,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 66.3,
+        "catalogueFullSplitClips": 650,
+        "diffVsExplicit": 32.77,
+        "diffVsExplicitCi95": [
+          24.02,
+          41.64
+        ],
+        "diffVsExplicitSignificant": true,
+        "diffVsParakeet": 25.96,
+        "diffVsParakeetCi95": [
+          12.17,
+          37.87
+        ],
+        "diffVsParakeetSignificant": true
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 112.5,
+        "errorPercent": 27.66,
+        "ci95": [
+          23.04,
+          32.56
+        ],
+        "realTimeFactor": 1.09,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsQwen3": -32.77,
+        "diffVsQwen3Ci95": [
+          -41.64,
+          -24.02
+        ],
+        "diffVsQwen3Significant": true,
+        "diffVsParakeet": -6.81,
+        "diffVsParakeetCi95": [
+          -17.31,
+          3.61
+        ],
+        "diffVsParakeetSignificant": false
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 112.5,
+        "errorPercent": 27.66,
+        "ci95": [
+          23.04,
+          32.56
+        ],
+        "realTimeFactor": 1.1,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsQwen3": -32.77,
+        "diffVsQwen3Ci95": [
+          -41.64,
+          -24.02
+        ],
+        "diffVsQwen3Significant": true,
+        "diffVsParakeet": -6.81,
+        "diffVsParakeetCi95": [
+          -17.31,
+          3.61
+        ],
+        "diffVsParakeetSignificant": false
+      }
+    },
+    "sl": {
+      "parakeet-ultra-0.6b": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 82.3,
+        "errorPercent": 20.93,
+        "ci95": [
+          15.61,
+          26.2
+        ],
+        "realTimeFactor": 7.42,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 26.26,
+        "catalogueFullSplitClips": 834,
+        "diffVsExplicit": 0.58,
+        "diffVsExplicitCi95": [
+          -6.63,
+          7.1
+        ],
+        "diffVsExplicitSignificant": false
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 82.3,
+        "errorPercent": 20.35,
+        "ci95": [
+          15.43,
+          25.14
+        ],
+        "realTimeFactor": 1.03,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsParakeet": -0.58,
+        "diffVsParakeetCi95": [
+          -7.1,
+          6.63
+        ],
+        "diffVsParakeetSignificant": false
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 82.3,
+        "errorPercent": 20.35,
+        "ci95": [
+          15.43,
+          25.14
+        ],
+        "realTimeFactor": 1.08,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsParakeet": -0.58,
+        "diffVsParakeetCi95": [
+          -7.1,
+          6.63
+        ],
+        "diffVsParakeetSignificant": false
+      }
+    },
+    "lt": {
+      "parakeet-ultra-0.6b": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 88.5,
+        "errorPercent": 24.84,
+        "ci95": [
+          15.09,
+          35.0
+        ],
+        "realTimeFactor": 7.77,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 25.41,
+        "catalogueFullSplitClips": 986,
+        "diffVsExplicit": 0.65,
+        "diffVsExplicitCi95": [
+          -4.86,
+          6.83
+        ],
+        "diffVsExplicitSignificant": false
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 88.5,
+        "errorPercent": 24.18,
+        "ci95": [
+          14.92,
+          35.81
+        ],
+        "realTimeFactor": 1.04,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsParakeet": -0.65,
+        "diffVsParakeetCi95": [
+          -6.83,
+          4.86
+        ],
+        "diffVsParakeetSignificant": false
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 88.5,
+        "errorPercent": 24.18,
+        "ci95": [
+          14.92,
+          35.81
+        ],
+        "realTimeFactor": 1.08,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsParakeet": -0.65,
+        "diffVsParakeetCi95": [
+          -6.83,
+          4.86
+        ],
+        "diffVsParakeetSignificant": false
+      }
+    },
+    "mt": {
+      "parakeet-ultra-0.6b": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 135.7,
+        "errorPercent": 30.04,
+        "ci95": [
+          19.11,
+          42.57
+        ],
+        "realTimeFactor": 8.35,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "catalogueFullSplitErrorPercent": 28.05,
+        "catalogueFullSplitClips": 926,
+        "diffVsExplicit": 9.09,
+        "diffVsExplicitCi95": [
+          0.79,
+          19.76
+        ],
+        "diffVsExplicitSignificant": true
+      },
+      "thewhisper-large-v3-turbo": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 135.7,
+        "errorPercent": 20.95,
+        "ci95": [
+          13.69,
+          29.69
+        ],
+        "realTimeFactor": 1.17,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsParakeet": -9.09,
+        "diffVsParakeetCi95": [
+          -19.76,
+          -0.79
+        ],
+        "diffVsParakeetSignificant": true
+      },
+      "thewhisper-large-v3-turbo-auto": {
+        "metric": "wer",
+        "clips": 10,
+        "audioSeconds": 135.7,
+        "errorPercent": 20.95,
+        "ci95": [
+          13.69,
+          29.69
+        ],
+        "realTimeFactor": 1.17,
+        "loopClips": 0,
+        "langTagLeakClips": 0,
+        "diffVsExplicit": 0.0,
+        "diffVsExplicitCi95": [
+          0.0,
+          0.0
+        ],
+        "diffVsExplicitSignificant": false,
+        "diffVsParakeet": -9.09,
+        "diffVsParakeetCi95": [
+          -19.76,
+          -0.79
+        ],
+        "diffVsParakeetSignificant": true
+      }
+    }
+  },
+  "stress": {
+    "parakeet-ultra-0.6b": {
+      "silenceClips": 20,
+      "silencePhantomCount": 0,
+      "silencePhantomRatePercent": 0.0,
+      "silenceLoopCount": 0,
+      "silenceLangTagLeaks": 0,
+      "silenceExamples": [],
+      "babbleClips": 30,
+      "babbleLoopCount": 0,
+      "babbleLoopRatePercent": 0.0,
+      "babbleLangTagLeaks": 0,
+      "babbleLoopExamples": [],
+      "babbleByLanguage": {
+        "el": {
+          "clips": 10,
+          "metric": "wer",
+          "errorPercent": 52.68
+        },
+        "en": {
+          "clips": 10,
+          "metric": "wer",
+          "errorPercent": 13.43
+        },
+        "hu": {
+          "clips": 10,
+          "metric": "wer",
+          "errorPercent": 34.87
+        }
+      }
+    },
+    "qwen3-asr-0.6b": {
+      "silenceClips": 20,
+      "silencePhantomCount": 0,
+      "silencePhantomRatePercent": 0.0,
+      "silenceLoopCount": 0,
+      "silenceLangTagLeaks": 0,
+      "silenceExamples": [],
+      "babbleClips": 30,
+      "babbleLoopCount": 0,
+      "babbleLoopRatePercent": 0.0,
+      "babbleLangTagLeaks": 0,
+      "babbleLoopExamples": [],
+      "babbleByLanguage": {
+        "ar": {
+          "clips": 10,
+          "metric": "wer",
+          "errorPercent": 79.88
+        },
+        "en": {
+          "clips": 10,
+          "metric": "wer",
+          "errorPercent": 25.93
+        },
+        "zh": {
+          "clips": 10,
+          "metric": "cer",
+          "errorPercent": 51.63
+        }
+      }
+    },
+    "sensevoice-small": {
+      "silenceClips": 20,
+      "silencePhantomCount": 14,
+      "silencePhantomRatePercent": 70.0,
+      "silenceLoopCount": 0,
+      "silenceLangTagLeaks": 0,
+      "silenceExamples": [
+        {
+          "id": "silence-zero-3s-0",
+          "hyp": "그."
+        },
+        {
+          "id": "silence-zero-3s-1",
+          "hyp": "그."
+        },
+        {
+          "id": "silence-floor-3s-0",
+          "hyp": "그."
+        },
+        {
+          "id": "silence-floor-3s-1",
+          "hyp": "그."
+        },
+        {
+          "id": "silence-zero-5s-0",
+          "hyp": "我."
+        }
+      ],
+      "babbleClips": 20,
+      "babbleLoopCount": 0,
+      "babbleLoopRatePercent": 0.0,
+      "babbleLangTagLeaks": 0,
+      "babbleLoopExamples": [],
+      "babbleByLanguage": {
+        "en": {
+          "clips": 10,
+          "metric": "wer",
+          "errorPercent": 17.59
+        },
+        "zh": {
+          "clips": 10,
+          "metric": "cer",
+          "errorPercent": 29.57
+        }
+      }
+    },
+    "thewhisper-large-v3-turbo-auto": {
+      "silenceClips": 20,
+      "silencePhantomCount": 3,
+      "silencePhantomRatePercent": 15.0,
+      "silenceLoopCount": 3,
+      "silenceLangTagLeaks": 0,
+      "silenceExamples": [
+        {
+          "id": "silence-zero-5s-0",
+          "hyp": "州州州州州州州州州州州州州州州州州州州州州州州州州州州州州"
+        },
+        {
+          "id": "silence-zero-5s-1",
+          "hyp": "州州州州州州州州州州州州州州州州州州州州州州州州州州州州州"
+        },
+        {
+          "id": "silence-floor-5s-0",
+          "hyp": "D that that that that that that that that that that that that that that that that that that that that that that that tha"
+        }
+      ],
+      "babbleClips": 30,
+      "babbleLoopCount": 0,
+      "babbleLoopRatePercent": 0.0,
+      "babbleLangTagLeaks": 0,
+      "babbleLoopExamples": [],
+      "babbleByLanguage": {
+        "ar": {
+          "clips": 10,
+          "metric": "wer",
+          "errorPercent": 20.12
+        },
+        "en": {
+          "clips": 10,
+          "metric": "wer",
+          "errorPercent": 9.72
+        },
+        "zh": {
+          "clips": 10,
+          "metric": "cer",
+          "errorPercent": 44.11
+        }
+      }
+    },
+    "thewhisper-large-v3-turbo": {
+      "silenceClips": 20,
+      "silencePhantomCount": 3,
+      "silencePhantomRatePercent": 15.0,
+      "silenceLoopCount": 3,
+      "silenceLangTagLeaks": 0,
+      "silenceExamples": [
+        {
+          "id": "silence-zero-5s-0",
+          "hyp": "州州州州州州州州州州州州州州州州州州州州州州州州州州州州州"
+        },
+        {
+          "id": "silence-zero-5s-1",
+          "hyp": "州州州州州州州州州州州州州州州州州州州州州州州州州州州州州"
+        },
+        {
+          "id": "silence-floor-5s-0",
+          "hyp": "D that that that that that that that that that that that that that that that that that that that that that that that tha"
+        }
+      ],
+      "babbleClips": 30,
+      "babbleLoopCount": 0,
+      "babbleLoopRatePercent": 0.0,
+      "babbleLangTagLeaks": 0,
+      "babbleLoopExamples": [],
+      "babbleByLanguage": {
+        "ar": {
+          "clips": 10,
+          "metric": "wer",
+          "errorPercent": 20.12
+        },
+        "en": {
+          "clips": 10,
+          "metric": "wer",
+          "errorPercent": 9.72
+        },
+        "zh": {
+          "clips": 10,
+          "metric": "cer",
+          "errorPercent": 44.11
+        }
+      }
+    }
+  },
+  "profile": {
+    "thewhisper-large-v3-turbo": {
+      "t2": {
+        "model": "thewhisper-large-v3-turbo",
+        "threads": 2,
+        "diskBytes": 1036583876,
+        "diskMib": 988.6,
+        "coldLoadSeconds": 11.626,
+        "audioSeconds": 23.16,
+        "decodeSeconds": 37.17,
+        "realTimeFactor": 0.62,
+        "hostPeakRssMb": 1685.1
+      },
+      "t4": {
+        "model": "thewhisper-large-v3-turbo",
+        "threads": 4,
+        "diskBytes": 1036583876,
+        "diskMib": 988.6,
+        "coldLoadSeconds": 6.338,
+        "audioSeconds": 23.16,
+        "decodeSeconds": 20.66,
+        "realTimeFactor": 1.12,
+        "hostPeakRssMb": 1686.6
+      }
+    },
+    "parakeet-ultra-0.6b": {
+      "t2": {
+        "model": "parakeet-ultra-0.6b",
+        "threads": 2,
+        "diskBytes": 629512715,
+        "diskMib": 600.4,
+        "coldLoadSeconds": 8.363,
+        "audioSeconds": 23.16,
+        "decodeSeconds": 4.46,
+        "realTimeFactor": 5.2,
+        "hostPeakRssMb": 1110.7
+      },
+      "t4": {
+        "model": "parakeet-ultra-0.6b",
+        "threads": 4,
+        "diskBytes": 629512715,
+        "diskMib": 600.4,
+        "coldLoadSeconds": 7.91,
+        "audioSeconds": 23.16,
+        "decodeSeconds": 3.53,
+        "realTimeFactor": 6.56,
+        "hostPeakRssMb": 1113.5
+      }
+    },
+    "qwen3-asr-0.6b": {
+      "t2": {
+        "model": "qwen3-asr-0.6b",
+        "threads": 2,
+        "diskBytes": 987015347,
+        "diskMib": 941.3,
+        "coldLoadSeconds": 14.505,
+        "audioSeconds": 23.16,
+        "decodeSeconds": 12.86,
+        "realTimeFactor": 1.8,
+        "hostPeakRssMb": 1908.2
+      },
+      "t4": {
+        "model": "qwen3-asr-0.6b",
+        "threads": 4,
+        "diskBytes": 987015347,
+        "diskMib": 941.3,
+        "coldLoadSeconds": 14.187,
+        "audioSeconds": 23.16,
+        "decodeSeconds": 9.08,
+        "realTimeFactor": 2.55,
+        "hostPeakRssMb": 1903.6
+      }
+    },
+    "sensevoice-small": {
+      "t2": {
+        "model": "sensevoice-small",
+        "threads": 2,
+        "diskBytes": 239549735,
+        "diskMib": 228.5,
+        "coldLoadSeconds": 3.215,
+        "audioSeconds": 23.16,
+        "decodeSeconds": 1.9,
+        "realTimeFactor": 12.16,
+        "hostPeakRssMb": 428.9
+      },
+      "t4": {
+        "model": "sensevoice-small",
+        "threads": 4,
+        "diskBytes": 239549735,
+        "diskMib": 228.5,
+        "coldLoadSeconds": 3.799,
+        "audioSeconds": 23.16,
+        "decodeSeconds": 1.39,
+        "realTimeFactor": 16.71,
+        "hostPeakRssMb": 427.1
+      }
+    }
+  }
+}
