@@ -1,0 +1,215 @@
+{
+  "sherpaOnnxVersion": "2.0.4",
+  "measuredOn": "2026-12-22",
+  "models": {
+    "gigaam-v4-int8-offline": {
+      "sourceModel": "ai-sage/GigaAM-v4",
+      "sourceRevision": "180301a192bb45bc2b2ca122e0d4aab24ffe7a96",
+      "exportRepository": "csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28",
+      "exportRevision": "963201ca6ea635f0c37efa8b1d1ab62f9b47cdb1",
+      "upstreamPr": "k2-fsa/sherpa-onnx#4344",
+      "licenseId": "MIT",
+      "runtime": "sherpa-onnx==2.0.4 OfflineRecognizer(nemo_transducer, is_giga_am=1)",
+      "totalSizeBytes": 247401238,
+      "files": [
+        {
+          "name": "encoder.int8.onnx",
+          "sizeBytes": 240077125,
+          "sha256": "fb46dc31e87e4984dae9a2505dceb2cb9bf7b45dc12992dd09425dc0a773ce9d",
+          "matMulIntegerWeightDtypes": {
+            "UINT8": 136
+          }
+        },
+        {
+          "name": "decoder.onnx",
+          "sizeBytes": 4600143,
+          "sha256": "af4b2b18119edd8886f7f1707e425fdf6d33b04fecee10694946c097b75073d2",
+          "matMulIntegerWeightDtypes": {}
+        },
+        {
+          "name": "joiner.onnx",
+          "sizeBytes": 2712927,
+          "sha256": "5dd00da87105cefba92ee239a04d6e1fdb8b22c3e8240223aa435da732828aee",
+          "matMulIntegerWeightDtypes": {}
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 9982,
+          "sha256": "4af4f59269ff664ea6a55838b12fa0cb5e07bd5e019202b4d38b3fbc9275e923"
+        },
+        {
+          "name": "LICENSE",
+          "sizeBytes": 1061,
+          "sha256": "d02ed0afc408cb4ed5eb34b233096ad8c3db8b6751cd9385276a6725dbf92925"
+        }
+      ]
+    },
+    "gigaam-v4-int8-stream": {
+      "sourceModel": "ai-sage/GigaAM-v4",
+      "sourceRevision": "180301a192bb45bc2b2ca122e0d4aab24ffe7a96",
+      "exportMethod": "model.to_onnx(..., streaming=True, dynamic_context=True) + onnxruntime quantize_dynamic(QUInt8)",
+      "supportedFutureContextMs": [
+        160,
+        320,
+        640
+      ],
+      "licenseId": "MIT",
+      "runtime": "onnxruntime CPUExecutionProvider (sherpa-onnx 2.0.4 OnlineRecognizer lacks native GigaAM-v4 streaming C++ support)",
+      "totalSizeBytes": 263723499,
+      "files": [
+        {
+          "name": "rnnt_dynamic_stream_frontend.onnx",
+          "sizeBytes": 3228802,
+          "sha256": "0f38ccdd7941e55f85cddbbdb0257d49096522f4fd24977e277af9db31c3f1e5",
+          "matMulIntegerWeightDtypes": {}
+        },
+        {
+          "name": "rnnt_dynamic_stream_step.onnx",
+          "sizeBytes": 240405635,
+          "sha256": "e3efa1abc8f15065070911fe7ef4cb984bef08106e0cac4a8b08be3ed5484d85",
+          "matMulIntegerWeightDtypes": {
+            "UINT8": 133
+          }
+        },
+        {
+          "name": "rnnt_dynamic_advance.onnx",
+          "sizeBytes": 12753375,
+          "sha256": "9b81e5825d7452d18c67a3147c4c52e23200029fb81ba225a46f1c2bdf968e07",
+          "matMulIntegerWeightDtypes": {}
+        },
+        {
+          "name": "rnnt_dynamic_e2e_decoder.onnx",
+          "sizeBytes": 4599970,
+          "sha256": "979f8d885b4bead51aacc4072367678ca9ca38999fd99c0ad12f4c0b78f12b6a",
+          "matMulIntegerWeightDtypes": {}
+        },
+        {
+          "name": "rnnt_dynamic_e2e_joint.onnx",
+          "sizeBytes": 2712938,
+          "sha256": "5637fa81d4ace7656dfbfde4c0b9e7c820aae5016c27b8054c4671238200d8f0",
+          "matMulIntegerWeightDtypes": {}
+        },
+        {
+          "name": "rnnt_dynamic_e2e_tokenizer.model",
+          "sizeBytes": 14686,
+          "sha256": "f547bcb38e071694ef1ddb25d9d40c86b4ab88cd0b16ab9fd52f27dd52c48e39"
+        },
+        {
+          "name": "rnnt_dynamic.streaming.json",
+          "sizeBytes": 6313,
+          "sha256": "c036ab8301657f988faf66c0c32bd38e49c500f61d3ffc49edc56df9fedf5d9c"
+        },
+        {
+          "name": "rnnt_dynamic.yaml",
+          "sizeBytes": 1780,
+          "sha256": "8962389e451b3b9db5fda38b26197611b110db3dcc41bd5257935495eb163c47"
+        }
+      ]
+    },
+    "parakeet-ultra-0.6b": {
+      "sourceModel": "moondream/parakeet-ultra",
+      "exportRepository": "mldecode/parakeet-ultra-onnx-int8",
+      "exportRevision": "3282a6e32885b431c1543d58c7710e6e3412eac0",
+      "licenseId": "CC-BY-4.0",
+      "catalogMinRamMb": 6144,
+      "catalogDiskMb": 601,
+      "runtime": "sherpa-onnx==2.0.4 (SEGMENTED)",
+      "totalSizeBytes": 629512715,
+      "files": [
+        {
+          "name": "encoder.int8.onnx",
+          "sizeBytes": 611879344,
+          "sha256": "181382735a719c75076d13658dc4418de4b566aef39935ca0f8f55da16928f4e",
+          "matMulIntegerWeightDtypes": {
+            "UINT8": 218
+          }
+        },
+        {
+          "name": "decoder.int8.onnx",
+          "sizeBytes": 12257685,
+          "sha256": "0ba8ace2de04bb2d9a6b20ed2d67138c23df4a385f268438df0ff200502de77a",
+          "matMulIntegerWeightDtypes": {
+            "INT8": 1
+          }
+        },
+        {
+          "name": "joiner.int8.onnx",
+          "sizeBytes": 5281747,
+          "sha256": "20ae4350c2484ba607d94f08ef25ae3ead762d8aaf70753758ffcc504e255ebb",
+          "matMulIntegerWeightDtypes": {
+            "INT8": 1
+          }
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 93939,
+          "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+        }
+      ]
+    },
+    "nemotron-3.5-0.6b-560ms": {
+      "sourceModel": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "exportRepository": "csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11",
+      "exportRevision": "ab43d895f5985b1bbab8b6eac8607fcdc05343f3",
+      "licenseId": "OpenMDW-1.1",
+      "catalogMinRamMb": 6144,
+      "catalogDiskMb": 651,
+      "runtime": "sherpa-onnx==2.0.4 (CACHE_AWARE_ONLINE)",
+      "totalSizeBytes": 682215356,
+      "files": [
+        {
+          "name": "encoder.int8.onnx",
+          "sizeBytes": 657601403,
+          "sha256": "012e9321373af99021415e0b0eb3ec827b4be3153be6f30d9b448fe65e896e68",
+          "matMulIntegerWeightDtypes": {
+            "UINT8": 219
+          }
+        },
+        {
+          "name": "decoder.int8.onnx",
+          "sizeBytes": 14978075,
+          "sha256": "19f9c98fc6d0a2c33a65a43b36fdb2e914c26c0aa9764be3aebc502a1e982fb0",
+          "matMulIntegerWeightDtypes": {}
+        },
+        {
+          "name": "joiner.int8.onnx",
+          "sizeBytes": 9504438,
+          "sha256": "4101c7c679a0bc30483794b27a059e34e79232aa2068d78d51231a22c8b0d7ce",
+          "matMulIntegerWeightDtypes": {
+            "UINT8": 3
+          }
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 131440,
+          "sha256": "729cc103155bafa785f9cd45746cd41cabe97eab7182fc04d594129587958f8a"
+        }
+      ]
+    },
+    "omnilingual-asr-300m": {
+      "sourceModel": "facebook/omniASR-CTC-300M",
+      "exportRepository": "csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12",
+      "exportRevision": "6fc542a3b0661c8278cca1230c34deb989f31202",
+      "licenseId": "Apache-2.0",
+      "catalogMinRamMb": 4096,
+      "catalogDiskMb": 349,
+      "runtime": "sherpa-onnx==2.0.4 (SEGMENTED)",
+      "totalSizeBytes": 365438543,
+      "files": [
+        {
+          "name": "model.int8.onnx",
+          "sizeBytes": 365352120,
+          "sha256": "e7c4e54ee4c4c47829cc6667d5d00ed8ea7bef1dcfeef0fce766f77752a2726c",
+          "matMulIntegerWeightDtypes": {
+            "UINT8": 146
+          }
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 86423,
+          "sha256": "a7a044c52cb29cbe8b0dc1953e92cefd4ca16b0ed968177b6beab21f9a7d0b31"
+        }
+      ]
+    }
+  }
+}
