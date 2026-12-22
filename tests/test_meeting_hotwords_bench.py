@@ -93,3 +93,8 @@ def test_scorer_reports_recall_delta_unsaid_gate_and_rtf() -> None:
     assert failed["ephemeral"]["unspokenInsertions"] == 1
     assert failed["ephemeral"]["unsaidGatePassed"] is False
     assert failed["passed"] is False
+
+    slow = [{**row, "decodeSeconds": row["seconds"]} for row in ephemeral]
+    slow_result = score.compare_model(baseline, slow, is_live=True)
+    assert slow_result["realtimeGatePassed"] is False
+    assert slow_result["passed"] is False

@@ -36,6 +36,7 @@ def test_production_constants_match_scribekey() -> None:
         "nemotron-3.5-0.6b-560ms",
         "nemotron-en-0.6b",
         "zipformer-en-live",
+        "parakeet-unified-0.6b-streaming-560ms",
     )
     assert bench.DEFAULT_HOTWORD_COUNTS == (0, 20, 100)
 
@@ -45,6 +46,9 @@ def test_resolve_chunk_ms_from_catalog() -> None:
     assert bench.resolve_chunk_ms(catalog["nemotron-3.5-0.6b-560ms"]) == 560
     assert bench.resolve_chunk_ms(catalog["nemotron-en-0.6b"]) == 560
     assert bench.resolve_chunk_ms(catalog["zipformer-en-live"]) == 320
+    preview = "parakeet-unified-0.6b-streaming-560ms"
+    assert bench.resolve_chunk_ms(catalog[preview]) == 560
+    assert bench.bpe_vocab_path_for_model(preview).parent.name == "parakeet-unified-0.6b"
 
 
 def test_vocabulary_matches_tokens_mirrors_kotlin() -> None:
@@ -180,7 +184,7 @@ def test_summarize_condition_flags_regressions_and_baseline_diff() -> None:
     assert greedy["controlWerPercent"] == 0.0
     assert greedy["entityRecallPercent"] == 0.0
 
-    # Trigger all three failure flags: latency > chunk_ms, silence hotword, repeated hotword > baseline
+    # Include both silence checks: any listed word and excess non-empty clips.
     bad_entities = [
         {
             **greedy_entities[0],
@@ -208,7 +212,8 @@ def test_summarize_condition_flags_regressions_and_baseline_diff() -> None:
         greedy_baseline=greedy,
     )
     assert beam["status"] == "FAIL"
-    assert len(beam["flags"]) == 3
+    assert len(beam["flags"]) == 4
+    assert "silence_with_text(1>0)" in beam["flags"]
     assert beam["entityRecallPercent"] == 100.0
     assert beam["silenceHotwordClips"] == 1
     assert beam["repeatedHotwordClips"] == 1
@@ -320,6 +325,24 @@ def test_cli_exits_nonzero_on_missing_artifact_or_mismatched_vocab(tmp_path: Pat
     assert rc_ok == 0
 
 
+def test_buffered_preview_reports_beam_as_unsupported(tmp_path: Path) -> None:
+    result = bench.main(
+        [
+            "--models",
+            "parakeet-unified-0.6b-streaming-560ms",
+            "--conditions",
+            "modified_beam_search:20",
+            "--report-only",
+            "--out-dir",
+            str(tmp_path),
+        ]
+    )
+    assert result == 0
+    row = json.loads((tmp_path / "summary.json").read_text())["results"][0]
+    assert row["status"] == "UNSUPPORTED"
+    assert "entityRecallPercent" not in row
+
+
 def test_saved_baseline_report_covers_all_models_and_sweep_points() -> None:
     baseline_json = HOTWORDS_DIR / "streaming_hotwords_baseline.json"
     baseline_md = HOTWORDS_DIR / "streaming_hotwords_baseline.md"
@@ -332,6 +355,8 @@ def test_saved_baseline_report_covers_all_models_and_sweep_points() -> None:
     assert data["dataset"]["entityClips"] == 340
     assert data["dataset"]["controlClips"] == 50
     assert data["dataset"]["silenceClips"] == 20
+    assert data["appleM4SilenceScreen"][0]["silenceClips"] == 40
+    assert data["appleM4SilenceScreen"][0]["silenceNonEmptyClips"] == 0
 
     keys = {(r["model"], r["decodingMethod"], r["hotwordCount"]) for r in data["results"]}
     expected = {

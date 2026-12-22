@@ -19,12 +19,14 @@ import numpy as np
 import sherpa_onnx
 import soundfile as sf
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import cases
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hotwords"))
+import streaming_hotwords_bench as streaming
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from meeting_hotwords import cases
 
 RATE = 16000
-LIVE_CHUNK_SECONDS = 0.56
-TAIL_PAD_SECONDS = 0.6
+OFFLINE_MODEL = "parakeet-0.6b-v3"
 
 
 def _hotwords_string(words: list[str]) -> str:
@@ -52,27 +54,6 @@ def build_offline_transducer(
     )
 
 
-def build_online_transducer(
-    model_dir: Path,
-    bpe_vocab: Path,
-    threads: int,
-    hotwords_score: float = cases.HOTWORDS_SCORE,
-) -> sherpa_onnx.OnlineRecognizer:
-    return sherpa_onnx.OnlineRecognizer.from_transducer(
-        encoder=str(model_dir / "encoder.int8.onnx"),
-        decoder=str(model_dir / "decoder.int8.onnx"),
-        joiner=str(model_dir / "joiner.int8.onnx"),
-        tokens=str(model_dir / "tokens.txt"),
-        decoding_method="modified_beam_search",
-        modeling_unit="bpe",
-        bpe_vocab=str(bpe_vocab),
-        hotwords_score=hotwords_score,
-        num_threads=threads,
-        provider="cpu",
-        enable_endpoint_detection=False,
-    )
-
-
 def decode_offline(
     recognizer: sherpa_onnx.OfflineRecognizer,
     audio: np.ndarray,
@@ -90,9 +71,10 @@ def decode_online(
     recognizer: sherpa_onnx.OnlineRecognizer,
     audio: np.ndarray,
     hotwords: str,
+    chunk_ms: int,
 ) -> tuple[str, float]:
-    chunk_size = int(RATE * LIVE_CHUNK_SECONDS)
-    tail = np.zeros(int(RATE * TAIL_PAD_SECONDS), dtype=np.float32)
+    chunk_size = RATE * chunk_ms // 1000
+    tail = np.zeros(RATE * streaming.ONLINE_TAIL_PADDING_MS // 1000, dtype=np.float32)
     t0 = time.perf_counter()
     stream = recognizer.create_stream(hotwords=hotwords) if hotwords else recognizer.create_stream()
     for offset in range(0, len(audio), chunk_size):
@@ -116,12 +98,31 @@ def run_model(
     out_dir: Path,
     threads: int,
     hotwords_score: float,
+    blank_penalty: float = 0.0,
+    max_active_paths: int = 4,
+    modes: tuple[str, ...] = ("baseline", "ephemeral"),
+    clip_offset: int = 0,
+    clip_limit: int | None = None,
 ) -> None:
     rows = [json.loads(line) for line in manifest.open(encoding="utf-8") if line.strip()]
-    is_live = model_id == "nemotron-en-0.6b"
+    rows = rows[clip_offset:]
+    if clip_limit is not None:
+        rows = rows[:clip_limit]
+    if not rows:
+        raise ValueError("Meeting benchmark requires at least one clip")
+    is_live = model_id != OFFLINE_MODEL
+    spec = streaming.load_catalog_models()[model_id]
+    streaming.verify_model_artifacts(spec, model_dir, bpe_vocab)
+    chunk_ms = streaming.resolve_chunk_ms(spec) if is_live else 0
     recognizer = (
-        build_online_transducer(
-            model_dir, bpe_vocab, threads=threads, hotwords_score=hotwords_score
+        streaming.build_online_recognizer(
+            spec,
+            model_dir,
+            decoding_method="modified_beam_search",
+            bpe_vocab=bpe_vocab,
+            hotwords_score=hotwords_score,
+            blank_penalty=blank_penalty,
+            max_active_paths=max_active_paths,
         )
         if is_live
         else build_offline_transducer(
@@ -132,15 +133,15 @@ def run_model(
     # Warm up recognizer once before timing.
     warmup_audio, _ = sf.read(rows[0]["wav"], dtype="float32")
     if is_live:
-        decode_online(recognizer, warmup_audio, "")
+        decode_online(recognizer, warmup_audio, "", chunk_ms)
     else:
         decode_offline(recognizer, warmup_audio, "")
 
-    for mode in ("baseline", "ephemeral"):
+    for mode in modes:
         out_path = out_dir / f"{model_id}.{mode}.jsonl"
         total_audio = 0.0
         total_decode = 0.0
-        with out_path.open("w", encoding="utf-8") as f:
+        with out_path.open("w", encoding="utf-8", buffering=1) as f:
             for row in rows:
                 audio, sr = sf.read(row["wav"], dtype="float32")
                 if sr != RATE:
@@ -148,8 +149,10 @@ def run_model(
                 ephemeral = row["ephemeralTerms"] if mode == "ephemeral" else []
                 hints = cases.merge_hotwords(ephemeral, cases.STATIC_DICTIONARY)
                 hotwords = _hotwords_string(hints)
+                if model_id == "zipformer-en-live":
+                    hotwords = hotwords.upper()
                 if is_live:
-                    hyp, dt = decode_online(recognizer, audio, hotwords)
+                    hyp, dt = decode_online(recognizer, audio, hotwords, chunk_ms)
                 else:
                     hyp, dt = decode_offline(recognizer, audio, hotwords)
                 secs = len(audio) / RATE
@@ -186,14 +189,22 @@ def main() -> None:
     parser.add_argument(
         "--model",
         required=True,
-        choices=("parakeet-0.6b-v3", "nemotron-en-0.6b"),
+        choices=(
+            OFFLINE_MODEL,
+            *(m for m in streaming.DEFAULT_MODELS if m not in streaming.GREEDY_ONLY_MODELS),
+        ),
     )
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--bpe-vocab", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
-    parser.add_argument("--threads", type=int, default=2)
+    parser.add_argument("--threads", type=int, default=1, help="Offline threads (live uses one)")
+    parser.add_argument("--blank-penalty", type=float, default=0.0)
+    parser.add_argument("--max-active-paths", type=int, default=4)
     parser.add_argument("--hotwords-score", type=float, default=cases.HOTWORDS_SCORE)
+    parser.add_argument("--mode", choices=("baseline", "ephemeral"))
+    parser.add_argument("--clip-offset", type=int, default=0)
+    parser.add_argument("--clip-limit", type=int)
     args = parser.parse_args()
     run_model(
         model_id=args.model,
@@ -203,6 +214,11 @@ def main() -> None:
         out_dir=args.out_dir,
         threads=args.threads,
         hotwords_score=args.hotwords_score,
+        blank_penalty=args.blank_penalty,
+        max_active_paths=args.max_active_paths,
+        modes=(args.mode,) if args.mode else ("baseline", "ephemeral"),
+        clip_offset=args.clip_offset,
+        clip_limit=args.clip_limit,
     )
 
 

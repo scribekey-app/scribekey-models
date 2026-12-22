@@ -89,29 +89,39 @@ def score_run(rows: list[dict[str, Any]]) -> dict[str, Any]:
 def compare_model(
     baseline_rows: list[dict[str, Any]],
     ephemeral_rows: list[dict[str, Any]],
+    *,
+    is_live: bool = False,
 ) -> dict[str, Any]:
     base = score_run(baseline_rows)
     eph = score_run(ephemeral_rows)
     recall_delta = round(eph["entityRecallPercent"] - base["entityRecallPercent"], 2)
-    passed = (recall_delta > 0.0) and bool(eph["unsaidGatePassed"])
+    realtime_passed = max(base["rtf"], eph["rtf"]) < 1.0 if is_live else None
+    passed = recall_delta > 0 and eph["unsaidGatePassed"] and realtime_passed is not False
     return {
         "baseline": base,
         "ephemeral": eph,
         "entityRecallDeltaPercent": recall_delta,
+        "realtimeGatePassed": realtime_passed,
         "passed": passed,
     }
 
 
 def score_directory(results_dir: Path) -> dict[str, Any]:
     summary: dict[str, Any] = {}
-    for model_id in ("parakeet-0.6b-v3", "nemotron-en-0.6b"):
-        base_path = results_dir / f"{model_id}.baseline.jsonl"
+    for base_path in sorted(results_dir.glob("*.baseline.jsonl")):
+        model_id = base_path.name.removesuffix(".baseline.jsonl")
         eph_path = results_dir / f"{model_id}.ephemeral.jsonl"
         if not base_path.exists() or not eph_path.exists():
             continue
         base_rows = [json.loads(line) for line in base_path.open(encoding="utf-8") if line.strip()]
         eph_rows = [json.loads(line) for line in eph_path.open(encoding="utf-8") if line.strip()]
-        summary[model_id] = compare_model(base_rows, eph_rows)
+        if len(base_rows) != 50 or len(eph_rows) != 50:
+            raise ValueError(f"{model_id}: expected 50 clips in both runs")
+        if [row["id"] for row in base_rows] != [row["id"] for row in eph_rows]:
+            raise ValueError(f"{model_id}: mismatched clip IDs")
+        summary[model_id] = compare_model(
+            base_rows, eph_rows, is_live=model_id != "parakeet-0.6b-v3"
+        )
     return summary
 
 
