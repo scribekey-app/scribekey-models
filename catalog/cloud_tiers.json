@@ -1127,14 +1127,14 @@
    "distil-whisper-large-v3-en": "2025-08-23"
   },
   "mistral": {
-   "voxtral-mini-2507": "2026-05-31",
-   "voxtral-mini-latest": "2027-04-30"
+   "voxtral-mini-2507": "2026-05-31"
   },
   "nvidia": {
-   "meta/llama-3.3-70b-instruct": "2026-08-25",
+   "meta/llama-3.3-70b-instruct": "2026-08-26",
+   "mistralai/mistral-large-2-instruct": "2026-11-15",
    "mistralai/mistral-large-4-1t-a52b": "2026-12-15",
-   "nvidia/llama-3.1-nemotron-70b-instruct": "2025-10-10",
-   "openai/gpt-oss-120b": "2026-09-02",
+   "nvidia/llama-3.1-nemotron-70b-instruct": "2026-11-15",
+   "openai/gpt-oss-120b": "2026-09-03",
    "openai/gpt-oss-20b": "2026-11-18"
   },
   "openai": {
