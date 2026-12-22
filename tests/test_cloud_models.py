@@ -535,6 +535,102 @@ def test_foundry_anthropic_route_and_reasoning_token_fields_are_profiled() -> No
     assert profile["reasoningOff"] == {"output_config": {"effort": "low"}}
 
 
+def test_claude_sonnet_5_5_emits_between_tools_on_anthropic_and_foundry() -> None:
+    snapshot = deepcopy(FIXTURE)
+    effort_only = {
+        "modalities": {"output": ["text"]},
+        "cost": {"input": 3, "output": 15},
+        "limit": {"output": 64000},
+        "temperature": False,
+        "reasoning": True,
+        "reasoning_options": [{"type": "effort", "values": ["low", "medium", "high", "xhigh"]}],
+    }
+    toggle_model = {
+        **effort_only,
+        "reasoning_options": [
+            {"type": "toggle"},
+            {"type": "effort", "values": ["low", "medium", "high"]},
+        ],
+    }
+    foundry_provider = {
+        "npm": "@ai-sdk/anthropic",
+        "api": "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/anthropic/v1",
+    }
+
+    snapshot["providers"]["anthropic"]["models"].update(
+        {
+            "claude-sonnet-5-5": deepcopy(effort_only),
+            "claude-sonnet-5-6": deepcopy(effort_only),
+            "claude-opus-5-5": deepcopy(effort_only),
+            "claude-opus-5-6": deepcopy(effort_only),
+            "claude-haiku-5-5": deepcopy(toggle_model),
+        }
+    )
+    snapshot["providers"]["azure"]["models"].update(
+        {
+            "claude-sonnet-5-5": {**deepcopy(effort_only), "provider": foundry_provider},
+            "claude-sonnet-5-6": {**deepcopy(effort_only), "provider": foundry_provider},
+            "claude-opus-5-5": {**deepcopy(effort_only), "provider": foundry_provider},
+            "claude-opus-5-6": {**deepcopy(effort_only), "provider": foundry_provider},
+            "claude-haiku-5-5": {**deepcopy(toggle_model), "provider": foundry_provider},
+        }
+    )
+
+    generated = generate_cloud_models(snapshot)
+    assert errors(PROFILE_SCHEMA, generated) == []
+    assert validate_cloud_models(generated) == []
+
+    for provider in ("anthropic", "foundry"):
+        models = generated["providers"][provider]["models"]
+        assert models["claude-sonnet-5-5"]["protocol"] == "anthropic-messages"
+        assert models["claude-sonnet-5-5"]["reasoningOff"] == {
+            "thinking": {"type": "between_tools"}
+        }
+        assert models["claude-haiku-5-5"]["reasoningOff"] == {"thinking": {"type": "disabled"}}
+        for always_thinking in ("claude-sonnet-5-6", "claude-opus-5-5", "claude-opus-5-6"):
+            assert models[always_thinking]["reasoningOff"] == {"output_config": {"effort": "low"}}
+
+
+def test_claude_sonnet_5_5_probe_rejection_drops_between_tools(tmp_path: Path) -> None:
+    snapshot = deepcopy(FIXTURE)
+    snapshot["providers"]["anthropic"]["models"]["claude-sonnet-5-5"] = {
+        "modalities": {"output": ["text"]},
+        "cost": {"input": 3, "output": 15},
+        "limit": {"output": 64000},
+        "temperature": False,
+        "reasoning": True,
+        "reasoning_options": [{"type": "effort", "values": ["low", "high"]}],
+    }
+    provider_dir = tmp_path / "anthropic"
+    provider_dir.mkdir()
+    (provider_dir / "probe.json").write_text(
+        json.dumps({"verifiedAt": "2026-12-22T00:00:00Z", "params": {"thinking": "rejected"}}),
+        encoding="utf-8",
+    )
+
+    generated = generate_cloud_models(snapshot, tmp_path)
+    assert (
+        generated["providers"]["anthropic"]["models"]["claude-sonnet-5-5"]["reasoningOff"] is None
+    )
+
+
+def test_real_generated_cloud_models_emits_between_tools_for_claude_sonnet_5_5() -> None:
+    generated = generate_cloud_models()
+    assert errors(PROFILE_SCHEMA, generated) == []
+    assert validate_cloud_models(generated) == []
+
+    for provider in ("anthropic", "foundry"):
+        models = generated["providers"][provider]["models"]
+        assert models["claude-sonnet-5-5"]["protocol"] == "anthropic-messages"
+        assert models["claude-sonnet-5-5"]["reasoningOff"] == {
+            "thinking": {"type": "between_tools"}
+        }
+        for toggle_model in ("claude-haiku-5-5", "claude-sonnet-5", "claude-opus-5"):
+            assert models[toggle_model]["reasoningOff"] == {"thinking": {"type": "disabled"}}
+        for always_thinking in ("claude-sonnet-5-6", "claude-opus-5-5", "claude-opus-5-6"):
+            assert models[always_thinking]["reasoningOff"] == {"output_config": {"effort": "low"}}
+
+
 def test_reasoning_token_fields_follow_each_provider_shim() -> None:
     generated = generate_cloud_models(FIXTURE)
     expected = {
@@ -637,3 +733,109 @@ def test_release_and_channel_include_cloud_models_reference() -> None:
     channel = build_channel_distribution_manifest("qa", release, sequence=1)
     assert channel["catalogs"]["cloudModels"]["path"] == "../releases/2026.11.2/cloud_models.json"
     assert "cloud-model-profiles" in channel["compatibility"]["supportedConfigFamilies"]
+
+
+def test_fireworks_reasoning_effort_skips_unsupported_values_and_handles_edge_cases() -> None:
+    snapshot = deepcopy(FIXTURE)
+    reasoning = {
+        "modalities": {"output": ["text"]},
+        "cost": {"input": 1, "output": 2},
+        "limit": {"output": 2048},
+        "temperature": True,
+        "reasoning": True,
+    }
+    snapshot["providers"]["fireworks-ai"]["models"].update(
+        {
+            "accounts/fireworks/models/minimal-and-ultra": {
+                **reasoning,
+                "reasoning_options": [
+                    {"type": "effort", "values": ["minimal", "ultra", "low", "medium", "high"]}
+                ],
+            },
+            "accounts/fireworks/models/unsupported-only": {
+                **reasoning,
+                "reasoning_options": [{"type": "effort", "values": ["minimal", "ultra"]}],
+            },
+            "accounts/fireworks/models/adaptive-only": {
+                **reasoning,
+                "reasoning_options": [{"type": "effort", "values": ["minimal", "adaptive"]}],
+            },
+            "accounts/fireworks/models/adaptive-and-low": {
+                **reasoning,
+                "reasoning_options": [{"type": "effort", "values": ["adaptive", "low"]}],
+            },
+        }
+    )
+
+    generated = generate_cloud_models(snapshot)
+    assert errors(PROFILE_SCHEMA, generated) == []
+    assert validate_cloud_models(generated) == []
+    assert "allowedReasoningEfforts" not in generated["providers"]["fireworks"]["protocol"]
+
+    fw_models = generated["providers"]["fireworks"]["models"]
+    assert fw_models["accounts/fireworks/models/minimal-and-ultra"]["reasoningOff"] == {
+        "reasoning_effort": "low"
+    }
+    assert fw_models["accounts/fireworks/models/unsupported-only"]["reasoningOff"] is None
+    assert fw_models["accounts/fireworks/models/adaptive-only"]["reasoningOff"] == {
+        "reasoning_effort": "adaptive"
+    }
+    assert fw_models["accounts/fireworks/models/adaptive-and-low"]["reasoningOff"] == {
+        "reasoning_effort": "low"
+    }
+
+
+def test_real_generated_cloud_models_filters_fireworks_inkling_2_mini_to_low() -> None:
+    generated = generate_cloud_models()
+    assert errors(PROFILE_SCHEMA, generated) == []
+    assert validate_cloud_models(generated) == []
+
+    fw_models = generated["providers"]["fireworks"]["models"]
+    assert fw_models["accounts/fireworks/models/inkling-2-mini"]["reasoningOff"] == {
+        "reasoning_effort": "low"
+    }
+    assert fw_models["accounts/fireworks/routers/inkling-2-mini-spot"]["reasoningOff"] == {
+        "reasoning_effort": "low"
+    }
+    assert fw_models["accounts/fireworks/models/inkling-2-small"]["reasoningOff"] == {
+        "reasoning_effort": "none"
+    }
+
+
+def test_validate_cloud_models_rejects_unsupported_fireworks_reasoning_efforts() -> None:
+    generated = generate_cloud_models(FIXTURE)
+    base_profile = {
+        "text": True,
+        "protocol": "openai-chat-completions",
+        "tokenField": "max_tokens",
+        "outputLimit": 2048,
+        "temperature": True,
+        "price": {"input": 1, "output": 2},
+    }
+    generated["providers"]["fireworks"]["models"]["bad-minimal"] = {
+        **base_profile,
+        "reasoningOff": {"reasoning_effort": "minimal"},
+    }
+    generated["providers"]["fireworks"]["models"]["bad-ultra"] = {
+        **base_profile,
+        "reasoningOff": {"reasoning_effort": "ultra"},
+    }
+    generated["providers"]["fireworks"]["models"]["ok-adaptive"] = {
+        **base_profile,
+        "reasoningOff": {"reasoning_effort": "adaptive"},
+    }
+    generated["providers"]["fireworks"]["models"]["ok-none"] = {
+        **base_profile,
+        "reasoningOff": None,
+    }
+    # Gemini has no Fireworks effort restriction and still allows minimal.
+    assert generated["providers"]["gemini"]["models"]["reason-minimal"]["reasoningOff"] == {
+        "reasoning_effort": "minimal"
+    }
+
+    problems = validate_cloud_models(generated)
+    assert any("fireworks.bad-minimal" in problem for problem in problems)
+    assert any("fireworks.bad-ultra" in problem for problem in problems)
+    assert not any("fireworks.ok-adaptive" in problem for problem in problems)
+    assert not any("fireworks.ok-none" in problem for problem in problems)
+    assert not any("gemini.reason-minimal" in problem for problem in problems)
