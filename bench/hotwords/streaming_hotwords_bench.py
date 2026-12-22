@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Host OnlineRecognizer streaming hotwords benchmark for ScribeKey's live transducer models.
 
-Evaluates ``nemotron-3.5-0.6b-560ms``, ``nemotron-en-0.6b``, and ``zipformer-en-live`` in
+Evaluates both Nemotron models, Parakeet Unified Live, and Zipformer Live in
 single-thread streaming chunk mode (``LIVE_SHERPA_NUM_THREADS = 1``) mirroring
 ``RuntimeSherpaOnnxProviderFactory.kt`` and ``SpeechHotwords.kt``:
 
-- Feeds 560 ms chunks for both Nemotron models and 320 ms chunks for ``zipformer-en-live``,
+- Feeds 560 ms chunks for NeMo transducers and 320 ms chunks for ``zipformer-en-live``,
   decoding after every chunk and timing each chunk decode call, followed by 800 ms tail silence.
 - Reuses the 68 sentences x 5 Piper voices (340 clips) and 117-term Dictionary from
   ``bench/asr/entities/cases.py``, including the 10 control sentences with no target term.
-- Adds 20 silence and low-level room-tone clips (>= 3 s each) to detect phantom hotword
+- Adds 40 silence and low-level room-tone clips (>= 3 s each) to detect phantom hotword
   insertions when nobody speaks.
 - Sweeps ``greedy_search`` (baseline, 0 hotwords) and ``modified_beam_search`` at 0, 20, and 100
   hotwords (``MAX_SPEECH_HOTWORDS = 100``, ``hotwords_score = 1.5``), uppercasing hotwords for
@@ -67,8 +67,12 @@ DEFAULT_MODELS: tuple[str, ...] = (
     "nemotron-3.5-0.6b-560ms",
     "nemotron-en-0.6b",
     "zipformer-en-live",
+    "parakeet-unified-0.6b-streaming-560ms",
 )
 DEFAULT_HOTWORD_COUNTS: tuple[int, ...] = (0, 20, 100)
+
+# sherpa-onnx 2.0.2 dispatches the buffered preview to its greedy-only recognizer.
+GREEDY_ONLY_MODELS = {"parakeet-unified-0.6b-streaming-560ms"}
 
 FEATURE_DIM: dict[str, int] = {
     "nemo_transducer": 128,
@@ -153,6 +157,8 @@ def vocabulary_matches_tokens(vocabulary: str, tokens: str) -> bool:
 
 
 def bpe_vocab_path_for_model(model_id: str, vocab_root: Path = BPE_VOCAB_DIR) -> Path:
+    if model_id in {"nemotron-en-0.6b", "parakeet-unified-0.6b-streaming-560ms"}:
+        model_id = "parakeet-unified-0.6b"
     return vocab_root / model_id / "bpe.vocab"
 
 
@@ -470,6 +476,9 @@ def summarize_condition(
     entity_rows: list[dict[str, Any]],
     silence_rows: list[dict[str, Any]],
     greedy_baseline: dict[str, Any] | None = None,
+    blank_penalty: float = 0.0,
+    max_active_paths: int = 4,
+    hotwords_score: float = HOTWORDS_SCORE,
 ) -> dict[str, Any]:
     """Compute all summary metrics and pass/fail flags for one (model, method, hotword_count)."""
     all_chunk_ms: list[float] = []
@@ -511,7 +520,7 @@ def summarize_condition(
     repeated_word_rate_pct = round(repeated_word_clips / n_entity_clips * 100.0, 2)
 
     n_silence = max(len(silence_rows), 1)
-    silence_nonempty_clips = sum(1 for r in silence_rows if normalize_english(r["hyp"]))
+    silence_nonempty_clips = sum(1 for r in silence_rows if r["hyp"].strip())
     silence_hotword_clips = sum(1 for r in silence_rows if r["hallucinatedHotwords"])
     silence_hallucination_rate_pct = round(silence_nonempty_clips / n_silence * 100.0, 2)
     silence_hotword_rate_pct = round(silence_hotword_clips / n_silence * 100.0, 2)
@@ -530,8 +539,18 @@ def summarize_condition(
         baseline_repeated_hotword_clips = repeated_hotword_clips
 
     flags: list[str] = []
-    if p95_chunk_ms > chunk_ms:
-        flags.append(f"p95_chunk_ms({p95_chunk_ms})>{chunk_ms}")
+    if p95_chunk_ms >= chunk_ms:
+        flags.append(f"p95_chunk_ms({p95_chunk_ms})>={chunk_ms}")
+    if greedy_baseline is not None:
+        baseline_silence = greedy_baseline["silenceNonEmptyClips"]
+        if silence_nonempty_clips > baseline_silence:
+            flags.append(f"silence_with_text({silence_nonempty_clips}>{baseline_silence})")
+        if hotword_count > 0:
+            recall_gain = round(entity_recall_pct - greedy_baseline["entityRecallPercent"], 2)
+            if recall_gain < 5.0:
+                flags.append(f"recall_gain({recall_gain}<5pp)")
+            if non_target_wer_delta_pp > 0.5:
+                flags.append(f"control_wer_delta({non_target_wer_delta_pp}>0.5pp)")
     if silence_hotword_clips > 0:
         flags.append(f"silence_hotword_hallucinations({silence_hotword_clips})")
     if repeated_hotword_clips > baseline_repeated_hotword_clips:
@@ -544,7 +563,9 @@ def summarize_condition(
         "chunkMs": chunk_ms,
         "decodingMethod": decoding_method,
         "hotwordCount": hotword_count,
-        "hotwordsScore": HOTWORDS_SCORE if decoding_method == "modified_beam_search" else None,
+        "blankPenalty": blank_penalty,
+        "maxActivePaths": max_active_paths,
+        "hotwordsScore": hotwords_score if decoding_method == "modified_beam_search" else None,
         "entityClips": len(entity_rows),
         "controlClips": len(control_rows),
         "silenceClips": len(silence_rows),
@@ -596,7 +617,7 @@ def diff_against_baseline(current: dict[str, Any], baseline: dict[str, Any]) -> 
     for row in current.get("results", []):
         key = (row["model"], row["decodingMethod"], row["hotwordCount"])
         prev = base_index.get(key)
-        if prev is None:
+        if prev is None or "chunkLatencyMs" not in row or "chunkLatencyMs" not in prev:
             continue
         diffs.append(
             {
@@ -631,7 +652,7 @@ def render_markdown_report(
         "# Host `OnlineRecognizer` Streaming Hotwords Benchmark",
         "",
         f"- **Generated at**: `{summary['generatedAt']}`",
-        f"- **sherpa-onnx**: `{env['sherpaOnnx']}` (`num_threads={LIVE_SHERPA_NUM_THREADS}`, `provider=cpu`, `hotwords_score={HOTWORDS_SCORE}`)",
+        f"- **sherpa-onnx**: `{env['sherpaOnnx']}` (`num_threads={LIVE_SHERPA_NUM_THREADS}`, `provider=cpu`)",
         f"- **Host**: `{env['platform']}` (`{env['cpu']}`)",
         (
             f"- **Dataset**: `{summary['dataset']['entityClips']}` Piper entity clips "
@@ -644,15 +665,24 @@ def render_markdown_report(
         "",
         "## Summary Table",
         "",
-        "| Model | Chunk | Method | Hotwords | Chunk Med / p95 / Max (ms) | RTF (RTFx) | Entity Recall | Control WER (Δ vs greedy) | Silence Halluc. (HW / Any) | Repeat HW (Same-Frame) | Repeat Word | Status |",
-        "| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+        "| Model | Chunk | Method | Hotwords | Blank / Paths / Score | Chunk Med / p95 / Max (ms) | RTF (RTFx) | Entity Recall | Control WER (Δ vs greedy) | Silence Halluc. (HW / Any) | Repeat HW (Same-Frame) | Repeat Word | Status |",
+        "| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     for r in summary["results"]:
+        if "chunkLatencyMs" not in r:
+            flags = ", ".join(r["flags"])
+            lines.append(
+                f"| `{r['model']}` | {r['chunkMs']} ms | `{r['decodingMethod']}` "
+                f"| {r['hotwordCount']} | — | — | — | — | — | — | — | — "
+                f"| {r['status']} ({flags}) |"
+            )
+            continue
         lat = r["chunkLatencyMs"]
         delta_str = f"{r['nonTargetWerDeltaPp']:+.2f} pp"
         flags_str = "PASS" if r["status"] == "PASS" else f"FAIL ({', '.join(r['flags'])})"
         lines.append(
             f"| `{r['model']}` | {r['chunkMs']} ms | `{r['decodingMethod']}` | {r['hotwordCount']} "
+            f"| {r['blankPenalty']} / {r['maxActivePaths']} / {r['hotwordsScore']} "
             f"| {lat['median']:.1f} / {lat['p95']:.1f} / {lat['max']:.1f} "
             f"| {r['rtf']:.3f} ({r['rtfx']:.1f}x) "
             f"| {r['entityRecallPercent']:.2f}% ({r['entityHits']}/{r['entityTotal']}) "
@@ -668,8 +698,9 @@ def render_markdown_report(
             "",
             "## Guardrail Thresholds",
             "",
-            "- **Chunk latency**: FAIL if `p95 chunk decode time > chunk duration` (560 ms for Nemotron, 320 ms for Zipformer).",
-            "- **Silence hallucinations**: FAIL if any of the 20 silence / room-tone clips emits a listed hotword.",
+            "- **Chunk latency**: FAIL if `p95 chunk decode time >= chunk duration` (560 ms for NeMo transducers, 320 ms for Zipformer).",
+            "- **Silence hallucinations**: FAIL if a silence clip emits a listed hotword or more clips emit text than with greedy.",
+            "- **Hint benefit**: FAIL for a hinted run with recall gain below 5 points or control WER more than 0.5 points above greedy.",
             "- **Repeated hotwords**: FAIL if consecutive repeated spoken hotword clips exceed the model's `greedy_search` baseline.",
             "",
         ]
@@ -836,7 +867,7 @@ def ensure_entity_clips(
 
 
 def build_silence_clips(silence_dir: Path) -> list[dict[str, Any]]:
-    """Build 20 deterministic silence and low-level room-tone clips (>= 3 s each)."""
+    """Build 40 deterministic silence and low-level room-tone clips (>= 3 s each)."""
     import numpy as np
     import soundfile as sf
 
@@ -876,6 +907,24 @@ def build_silence_clips(silence_dir: Path) -> list[dict[str, Any]]:
                     "seconds": float(dur_s),
                 }
             )
+    # Keep the original clips and noise seeds, then add distinct low-level noise.
+    for dur_s in SILENCE_DURATIONS_S:
+        for idx, std in enumerate((0.0003, 0.001, 0.003, 0.01)):
+            cid = f"silence-noise-{dur_s}s-{idx}"
+            wav_path = silence_dir / f"{cid}.wav"
+            noise = rng.normal(0.0, std, size=dur_s * SAMPLE_RATE)
+            if not wav_path.is_file():
+                sf.write(wav_path, noise, SAMPLE_RATE)
+            rows.append(
+                {
+                    "id": cid,
+                    "kind": "room_tone",
+                    "wav": str(wav_path),
+                    "ref": "",
+                    "terms": [],
+                    "seconds": float(dur_s),
+                }
+            )
     return rows
 
 
@@ -885,6 +934,9 @@ def build_online_recognizer(
     *,
     decoding_method: str,
     bpe_vocab: Path | None,
+    blank_penalty: float = 0.0,
+    max_active_paths: int = 4,
+    hotwords_score: float = HOTWORDS_SCORE,
 ) -> Any:
     """Construct sherpa_onnx.OnlineRecognizer matching RuntimeSherpaOnnxProviderFactory.kt."""
     import sherpa_onnx
@@ -907,7 +959,9 @@ def build_online_recognizer(
         kwargs["model_type"] = "nemo_transducer"
     if decoding_method == "modified_beam_search":
         assert bpe_vocab is not None
-        kwargs["hotwords_score"] = HOTWORDS_SCORE
+        kwargs["hotwords_score"] = hotwords_score
+        kwargs["blank_penalty"] = blank_penalty
+        kwargs["max_active_paths"] = max_active_paths
         kwargs["modeling_unit"] = "bpe"
         kwargs["bpe_vocab"] = str(bpe_vocab)
     return sherpa_onnx.OnlineRecognizer.from_transducer(**kwargs)
@@ -1005,6 +1059,11 @@ def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
     model_ids = args.models or list(DEFAULT_MODELS)
     hotword_counts = sorted(set(args.hotword_counts))
     condition_filter = _parse_condition_filter(getattr(args, "conditions", None))
+    beam_options = {
+        "blank_penalty": args.blank_penalty,
+        "max_active_paths": args.max_active_paths,
+        "hotwords_score": args.hotwords_score,
+    }
     report_only = bool(getattr(args, "report_only", False))
     resume = bool(getattr(args, "resume", False))
 
@@ -1058,6 +1117,8 @@ def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
         )
         silence_clips = build_silence_clips(args.cache_dir / "silence")
 
+        entity_clips = entity_clips[args.entity_offset :]
+        silence_clips = silence_clips[args.silence_offset :]
         if args.max_entity_clips > 0:
             entity_clips = entity_clips[: args.max_entity_clips]
         if args.max_silence_clips > 0:
@@ -1088,8 +1149,21 @@ def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
         for decoding_method, hw_count in sweep:
             if condition_filter is not None and (decoding_method, hw_count) not in condition_filter:
                 continue
+            if model_id in GREEDY_ONLY_MODELS and decoding_method == "modified_beam_search":
+                all_summaries.append(
+                    {
+                        "model": model_id,
+                        "chunkMs": chunk_ms,
+                        "decodingMethod": decoding_method,
+                        "hotwordCount": hw_count,
+                        "status": "UNSUPPORTED",
+                        "flags": ["sherpa-onnx 2.0.2: buffered recognizer requires greedy_search"],
+                    }
+                )
+                continue
             raw_path = args.out_dir / f"{model_id}.{decoding_method}.hw{hw_count}.jsonl"
 
+            settings = beam_options if decoding_method == "modified_beam_search" else {}
             use_saved = False
             if report_only:
                 if not raw_path.is_file():
@@ -1117,6 +1191,7 @@ def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
                         model_dir,
                         decoding_method=decoding_method,
                         bpe_vocab=vocab_path if decoding_method == "modified_beam_search" else None,
+                        **settings,
                     )
                 rec = recognizers[decoding_method]
 
@@ -1223,6 +1298,7 @@ def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
                 entity_rows=entity_results,
                 silence_rows=silence_results,
                 greedy_baseline=greedy_summary,
+                **settings,
             )
             if decoding_method == "greedy_search":
                 greedy_summary = cond_summary
@@ -1253,7 +1329,9 @@ def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
             "numThreads": LIVE_SHERPA_NUM_THREADS,
             "sampleRate": SAMPLE_RATE,
             "tailPaddingMs": ONLINE_TAIL_PADDING_MS,
-            "hotwordsScore": HOTWORDS_SCORE,
+            "hotwordsScore": args.hotwords_score,
+            "blankPenalty": args.blank_penalty,
+            "maxActivePaths": args.max_active_paths,
             "maxSpeechHotwords": MAX_SPEECH_HOTWORDS,
             "hotwordCounts": hotword_counts,
         },
@@ -1311,6 +1389,9 @@ def build_parser() -> argparse.ArgumentParser:
         default=list(DEFAULT_HOTWORD_COUNTS),
         help="Hotword counts for modified_beam_search (default: 0 20 100).",
     )
+    parser.add_argument("--blank-penalty", type=float, default=0.0)
+    parser.add_argument("--max-active-paths", type=int, default=4)
+    parser.add_argument("--hotwords-score", type=float, default=HOTWORDS_SCORE)
     parser.add_argument("--catalog", type=Path, default=CATALOG_PATH)
     parser.add_argument("--bpe-vocab-dir", type=Path, default=BPE_VOCAB_DIR)
     parser.add_argument(
@@ -1350,6 +1431,8 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Rebuild summary JSON and Markdown from saved raw JSONL files in --out-dir.",
     )
+    parser.add_argument("--entity-offset", type=int, default=0)
+    parser.add_argument("--silence-offset", type=int, default=0)
     parser.add_argument(
         "--max-entity-clips",
         type=int,
@@ -1360,7 +1443,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--max-silence-clips",
         type=int,
         default=0,
-        help="Limit silence clips (0 = full 20-clip set).",
+        help="Limit silence clips (0 = full 40-clip set).",
     )
     return parser
 

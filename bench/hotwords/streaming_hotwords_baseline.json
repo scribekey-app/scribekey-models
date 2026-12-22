@@ -78,7 +78,9 @@
       "repeatedWordClips": 0,
       "repeatedWordRatePercent": 0.0,
       "flags": [],
-      "status": "PASS"
+      "status": "PASS",
+      "blankPenalty": 0.0,
+      "maxActivePaths": 4
     },
     {
       "model": "nemotron-3.5-0.6b-560ms",
@@ -123,7 +125,9 @@
       "repeatedWordClips": 0,
       "repeatedWordRatePercent": 0.0,
       "flags": [],
-      "status": "PASS"
+      "status": "PASS",
+      "blankPenalty": 0.0,
+      "maxActivePaths": 4
     },
     {
       "model": "nemotron-3.5-0.6b-560ms",
@@ -168,7 +172,9 @@
       "repeatedWordClips": 0,
       "repeatedWordRatePercent": 0.0,
       "flags": [],
-      "status": "PASS"
+      "status": "PASS",
+      "blankPenalty": 0.0,
+      "maxActivePaths": 4
     },
     {
       "model": "nemotron-3.5-0.6b-560ms",
@@ -213,7 +219,9 @@
       "repeatedWordClips": 1,
       "repeatedWordRatePercent": 0.29,
       "flags": [],
-      "status": "PASS"
+      "status": "PASS",
+      "blankPenalty": 0.0,
+      "maxActivePaths": 4
     },
     {
       "model": "nemotron-en-0.6b",
@@ -258,7 +266,9 @@
       "repeatedWordClips": 0,
       "repeatedWordRatePercent": 0.0,
       "flags": [],
-      "status": "PASS"
+      "status": "PASS",
+      "blankPenalty": 0.0,
+      "maxActivePaths": 4
     },
     {
       "model": "nemotron-en-0.6b",
@@ -303,7 +313,9 @@
       "repeatedWordClips": 0,
       "repeatedWordRatePercent": 0.0,
       "flags": [],
-      "status": "PASS"
+      "status": "PASS",
+      "blankPenalty": 0.0,
+      "maxActivePaths": 4
     },
     {
       "model": "nemotron-en-0.6b",
@@ -348,7 +360,9 @@
       "repeatedWordClips": 0,
       "repeatedWordRatePercent": 0.0,
       "flags": [],
-      "status": "PASS"
+      "status": "PASS",
+      "blankPenalty": 0.0,
+      "maxActivePaths": 4
     },
     {
       "model": "nemotron-en-0.6b",
@@ -393,7 +407,9 @@
       "repeatedWordClips": 0,
       "repeatedWordRatePercent": 0.0,
       "flags": [],
-      "status": "PASS"
+      "status": "PASS",
+      "blankPenalty": 0.0,
+      "maxActivePaths": 4
     },
     {
       "model": "zipformer-en-live",
@@ -438,7 +454,9 @@
       "repeatedWordClips": 1,
       "repeatedWordRatePercent": 0.29,
       "flags": [],
-      "status": "PASS"
+      "status": "PASS",
+      "blankPenalty": 0.0,
+      "maxActivePaths": 4
     },
     {
       "model": "zipformer-en-live",
@@ -482,8 +500,12 @@
       "sameFrameHotwordRepeats": 0,
       "repeatedWordClips": 1,
       "repeatedWordRatePercent": 0.29,
-      "flags": [],
-      "status": "PASS"
+      "flags": [
+        "silence_with_text(10>0)"
+      ],
+      "status": "FAIL",
+      "blankPenalty": 0.0,
+      "maxActivePaths": 4
     },
     {
       "model": "zipformer-en-live",
@@ -527,8 +549,12 @@
       "sameFrameHotwordRepeats": 0,
       "repeatedWordClips": 1,
       "repeatedWordRatePercent": 0.29,
-      "flags": [],
-      "status": "PASS"
+      "flags": [
+        "silence_with_text(10>0)"
+      ],
+      "status": "FAIL",
+      "blankPenalty": 0.0,
+      "maxActivePaths": 4
     },
     {
       "model": "zipformer-en-live",
@@ -572,8 +598,86 @@
       "sameFrameHotwordRepeats": 0,
       "repeatedWordClips": 1,
       "repeatedWordRatePercent": 0.29,
-      "flags": [],
-      "status": "PASS"
+      "flags": [
+        "silence_with_text(10>0)"
+      ],
+      "status": "FAIL",
+      "blankPenalty": 0.0,
+      "maxActivePaths": 4
+    },
+    {
+      "model": "parakeet-unified-0.6b-streaming-560ms",
+      "chunkMs": 560,
+      "decodingMethod": "greedy_search",
+      "hotwordCount": 0,
+      "status": "DIAGNOSTIC FAIL",
+      "flags": [
+        "one-clip p95 3544 ms >= 560 ms; full greedy sweep stopped"
+      ]
+    },
+    {
+      "model": "parakeet-unified-0.6b-streaming-560ms",
+      "chunkMs": 560,
+      "decodingMethod": "modified_beam_search",
+      "hotwordCount": 0,
+      "status": "UNSUPPORTED",
+      "flags": [
+        "sherpa-onnx 2.0.2 buffered recognizer requires greedy_search"
+      ]
+    },
+    {
+      "model": "parakeet-unified-0.6b-streaming-560ms",
+      "chunkMs": 560,
+      "decodingMethod": "modified_beam_search",
+      "hotwordCount": 20,
+      "status": "UNSUPPORTED",
+      "flags": [
+        "sherpa-onnx 2.0.2 buffered recognizer requires greedy_search"
+      ]
+    },
+    {
+      "model": "parakeet-unified-0.6b-streaming-560ms",
+      "chunkMs": 560,
+      "decodingMethod": "modified_beam_search",
+      "hotwordCount": 100,
+      "status": "UNSUPPORTED",
+      "flags": [
+        "sherpa-onnx 2.0.2 buffered recognizer requires greedy_search"
+      ]
     }
-  ]
+  ],
+  "appleM4SilenceScreen": [
+    {
+      "decodingMethod": "greedy_search",
+      "blankPenalty": 0.0,
+      "maxActivePaths": 4,
+      "hotwordsScore": 1.5,
+      "hotwordCount": 0,
+      "silenceClips": 40,
+      "silenceNonEmptyClips": 0,
+      "hypotheses": {},
+      "host": "Apple M4",
+      "model": "zipformer-en-live"
+    }
+  ],
+  "parakeetUnifiedPreview": {
+    "clip": "libritts-0-00",
+    "audioSeconds": 3.2632,
+    "tailPaddingMs": 800,
+    "activeChunkDecodeMs": [
+      206,
+      926,
+      1647,
+      1180,
+      4176,
+      1428
+    ],
+    "tailDecodeMs": 20791,
+    "p95ChunkMs": 3543.75,
+    "totalTimedDecodeMs": 30354,
+    "hypothesis": "Hey can you ask Sersha if she can cover the stand-up tomorrow?",
+    "limitation": "One clip diagnostic. The full greedy run had no completed rows before it was stopped.",
+    "beamConstructorExitCode": 255,
+    "beamConstructorError": "Unsupported decoding method: modified_beam_search"
+  }
 }

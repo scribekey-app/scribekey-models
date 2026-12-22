@@ -1,0 +1,76 @@
+{
+  "parakeet-0.6b-v3": {
+    "baseline": {
+      "clips": 50,
+      "spokenTotal": 72,
+      "spokenHits": 24,
+      "entityRecallPercent": 33.33,
+      "unspokenChecks": 408,
+      "unspokenInsertions": 0,
+      "clipsWithUnsaidInsertion": 0,
+      "unsaidClipInsertionRatePercent": 0.0,
+      "unsaidTermInsertionRatePercent": 0.0,
+      "unsaidGatePassed": true,
+      "audioSeconds": 193.93,
+      "decodeSeconds": 107.45,
+      "rtf": 0.5541,
+      "rtfx": 1.8
+    },
+    "ephemeral": {
+      "clips": 50,
+      "spokenTotal": 72,
+      "spokenHits": 31,
+      "entityRecallPercent": 43.06,
+      "unspokenChecks": 408,
+      "unspokenInsertions": 0,
+      "clipsWithUnsaidInsertion": 0,
+      "unsaidClipInsertionRatePercent": 0.0,
+      "unsaidTermInsertionRatePercent": 0.0,
+      "unsaidGatePassed": true,
+      "audioSeconds": 193.93,
+      "decodeSeconds": 154.0,
+      "rtf": 0.7941,
+      "rtfx": 1.26
+    },
+    "entityRecallDeltaPercent": 9.73,
+    "realtimeGatePassed": null,
+    "passed": true
+  },
+  "zipformer-en-live": {
+    "baseline": {
+      "clips": 50,
+      "spokenTotal": 72,
+      "spokenHits": 16,
+      "entityRecallPercent": 22.22,
+      "unspokenChecks": 408,
+      "unspokenInsertions": 0,
+      "clipsWithUnsaidInsertion": 0,
+      "unsaidClipInsertionRatePercent": 0.0,
+      "unsaidTermInsertionRatePercent": 0.0,
+      "unsaidGatePassed": true,
+      "audioSeconds": 193.93,
+      "decodeSeconds": 34.72,
+      "rtf": 0.179,
+      "rtfx": 5.59
+    },
+    "ephemeral": {
+      "clips": 50,
+      "spokenTotal": 72,
+      "spokenHits": 26,
+      "entityRecallPercent": 36.11,
+      "unspokenChecks": 408,
+      "unspokenInsertions": 0,
+      "clipsWithUnsaidInsertion": 0,
+      "unsaidClipInsertionRatePercent": 0.0,
+      "unsaidTermInsertionRatePercent": 0.0,
+      "unsaidGatePassed": true,
+      "audioSeconds": 193.93,
+      "decodeSeconds": 50.28,
+      "rtf": 0.2593,
+      "rtfx": 3.86
+    },
+    "entityRecallDeltaPercent": 13.89,
+    "realtimeGatePassed": true,
+    "passed": true
+  }
+}

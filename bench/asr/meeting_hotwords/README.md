@@ -18,23 +18,30 @@ meeting title project terms) merged ahead of the static dictionary inside Scribe
 1. Positive entity recall delta (`ephemeral > baseline`) on both `parakeet-0.6b-v3` (offline
    `modified_beam_search`) and `nemotron-en-0.6b` (live streaming `modified_beam_search`).
 2. Unsaid-attendee false insertion rate `< 1.0%` across all 50 clips at `HOTWORDS_SCORE = 1.5`.
-3. Live streaming RTF stays within existing real-time targets (`RTF < 1.0`, `RTFx > 1.0x`).
+3. Live streaming RTF stays within existing real-time targets (`RTF < 1.0`, `RTFx > 1.0x`)
+   with both the static dictionary and meeting terms. The runner uses the app's 800 ms live tail.
+
+The runner also accepts the other catalogued live transducers that support beam search.
+Use each model’s matched BPE vocabulary. `--mode`, `--clip-offset`, and
+`--clip-limit` let a shared host release the inference lock between batches.
+Join the JSONL batches in clip order for each mode before scoring. The score
+requires all 50 clips in both modes.
 
 ## Reproduce
 
 ```bash
 # 1. Render the 50 clips (macOS `say`, or Linux `--tts piper --piper-model <path.onnx>`)
-python bench/asr/meeting_hotwords/render.py /tmp/meeting-hotwords-data
+python -I bench/asr/meeting_hotwords/render.py /tmp/meeting-hotwords-data
 
 # 2. Run offline Parakeet v3 and live Nemotron English at HOTWORDS_SCORE=1.5
-python bench/asr/meeting_hotwords/run_bench.py \
+python -I bench/asr/meeting_hotwords/run_bench.py \
   --model parakeet-0.6b-v3 \
   --model-dir /path/to/parakeet-0.6b-v3 \
   --bpe-vocab /path/to/parakeet-0.6b-v3.bpe.vocab \
   --manifest /tmp/meeting-hotwords-data/meeting_hotwords.jsonl \
   --out-dir /tmp/meeting-hotwords-results
 
-python bench/asr/meeting_hotwords/run_bench.py \
+python -I bench/asr/meeting_hotwords/run_bench.py \
   --model nemotron-en-0.6b \
   --model-dir /path/to/nemotron-en-0.6b \
   --bpe-vocab /path/to/parakeet-unified-0.6b.bpe.vocab \
@@ -42,7 +49,7 @@ python bench/asr/meeting_hotwords/run_bench.py \
   --out-dir /tmp/meeting-hotwords-results --threads 1
 
 # 3. Score recall delta, unsaid-attendee false insertions (<1%), and RTF
-python bench/asr/meeting_hotwords/score.py \
+python -I bench/asr/meeting_hotwords/score.py \
   /tmp/meeting-hotwords-results \
   --out-json /tmp/meeting-hotwords-results/summary.json
 ```
