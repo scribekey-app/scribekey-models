@@ -83,6 +83,9 @@ def test_recommended_tier_must_exist() -> None:
 def test_retired_lists_ids_per_known_provider() -> None:
     assert errors(tiers(retired={"openai": ["gpt-5-nano", "whisper-1"]})) == []
     assert errors(tiers(retired={"foundry": ["MAI-Transcribe-2-Streaming"]})) == []
+    scaleway_retired = tiers(retired={"scaleway": ["mistral-nemo-instruct-2407"]})
+    assert errors(scaleway_retired) == []
+    assert validate_cloud_tiers(scaleway_retired) == []
     assert errors(tiers(retired={"evil": ["gpt-5-nano"]}))
     assert errors(tiers(retired={"openai": ["gpt 5; rm -rf"]}))
 
@@ -131,6 +134,7 @@ def test_canonical_cloud_tiers_includes_confirmed_retirements() -> None:
         "openai/gpt-oss-120b",
         "openai/gpt-oss-20b",
     } <= set(retired["nvidia"])
+    assert {"mistral-nemo-instruct-2407"} <= set(retired["scaleway"])
 
 
 def test_studio_task_schema_is_optional_and_rejects_unknown_tasks() -> None:
