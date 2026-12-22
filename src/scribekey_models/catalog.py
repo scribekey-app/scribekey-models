@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import datetime
 import json
+from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -220,6 +221,11 @@ CLOUD_PROVIDER_PROTOCOLS: dict[str, dict[str, Any]] = {
             "reasoningTokenField": "max_tokens",
         },
     },
+}
+
+# Targeted overrides when the pinned models.dev snapshot omits a supported lower reasoning floor.
+CLOUD_MODEL_REASONING_FLOOR_OVERRIDES: dict[tuple[str, str], dict[str, Any]] = {
+    ("scaleway", "glm-5.3"): {"reasoning_effort": "none"},
 }
 
 
@@ -462,7 +468,12 @@ def generate_cloud_models(
             if base_url is not None:
                 profile["baseUrl"] = base_url
             if model.get("reasoning") is True:
-                floor = _reasoning_floor(model, model_protocol)
+                override = CLOUD_MODEL_REASONING_FLOOR_OVERRIDES.get((app_id, model_id))
+                floor = (
+                    deepcopy(override)
+                    if override is not None
+                    else _reasoning_floor(model, model_protocol)
+                )
                 if floor is not None and any(
                     _path_is_rejected(path, rejected) for path in _payload_paths(floor)
                 ):
