@@ -141,7 +141,7 @@ def run_model(
         out_path = out_dir / f"{model_id}.{mode}.jsonl"
         total_audio = 0.0
         total_decode = 0.0
-        with out_path.open("w", encoding="utf-8") as f:
+        with out_path.open("w", encoding="utf-8", buffering=1) as f:
             for row in rows:
                 audio, sr = sf.read(row["wav"], dtype="float32")
                 if sr != RATE:

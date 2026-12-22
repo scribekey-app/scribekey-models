@@ -1,4 +1,41 @@
 {
+  "nemotron-en-0.6b": {
+    "baseline": {
+      "clips": 50,
+      "spokenTotal": 72,
+      "spokenHits": 25,
+      "entityRecallPercent": 34.72,
+      "unspokenChecks": 408,
+      "unspokenInsertions": 0,
+      "clipsWithUnsaidInsertion": 0,
+      "unsaidClipInsertionRatePercent": 0.0,
+      "unsaidTermInsertionRatePercent": 0.0,
+      "unsaidGatePassed": true,
+      "audioSeconds": 193.93,
+      "decodeSeconds": 350.07,
+      "rtf": 1.8051,
+      "rtfx": 0.55
+    },
+    "ephemeral": {
+      "clips": 50,
+      "spokenTotal": 72,
+      "spokenHits": 39,
+      "entityRecallPercent": 54.17,
+      "unspokenChecks": 408,
+      "unspokenInsertions": 0,
+      "clipsWithUnsaidInsertion": 0,
+      "unsaidClipInsertionRatePercent": 0.0,
+      "unsaidTermInsertionRatePercent": 0.0,
+      "unsaidGatePassed": true,
+      "audioSeconds": 193.93,
+      "decodeSeconds": 283.26,
+      "rtf": 1.4607,
+      "rtfx": 0.68
+    },
+    "entityRecallDeltaPercent": 19.45,
+    "realtimeGatePassed": false,
+    "passed": false
+  },
   "parakeet-0.6b-v3": {
     "baseline": {
       "clips": 50,
