@@ -21,6 +21,17 @@
         "items": { "$ref": "#/$defs/modelId" }
       }
     },
+    "shutdowns": {
+      "description": "The last day a provider says a retired model answers, per provider and model id. From 1.5.0 the app refuses a request once that day is over in UTC, so give a date only when the provider states one for that id and every ScribeKey user of it is affected. Every model here must also be in retired, the only list 1.4 reads.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/providerId" },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": { "$ref": "#/$defs/modelId" },
+        "additionalProperties": { "$ref": "#/$defs/isoDate" }
+      }
+    },
     "tasks": {
       "type": "object",
       "additionalProperties": false,
@@ -35,6 +46,7 @@
   "$defs": {
     "providerId": { "enum": ["openai", "openrouter", "groq", "cerebras", "gemini", "mistral", "anthropic", "alibabacloud", "nvidia", "foundry", "deepinfra", "fireworks", "together", "scaleway"] },
     "modelId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$" },
+    "isoDate": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
     "task": {
       "type": "object",
       "required": ["providers"],
@@ -53,6 +65,16 @@
       "additionalProperties": false,
       "properties": {
         "recommended": { "enum": ["best", "balanced", "fast", "budget"] },
+        "verified": {
+          "description": "Set only from a scribekey-model-research probe record whose verdict is verified. The app does not read it.",
+          "type": "object",
+          "required": ["date", "record"],
+          "additionalProperties": false,
+          "properties": {
+            "date": { "$ref": "#/$defs/isoDate" },
+            "record": { "type": "string", "maxLength": 300, "pattern": "^(https://|qualifications/cloud/)[^\\s]+$" }
+          }
+        },
         "tiers": {
           "type": "object",
           "minProperties": 1,

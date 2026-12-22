@@ -636,9 +636,14 @@ def validate_cloud_models(data: dict[str, Any]) -> list[str]:
     return problems
 
 
+# A Foundry request names a deployment, not a model. A deployment called gpt-4.1-mini keeps answering
+# after that model retires when its owner lets Azure upgrade it, so a date would block a working one.
+UNDATED_CLOUD_PROVIDERS: frozenset[str] = frozenset({"foundry"})
+
+
 def validate_cloud_tiers(data: dict[str, Any]) -> list[str]:
-    """What the schema cannot say: each provider's recommended tier must exist, and no tier may
-    name a model that provider has retired."""
+    """What the schema cannot say: each provider's recommended tier must exist, no tier may name a
+    model that provider has retired, and every shutdown date belongs to a retired model."""
     problems = []
     retired = data.get("retired", {})
     for task, block in data.get("tasks", {}).items():
@@ -650,6 +655,12 @@ def validate_cloud_tiers(data: dict[str, Any]) -> list[str]:
             for name, tier in entry["tiers"].items():
                 if tier["model"] in retired.get(provider, []):
                     problems.append(f"{task}.{provider}.{name}: '{tier['model']}' is retired")
+    for provider, dates in data.get("shutdowns", {}).items():
+        if provider in UNDATED_CLOUD_PROVIDERS:
+            problems.append(f"shutdowns.{provider}: requests name a deployment, so give no date")
+        for model in dates:
+            if model not in retired.get(provider, []):
+                problems.append(f"shutdowns.{provider}: '{model}' is missing from retired")
     return problems
 
 
