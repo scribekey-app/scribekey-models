@@ -20,11 +20,11 @@ channels:
       - cleanup-model-catalog
       - speaker-diarization-manifest
   stable:
-    targetRelease: 2026.12.1
-    sequence: 10
-    issuedAt: '2026-12-18T22:55:27Z'
-    notes: Update speech grades and cleanup budget, add SenseVoice, notes, search
-      and cloud profiles, retire Foundry MAI-Transcribe-2-Streaming.
+    targetRelease: 2026.12.5
+    sequence: 11
+    issuedAt: '2026-12-22T13:00:42Z'
+    notes: Correct cloud model profiles for Foundry, Together, Scaleway and Fireworks,
+      and leave out models that cannot chat. For ScribeKey 1.5.0.
     compatibility:
       minAndroidApiLevel: 28
       minAppVersionCode: 22

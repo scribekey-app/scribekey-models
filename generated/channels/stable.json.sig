@@ -3,6 +3,6 @@
   "algorithm": "SHA256withECDSA",
   "keyId": "scribekey-release-2026",
   "targetFile": "stable.json",
-  "targetSha256": "4c94c4cb2a11890e8a380ff7e22ec78da0d22b339eb106734cd75595a2c2364c",
-  "signature": "MEUCIQDIIdHm24hZDCt7hBCHwXiI7dTuy/73ApH8irAujnRymgIgV7L8MwvXOmaQh84X/YBo34UOM0zUpiIKps0VZiEPDvs="
+  "targetSha256": "c8605c2ab16cc8c02d96defe47b4a194739e9a9619f9add4badf6406ea2c6d71",
+  "signature": "MEUCIQCg7OakHbgLWJbt2KC+2sV5dVQfEFjPPoLWAWT3ByXTKwIgTg5nsXhmdLwyuffXJEXlfaXiQPNSBslvZfZft3c8v/M="
 }
