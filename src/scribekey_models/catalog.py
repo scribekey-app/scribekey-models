@@ -208,10 +208,11 @@ CLOUD_PROVIDER_PROTOCOLS: dict[str, dict[str, Any]] = {
     },
     "together": {
         "modelsDevId": "togetherai",
+        "allowedReasoningEfforts": ("low", "medium", "high", "max"),
         "protocol": {
             "name": "openai-chat-completions",
             "temperatureField": "temperature",
-            "reasoningToggleOff": {"reasoning_effort": "none"},
+            "reasoningToggleOff": {"reasoning": {"enabled": False}},
             "reasoningEffortPath": ["reasoning_effort"],
             "reasoningTokenField": "max_tokens",
         },
