@@ -94,7 +94,7 @@ def test_trimmed_snapshot_generates_generic_profiles() -> None:
         "reasoning_effort": "none"
     }
     assert generated["providers"]["together"]["models"]["reason-effort"]["reasoningOff"] == {
-        "reasoning_effort": "none"
+        "reasoning_effort": "low"
     }
     assert generated["providers"]["scaleway"]["models"]["reason-effort"]["reasoningOff"] == {
         "reasoning_effort": "none"
@@ -393,6 +393,113 @@ def test_rejected_fallback_token_field_hides_model_when_both_fields_fail(tmp_pat
     profile = generated["providers"]["openai"]["models"]["reason-effort"]
     assert profile["text"] is False
     assert profile["tokenField"] == "max_tokens"
+
+
+def test_together_toggle_and_effort_enum_filtering() -> None:
+    snapshot = deepcopy(FIXTURE)
+    reasoning = {
+        "modalities": {"output": ["text"]},
+        "cost": {"input": 0.2, "output": 0.8},
+        "limit": {"output": 2048},
+        "temperature": True,
+        "reasoning": True,
+    }
+    snapshot["providers"]["togetherai"]["models"].update(
+        {
+            "vendor/toggle-only": {
+                **reasoning,
+                "reasoning_options": [{"type": "toggle"}],
+            },
+            "vendor/toggle-and-effort": {
+                **reasoning,
+                "reasoning_options": [
+                    {"type": "toggle"},
+                    {"type": "effort", "values": ["high", "max"]},
+                ],
+            },
+            "vendor/effort-none-high": {
+                **reasoning,
+                "reasoning_options": [{"type": "effort", "values": ["none", "high"]}],
+            },
+            "vendor/effort-minimal-low": {
+                **reasoning,
+                "reasoning_options": [{"type": "effort", "values": ["minimal", "low", "high"]}],
+            },
+            "vendor/effort-disallowed-only": {
+                **reasoning,
+                "reasoning_options": [{"type": "effort", "values": ["none", "minimal"]}],
+            },
+        }
+    )
+
+    generated = generate_cloud_models(snapshot)
+    assert errors(PROFILE_SCHEMA, generated) == []
+    assert validate_cloud_models(generated) == []
+
+    together = generated["providers"]["together"]
+    assert together["protocol"]["reasoningToggleOff"] == {"reasoning": {"enabled": False}}
+    models = together["models"]
+    assert models["vendor/toggle-only"]["reasoningOff"] == {"reasoning": {"enabled": False}}
+    assert models["vendor/toggle-and-effort"]["reasoningOff"] == {"reasoning": {"enabled": False}}
+    assert models["vendor/effort-none-high"]["reasoningOff"] == {"reasoning_effort": "high"}
+    assert models["vendor/effort-minimal-low"]["reasoningOff"] == {"reasoning_effort": "low"}
+    assert models["vendor/effort-disallowed-only"]["reasoningOff"] is None
+
+
+def test_validate_cloud_models_rejects_disallowed_together_reasoning_effort() -> None:
+    generated = generate_cloud_models(FIXTURE)
+    base_profile = {
+        "text": True,
+        "protocol": "openai-chat-completions",
+        "tokenField": "max_tokens",
+        "outputLimit": 2048,
+        "temperature": True,
+        "price": {"input": 0.2, "output": 0.8},
+    }
+    generated["providers"]["together"]["models"]["vendor/bad-none"] = {
+        **base_profile,
+        "reasoningOff": {"reasoning_effort": "none"},
+    }
+    generated["providers"]["together"]["models"]["vendor/bad-minimal"] = {
+        **base_profile,
+        "reasoningOff": {"reasoning_effort": "minimal"},
+    }
+    generated["providers"]["together"]["models"]["vendor/good-toggle"] = {
+        **base_profile,
+        "reasoningOff": {"reasoning": {"enabled": False}},
+    }
+
+    problems = validate_cloud_models(generated)
+    assert any("together.vendor/bad-none" in problem for problem in problems)
+    assert any("together.vendor/bad-minimal" in problem for problem in problems)
+    assert not any("together.vendor/good-toggle" in problem for problem in problems)
+
+
+def test_real_generated_cloud_models_together_uses_toggle_and_supported_efforts() -> None:
+    generated = generate_cloud_models()
+    assert errors(PROFILE_SCHEMA, generated) == []
+    assert validate_cloud_models(generated) == []
+
+    together_models = generated["providers"]["together"]["models"]
+    for model_id in (
+        "Qwen/Qwen3.5-9B",
+        "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+        "zai-org/GLM-5.2",
+    ):
+        assert together_models[model_id]["reasoningOff"] == {"reasoning": {"enabled": False}}
+
+    assert together_models["deepseek-ai/DeepSeek-V4.1-Flash"]["reasoningOff"] == {
+        "reasoning_effort": "low"
+    }
+    assert together_models["tencent/Hy4"]["reasoningOff"] == {"reasoning_effort": "high"}
+    assert together_models["thinkingmachines/Inkling-2-Small"]["reasoningOff"] == {
+        "reasoning_effort": "low"
+    }
+
+    for model_id, profile in together_models.items():
+        reasoning_off = profile.get("reasoningOff")
+        if isinstance(reasoning_off, dict) and "reasoning_effort" in reasoning_off:
+            assert reasoning_off["reasoning_effort"] in {"low", "medium", "high", "max"}, model_id
 
 
 def test_release_and_channel_include_cloud_models_reference() -> None:

@@ -202,10 +202,11 @@ CLOUD_PROVIDER_PROTOCOLS: dict[str, dict[str, Any]] = {
     },
     "together": {
         "modelsDevId": "togetherai",
+        "allowedReasoningEfforts": ("low", "medium", "high", "max"),
         "protocol": {
             "name": "openai-chat-completions",
             "temperatureField": "temperature",
-            "reasoningToggleOff": {"reasoning_effort": "none"},
+            "reasoningToggleOff": {"reasoning": {"enabled": False}},
             "reasoningEffortPath": ["reasoning_effort"],
             "reasoningTokenField": "max_tokens",
         },
@@ -284,7 +285,20 @@ def _put_path(path: list[str], value: Any) -> dict[str, Any]:
     return result
 
 
-def _reasoning_floor(model: dict[str, Any], protocol: dict[str, Any]) -> dict[str, Any] | None:
+def _get_path(payload: dict[str, Any], path: list[str]) -> Any:
+    current: Any = payload
+    for part in path:
+        if not isinstance(current, dict) or part not in current:
+            return None
+        current = current[part]
+    return current
+
+
+def _reasoning_floor(
+    model: dict[str, Any],
+    protocol: dict[str, Any],
+    allowed_efforts: tuple[str, ...] | None = None,
+) -> dict[str, Any] | None:
     options = model.get("reasoning_options", [])
     toggle = any(option.get("type") == "toggle" for option in options)
     if toggle and "reasoningToggleOff" in protocol:
@@ -295,6 +309,8 @@ def _reasoning_floor(model: dict[str, Any], protocol: dict[str, Any]) -> dict[st
     if not effort or not path:
         return None
     values = effort.get("values", [])
+    if allowed_efforts is not None:
+        values = [value for value in values if value in allowed_efforts]
     priority = ["none", "minimal", "low", "medium", "high", "xhigh", "max"]
     selected = (
         min(
@@ -310,6 +326,16 @@ def _reasoning_floor(model: dict[str, Any], protocol: dict[str, Any]) -> dict[st
     if selected is None:
         return None
     return _put_path(path, selected)
+
+
+def _allowed_reasoning_efforts(
+    name: str, provider_config: dict[str, Any]
+) -> tuple[str, ...] | None:
+    if name == "anthropic-messages":
+        return CLOUD_PROVIDER_PROTOCOLS["anthropic"].get("allowedReasoningEfforts")
+    if name == "openai-chat-completions":
+        return provider_config.get("allowedReasoningEfforts")
+    return None
 
 
 def _protocol_config(name: str, provider_config: dict[str, Any]) -> dict[str, Any]:
@@ -462,7 +488,8 @@ def generate_cloud_models(
             if base_url is not None:
                 profile["baseUrl"] = base_url
             if model.get("reasoning") is True:
-                floor = _reasoning_floor(model, model_protocol)
+                allowed_efforts = _allowed_reasoning_efforts(protocol_name, provider_config)
+                floor = _reasoning_floor(model, model_protocol, allowed_efforts=allowed_efforts)
                 if floor is not None and any(
                     _path_is_rejected(path, rejected) for path in _payload_paths(floor)
                 ):
@@ -490,6 +517,7 @@ def validate_cloud_models(data: dict[str, Any]) -> list[str]:
             f"generated/cloud_models.json is {size} bytes; limit is {MAX_CLOUD_MODELS_BYTES - 1}"
         )
     for provider, entry in data.get("providers", {}).items():
+        provider_config = CLOUD_PROVIDER_PROTOCOLS.get(provider)
         for model, profile in entry.get("models", {}).items():
             price = profile.get("price", {})
             if _is_openai_responses_only_model(provider, model) and (
@@ -507,6 +535,20 @@ def validate_cloud_models(data: dict[str, Any]) -> list[str]:
                 problems.append(
                     f"{provider}.{model}: profile must be a text generator, not input-priced only"
                 )
+            reasoning_off = profile.get("reasoningOff")
+            if provider_config is not None and isinstance(reasoning_off, dict):
+                protocol_name = profile.get("protocol", "")
+                allowed_efforts = _allowed_reasoning_efforts(protocol_name, provider_config)
+                effort_path = _protocol_config(protocol_name, provider_config).get(
+                    "reasoningEffortPath"
+                )
+                if allowed_efforts is not None and effort_path:
+                    effort_value = _get_path(reasoning_off, effort_path)
+                    if effort_value is not None and effort_value not in allowed_efforts:
+                        problems.append(
+                            f"{provider}.{model}: reasoningOff effort '{effort_value}' "
+                            f"is not in allowed values {list(allowed_efforts)}"
+                        )
     return problems
 
 
