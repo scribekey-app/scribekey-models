@@ -3,6 +3,7 @@ from __future__ import annotations
 import datetime
 import json
 from collections.abc import Collection
+from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -289,6 +290,14 @@ def _put_path(path: list[str], value: Any) -> dict[str, Any]:
     return result
 
 
+# Models whose lowest thinking setting differs from the standard toggle/effort rules.
+_PROTOCOL_MODEL_REASONING_FLOORS: dict[tuple[str, str], dict[str, Any]] = {
+    # Claude Sonnet 5.5 rejects thinking.type="disabled" (HTTP 400); between_tools disables
+    # up-front thinking on both Claude API and Microsoft Foundry when no tools are provided.
+    ("anthropic-messages", "claude-sonnet-5-5"): {"thinking": {"type": "between_tools"}},
+}
+
+
 def _get_path(payload: dict[str, Any], path: list[str]) -> tuple[bool, Any]:
     node: Any = payload
     for part in path:
@@ -302,7 +311,13 @@ def _reasoning_floor(
     model: dict[str, Any],
     protocol: dict[str, Any],
     allowed_efforts: Collection[str] | None = None,
+    model_id: str | None = None,
 ) -> dict[str, Any] | None:
+    if model_id is not None:
+        override = _PROTOCOL_MODEL_REASONING_FLOORS.get((protocol.get("name", ""), model_id))
+        if override is not None:
+            return deepcopy(override)
+
     options = model.get("reasoning_options", [])
     toggle = any(option.get("type") == "toggle" for option in options)
     if toggle and "reasoningToggleOff" in protocol:
@@ -487,7 +502,9 @@ def generate_cloud_models(
                     if protocol_name == provider_config["protocol"]["name"]
                     else None
                 )
-                floor = _reasoning_floor(model, model_protocol, allowed_efforts=allowed_efforts)
+                floor = _reasoning_floor(
+                    model, model_protocol, allowed_efforts=allowed_efforts, model_id=model_id
+                )
                 if floor is not None and any(
                     _path_is_rejected(path, rejected) for path in _payload_paths(floor)
                 ):
