@@ -64,7 +64,7 @@ Checked on 2026-12-22:
 | anthropic | [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) | All dated |
 | mistral | [Models, "Deprecated & retired models"](https://docs.mistral.ai/models) | `voxtral-mini-2507` only. The model behind `voxtral-mini-latest` retires on 2027-04-30, but that name is an alias Mistral can move to a newer model. |
 | alibabacloud | [Model offline mechanism](https://www.alibabacloud.com/help/en/model-studio/model-depreciation) | All dated. Alibaba says the `qwen-plus` date can still move, so check it in February 2027. `qwen-turbo` went offline in Beijing and Singapore only, and ScribeKey calls Singapore. |
-| nvidia | The API's own answer: `integrate.api.nvidia.com` returns 410 with an end-of-life date, no key needed | All dated. The notices on build.nvidia.com differ by up to a month. |
+| nvidia | The API's own answer: `integrate.api.nvidia.com` returns 410 with an end-of-life date, no key needed | All dated. Notices on build.nvidia.com can differ, by 13 months for Nemotron 70B. |
 | groq | [Deprecations](https://console.groq.com/docs/deprecations) | `distil-whisper-large-v3-en` only. Enterprise customers keep `llama-3.1-8b-instant` and `llama-3.3-70b-versatile`. |
 | openrouter | `expiration_date` in the [model list](https://openrouter.ai/api/v1/models) | Three have one. The other four are still served with no date, even where OpenAI's own has passed. |
 | gemini | [Deprecations](https://ai.google.dev/gemini-api/docs/deprecations) | None. Google says these endpoints are not shutting down and routes them to newer models. |
