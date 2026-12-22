@@ -210,6 +210,16 @@ CLOUD_PROVIDER_PROTOCOLS: dict[str, dict[str, Any]] = {
             "reasoningTokenField": "max_tokens",
         },
     },
+    "scaleway": {
+        "modelsDevId": "scaleway",
+        "protocol": {
+            "name": "openai-chat-completions",
+            "temperatureField": "temperature",
+            "reasoningToggleOff": {"reasoning_effort": "none"},
+            "reasoningEffortPath": ["reasoning_effort"],
+            "reasoningTokenField": "max_tokens",
+        },
+    },
 }
 
 

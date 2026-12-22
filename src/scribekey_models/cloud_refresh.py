@@ -213,7 +213,14 @@ def refresh_cloud_models() -> tuple[str, str] | None:
         return None
     snapshot = build_snapshot(raw, old_snapshot)
 
-    old_profiles = catalog.generate_cloud_models(old_snapshot)
+    # A provider just added to CLOUD_PROVIDER_PROTOCOLS is not in the pinned snapshot yet.
+    known = old_snapshot["providers"]
+    added = {
+        config["modelsDevId"]: {"models": {}}
+        for config in catalog.CLOUD_PROVIDER_PROTOCOLS.values()
+        if config["modelsDevId"] not in known
+    }
+    old_profiles = catalog.generate_cloud_models({**old_snapshot, "providers": {**known, **added}})
     profiles = catalog.generate_cloud_models(snapshot)
     problems = validate_candidates(snapshot, profiles)
     if problems:
