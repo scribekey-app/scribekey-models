@@ -23,6 +23,7 @@ from scribekey_models.guardrails import (
     validate_model_configuration,
     validate_no_executable_payloads,
     validate_notes_catalog,
+    validate_photo_text_catalog,
     validate_redistribution_clearance,
     validate_release_safety,
     validate_release_snapshot_integrity,
@@ -60,6 +61,10 @@ def load_speech_catalog_data() -> dict[str, Any]:
 
 def load_diarization_catalog_data() -> dict[str, Any]:
     return _load_yaml(CATALOG_DIR / "diarization.yaml")
+
+
+def load_photo_text_catalog_data() -> dict[str, Any]:
+    return _load_yaml(CATALOG_DIR / "photo_text.yaml")
 
 
 def load_cleanup_catalog_data() -> dict[str, Any]:
@@ -910,6 +915,12 @@ def generate_diarization_manifest() -> dict[str, Any]:
     }
 
 
+def generate_photo_text_manifest() -> dict[str, Any]:
+    """The models that read text in a photo. No release carries this file yet."""
+    raw = load_photo_text_catalog_data()
+    return {key: value for key, value in raw.items() if key != "schema_version"}
+
+
 def _cleanup_entry(model: dict[str, Any]) -> dict[str, Any]:
     return {
         "modelId": model["modelId"],
@@ -1042,6 +1053,10 @@ def _generate_artifacts(releases: dict[str, dict[str, Any]]) -> list[GenerationA
         GenerationArtifact("search_model_catalog.json", _render_json(generate_search_catalog()))
     )
 
+    artifacts.append(
+        GenerationArtifact("photo_text_manifest.json", _render_json(generate_photo_text_manifest()))
+    )
+
     # Release manifests are derived metadata. The catalogue files below each release are
     # deliberately NOT generated here: `release create` freezes them once and validation checks
     # their declared hashes. Re-generating them from the live catalogue would mutate history.
@@ -1101,6 +1116,7 @@ def validate() -> list[ValidationIssue]:
         (CATALOG_DIR / "speech.yaml", SCHEMA_DIR / "speech.schema.json"),
         (CATALOG_DIR / "cleanup.yaml", SCHEMA_DIR / "cleanup.schema.json"),
         (CATALOG_DIR / "diarization.yaml", SCHEMA_DIR / "diarization.schema.json"),
+        (CATALOG_DIR / "photo_text.yaml", SCHEMA_DIR / "photo_text.schema.json"),
         (CATALOG_DIR / "notes.yaml", SCHEMA_DIR / "notes.schema.json"),
         (CATALOG_DIR / "search.yaml", SCHEMA_DIR / "search.schema.json"),
     ]
@@ -1193,6 +1209,9 @@ def validate() -> list[ValidationIssue]:
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
     for g_issue in validate_model_configuration(speech_data, cleanup_data, diarization_data):
+        issues.append(ValidationIssue(g_issue.source, g_issue.message))
+
+    for g_issue in validate_photo_text_catalog(sources[CATALOG_DIR / "photo_text.yaml"], ROOT):
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
     for g_issue in validate_release_safety(ROOT):
