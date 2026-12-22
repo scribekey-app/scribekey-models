@@ -719,6 +719,27 @@ def test_rejected_fallback_token_field_hides_model_when_both_fields_fail(tmp_pat
     assert profile["tokenField"] == "max_tokens"
 
 
+def test_scaleway_glm_5_3_reasoning_floor_override_and_probe_rejection(tmp_path: Path) -> None:
+    generated = generate_cloud_models()
+    scaleway_models = generated["providers"]["scaleway"]["models"]
+    assert scaleway_models["glm-5.3"]["reasoningOff"] == {"reasoning_effort": "none"}
+    assert scaleway_models["gpt-oss-120b"]["reasoningOff"] == {"reasoning_effort": "low"}
+
+    provider_dir = tmp_path / "scaleway"
+    provider_dir.mkdir()
+    (provider_dir / "probe.json").write_text(
+        json.dumps(
+            {
+                "verifiedAt": "2026-12-22T00:00:00Z",
+                "params": {"reasoning_effort": "rejected"},
+            }
+        ),
+        encoding="utf-8",
+    )
+    rejected = generate_cloud_models(qualifications_dir=tmp_path)
+    assert rejected["providers"]["scaleway"]["models"]["glm-5.3"]["reasoningOff"] is None
+
+
 def test_together_toggle_and_effort_enum_filtering() -> None:
     snapshot = deepcopy(FIXTURE)
     reasoning = {

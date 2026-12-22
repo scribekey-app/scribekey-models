@@ -229,6 +229,11 @@ CLOUD_PROVIDER_PROTOCOLS: dict[str, dict[str, Any]] = {
     },
 }
 
+# Targeted overrides when the pinned models.dev snapshot omits a supported lower reasoning floor.
+CLOUD_MODEL_REASONING_FLOOR_OVERRIDES: dict[tuple[str, str], dict[str, Any]] = {
+    ("scaleway", "glm-5.3"): {"reasoning_effort": "none"},
+}
+
 
 def load_cloud_tiers_data() -> dict[str, Any] | None:
     """Optional: copied from scribekey-model-research tiers/cloud-tiers.json by its routine."""
@@ -523,12 +528,17 @@ def generate_cloud_models(
                     if protocol_name == provider_config["protocol"]["name"]
                     else None
                 )
-                floor = _reasoning_floor(
-                    model,
-                    model_protocol,
-                    allowed_efforts=allowed_efforts,
-                    model_id=model_id,
-                    provider=provider_config["modelsDevId"],
+                override = CLOUD_MODEL_REASONING_FLOOR_OVERRIDES.get((app_id, model_id))
+                floor = (
+                    deepcopy(override)
+                    if override is not None
+                    else _reasoning_floor(
+                        model,
+                        model_protocol,
+                        allowed_efforts=allowed_efforts,
+                        model_id=model_id,
+                        provider=provider_config["modelsDevId"],
+                    )
                 )
                 if floor is not None and any(
                     _path_is_rejected(path, rejected) for path in _payload_paths(floor)
