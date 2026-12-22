@@ -1,0 +1,11 @@
+{
+  "clipSet": "libri_other",
+  "clips": 150,
+  "identicalTranscripts": 129,
+  "measuredOn": "2026-12-22",
+  "modelSha256": "85c438fdff67d81fb81bc173d825deb5c21bd64304f2ea084ba79989c47cc814",
+  "ortWerPercent": 3.19,
+  "sherpaOnnx": "2.0.2",
+  "sherpaWerPercent": 3.12,
+  "upstreamRevision": "b8e0718e5b6d70b2e079add8a07c7689c95b89f1"
+}

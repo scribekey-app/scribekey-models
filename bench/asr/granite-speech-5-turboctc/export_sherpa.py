@@ -16,9 +16,6 @@ import torch
 import torch.nn.functional as F
 import torchaudio
 
-model_dir, out = Path(sys.argv[1]), Path(sys.argv[2])
-out.mkdir(parents=True, exist_ok=True)
-
 
 class FrontEnd(torch.nn.Module):
     def __init__(self):
@@ -50,29 +47,43 @@ class FrontEnd(torch.nn.Module):
         return stacked.reshape(1, -1, 320)
 
 
-encoder = onnx.load(str(model_dir / "onnx/model_int8.onnx"))
-opset = next(o.version for o in encoder.opset_import if o.domain in ("", "ai.onnx"))
-front = out / "front.onnx"
-torch.onnx.export(
-    FrontEnd().eval(),
-    (torch.randn(1, 48000),),
-    str(front),
-    input_names=["x"],
-    output_names=["front_features"],
-    dynamic_axes={"x": {0: "n", 1: "samples"}, "front_features": {0: "n", 1: "frames"}},
-    opset_version=opset,
-    dynamo=False,
-)
-first = onnx.load(str(front))
-first.ir_version = encoder.ir_version
-del first.opset_import[:]
-first.opset_import.extend(encoder.opset_import)
-merged = onnx.compose.merge_models(first, encoder, io_map=[("front_features", "input_features")])
-onnx.save(merged, str(out / "model.int8.onnx"))
-front.unlink()
+def package_for_sherpa(encoder_onnx: Path, tokenizer_json: Path, out: Path) -> None:
+    """Merge the log-mel front end with the int8 encoder and emit tokens.txt."""
+    out.mkdir(parents=True, exist_ok=True)
+    encoder = onnx.load(str(encoder_onnx))
+    opset = next(o.version for o in encoder.opset_import if o.domain in ("", "ai.onnx"))
+    front = out / "front.onnx"
+    torch.onnx.export(
+        FrontEnd().eval(),
+        (torch.randn(1, 48000),),
+        str(front),
+        input_names=["x"],
+        output_names=["front_features"],
+        dynamic_axes={"x": {0: "n", 1: "samples"}, "front_features": {0: "n", 1: "frames"}},
+        opset_version=opset,
+        dynamo=False,
+    )
+    first = onnx.load(str(front))
+    first.ir_version = encoder.ir_version
+    del first.opset_import[:]
+    first.opset_import.extend(encoder.opset_import)
+    merged = onnx.compose.merge_models(
+        first, encoder, io_map=[("front_features", "input_features")]
+    )
+    onnx.save(merged, str(out / "model.int8.onnx"))
+    front.unlink()
 
-vocab = json.loads((model_dir / "tokenizer.json").read_text())["model"]["vocab"]
-tokens = sorted(vocab.items(), key=lambda kv: kv[1])
-(out / "tokens.txt").write_text(
-    "".join(f"{'<blk>' if i == 0 else t} {i}\n" for t, i in tokens), encoding="utf-8"
-)
+    vocab = json.loads(tokenizer_json.read_text(encoding="utf-8"))["model"]["vocab"]
+    tokens = sorted(vocab.items(), key=lambda kv: kv[1])
+    (out / "tokens.txt").write_text(
+        "".join(f"{'<blk>' if i == 0 else t} {i}\n" for t, i in tokens), encoding="utf-8"
+    )
+
+
+def main() -> None:
+    model_dir, out = Path(sys.argv[1]), Path(sys.argv[2])
+    package_for_sherpa(model_dir / "onnx/model_int8.onnx", model_dir / "tokenizer.json", out)
+
+
+if __name__ == "__main__":
+    main()
