@@ -1,0 +1,241 @@
+{
+  "baseline": "parakeet-unified",
+  "sets": {
+    "entities": {
+      "granite-int8": {
+        "clips": 340,
+        "clipsAtHalfWer": 16,
+        "entities": 585,
+        "entityMatch": 44.96,
+        "entityMatchCi": [
+          40.42,
+          49.46
+        ],
+        "entityMatchDiffCi": [
+          -6.1,
+          -0.71
+        ],
+        "entityMatchDiffVsBaseline": -3.42,
+        "entityMatchDiffVsBaselineWithHints": -21.71,
+        "entityMatchDiffVsBaselineWithHintsCi": [
+          -25.13,
+          -18.35
+        ],
+        "peakRssMb": 1383,
+        "realTimeFactor": 21.7,
+        "startsWithLanguageTag": 0,
+        "unsaidHintTermsWritten": 0,
+        "wer": 14.73,
+        "werCi": [
+          13.16,
+          16.35
+        ],
+        "werDiffCi": [
+          -1.99,
+          0.03
+        ],
+        "werDiffVsBaseline": -0.97,
+        "werDiffVsBaselineWithHints": 4.27,
+        "werDiffVsBaselineWithHintsCi": [
+          3.04,
+          5.52
+        ]
+      },
+      "parakeet-unified": {
+        "clips": 340,
+        "clipsAtHalfWer": 16,
+        "entities": 585,
+        "entityMatch": 48.38,
+        "entityMatchCi": [
+          43.83,
+          52.93
+        ],
+        "entityMatchDiffVsBaselineWithHints": -18.29,
+        "entityMatchDiffVsBaselineWithHintsCi": [
+          -21.67,
+          -15.08
+        ],
+        "peakRssMb": 2423,
+        "realTimeFactor": 23.6,
+        "startsWithLanguageTag": 0,
+        "unsaidHintTermsWritten": 0,
+        "wer": 15.7,
+        "werCi": [
+          14.09,
+          17.37
+        ],
+        "werDiffVsBaselineWithHints": 5.24,
+        "werDiffVsBaselineWithHintsCi": [
+          4.26,
+          6.27
+        ]
+      },
+      "parakeet-unified+hints": {
+        "clips": 340,
+        "clipsAtHalfWer": 6,
+        "entities": 585,
+        "entityMatch": 66.67,
+        "entityMatchCi": [
+          62.65,
+          70.64
+        ],
+        "entityMatchDiffCi": [
+          15.08,
+          21.67
+        ],
+        "entityMatchDiffVsBaseline": 18.29,
+        "entityMatchDiffVsNoHints": 18.29,
+        "entityMatchDiffVsNoHintsCi": [
+          15.08,
+          21.67
+        ],
+        "peakRssMb": 2400,
+        "realTimeFactor": 8.9,
+        "startsWithLanguageTag": 0,
+        "unsaidHintTermsWritten": 1,
+        "wer": 10.46,
+        "werCi": [
+          9.12,
+          11.84
+        ],
+        "werDiffCi": [
+          -6.27,
+          -4.26
+        ],
+        "werDiffVsBaseline": -5.24,
+        "werDiffVsNoHints": -5.24,
+        "werDiffVsNoHintsCi": [
+          -6.27,
+          -4.26
+        ]
+      }
+    },
+    "fleurs_en": {
+      "granite-int8": {
+        "clips": 647,
+        "clipsAtHalfWer": 1,
+        "entities": 1086,
+        "entityMatch": 84.53,
+        "entityMatchCi": [
+          81.77,
+          87.15
+        ],
+        "entityMatchDiffCi": [
+          -2.05,
+          1.1
+        ],
+        "entityMatchDiffVsBaseline": -0.46,
+        "peakRssMb": 1421,
+        "realTimeFactor": 24.8,
+        "startsWithLanguageTag": 0,
+        "wer": 4.48,
+        "werCi": [
+          4.02,
+          4.94
+        ],
+        "werDiffCi": [
+          -0.04,
+          0.59
+        ],
+        "werDiffVsBaseline": 0.27
+      },
+      "parakeet-unified": {
+        "clips": 647,
+        "clipsAtHalfWer": 0,
+        "entities": 1086,
+        "entityMatch": 84.99,
+        "entityMatchCi": [
+          82.36,
+          87.52
+        ],
+        "peakRssMb": 2423,
+        "realTimeFactor": 28.9,
+        "startsWithLanguageTag": 0,
+        "wer": 4.21,
+        "werCi": [
+          3.77,
+          4.66
+        ]
+      }
+    },
+    "fleurs_en_sub": {
+      "granite-int8": {
+        "clips": 162,
+        "clipsAtHalfWer": 0,
+        "entities": 282,
+        "entityMatch": 84.04,
+        "entityMatchCi": [
+          78.55,
+          89.05
+        ],
+        "entityMatchDiffCi": [
+          -3.53,
+          2.04
+        ],
+        "entityMatchDiffVsBaseline": -0.71,
+        "peakRssMb": 1421,
+        "realTimeFactor": 25.7,
+        "startsWithLanguageTag": 0,
+        "wer": 4.54,
+        "werCi": [
+          3.65,
+          5.51
+        ],
+        "werDiffCi": [
+          -0.86,
+          0.26
+        ],
+        "werDiffVsBaseline": -0.3
+      },
+      "parakeet-unified": {
+        "clips": 162,
+        "clipsAtHalfWer": 0,
+        "entities": 282,
+        "entityMatch": 84.75,
+        "entityMatchCi": [
+          79.23,
+          89.77
+        ],
+        "peakRssMb": 2423,
+        "realTimeFactor": 28.9,
+        "startsWithLanguageTag": 0,
+        "wer": 4.84,
+        "werCi": [
+          3.92,
+          5.82
+        ]
+      }
+    },
+    "libri_other": {
+      "granite-int8": {
+        "clips": 150,
+        "clipsAtHalfWer": 1,
+        "peakRssMb": 1415,
+        "realTimeFactor": 16.6,
+        "startsWithLanguageTag": 0,
+        "wer": 2.35,
+        "werCi": [
+          1.58,
+          3.24
+        ],
+        "werDiffCi": [
+          -1.0,
+          0.14
+        ],
+        "werDiffVsBaseline": -0.4
+      },
+      "parakeet-unified": {
+        "clips": 150,
+        "clipsAtHalfWer": 2,
+        "peakRssMb": 2423,
+        "realTimeFactor": 26.9,
+        "startsWithLanguageTag": 0,
+        "wer": 2.74,
+        "werCi": [
+          1.84,
+          3.84
+        ]
+      }
+    }
+  }
+}
