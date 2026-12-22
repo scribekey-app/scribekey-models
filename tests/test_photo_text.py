@@ -39,6 +39,9 @@ def test_the_committed_catalogue_is_valid_and_generated() -> None:
         ({"fileName": "../det.onnx"}, "unsafe install path"),
         ({"sourceRevision": "b" * 40}, "no download from"),
         ({"downloadUrl": MIRROR}, "no download from"),
+        ({"fileName": "det.so"}, "not an .onnx file"),
+        ({"sha256": DATA["models"][1]["sha256"]}, "different files"),
+        ({"licenseId": "GPL-3.0"}, "not permissive"),
         ({"downloadUrls": [MIRROR.replace("a" * 40, "main")]}, "mutable ref 'main'"),
     ],
 )
@@ -62,6 +65,24 @@ def test_rejects_a_dictionary_that_differs(field: str, value: object, message: s
     data = deepcopy(DATA)
     data["dictionary"][field] = value
     assert message in _messages(data)
+
+
+def test_a_new_recogniser_needs_its_own_dictionary() -> None:
+    data = deepcopy(DATA)
+    recogniser = next(model for model in data["models"] if model["role"] == "RECOGNITION")
+    old, new = recogniser["sourceRevision"], "b" * 40
+    recogniser["sourceRevision"] = new
+    recogniser["downloadUrl"] = recogniser["downloadUrl"].replace(old, new)
+    assert "was not taken from" in _messages(data)
+
+
+def test_validate_checks_the_photo_text_catalogue(monkeypatch: pytest.MonkeyPatch) -> None:
+    load = catalog._load_yaml
+    bad = _with(fileName="../det.onnx")
+    monkeypatch.setattr(
+        catalog, "_load_yaml", lambda path: bad if path.name == "photo_text.yaml" else load(path)
+    )
+    assert any("unsafe install path" in issue.message for issue in catalog.validate())
 
 
 def test_no_release_or_channel_carries_the_manifest() -> None:

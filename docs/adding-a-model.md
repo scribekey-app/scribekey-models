@@ -152,7 +152,8 @@ reads them and one tells which way up a page is. The recogniser's characters are
 No release or channel carries `generated/photo_text_manifest.json`. The app does not read it yet.
 
 `scribekey-models validate` checks that there is one model per role, that each has a download from
-its pinned upstream commit, and that the dictionary matches its SHA-256 and entry count.
+its pinned upstream commit, and that the dictionary matches its SHA-256 and entry count and
+came from the pinned recogniser.
 
 The downloads come from PaddlePaddle's own repositories. To add ScribeKey copies, someone who can
 write to the [scribekey](https://huggingface.co/scribekey) organisation on Hugging Face:
@@ -162,3 +163,7 @@ write to the [scribekey](https://huggingface.co/scribekey) organisation on Huggi
    each source, to one public repository.
 3. Puts each copy's URL, at the upload's 40-character commit, in `downloadUrl`, and moves the
    PaddlePaddle URL to `downloadUrls` as the fallback.
+4. Runs `scribekey-models generate`, then `scribekey-models validate`.
+
+Whoever adds this manifest to a release also adds it to the source checks in
+`src/scribekey_models/health.py`, which only read catalogues that a channel carries.

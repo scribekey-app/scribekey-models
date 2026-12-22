@@ -1799,12 +1799,20 @@ def validate_photo_text_catalog(data: dict[str, Any], root: Path) -> list[Guardr
     names = [model["fileName"] for model in models]
     if len(set(names)) != len(names):
         problems.append("Photo text models must have different file names")
+    if len({model["sha256"] for model in models}) != len(models):
+        problems.append("Photo text models must be different files")
 
     for model in models:
         role = model["role"]
         if not _is_safe_filename(model["fileName"]):
             problems.append(
                 f"Photo text model '{role}' has unsafe install path '{model['fileName']}'"
+            )
+        if not model["fileName"].endswith(".onnx"):
+            problems.append(f"Photo text model '{role}' is not an .onnx file")
+        if model["licenseId"] not in PERMISSIVE_LICENSES:
+            problems.append(
+                f"Photo text model '{role}' licence '{model['licenseId']}' is not permissive"
             )
         upstream = (
             f"https://huggingface.co/{model['sourceRepository']}/resolve/{model['sourceRevision']}/"
@@ -1825,6 +1833,13 @@ def validate_photo_text_catalog(data: dict[str, Any], root: Path) -> list[Guardr
             problems.append(f"Dictionary {dictionary['path']} does not match its sha256")
         if content.count(b"\n") != dictionary["entries"]:
             problems.append(f"Dictionary {dictionary['path']} does not have its declared entries")
+        # A new recogniser brings its own characters, so SOURCE must name the pinned one.
+        origin = path.with_name("SOURCE")
+        recorded = origin.read_text(encoding="utf-8") if origin.is_file() else ""
+        for model in models:
+            pinned = f"{model['sourceRepository']}@{model['sourceRevision']}/"
+            if model["role"] == "RECOGNITION" and not recorded.startswith(pinned):
+                problems.append(f"Dictionary {dictionary['path']} was not taken from {pinned}")
 
     return issues + [GuardrailIssue(source, problem) for problem in problems]
 
