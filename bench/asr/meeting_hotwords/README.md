@@ -1,0 +1,48 @@
+# Ephemeral Calendar Hotwords — 50-Clip Synthetic Meeting Benchmark
+
+Evaluates per-recording ephemeral calendar hotwords (non-owner attendee names and sanitized
+meeting title project terms) merged ahead of the static dictionary inside ScribeKey's
+`MAX_SPEECH_HOTWORDS = 100` budget at `HOTWORDS_SCORE = 1.5`.
+
+## Dataset
+
+- **50 clips** across 10 synthetic meetings (`cases.py`: 5 clips per meeting).
+- Each meeting defines **5 to 15** ephemeral terms (attendee names + project/title terms), mixing
+  spoken and unspoken names across its clips, including 10 negative-control clips with zero meeting
+  terms spoken to measure unsaid-attendee false insertions.
+- Static dictionary baseline: 75 permanent dictionary entries, keeping total hotwords at or below
+  100 (`MAX_SPEECH_HOTWORDS`).
+
+## Acceptance Gates
+
+1. Positive entity recall delta (`ephemeral > baseline`) on both `parakeet-0.6b-v3` (offline
+   `modified_beam_search`) and `nemotron-en-0.6b` (live streaming `modified_beam_search`).
+2. Unsaid-attendee false insertion rate `< 1.0%` across all 50 clips at `HOTWORDS_SCORE = 1.5`.
+3. Live streaming RTF stays within existing real-time targets (`RTF < 1.0`, `RTFx > 1.0x`).
+
+## Reproduce
+
+```bash
+# 1. Render the 50 clips (macOS `say`, or Linux `--tts piper --piper-model <path.onnx>`)
+python bench/asr/meeting_hotwords/render.py /tmp/meeting-hotwords-data
+
+# 2. Run offline Parakeet v3 and live Nemotron English at HOTWORDS_SCORE=1.5
+python bench/asr/meeting_hotwords/run_bench.py \
+  --model parakeet-0.6b-v3 \
+  --model-dir /path/to/parakeet-0.6b-v3 \
+  --bpe-vocab /path/to/parakeet-0.6b-v3.bpe.vocab \
+  --manifest /tmp/meeting-hotwords-data/meeting_hotwords.jsonl \
+  --out-dir /tmp/meeting-hotwords-results
+
+python bench/asr/meeting_hotwords/run_bench.py \
+  --model nemotron-en-0.6b \
+  --model-dir /path/to/nemotron-en-0.6b \
+  --bpe-vocab /path/to/parakeet-unified-0.6b.bpe.vocab \
+  --manifest /tmp/meeting-hotwords-data/meeting_hotwords.jsonl \
+  --out-dir /tmp/meeting-hotwords-results --threads 1
+
+# 3. Score recall delta, unsaid-attendee false insertions (<1%), and RTF
+python bench/asr/meeting_hotwords/score.py \
+  /tmp/meeting-hotwords-results \
+  --out-json /tmp/meeting-hotwords-results/summary.json
+```
