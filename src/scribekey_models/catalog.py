@@ -378,6 +378,27 @@ def _protocol_config(name: str, provider_config: dict[str, Any]) -> dict[str, An
     return {"name": name}
 
 
+EXCLUDED_MODEL_TYPES: frozenset[str] = frozenset(
+    {
+        "embedding",
+        "reranking",
+        "reranker",
+        "realtime",
+        "transcription",
+        "speech",
+        "audio",
+        "image",
+        "video",
+    }
+)
+NON_CHAT_MODEL_FAMILY_PREFIXES: tuple[str, ...] = ("deep-research-", "lyria-")
+
+
+def _is_non_chat_model_family(model_id: str) -> bool:
+    bare_id = model_id.rsplit("/", 1)[-1].lower()
+    return bare_id.startswith(NON_CHAT_MODEL_FAMILY_PREFIXES)
+
+
 def _is_openai_responses_only_model(provider: str, model_id: str) -> bool:
     return (
         provider in _OPENAI_FAMILY_PROVIDERS
@@ -484,7 +505,8 @@ def generate_cloud_models(
                 or not isinstance(output_limit, int)
                 or isinstance(output_limit, bool)
                 or output_limit <= 0
-                or model.get("type") in {"embedding", "reranking", "reranker"}
+                or model.get("type") in EXCLUDED_MODEL_TYPES
+                or _is_non_chat_model_family(model_id)
             ):
                 continue
             output_price = cost.get("output")
@@ -580,6 +602,10 @@ def validate_cloud_models(data: dict[str, Any]) -> list[str]:
             ):
                 problems.append(
                     f"{provider}.{model}: Responses-only OpenAI model must not use openai-chat-completions or text=true"
+                )
+            if profile.get("text") is True and _is_non_chat_model_family(model):
+                problems.append(
+                    f"{provider}.{model}: non-chat model family must not have text=true"
                 )
             reasoning_off = profile.get("reasoningOff")
             if isinstance(reasoning_off, dict) and reasoning_off.get(

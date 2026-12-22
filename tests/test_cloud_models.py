@@ -8,6 +8,8 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 
 from scribekey_models.catalog import (
+    CLOUD_PROVIDER_PROTOCOLS,
+    EXCLUDED_MODEL_TYPES,
     MAX_CLOUD_MODELS_BYTES,
     generate_cloud_models,
     validate_cloud_models,
@@ -486,6 +488,186 @@ def test_free_nvidia_embedding_and_rerank_models_are_not_profiles() -> None:
     generated = generate_cloud_models(snapshot)
     assert "nvidia/free-embedding" not in generated["providers"]["nvidia"]["models"]
     assert "nvidia/free-rerank" not in generated["providers"]["nvidia"]["models"]
+
+
+def test_non_chat_types_and_untyped_families_are_excluded_from_generated_profiles() -> None:
+    snapshot = deepcopy(FIXTURE)
+    base_model = {
+        "modalities": {"output": ["text"]},
+        "cost": {"input": 1, "output": 2},
+        "limit": {"output": 4096},
+        "temperature": True,
+        "reasoning": False,
+    }
+    excluded_types = (
+        "embedding",
+        "reranking",
+        "reranker",
+        "realtime",
+        "transcription",
+        "speech",
+        "audio",
+        "image",
+        "video",
+    )
+    for model_type in excluded_types:
+        snapshot["providers"]["openrouter"]["models"][f"vendor/test-{model_type}"] = {
+            **base_model,
+            "type": model_type,
+        }
+    snapshot["providers"]["google"]["models"].update(
+        {
+            "deep-research-preview-04-2026": dict(base_model),
+            "deep-research-max-preview-04-2026": dict(base_model),
+            "lyria-3-clip-preview": dict(base_model),
+            "lyria-3-pro-preview": dict(base_model),
+        }
+    )
+    snapshot["providers"]["openrouter"]["models"].update(
+        {
+            "google/lyria-3-clip-preview": dict(base_model),
+            "google/lyria-4": dict(base_model),
+            "openai/gpt-audio": {
+                **base_model,
+                "type": "chat",
+                "modalities": {"output": ["text", "audio"]},
+            },
+            "openai/gpt-audio-mini": {
+                **base_model,
+                "type": "chat",
+                "modalities": {"output": ["text", "audio"]},
+            },
+            "perplexity/sonar-deep-research": dict(base_model),
+        }
+    )
+    snapshot["providers"]["nvidia"]["models"]["openai/whisper-large-v3"] = {
+        **base_model,
+        "type": "transcription",
+    }
+
+    generated = generate_cloud_models(snapshot)
+    assert errors(PROFILE_SCHEMA, generated) == []
+    assert validate_cloud_models(generated) == []
+
+    openrouter_models = generated["providers"]["openrouter"]["models"]
+    for model_type in excluded_types:
+        assert f"vendor/test-{model_type}" not in openrouter_models
+    assert "google/lyria-3-clip-preview" not in openrouter_models
+    assert "google/lyria-4" not in openrouter_models
+    assert openrouter_models["openai/gpt-audio"]["text"] is True
+    assert openrouter_models["openai/gpt-audio-mini"]["text"] is True
+    assert openrouter_models["perplexity/sonar-deep-research"]["text"] is True
+
+    gemini_models = generated["providers"]["gemini"]["models"]
+    for model_id in (
+        "deep-research-preview-04-2026",
+        "deep-research-max-preview-04-2026",
+        "lyria-3-clip-preview",
+        "lyria-3-pro-preview",
+    ):
+        assert model_id not in gemini_models
+
+    assert "openai/whisper-large-v3" not in generated["providers"]["nvidia"]["models"]
+
+
+def test_validate_cloud_models_rejects_non_chat_families_and_oversized_catalog() -> None:
+    generated = generate_cloud_models(FIXTURE)
+    text_profile = {
+        "text": True,
+        "protocol": "openai-chat-completions",
+        "tokenField": "max_tokens",
+        "outputLimit": 4096,
+        "temperature": True,
+        "price": {"input": 1, "output": 2},
+    }
+    generated["providers"]["gemini"]["models"]["deep-research-preview-04-2026"] = dict(text_profile)
+    generated["providers"]["gemini"]["models"]["lyria-3-pro-preview"] = dict(text_profile)
+    generated["providers"]["openrouter"]["models"]["google/lyria-4"] = dict(text_profile)
+
+    problems = validate_cloud_models(generated)
+    assert any("gemini.deep-research-preview-04-2026" in problem for problem in problems)
+    assert any("gemini.lyria-3-pro-preview" in problem for problem in problems)
+    assert any("openrouter.google/lyria-4" in problem for problem in problems)
+
+    oversized = generate_cloud_models(FIXTURE)
+    oversized["providers"]["openrouter"]["models"].update(
+        {f"vendor/padded-model-{index:04d}": dict(text_profile) for index in range(1800)}
+    )
+    size_problems = validate_cloud_models(oversized)
+    assert any("generated/cloud_models.json is" in problem for problem in size_problems)
+
+
+def test_real_snapshot_excludes_all_non_chat_types_and_families() -> None:
+    snapshot = json.loads(
+        (ROOT / "catalog" / "models_dev_snapshot.json").read_text(encoding="utf-8")
+    )
+    generated = generate_cloud_models(snapshot)
+    assert errors(PROFILE_SCHEMA, generated) == []
+    assert validate_cloud_models(generated) == []
+    assert len(json.dumps(generated).encode("utf-8")) < MAX_CLOUD_MODELS_BYTES
+
+    for provider_id, entry in generated["providers"].items():
+        for model_id, profile in entry["models"].items():
+            if profile.get("text") is not True:
+                continue
+            bare_id = model_id.rsplit("/", 1)[-1].lower()
+            assert not bare_id.startswith(("deep-research-", "lyria-")), f"{provider_id}/{model_id}"
+
+    # Verify every excluded-type model in the real snapshot is omitted from generated profiles.
+    for provider_id, entry in generated["providers"].items():
+        source_id = CLOUD_PROVIDER_PROTOCOLS[provider_id]["modelsDevId"]
+        source_models = snapshot["providers"][source_id]["models"]
+        for model_id, source_model in source_models.items():
+            if source_model.get("type") in EXCLUDED_MODEL_TYPES:
+                profile = entry["models"].get(model_id)
+                assert profile is None or profile.get("text") is not True, (
+                    f"{provider_id}/{model_id} (type={source_model.get('type')})"
+                )
+
+    # Audited non-chat models must not appear with text: true.
+    audited_excluded = {
+        "gemini": (
+            "gemini-3.1-flash-live-preview",
+            "gemini-3.5-live-translate-preview",
+            "gemini-2.5-flash-image",
+            "gemini-3-pro-image",
+            "gemini-3.1-flash-image",
+            "gemini-3.1-flash-lite-image",
+            "deep-research-preview-04-2026",
+            "deep-research-max-preview-04-2026",
+            "lyria-3-clip-preview",
+            "lyria-3-pro-preview",
+        ),
+        "nvidia": ("openai/whisper-large-v3",),
+        "openrouter": (
+            "google/gemini-2.5-flash-image",
+            "google/gemini-3-pro-image",
+            "google/gemini-3-pro-image-preview",
+            "google/gemini-3.1-flash-image",
+            "google/gemini-3.1-flash-image-preview",
+            "google/gemini-3.1-flash-lite-image",
+            "google/gemini-nano-banana-2.1",
+            "google/gemini-nano-banana-3",
+            "google/gemini-omni-1.1-flash",
+            "google/gemini-omni-1.2-flash",
+            "google/lyria-3-clip-preview",
+            "google/lyria-3-pro-preview",
+            "google/lyria-4",
+            "openai/gpt-5-image",
+            "openai/gpt-5-image-mini",
+            "openai/gpt-5.4-image-2",
+        ),
+    }
+    for provider_id, model_ids in audited_excluded.items():
+        provider_models = generated["providers"][provider_id]["models"]
+        for model_id in model_ids:
+            profile = provider_models.get(model_id)
+            assert profile is None or profile.get("text") is not True, f"{provider_id}/{model_id}"
+
+    # Legitimate chat models remain present with text: true.
+    assert generated["providers"]["openrouter"]["models"]["openai/gpt-audio"]["text"] is True
+    assert generated["providers"]["openrouter"]["models"]["openai/gpt-audio-mini"]["text"] is True
+    assert generated["providers"]["gemini"]["models"]["gemini-2.5-flash"]["text"] is True
 
 
 def test_nvidia_effort_models_ask_for_their_lowest_effort_and_toggles_still_win() -> None:
