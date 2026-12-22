@@ -237,6 +237,234 @@ def test_real_generated_cloud_models_marks_openai_pro_and_codex_as_responses_onl
         assert profile.get("reasoningOff") is None
 
 
+def test_foundry_openai_responses_only_models_are_excluded_and_third_party_pro_models_stay_usable() -> (
+    None
+):
+    snapshot = deepcopy(FIXTURE)
+    snapshot["providers"]["azure"]["models"].update(
+        {
+            "gpt-5.4-pro": {
+                "modalities": {"output": ["text"]},
+                "cost": {"input": 30, "output": 180},
+                "limit": {"output": 128000},
+                "temperature": False,
+                "reasoning": True,
+                "reasoning_options": [{"type": "effort", "values": ["medium", "high", "xhigh"]}],
+            },
+            "gpt-5.3-codex": {
+                "modalities": {"output": ["text"]},
+                "cost": {"input": 1.75, "output": 14},
+                "limit": {"output": 128000},
+                "temperature": True,
+                "reasoning": True,
+                "reasoning_options": [
+                    {"type": "effort", "values": ["none", "low", "medium", "high", "xhigh"]}
+                ],
+            },
+            "codex-mini": {
+                "modalities": {"output": ["text"]},
+                "cost": {"input": 1.5, "output": 6},
+                "limit": {"output": 100000},
+                "temperature": False,
+                "reasoning": True,
+                "reasoning_options": [{"type": "effort", "values": ["low", "medium", "high"]}],
+            },
+            "o3-pro": {
+                "modalities": {"output": ["text"]},
+                "cost": {"input": 20, "output": 80},
+                "limit": {"output": 100000},
+                "temperature": False,
+                "reasoning": True,
+                "reasoning_options": [{"type": "effort", "values": ["low", "medium", "high"]}],
+            },
+            "deepseek-v4-pro": {
+                "modalities": {"output": ["text"]},
+                "cost": {"input": 1, "output": 2},
+                "limit": {"output": 16384},
+                "temperature": True,
+                "reasoning": True,
+                "reasoning_options": [{"type": "effort", "values": ["none", "low", "high"]}],
+                "provider": {
+                    "npm": "@ai-sdk/openai-compatible",
+                    "api": "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/models",
+                },
+            },
+            "kimi-k3.1-pro": {
+                "modalities": {"output": ["text"]},
+                "cost": {"input": 1, "output": 2},
+                "limit": {"output": 16384},
+                "temperature": True,
+                "reasoning": True,
+                "reasoning_options": [],
+                "provider": {
+                    "npm": "@ai-sdk/openai-compatible",
+                    "api": "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/models",
+                },
+            },
+            "fw-kimi-k3.1-pro": {
+                "modalities": {"output": ["text"]},
+                "cost": {"input": 1, "output": 2},
+                "limit": {"output": 16384},
+                "temperature": True,
+                "reasoning": True,
+                "reasoning_options": [
+                    {"type": "toggle"},
+                    {"type": "effort", "values": ["low", "medium", "high"]},
+                ],
+                "provider": {"shape": "completions"},
+            },
+            "gpt-6-astra": {
+                "modalities": {"output": ["text"]},
+                "cost": {"input": 5, "output": 20},
+                "limit": {"output": 128000},
+                "temperature": False,
+                "reasoning": True,
+                "reasoning_options": [
+                    {"type": "effort", "values": ["none", "low", "medium", "high", "xhigh", "max"]}
+                ],
+            },
+        }
+    )
+    snapshot["providers"]["openai"]["models"]["gpt-6-astra"] = {
+        "modalities": {"output": ["text"]},
+        "cost": {"input": 5, "output": 20},
+        "limit": {"output": 128000},
+        "temperature": False,
+        "reasoning": True,
+        "reasoning_options": [{"type": "effort", "values": ["none", "low", "medium"]}],
+    }
+
+    generated = generate_cloud_models(snapshot)
+    assert errors(PROFILE_SCHEMA, generated) == []
+    assert validate_cloud_models(generated) == []
+
+    foundry_models = generated["providers"]["foundry"]["models"]
+    for model_id in ("gpt-5.4-pro", "gpt-5.3-codex", "codex-mini", "o3-pro"):
+        profile = foundry_models[model_id]
+        assert profile["protocol"] == "openai-responses"
+        assert profile["text"] is False
+        assert profile["tokenField"] == "max_tokens"
+        assert profile["reasoningOff"] is None
+
+    for model_id in ("deepseek-v4-pro", "kimi-k3.1-pro", "fw-kimi-k3.1-pro"):
+        profile = foundry_models[model_id]
+        assert profile["protocol"] == "openai-chat-completions"
+        assert profile["text"] is True
+
+    assert foundry_models["gpt-6-astra"]["reasoningOff"] == {"reasoning_effort": "low"}
+    assert generated["providers"]["openai"]["models"]["gpt-6-astra"]["reasoningOff"] == {
+        "reasoning_effort": "low"
+    }
+
+
+def test_explicit_completions_shape_overrides_foundry_openai_pro_fallback() -> None:
+    snapshot = deepcopy(FIXTURE)
+    snapshot["providers"]["azure"]["models"]["gpt-future-pro"] = {
+        "modalities": {"output": ["text"]},
+        "cost": {"input": 1, "output": 2},
+        "limit": {"output": 100},
+        "temperature": True,
+        "reasoning": False,
+        "provider": {"shape": "completions"},
+    }
+    generated = generate_cloud_models(snapshot)
+    profile = generated["providers"]["foundry"]["models"]["gpt-future-pro"]
+    assert profile["protocol"] == "openai-chat-completions"
+    assert profile["text"] is True
+
+
+def test_validate_cloud_models_rejects_foundry_responses_only_and_gpt_6_astra_none() -> None:
+    generated = generate_cloud_models(FIXTURE)
+    generated["providers"]["foundry"]["models"].update(
+        {
+            "gpt-5.4-pro": {
+                "text": True,
+                "protocol": "openai-chat-completions",
+                "tokenField": "max_completion_tokens",
+                "outputLimit": 128000,
+                "temperature": False,
+                "price": {"input": 30, "output": 180},
+            },
+            "codex-mini": {
+                "text": False,
+                "protocol": "openai-chat-completions",
+                "tokenField": "max_tokens",
+                "outputLimit": 100000,
+                "temperature": False,
+                "price": {"input": 1.5, "output": 6},
+            },
+            "deepseek-v4-pro": {
+                "text": True,
+                "protocol": "openai-chat-completions",
+                "tokenField": "max_completion_tokens",
+                "outputLimit": 16384,
+                "temperature": True,
+                "price": {"input": 1, "output": 2},
+                "reasoningOff": {"reasoning_effort": "none"},
+            },
+            "gpt-6-astra": {
+                "text": True,
+                "protocol": "openai-chat-completions",
+                "tokenField": "max_completion_tokens",
+                "outputLimit": 128000,
+                "temperature": False,
+                "price": {"input": 5, "output": 20},
+                "reasoningOff": {"reasoning_effort": "none"},
+            },
+        }
+    )
+    generated["providers"]["openai"]["models"]["gpt-6-astra"] = {
+        "text": True,
+        "protocol": "openai-chat-completions",
+        "tokenField": "max_completion_tokens",
+        "outputLimit": 128000,
+        "temperature": False,
+        "price": {"input": 5, "output": 20},
+        "reasoningOff": {"reasoning_effort": "none"},
+    }
+    problems = validate_cloud_models(generated)
+    assert any("foundry.gpt-5.4-pro" in problem for problem in problems)
+    assert any("foundry.codex-mini" in problem for problem in problems)
+    assert any("foundry.gpt-6-astra" in problem for problem in problems)
+    assert any("openai.gpt-6-astra" in problem for problem in problems)
+    assert not any("foundry.deepseek-v4-pro" in problem for problem in problems)
+
+
+def test_real_generated_cloud_models_filters_foundry_responses_only_and_sets_gpt_6_astra_low() -> (
+    None
+):
+    generated = generate_cloud_models()
+    assert errors(PROFILE_SCHEMA, generated) == []
+    assert validate_cloud_models(generated) == []
+
+    foundry_models = generated["providers"]["foundry"]["models"]
+    expected_responses_only = (
+        "gpt-5-codex",
+        "gpt-5-pro",
+        "gpt-5.1-codex",
+        "gpt-5.1-codex-max",
+        "gpt-5.1-codex-mini",
+        "gpt-5.2-codex",
+        "gpt-5.3-codex",
+        "gpt-5.4-pro",
+    )
+    for model_id in expected_responses_only:
+        profile = foundry_models[model_id]
+        assert profile["protocol"] == "openai-responses"
+        assert profile["text"] is False
+        assert profile.get("reasoningOff") is None
+
+    for model_id in ("deepseek-v4-pro", "kimi-k3.1-pro", "fw-kimi-k3.1-pro"):
+        profile = foundry_models[model_id]
+        assert profile["protocol"] == "openai-chat-completions"
+        assert profile["text"] is True
+
+    assert foundry_models["gpt-6-astra"]["reasoningOff"] == {"reasoning_effort": "low"}
+    assert generated["providers"]["openai"]["models"]["gpt-6-astra"]["reasoningOff"] == {
+        "reasoning_effort": "low"
+    }
+
+
 def test_free_nvidia_embedding_and_rerank_models_are_not_profiles() -> None:
     snapshot = deepcopy(FIXTURE)
     snapshot["providers"]["nvidia"]["models"].update(
