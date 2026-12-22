@@ -14,23 +14,20 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
+ASR_ROOT = Path(__file__).resolve().parents[1]
+if str(ASR_ROOT) not in sys.path:
+    sys.path.insert(0, str(ASR_ROOT))
+
+from _common.io import sha256_file
+
 UPSTREAM_REPO = "FunAudioLLM/Fun-ASR-MLT-Nano-2512"
 UPSTREAM_REV = "e668123854a5dd7678f1dbca905aa54ab6df475d"
-
-
-def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
 
 
 def run(cmd: list[str], cwd: Path) -> None:

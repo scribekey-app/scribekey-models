@@ -17,249 +17,19 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
-import unicodedata
+import sys
 from pathlib import Path
 
-import jiwer
-import numpy as np
 from whisper_normalizer.basic import BasicTextNormalizer
-from whisper_normalizer.english import EnglishTextNormalizer
 
-N_BOOT = 10_000
-CER_LANGS = {"zh", "yue", "ja", "ko", "th", "km", "lo", "my"}
+ASR_ROOT = Path(__file__).resolve().parents[1]
+if str(ASR_ROOT) not in sys.path:
+    sys.path.insert(0, str(ASR_ROOT))
+
+from _common.scoring import score_entities, score_fleurs, score_stress
+
 ALL_LANGS = ["yue", "zh", "ar", "hi", "vi", "th", "id", "ja", "ko", "el", "pl"]
-
-en_norm = EnglishTextNormalizer()
 basic_norm = BasicTextNormalizer()
-
-
-def key(s: str) -> str:
-    s = unicodedata.normalize("NFKD", s)
-    return re.sub(r"[^a-z0-9]", "", "".join(c for c in s if not unicodedata.combining(c)).lower())
-
-
-def spans(hyp: str) -> set[str]:
-    words = [key(w) for w in re.split(r"[\s\-/]+", hyp)]
-    words = [w for w in words if w]
-    return {
-        "".join(words[i:j])
-        for i in range(len(words))
-        for j in range(i + 1, min(i + 5, len(words) + 1))
-    }
-
-
-def boot_rate(num: np.ndarray, den: np.ndarray, idx: np.ndarray) -> np.ndarray:
-    return num[idx].sum(axis=1) / np.maximum(den[idx].sum(axis=1), 1.0)
-
-
-def ci95(samples: np.ndarray, scale: float = 100.0) -> list[float]:
-    lo, hi = np.percentile(samples, [2.5, 97.5])
-    return [round(float(lo) * scale, 2), round(float(hi) * scale, 2)]
-
-
-def has_repetition_loop(text: str) -> bool:
-    # Strip known CTC silence markers (<sil>) before checking for autoregressive repetition loops.
-    t = re.sub(r"<sil>|/sil", " ", text).strip()
-    if not t:
-        return False
-    # 1. Same character or CJK unit repeated >= 6 times (ignoring whitespace/punctuation)
-    compact = re.sub(r"[\s,.;:!?，。！？、]+", "", t)
-    if re.search(r"(.)\1{5,}", compact):
-        return True
-    # 2. Same 2..16-char substring repeated >= 4 times consecutively
-    if re.search(r"(.{2,16}?)\1{3,}", compact):
-        return True
-    # 3. Same word repeated >= 5 times consecutively
-    return bool(re.search(r"\b(\w+)(?:\s+\1){4,}\b", t, re.IGNORECASE))
-
-
-def has_language_tag_leak(text: str) -> bool:
-    t = text.strip()
-    if not t:
-        return False
-    low = t.lower()
-    if low.startswith("language ") or "<|" in t or "|>" in t or "<sil>" in low or "/sil" in low:
-        return True
-    return bool(re.search(r"\b(english|chinese|cantonese|arabic|japanese|korean)\s*[:：]", low))
-
-
-def compute_clip_errors(lang: str, rows: list[dict]) -> tuple[np.ndarray, np.ndarray]:
-    norm = en_norm if lang == "en" else basic_norm
-    errs, units = [], []
-    for r in rows:
-        ref = norm(r["ref"])
-        hyp = norm(r["hyp"])
-        if lang in CER_LANGS:
-            ref_c = "".join(ref.split())
-            hyp_c = "".join(hyp.split())
-            if not ref_c:
-                errs.append(0.0)
-                units.append(0.0)
-                continue
-            m = jiwer.process_characters(ref_c, hyp_c or "")
-            errs.append(float(m.substitutions + m.deletions + m.insertions))
-            units.append(float(len(ref_c)))
-        else:
-            if not ref.strip():
-                errs.append(0.0)
-                units.append(0.0)
-                continue
-            m = jiwer.process_words(ref, hyp or "<empty>")
-            errs.append(float(m.substitutions + m.deletions + m.insertions))
-            units.append(float(len(ref.split())))
-    return np.array(errs, dtype=float), np.array(units, dtype=float)
-
-
-def score_fleurs(out_dir: Path, fleurs_ref_dir: Path) -> dict:
-    rng = np.random.default_rng(20261219)
-    fleurs_dir = out_dir / "fleurs"
-    by_lang: dict[str, dict[str, list[dict]]] = {}
-    for path in sorted(fleurs_dir.glob("*.jsonl")):
-        model, lang = path.name[: -len(".jsonl")].rsplit(".", 1)
-        rows = [json.loads(line) for line in path.open()]
-        by_lang.setdefault(lang, {})[model] = rows
-
-    # Load full-split reference scores for sensevoice-small and qwen3-asr-0.6b
-    full_refs = {}
-    for mid in ("sensevoice-small", "qwen3-asr-0.6b"):
-        p = fleurs_ref_dir / f"{mid}.json"
-        if p.exists():
-            full_refs[mid] = json.loads(p.read_text()).get("languages", {})
-
-    summary: dict[str, dict] = {}
-    for lang in ALL_LANGS:
-        models_map = by_lang.get(lang, {})
-        if not models_map:
-            continue
-        # Align on common clip IDs per language
-        first_rows = next(iter(models_map.values()))
-        clip_ids = [r["id"] for r in first_rows]
-        n = len(clip_ids)
-        idx = rng.integers(0, n, size=(N_BOOT, n))
-
-        per_model = {}
-        boots = {}
-        for model, rows in sorted(models_map.items()):
-            row_by_id = {r["id"]: r for r in rows}
-            aligned = [row_by_id[cid] for cid in clip_ids if cid in row_by_id]
-            if len(aligned) != n:
-                continue
-            errs, units = compute_clip_errors(lang, aligned)
-            rate = float(errs.sum() / max(units.sum(), 1.0)) * 100.0
-            b = boot_rate(errs, units, idx)
-            boots[model] = (b, rate)
-            audio_s = sum(r["seconds"] for r in aligned)
-            decode_s = sum(r["decodeSeconds"] for r in aligned)
-            entry = {
-                "metric": "cer" if lang in CER_LANGS else "wer",
-                "clips": n,
-                "audioSeconds": round(audio_s, 1),
-                "errorPercent": round(rate, 2),
-                "ci95": ci95(b),
-                "realTimeFactor": round(audio_s / max(decode_s, 1e-6), 2),
-                "loopClips": sum(1 for r in aligned if has_repetition_loop(r["hyp"])),
-                "langTagLeakClips": sum(1 for r in aligned if has_language_tag_leak(r["hyp"])),
-            }
-            if model in full_refs and lang in full_refs[model]:
-                entry["catalogueFullSplitErrorPercent"] = full_refs[model][lang]["errorPercent"]
-                entry["catalogueFullSplitClips"] = full_refs[model][lang]["clips"]
-            per_model[model] = entry
-
-        # Paired differences vs sensevoice-small and qwen3-asr-0.6b
-        for model, entry in per_model.items():
-            for base in ("sensevoice-small", "qwen3-asr-0.6b"):
-                if base in boots and model != base:
-                    diff_b = boots[model][0] - boots[base][0]
-                    diff_pt = round(boots[model][1] - boots[base][1], 2)
-                    diff_ci = ci95(diff_b)
-                    sig = (diff_ci[0] > 0) or (diff_ci[1] < 0)
-                    tag = "VsSenseVoice" if base == "sensevoice-small" else "VsQwen3"
-                    entry[f"diff{tag}"] = diff_pt
-                    entry[f"diff{tag}Ci95"] = diff_ci
-                    entry[f"diff{tag}Significant"] = sig
-        summary[lang] = per_model
-    return summary
-
-
-def score_entities(out_dir: Path) -> dict:
-    rng = np.random.default_rng(20261220)
-    ent_dir = out_dir / "entities"
-    results = {}
-    for path in sorted(ent_dir.glob("*.entities.jsonl")):
-        run = path.name[: -len(".entities.jsonl")]
-        rows = [json.loads(line) for line in path.open()]
-        if not rows:
-            continue
-        n = len(rows)
-        idx = rng.integers(0, n, size=(N_BOOT, n))
-        errs, words = compute_clip_errors("en", rows)
-        hits = np.array(
-            [sum(key(t) in spans(r["hyp"]) for t in r["terms"]) for r in rows], dtype=float
-        )
-        ents = np.array([len(r["terms"]) for r in rows], dtype=float)
-        unsaid = sum(
-            sum(key(h) in spans(r["hyp"]) for h in r.get("hints", []) if h not in r["terms"])
-            for r in rows
-        )
-        audio_s = sum(r["seconds"] for r in rows)
-        decode_s = sum(r["decodeSeconds"] for r in rows)
-        wer_b = boot_rate(errs, words, idx)
-        em_b = boot_rate(hits, ents, idx)
-        results[run] = {
-            "clips": n,
-            "entities": int(ents.sum()),
-            "werPercent": round(float(errs.sum() / max(words.sum(), 1.0)) * 100.0, 2),
-            "werCi95": ci95(wer_b),
-            "entityMatchPercent": round(float(hits.sum() / max(ents.sum(), 1.0)) * 100.0, 2),
-            "entityMatchCi95": ci95(em_b),
-            "unsaidHintTermsWritten": int(unsaid) if "+hints" in run else None,
-            "realTimeFactor": round(audio_s / max(decode_s, 1e-6), 2),
-            "loopClips": sum(1 for r in rows if has_repetition_loop(r["hyp"])),
-            "langTagLeakClips": sum(1 for r in rows if has_language_tag_leak(r["hyp"])),
-        }
-    return results
-
-
-def score_stress(out_dir: Path) -> dict:
-    stress_dir = out_dir / "stress"
-    results = {}
-    for path in sorted(stress_dir.glob("*.stress.jsonl")):
-        model = path.name[: -len(".stress.jsonl")]
-        rows = [json.loads(line) for line in path.open()]
-        sil = [r for r in rows if r["condition"] == "silence"]
-        bab = [r for r in rows if r["condition"] == "babble5db"]
-
-        sil_phantom = [r for r in sil if basic_norm(r["hyp"]).strip()]
-        sil_loops = [r for r in sil if has_repetition_loop(r["hyp"])]
-        sil_tags = [r for r in sil if has_language_tag_leak(r["hyp"])]
-
-        bab_loops = [r for r in bab if has_repetition_loop(r["hyp"])]
-        bab_tags = [r for r in bab if has_language_tag_leak(r["hyp"])]
-        bab_by_lang = {}
-        for lang in sorted({r["lang"] for r in bab}):
-            lrows = [r for r in bab if r["lang"] == lang]
-            errs, units = compute_clip_errors(lang, lrows)
-            bab_by_lang[lang] = {
-                "clips": len(lrows),
-                "metric": "cer" if lang in CER_LANGS else "wer",
-                "errorPercent": round(float(errs.sum() / max(units.sum(), 1.0)) * 100.0, 2),
-            }
-
-        results[model] = {
-            "silenceClips": len(sil),
-            "silencePhantomCount": len(sil_phantom),
-            "silencePhantomRatePercent": round(100.0 * len(sil_phantom) / max(len(sil), 1), 2),
-            "silenceLoopCount": len(sil_loops),
-            "silenceLangTagLeaks": len(sil_tags),
-            "silenceExamples": [{"id": r["id"], "hyp": r["hyp"][:120]} for r in sil_phantom[:3]],
-            "babbleClips": len(bab),
-            "babbleLoopCount": len(bab_loops),
-            "babbleLoopRatePercent": round(100.0 * len(bab_loops) / max(len(bab), 1), 2),
-            "babbleLangTagLeaks": len(bab_tags),
-            "babbleByLanguage": bab_by_lang,
-        }
-    return results
 
 
 def score_truncation(out_dir: Path) -> dict:
@@ -649,8 +419,8 @@ def main() -> None:
         "sherpaOnnxVersion": "2.0.2",
         "measuredOn": "2026-12-19",
         "host": "Linux x86_64 AVX2 (4 vCPU, CPU provider, 2 threads default)",
-        "fleurs": score_fleurs(args.out_dir, fleurs_ref_dir),
-        "entities": score_entities(args.out_dir),
+        "fleurs": score_fleurs(args.out_dir, fleurs_ref_dir, all_langs=ALL_LANGS, seed=20261219),
+        "entities": score_entities(args.out_dir, seed=20261220),
         "stress": score_stress(args.out_dir),
         "truncation": score_truncation(args.out_dir),
         "profile": profile,

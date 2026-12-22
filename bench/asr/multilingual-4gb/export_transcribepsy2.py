@@ -13,12 +13,17 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
+import sys
 from pathlib import Path
+
+ASR_ROOT = Path(__file__).resolve().parents[1]
+if str(ASR_ROOT) not in sys.path:
+    sys.path.insert(0, str(ASR_ROOT))
 
 import onnx
 import torch
+from _common.io import sha256_file
 from onnxruntime.quantization import QuantType, quantize_dynamic
 
 # Compatibility shim for PyTorch >= 2.11 where torch.jit.script was removed.
@@ -42,14 +47,6 @@ def add_meta_data(filename: Path, meta_data: dict[str, object]) -> None:
         meta.key = key
         meta.value = str(value)
     onnx.save(model, str(filename))
-
-
-def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
 
 
 @torch.no_grad()

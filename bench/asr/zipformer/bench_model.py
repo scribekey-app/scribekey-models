@@ -4,10 +4,17 @@ import glob
 import json
 import os
 import sys
+from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = Path(__file__).resolve().parent
+ASR_ROOT = HERE.parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+if str(ASR_ROOT) not in sys.path:
+    sys.path.insert(0, str(ASR_ROOT))
+
 import numpy as np
-import soundfile as sf
+from _common.audio import RATE, load_wav_16k
 from common import decode, mk
 
 name, models_root, data_root, out = sys.argv[1:5]
@@ -18,19 +25,12 @@ ONLY = os.environ.get("ONLY_SET", "")
 rc = mk(name, models_root)
 rng = np.random.default_rng(1)
 
-
-def load(p):
-    x, sr = sf.read(p, dtype="float32")
-    assert sr == 16000, sr
-    return x
-
-
 res = {}
 for js in sorted(glob.glob(f"{data_root}/clips/*.json")):
     set_ = os.path.basename(js)[:-5]
     with open(js) as f:
         rows = json.load(f)
-    pool = [load(r["wav"]) for r in rows]
+    pool = [load_wav_16k(r["wav"]) for r in rows]
     for cond in ("clean", "babble5dB"):
         hyps = []
         secs = []
@@ -52,7 +52,7 @@ for js in sorted(glob.glob(f"{data_root}/clips/*.json")):
             txt, dt = decode(rc, x)
             tm += dt
             hyps.append(txt)
-            secs.append(len(x) / 16000)
+            secs.append(len(x) / RATE)
         if ONLY and set_ != ONLY:
             continue
         res[f"{set_}/{cond}"] = {"hyps": hyps, "audio_s": sum(secs), "decode_s": tm}
