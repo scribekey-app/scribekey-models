@@ -51,6 +51,7 @@ def test_trimmed_snapshot_generates_generic_profiles() -> None:
         "deepinfra",
         "fireworks",
         "together",
+        "scaleway",
     }
     assert generated["providers"]["openai"]["models"] == {
         "reason-effort": {
@@ -93,6 +94,9 @@ def test_trimmed_snapshot_generates_generic_profiles() -> None:
         "reasoning_effort": "none"
     }
     assert generated["providers"]["together"]["models"]["reason-effort"]["reasoningOff"] == {
+        "reasoning_effort": "none"
+    }
+    assert generated["providers"]["scaleway"]["models"]["reason-effort"]["reasoningOff"] == {
         "reasoning_effort": "none"
     }
     # Image output and an input-priced embedding (output 0) are not text generators.
@@ -316,6 +320,7 @@ def test_reasoning_token_fields_follow_each_provider_shim() -> None:
         "deepinfra": "max_tokens",
         "fireworks": "max_tokens",
         "together": "max_tokens",
+        "scaleway": "max_tokens",
     }
     for provider, token_field in expected.items():
         model = next(

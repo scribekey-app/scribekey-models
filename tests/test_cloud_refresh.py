@@ -94,6 +94,21 @@ def test_added_model_and_profile_field_changes_are_summarized(tmp_path, monkeypa
     ]
 
 
+def test_provider_missing_from_the_pinned_snapshot_is_added(tmp_path, monkeypatch) -> None:
+    raw = api_response(FIXTURE)
+    pinned = copy.deepcopy(FIXTURE)
+    snapshot_path, _ = setup_catalog(tmp_path, monkeypatch, pinned)
+    del pinned["providers"]["scaleway"]
+    snapshot_path.write_text(catalog._render_json(pinned), encoding="utf-8")
+    monkeypatch.setattr(cloud_refresh, "fetch_models_dev_api", lambda: raw)
+
+    result = cloud_refresh.refresh_cloud_models()
+
+    assert result is not None
+    assert "### scaleway\n- Added models: `reason-effort`" in result[0]
+    assert json.loads(snapshot_path.read_text())["providers"]["scaleway"]["models"]
+
+
 def test_removed_default_model_is_flagged_from_app_registry(tmp_path, monkeypatch) -> None:
     upstream = json.loads(api_response(FIXTURE))
     del upstream["openai"]["models"]["reason-effort"]
