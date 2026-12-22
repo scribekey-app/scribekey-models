@@ -1,0 +1,4 @@
+# Optional runtime dependencies for running bench/search live on a Linux/macOS host.
+# Report regeneration (--report-only) and pytest unit tests require only the base package.
+litert-lm-api>=0.20.1
+PyYAML>=6.0,<7

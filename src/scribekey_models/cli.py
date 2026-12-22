@@ -43,6 +43,13 @@ from scribekey_models.promotion import (
     create_release_manifest,
     promote,
 )
+from scribekey_models.search_bench import (
+    DEFAULT_CANDIDATES_FILE as SEARCH_CANDIDATES_FILE,
+)
+from scribekey_models.search_bench import (
+    DEFAULT_RESULTS_DIR as SEARCH_RESULTS_DIR,
+)
+from scribekey_models.search_bench import run_search_benchmark
 from scribekey_models.signing import (
     DEFAULT_KEY_ID,
     export_private_key_pem,
@@ -315,6 +322,59 @@ def _parser() -> argparse.ArgumentParser:
         type=Path,
         default=None,
         help="Optional path to a native llama.cpp llama-server binary (uses llama-cpp-python if omitted)",
+    )
+
+    # searchbench
+    searchbench_cmd = subparsers.add_parser(
+        "searchbench",
+        help="Evaluate search embedding models on frozen English & multilingual corpora",
+    )
+    searchbench_cmd.add_argument(
+        "--models",
+        default=None,
+        help="Comma-separated candidate IDs from bench/search/candidates.yaml (default: all)",
+    )
+    searchbench_cmd.add_argument(
+        "--corpus",
+        choices=["en", "multilingual", "all"],
+        default="all",
+        help="Corpus split: en, multilingual (de/es/fr/zh/ru/ja), or all",
+    )
+    searchbench_cmd.add_argument(
+        "--candidates",
+        type=Path,
+        default=SEARCH_CANDIDATES_FILE,
+        help="Path to search candidates YAML manifest",
+    )
+    searchbench_cmd.add_argument(
+        "--out",
+        type=Path,
+        default=SEARCH_RESULTS_DIR,
+        help="Directory for per-model JSONL outputs and summary.md",
+    )
+    searchbench_cmd.add_argument(
+        "--local-model",
+        action="append",
+        default=[],
+        metavar="ID=PATH",
+        help="Map a candidate ID to a local verified model file (repeatable)",
+    )
+    searchbench_cmd.add_argument(
+        "--llama-embedding-bin",
+        type=Path,
+        default=None,
+        help="Path to native llama.cpp llama-embedding binary",
+    )
+    searchbench_cmd.add_argument(
+        "--threads",
+        type=int,
+        default=None,
+        help="Override CPU thread count for embedding runtimes",
+    )
+    searchbench_cmd.add_argument(
+        "--report-only",
+        action="store_true",
+        help="Rebuild summary.md from existing JSONL results without loading any model",
     )
 
     # bpe-vocab
@@ -673,6 +733,27 @@ def main() -> None:
             candidates_path=candidates_path,
             local_models=local_models or None,
             llama_server_bin=args.llama_server_bin,
+        )
+        print(f"Wrote {report}")
+        return
+
+    if args.command == "searchbench":
+        local_models: dict[str, str] = {}
+        for spec in args.local_model:
+            if "=" not in spec:
+                print(f"Error: --local-model expects ID=PATH, got {spec!r}")
+                raise SystemExit(2)
+            model_id, path = spec.split("=", 1)
+            local_models[model_id] = path
+        report = run_search_benchmark(
+            out_dir=args.out,
+            model_ids=args.models.split(",") if args.models else None,
+            corpus=args.corpus,
+            candidates_path=args.candidates,
+            local_models=local_models or None,
+            llama_embedding_bin=args.llama_embedding_bin,
+            threads=args.threads,
+            report_only=args.report_only,
         )
         print(f"Wrote {report}")
         return

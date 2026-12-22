@@ -94,3 +94,18 @@ the optional `studio` task in `catalog/cloud_tiers.json`:
 - Hosted prototyping endpoints such as NVIDIA NIM (`integrate.api.nvidia.com/v1`) are isolated via
   `run_provider_with_rate_limit_fallback()` so HTTP 429 throttling does not block publication of the
   other 13 provider slots.
+
+## Search retrieval benchmark (`bench/search/`)
+
+`bench/search/` evaluates `embeddinggemma-2-text-270m` across Android LiteRT-LM int4 QAT, macOS
+GGUF Q8_0, and candidate 4-bit GGUF Q4_K_M builds on SHA-256 pinned, synthetic, zero-PII English
+(`corpus_en_v1.jsonl`) and multilingual (`corpus_multilingual_v1.jsonl`: `de`, `es`, `fr`, `zh`,
+`ru`, `ja`) dictation and meeting corpora:
+
+```bash
+scribekey-models searchbench --report-only   # rebuild bench/search/results/summary.md
+```
+
+See `bench/search/README.md` for live execution steps and
+`bench/search/android_qualification_protocol.md` for the 4 GB / 6 GB Android 256-token PSS gate.
+
