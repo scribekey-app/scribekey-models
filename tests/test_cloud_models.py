@@ -409,3 +409,109 @@ def test_release_and_channel_include_cloud_models_reference() -> None:
     channel = build_channel_distribution_manifest("qa", release, sequence=1)
     assert channel["catalogs"]["cloudModels"]["path"] == "../releases/2026.11.2/cloud_models.json"
     assert "cloud-model-profiles" in channel["compatibility"]["supportedConfigFamilies"]
+
+
+def test_fireworks_reasoning_effort_skips_unsupported_values_and_handles_edge_cases() -> None:
+    snapshot = deepcopy(FIXTURE)
+    reasoning = {
+        "modalities": {"output": ["text"]},
+        "cost": {"input": 1, "output": 2},
+        "limit": {"output": 2048},
+        "temperature": True,
+        "reasoning": True,
+    }
+    snapshot["providers"]["fireworks-ai"]["models"].update(
+        {
+            "accounts/fireworks/models/minimal-and-ultra": {
+                **reasoning,
+                "reasoning_options": [
+                    {"type": "effort", "values": ["minimal", "ultra", "low", "medium", "high"]}
+                ],
+            },
+            "accounts/fireworks/models/unsupported-only": {
+                **reasoning,
+                "reasoning_options": [{"type": "effort", "values": ["minimal", "ultra"]}],
+            },
+            "accounts/fireworks/models/adaptive-only": {
+                **reasoning,
+                "reasoning_options": [{"type": "effort", "values": ["minimal", "adaptive"]}],
+            },
+            "accounts/fireworks/models/adaptive-and-low": {
+                **reasoning,
+                "reasoning_options": [{"type": "effort", "values": ["adaptive", "low"]}],
+            },
+        }
+    )
+
+    generated = generate_cloud_models(snapshot)
+    assert errors(PROFILE_SCHEMA, generated) == []
+    assert validate_cloud_models(generated) == []
+    assert "allowedReasoningEfforts" not in generated["providers"]["fireworks"]["protocol"]
+
+    fw_models = generated["providers"]["fireworks"]["models"]
+    assert fw_models["accounts/fireworks/models/minimal-and-ultra"]["reasoningOff"] == {
+        "reasoning_effort": "low"
+    }
+    assert fw_models["accounts/fireworks/models/unsupported-only"]["reasoningOff"] is None
+    assert fw_models["accounts/fireworks/models/adaptive-only"]["reasoningOff"] == {
+        "reasoning_effort": "adaptive"
+    }
+    assert fw_models["accounts/fireworks/models/adaptive-and-low"]["reasoningOff"] == {
+        "reasoning_effort": "low"
+    }
+
+
+def test_real_generated_cloud_models_filters_fireworks_inkling_2_mini_to_low() -> None:
+    generated = generate_cloud_models()
+    assert errors(PROFILE_SCHEMA, generated) == []
+    assert validate_cloud_models(generated) == []
+
+    fw_models = generated["providers"]["fireworks"]["models"]
+    assert fw_models["accounts/fireworks/models/inkling-2-mini"]["reasoningOff"] == {
+        "reasoning_effort": "low"
+    }
+    assert fw_models["accounts/fireworks/routers/inkling-2-mini-spot"]["reasoningOff"] == {
+        "reasoning_effort": "low"
+    }
+    assert fw_models["accounts/fireworks/models/inkling-2-small"]["reasoningOff"] == {
+        "reasoning_effort": "none"
+    }
+
+
+def test_validate_cloud_models_rejects_unsupported_fireworks_reasoning_efforts() -> None:
+    generated = generate_cloud_models(FIXTURE)
+    base_profile = {
+        "text": True,
+        "protocol": "openai-chat-completions",
+        "tokenField": "max_tokens",
+        "outputLimit": 2048,
+        "temperature": True,
+        "price": {"input": 1, "output": 2},
+    }
+    generated["providers"]["fireworks"]["models"]["bad-minimal"] = {
+        **base_profile,
+        "reasoningOff": {"reasoning_effort": "minimal"},
+    }
+    generated["providers"]["fireworks"]["models"]["bad-ultra"] = {
+        **base_profile,
+        "reasoningOff": {"reasoning_effort": "ultra"},
+    }
+    generated["providers"]["fireworks"]["models"]["ok-adaptive"] = {
+        **base_profile,
+        "reasoningOff": {"reasoning_effort": "adaptive"},
+    }
+    generated["providers"]["fireworks"]["models"]["ok-none"] = {
+        **base_profile,
+        "reasoningOff": None,
+    }
+    # Gemini has no Fireworks effort restriction and still allows minimal.
+    assert generated["providers"]["gemini"]["models"]["reason-minimal"]["reasoningOff"] == {
+        "reasoning_effort": "minimal"
+    }
+
+    problems = validate_cloud_models(generated)
+    assert any("fireworks.bad-minimal" in problem for problem in problems)
+    assert any("fireworks.bad-ultra" in problem for problem in problems)
+    assert not any("fireworks.ok-adaptive" in problem for problem in problems)
+    assert not any("fireworks.ok-none" in problem for problem in problems)
+    assert not any("gemini.reason-minimal" in problem for problem in problems)
