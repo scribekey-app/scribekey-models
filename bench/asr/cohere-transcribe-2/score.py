@@ -13,32 +13,21 @@ interval excludes zero.
 import json
 import re
 import sys
-import unicodedata
 from pathlib import Path
 
 import jiwer
 import numpy as np
 from whisper_normalizer.english import EnglishTextNormalizer
 
-N_BOOT = 10_000
+ASR_ROOT = Path(__file__).resolve().parents[1]
+if str(ASR_ROOT) not in sys.path:
+    sys.path.insert(0, str(ASR_ROOT))
+
+from _common.scoring import N_BOOT, boot_rate, ci95, key, spans
+
 BASELINE = "parakeet-unified"
 norm = EnglishTextNormalizer()
 rng = np.random.default_rng(20261211)
-
-
-def key(s: str) -> str:
-    s = unicodedata.normalize("NFKD", s)
-    return re.sub(r"[^a-z0-9]", "", "".join(c for c in s if not unicodedata.combining(c)).lower())
-
-
-def spans(hyp: str) -> set[str]:
-    words = [key(w) for w in re.split(r"[\s\-/]+", hyp)]
-    words = [w for w in words if w]
-    return {
-        "".join(words[i:j])
-        for i in range(len(words))
-        for j in range(i + 1, min(i + 5, len(words) + 1))
-    }
 
 
 def fleurs_entities(raw: str) -> list[str]:
@@ -55,15 +44,6 @@ def fleurs_entities(raw: str) -> list[str]:
             out.append(word)
         start = tok.endswith((".", "!", "?"))
     return out
-
-
-def boot_rate(num: np.ndarray, den: np.ndarray, idx: np.ndarray) -> np.ndarray:
-    return num[idx].sum(axis=1) / np.maximum(den[idx].sum(axis=1), 1)
-
-
-def ci(samples: np.ndarray, scale=100.0) -> list[float]:
-    lo, hi = np.percentile(samples, [2.5, 97.5])
-    return [round(float(lo) * scale, 2), round(float(hi) * scale, 2)]
 
 
 def peak_mb(path: Path) -> float | None:
@@ -152,7 +132,7 @@ def main():
             row = {
                 "clips": len(rows),
                 "wer": round(r["errs"].sum() / r["words"].sum() * 100, 2),
-                "werCi": ci(wer_b),
+                "werCi": ci95(wer_b),
                 "realTimeFactor": r["rtfx"],
                 "peakRssMb": r["peakMb"],
                 "clipsAtHalfWer": int(r["bad"]),
@@ -163,7 +143,7 @@ def main():
                 row.update(
                     entities=int(r["ents"].sum()),
                     entityMatch=round(r["hit"].sum() / r["ents"].sum() * 100, 2),
-                    entityMatchCi=ci(em_b),
+                    entityMatchCi=ci95(em_b),
                 )
             if r["forced"] is not None:
                 row["unsaidHintTermsWritten"] = int(r["forced"])
@@ -174,7 +154,7 @@ def main():
                     * 100,
                     2,
                 )
-                row["werDiffCi"] = ci(d)
+                row["werDiffCi"] = ci95(d)
                 if r["ents"].sum():
                     d = boot_rate(r["hit"], r["ents"], idx) - boot_rate(
                         base["hit"], base["ents"], idx
@@ -184,7 +164,7 @@ def main():
                         * 100,
                         2,
                     )
-                    row["entityMatchDiffCi"] = ci(d)
+                    row["entityMatchDiffCi"] = ci95(d)
             shipped = runs.get((BASELINE + "+hints", clip_set))
             if shipped is not None and run != BASELINE + "+hints" and r["ents"].sum():
                 # The default as the app runs it for someone with a Dictionary: hotwords on.
@@ -194,14 +174,14 @@ def main():
                 row["entityMatchDiffVsBaselineWithHints"] = round(
                     (r["hit"].sum() - shipped["hit"].sum()) / r["ents"].sum() * 100, 2
                 )
-                row["entityMatchDiffVsBaselineWithHintsCi"] = ci(d)
+                row["entityMatchDiffVsBaselineWithHintsCi"] = ci95(d)
                 d = boot_rate(r["errs"], r["words"], idx) - boot_rate(
                     shipped["errs"], shipped["words"], idx
                 )
                 row["werDiffVsBaselineWithHints"] = round(
                     (r["errs"].sum() - shipped["errs"].sum()) / r["words"].sum() * 100, 2
                 )
-                row["werDiffVsBaselineWithHintsCi"] = ci(d)
+                row["werDiffVsBaselineWithHintsCi"] = ci95(d)
             nohint = runs.get((run.split("+")[0], clip_set))
             if "+hints" in run and nohint is not None:
                 d = boot_rate(r["hit"], r["ents"], idx) - boot_rate(
@@ -210,14 +190,14 @@ def main():
                 row["entityMatchDiffVsNoHints"] = round(
                     (r["hit"].sum() - nohint["hit"].sum()) / r["ents"].sum() * 100, 2
                 )
-                row["entityMatchDiffVsNoHintsCi"] = ci(d)
+                row["entityMatchDiffVsNoHintsCi"] = ci95(d)
                 d = boot_rate(r["errs"], r["words"], idx) - boot_rate(
                     nohint["errs"], nohint["words"], idx
                 )
                 row["werDiffVsNoHints"] = round(
                     (r["errs"].sum() - nohint["errs"].sum()) / r["words"].sum() * 100, 2
                 )
-                row["werDiffVsNoHintsCi"] = ci(d)
+                row["werDiffVsNoHintsCi"] = ci95(d)
             table[run] = row
         result["sets"][clip_set] = table
     dest.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")

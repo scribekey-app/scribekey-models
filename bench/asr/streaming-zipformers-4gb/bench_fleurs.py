@@ -14,72 +14,29 @@ Matches bench/asr/fleurs/measure.py and bench/asr/multilingual-4gb/bench_fleurs.
 from __future__ import annotations
 
 import argparse
-import io
 import json
 import os
-import re
+import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-import jiwer
-import numpy as np
-import pyarrow.parquet as pq
 import sherpa_onnx
-import soundfile as sf
 from candidates import ALL_MODELS, CandidateSpec, download_candidate
-from huggingface_hub import hf_hub_download
-from whisper_normalizer.basic import BasicTextNormalizer
-from whisper_normalizer.english import EnglishTextNormalizer
 
-RATE = 16000
-ONLINE_FEED_MS = 100
-ONLINE_TAIL_PADDING_MS = 800
+ASR_ROOT = Path(__file__).resolve().parents[1]
+if str(ASR_ROOT) not in sys.path:
+    sys.path.insert(0, str(ASR_ROOT))
 
-FLEURS_CONFIGS = {
-    "en": "en_us",
-    "fr": "fr_fr",
-    "ko": "ko_kr",
-    "zh": "cmn_hans_cn",
-}
-CER_LANGS = {"zh", "yue", "ja", "ko", "th", "km", "lo", "my"}
-PUNCT_RE = re.compile(r"[.,!?;:，。！？；：、¿¡]")
-
-
-def scale_audio(audio: np.ndarray, peak: str) -> np.ndarray:
-    if peak == "raw":
-        return audio
-    target = float(peak)
-    mx = max(float(np.abs(audio).max()), 1e-6)
-    return (audio * (target / mx)).astype(np.float32)
-
-
-def load_fleurs_test(
-    language: str, cache_dir: Path, max_clips: int = 100
-) -> list[tuple[str, np.ndarray, str]]:
-    config = FLEURS_CONFIGS[language]
-    parquet_path = hf_hub_download(
-        "google/fleurs",
-        f"{config}/test/0000.parquet",
-        repo_type="dataset",
-        revision="refs/convert/parquet",
-        cache_dir=cache_dir / "hf",
-    )
-    table_rows = pq.read_table(parquet_path, columns=["path", "audio", "transcription"]).to_pylist()
-    if max_clips > 0 and max_clips < len(table_rows):
-        idx = np.linspace(0, len(table_rows) - 1, max_clips, dtype=int)
-        table_rows = [table_rows[i] for i in idx]
-
-    rows: list[tuple[str, np.ndarray, str]] = []
-    for row in table_rows:
-        audio, sr = sf.read(io.BytesIO(row["audio"]["bytes"]), dtype="float32")
-        if audio.ndim > 1:
-            audio = audio.mean(axis=1)
-        if sr != RATE:
-            raise SystemExit(f"{language}: unexpected sample rate {sr}")
-        clip_id = Path(row["path"] or row["audio"]["path"]).stem
-        rows.append((clip_id, audio, row["transcription"]))
-    return rows
+from _common.audio import (
+    ONLINE_FEED_MS,
+    ONLINE_TAIL_PADDING_MS,
+    RATE,
+    decode_streaming,
+    scale_audio,
+)
+from _common.fleurs import load_fleurs_test
+from _common.scoring import score_language
 
 
 def build_online_recognizer(
@@ -97,54 +54,6 @@ def build_online_recognizer(
         enable_endpoint_detection=False,
         provider="cpu",
     )
-
-
-def decode_streaming(rec: sherpa_onnx.OnlineRecognizer, audio: np.ndarray) -> str:
-    stream = rec.create_stream()
-    step = RATE * ONLINE_FEED_MS // 1000
-    for i in range(0, len(audio), step):
-        stream.accept_waveform(RATE, audio[i : i + step])
-        while rec.is_ready(stream):
-            rec.decode_stream(stream)
-    stream.accept_waveform(RATE, np.zeros(RATE * ONLINE_TAIL_PADDING_MS // 1000, dtype=np.float32))
-    stream.input_finished()
-    while rec.is_ready(stream):
-        rec.decode_stream(stream)
-    return rec.get_result(stream).strip()
-
-
-def score_language(language: str, refs: list[str], hyps: list[str]) -> dict[str, object]:
-    norm = EnglishTextNormalizer() if language == "en" else BasicTextNormalizer()
-    pairs = [(norm(r), norm(h)) for r, h in zip(refs, hyps)]
-    if language in CER_LANGS:
-        pairs = [("".join(r.split()), "".join(h.split())) for r, h in pairs]
-    pairs = [(r, h) for r, h in pairs if r.strip()]
-    r_list, h_list = zip(*pairs)
-    metric = "cer" if language in CER_LANGS else "wer"
-    err = (
-        jiwer.cer(list(r_list), list(h_list))
-        if metric == "cer"
-        else jiwer.wer(list(r_list), list(h_list))
-    )
-
-    empty_clips = sum(1 for h in hyps if not h.strip())
-    punct_clips = sum(1 for h in hyps if PUNCT_RE.search(h))
-    total_chars = sum(len(h) for h in hyps)
-    total_punct = sum(len(PUNCT_RE.findall(h)) for h in hyps)
-    ref_punct_clips = sum(1 for r in refs if PUNCT_RE.search(r))
-    sample_hyps = [h for h in hyps if h.strip()][:3]
-
-    return {
-        "metric": metric,
-        "errorPercent": round(err * 100, 2),
-        "scoredClips": len(pairs),
-        "emptyClips": empty_clips,
-        "emptyClipRate": round(empty_clips / max(len(hyps), 1) * 100, 2),
-        "punctuationClipRate": round(punct_clips / max(len(hyps), 1) * 100, 2),
-        "refPunctuationClipRate": round(ref_punct_clips / max(len(refs), 1) * 100, 2),
-        "punctuationPer100Chars": round(total_punct / max(total_chars, 1) * 100, 2),
-        "sampleTranscripts": sample_hyps,
-    }
 
 
 def main() -> None:
@@ -206,7 +115,7 @@ def main() -> None:
                 audio_s += len(x) / RATE
                 hyps.append(decode_streaming(rec, x))
             decode_s = time.perf_counter() - t0
-            metrics = score_language(lang, refs, hyps)
+            metrics = score_language(lang, refs, hyps, include_samples=True)
             metrics.update(
                 {
                     "language": lang,

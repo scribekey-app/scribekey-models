@@ -19,7 +19,6 @@ parquet is deleted after scoring, so disk use stays at one model plus one langua
 from __future__ import annotations
 
 import hashlib
-import io
 import json
 import os
 import sys
@@ -27,124 +26,56 @@ import time
 import urllib.request
 from pathlib import Path
 
-import jiwer
 import numpy as np
-import pyarrow.parquet as pq
 import sherpa_onnx
-import soundfile as sf
 import yaml
-from huggingface_hub import hf_hub_download
-from whisper_normalizer.basic import BasicTextNormalizer
-from whisper_normalizer.english import EnglishTextNormalizer
+
+ASR_ROOT = Path(__file__).resolve().parents[1]
+if str(ASR_ROOT) not in sys.path:
+    sys.path.insert(0, str(ASR_ROOT))
+
+from _common.audio import (
+    MAX_SEGMENT_SECONDS,
+    ONLINE_FEED_MS,
+    ONLINE_TAIL_PADDING_MS,
+    PEAK_LEVEL,
+    QUIET_FRAMES_PER_SECOND,
+    QUIET_SEARCH_SECONDS,
+    RATE,
+    decode_offline,
+    decode_streaming,
+    quietest_cut,
+    segments,
+)
+from _common.fleurs import CER_LANGS as CER
+from _common.fleurs import FLEURS, load_fleurs_test
+from _common.scoring import score_language
 
 ROOT = Path(__file__).resolve().parents[3]
 RESULTS = Path(__file__).parent / "results"
 CACHE = Path(os.environ.get("BENCH_CACHE", "/tmp/scribekey-fleurs"))
-RATE = 16000
-
-# transcribe.cpp scripts/wer/languages.py, for the codes this catalogue uses.
-FLEURS = {
-    "af": "af_za",
-    "am": "am_et",
-    "ar": "ar_eg",
-    "as": "as_in",
-    "ast": "ast_es",
-    "az": "az_az",
-    "be": "be_by",
-    "bg": "bg_bg",
-    "bn": "bn_in",
-    "bs": "bs_ba",
-    "ca": "ca_es",
-    "ceb": "ceb_ph",
-    "ckb": "ckb_iq",
-    "cs": "cs_cz",
-    "cy": "cy_gb",
-    "da": "da_dk",
-    "de": "de_de",
-    "el": "el_gr",
-    "en": "en_us",
-    "es": "es_419",
-    "et": "et_ee",
-    "fa": "fa_ir",
-    "fi": "fi_fi",
-    "fil": "fil_ph",
-    "fr": "fr_fr",
-    "ga": "ga_ie",
-    "gl": "gl_es",
-    "gu": "gu_in",
-    "ha": "ha_ng",
-    "he": "he_il",
-    "hi": "hi_in",
-    "hr": "hr_hr",
-    "hu": "hu_hu",
-    "hy": "hy_am",
-    "id": "id_id",
-    "ig": "ig_ng",
-    "is": "is_is",
-    "it": "it_it",
-    "ja": "ja_jp",
-    "jv": "jv_id",
-    "ka": "ka_ge",
-    "kk": "kk_kz",
-    "km": "km_kh",
-    "kn": "kn_in",
-    "ko": "ko_kr",
-    "ky": "ky_kg",
-    "lb": "lb_lu",
-    "lo": "lo_la",
-    "lt": "lt_lt",
-    "lv": "lv_lv",
-    "mi": "mi_nz",
-    "mk": "mk_mk",
-    "ml": "ml_in",
-    "mn": "mn_mn",
-    "mr": "mr_in",
-    "ms": "ms_my",
-    "mt": "mt_mt",
-    "my": "my_mm",
-    "nb": "nb_no",
-    "ne": "ne_np",
-    "nl": "nl_nl",
-    "pa": "pa_in",
-    "pl": "pl_pl",
-    "ps": "ps_af",
-    "pt": "pt_br",
-    "ro": "ro_ro",
-    "ru": "ru_ru",
-    "sd": "sd_in",
-    "sk": "sk_sk",
-    "sl": "sl_si",
-    "sr": "sr_rs",
-    "sv": "sv_se",
-    "sw": "sw_ke",
-    "ta": "ta_in",
-    "te": "te_in",
-    "tg": "tg_tj",
-    "th": "th_th",
-    "tr": "tr_tr",
-    "uk": "uk_ua",
-    "ur": "ur_pk",
-    "uz": "uz_uz",
-    "vi": "vi_vn",
-    "xh": "xh_za",
-    "yo": "yo_ng",
-    "yue": "yue_hant_hk",
-    "zh": "cmn_hans_cn",
-    "zu": "zu_za",
-}
-CER = {"zh", "yue", "ja", "ko", "th", "km", "lo", "my"}
 
 # The app's own constants: SherpaOnnxTranscriptionProvider.kt, SherpaOfflineRecognizerConfig.kt,
 # SherpaOnnxOnlineTranscriptionProvider.kt and RuntimeSherpaOnnxProviderFactory.kt.
-MAX_SEGMENT_SECONDS = 30
 MOONSHINE_V2_MAX_SEGMENT_SECONDS = 8
-QUIET_SEARCH_SECONDS = 3
-QUIET_FRAMES_PER_SECOND = 20
-ONLINE_TAIL_PADDING_MS = 800
-ONLINE_FEED_MS = 100
 FEATURE_DIM = {"nemo_transducer": 128, "zipformer_transducer": 80}
 THREADS = 2
-PEAK_LEVEL = 0.5  # every clip is scaled to this peak before decoding (README: Method)
+
+__all__ = [
+    "CER",
+    "FLEURS",
+    "MAX_SEGMENT_SECONDS",
+    "ONLINE_FEED_MS",
+    "ONLINE_TAIL_PADDING_MS",
+    "PEAK_LEVEL",
+    "QUIET_FRAMES_PER_SECOND",
+    "QUIET_SEARCH_SECONDS",
+    "RATE",
+    "entry",
+    "fetch_model",
+    "quietest_cut",
+    "segments",
+]
 
 
 def entry(model_id: str) -> dict:
@@ -257,93 +188,27 @@ def online(model: dict, d: Path) -> sherpa_onnx.OnlineRecognizer:
     )
 
 
-def quietest_cut(audio: np.ndarray) -> int:
-    frame = RATE // QUIET_FRAMES_PER_SECOND
-    frames = min(RATE * QUIET_SEARCH_SECONDS, len(audio) // 2) // frame
-    if frames == 0:
-        return len(audio)
-    start = len(audio) - frames * frame
-    energy = [
-        float(np.sum(audio[start + i * frame : start + (i + 1) * frame] ** 2))
-        for i in range(frames)
-    ]
-    return start + int(np.argmin(energy)) * frame + frame // 2
-
-
-def segments(audio: np.ndarray, ceiling_seconds: int) -> list[np.ndarray]:
-    """SherpaOnnxTranscriptionProvider: seal at the ceiling, at the quietest point before it."""
-    ceiling, out = RATE * ceiling_seconds, []
-    while len(audio) > ceiling:
-        cut = quietest_cut(audio[:ceiling])
-        out.append(audio[:cut])
-        audio = audio[cut:]
-    return out + [audio]
-
-
 def transcribe_offline(rec, model: dict, audio: np.ndarray) -> str:
     ceiling = (
         MOONSHINE_V2_MAX_SEGMENT_SECONDS
         if model["sherpaConfig"]["type"] == "moonshine_v2"
         else MAX_SEGMENT_SECONDS
     )
-    texts = []
-    for part in segments(audio, ceiling):
-        stream = rec.create_stream()
-        stream.accept_waveform(RATE, part)
-        rec.decode_stream(stream)
-        texts.append(stream.result.text.strip())
-    return " ".join(t for t in texts if t)
+    return decode_offline(rec, audio, ceiling_seconds=ceiling)
 
 
 def transcribe_online(rec, audio: np.ndarray) -> str:
     """SherpaOnnxOnlineTranscriptionProvider: live 100 ms feeds, 800 ms silence, input finished."""
-    stream = rec.create_stream()
-    step = RATE * ONLINE_FEED_MS // 1000
-    for i in range(0, len(audio), step):
-        stream.accept_waveform(RATE, audio[i : i + step])
-        while rec.is_ready(stream):
-            rec.decode_stream(stream)
-    stream.accept_waveform(RATE, np.zeros(RATE * ONLINE_TAIL_PADDING_MS // 1000, dtype=np.float32))
-    stream.input_finished()
-    while rec.is_ready(stream):
-        rec.decode_stream(stream)
-    return rec.get_result(stream).strip()
+    return decode_streaming(rec, audio)
 
 
 def fleurs_test(language: str) -> list[tuple[str, np.ndarray, str]]:
-    config = FLEURS[language]
-    path = hf_hub_download(
-        "google/fleurs",
-        f"{config}/test/0000.parquet",
-        repo_type="dataset",
-        revision="refs/convert/parquet",
-        cache_dir=CACHE / "hf",
-    )
-    rows = []
-    for row in pq.read_table(path, columns=["path", "audio", "transcription"]).to_pylist():
-        audio, rate = sf.read(io.BytesIO(row["audio"]["bytes"]), dtype="float32")
-        if audio.ndim > 1:
-            audio = audio.mean(axis=1)
-        if rate != RATE:
-            raise SystemExit(f"{language}: FLEURS clip at {rate} Hz")
-        # A phone mic's gain control delivers speech near this level; most FLEURS clips peak below
-        # 0.05, where the shipped int8 exports lose accuracy (Parakeet v3 en: 7.19 -> 4.31 on 60 clips).
-        audio = audio * (PEAK_LEVEL / max(float(np.abs(audio).max()), 1e-6))
-        rows.append((Path(row["path"] or row["audio"]["path"]).stem, audio, row["transcription"]))
-    Path(path).resolve().unlink()  # the blob, not just the cache's symlink to it
-    Path(path).unlink()
-    return rows
+    return load_fleurs_test(language, CACHE, peak_level=PEAK_LEVEL, delete_parquet=True)
 
 
 def score(language: str, refs: list[str], hyps: list[str]) -> tuple[float, int]:
-    norm = EnglishTextNormalizer() if language == "en" else BasicTextNormalizer()
-    pairs = [(norm(r), norm(h)) for r, h in zip(refs, hyps)]
-    if language in CER:
-        pairs = [("".join(r.split()), "".join(h.split())) for r, h in pairs]
-    pairs = [(r, h) for r, h in pairs if r.strip()]
-    r, h = zip(*pairs)
-    rate = jiwer.cer(list(r), list(h)) if language in CER else jiwer.wer(list(r), list(h))
-    return round(rate * 100, 2), len(pairs)
+    metrics = score_language(language, refs, hyps)
+    return float(metrics["errorPercent"]), int(metrics["scoredClips"])
 
 
 def main() -> None:
