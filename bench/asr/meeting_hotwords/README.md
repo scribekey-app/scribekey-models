@@ -27,6 +27,22 @@ Use each model’s matched BPE vocabulary. `--mode`, `--clip-offset`, and
 Join the JSONL batches in clip order for each mode before scoring. The score
 requires all 50 clips in both modes.
 
+## Result, 23 Dec 2026
+
+Recall is with the static dictionary alone, then with the meeting's terms added. No clip gained a name nobody said.
+
+| Model | Recall | Unsaid insertions |
+| --- | --- | --- |
+| `parakeet-0.6b-v3` | 33.33% to 43.06% | 0 |
+| `zipformer-en-live` | 22.22% to 36.11% | 0 |
+| `nemotron-en-0.6b` | 34.72% to 54.17% | 0 |
+
+`nemotron-en-0.6b` missed gate 3 (RTF 1.81, then 1.46). The Mac was also running emulators, app builds and
+a mutation test at a load average between 20 and 40, and the run with more terms was the faster one, so the
+number says how busy the host was. On a quiet host the same model runs at RTF 0.834 greedy and 0.879 with
+100 hints ([streaming benchmark](../../hotwords/streaming_hotwords_baseline.md)). Speed on a phone is not
+measured here.
+
 ## Reproduce
 
 ```bash
