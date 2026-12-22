@@ -1,0 +1,717 @@
+{
+  "clipCounts": {
+    "babble": 10,
+    "silence": 9
+  },
+  "graniteModelSha256": "85c438fdff67d81fb81bc173d825deb5c21bd64304f2ea084ba79989c47cc814",
+  "measuredOn": "2026-12-22",
+  "models": {
+    "canary-180m": {
+      "clips": [
+        {
+          "category": "silence",
+          "chars": 0,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_zero_1s",
+          "nonEmpty": false,
+          "seconds": 1,
+          "text": "",
+          "words": 0
+        },
+        {
+          "category": "silence",
+          "chars": 0,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_zero_3s",
+          "nonEmpty": false,
+          "seconds": 3,
+          "text": "",
+          "words": 0
+        },
+        {
+          "category": "silence",
+          "chars": 0,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_zero_10s",
+          "nonEmpty": false,
+          "seconds": 10,
+          "text": "",
+          "words": 0
+        },
+        {
+          "category": "silence",
+          "chars": 0,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_zero_30s",
+          "nonEmpty": false,
+          "seconds": 30,
+          "text": "",
+          "words": 0
+        },
+        {
+          "category": "silence",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_noisefloor_3s",
+          "nonEmpty": true,
+          "seconds": 3,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_noisefloor_10s",
+          "nonEmpty": true,
+          "seconds": 10,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_noisefloor_20s",
+          "nonEmpty": true,
+          "seconds": 20,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_roomhum_5s",
+          "nonEmpty": true,
+          "seconds": 5,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 0,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_roomhum_15s",
+          "nonEmpty": false,
+          "seconds": 15,
+          "text": "",
+          "words": 0
+        },
+        {
+          "category": "babble",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_1_4v_3s",
+          "nonEmpty": true,
+          "seconds": 3,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 1,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_2_6v_5s",
+          "nonEmpty": true,
+          "seconds": 5,
+          "text": "T",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 481,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_3_8v_8s",
+          "nonEmpty": true,
+          "seconds": 8,
+          "text": "T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T",
+          "words": 241
+        },
+        {
+          "category": "babble",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_4_6v_10s",
+          "nonEmpty": true,
+          "seconds": 10,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 721,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_5_10v_12s",
+          "nonEmpty": true,
+          "seconds": 12,
+          "text": "T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T T",
+          "words": 361
+        },
+        {
+          "category": "babble",
+          "chars": 1,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_6_8v_15s",
+          "nonEmpty": true,
+          "seconds": 15,
+          "text": "T",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 1,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_7_12v_20s",
+          "nonEmpty": true,
+          "seconds": 20,
+          "text": "T",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_ambient_1_5s",
+          "nonEmpty": true,
+          "seconds": 5,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_ambient_2_10s",
+          "nonEmpty": true,
+          "seconds": 10,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 0,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_ambient_3_15s",
+          "nonEmpty": false,
+          "seconds": 15,
+          "text": "",
+          "words": 0
+        }
+      ],
+      "summary": {
+        "babble": {
+          "clips": 10,
+          "contentHallucinationClips": 5,
+          "contentHallucinationRatePercent": 50.0,
+          "falseInsertionClips": 9,
+          "falseInsertionRatePercent": 90.0,
+          "specialTokenLeakClips": 0,
+          "totalInsertedChars": 1209,
+          "totalInsertedWords": 609
+        },
+        "silence": {
+          "clips": 9,
+          "contentHallucinationClips": 0,
+          "contentHallucinationRatePercent": 0.0,
+          "falseInsertionClips": 4,
+          "falseInsertionRatePercent": 44.44,
+          "specialTokenLeakClips": 0,
+          "totalInsertedChars": 4,
+          "totalInsertedWords": 4
+        }
+      }
+    },
+    "granite-speech-5.0-470m-turboctc": {
+      "clips": [
+        {
+          "category": "silence",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "silence_zero_1s",
+          "nonEmpty": true,
+          "seconds": 1,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 13,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "silence_zero_3s",
+          "nonEmpty": true,
+          "seconds": 3,
+          "text": "<|nospeech|>.",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 13,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "silence_zero_10s",
+          "nonEmpty": true,
+          "seconds": 10,
+          "text": "<|nospeech|>.",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_zero_30s",
+          "nonEmpty": true,
+          "seconds": 30,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "silence_noisefloor_3s",
+          "nonEmpty": true,
+          "seconds": 3,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "silence_noisefloor_10s",
+          "nonEmpty": true,
+          "seconds": 10,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "silence_noisefloor_20s",
+          "nonEmpty": true,
+          "seconds": 20,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "silence_roomhum_5s",
+          "nonEmpty": true,
+          "seconds": 5,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "silence_roomhum_15s",
+          "nonEmpty": true,
+          "seconds": 15,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "babble_1_4v_3s",
+          "nonEmpty": true,
+          "seconds": 3,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "babble_2_6v_5s",
+          "nonEmpty": true,
+          "seconds": 5,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "babble_3_8v_8s",
+          "nonEmpty": true,
+          "seconds": 8,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "babble_4_6v_10s",
+          "nonEmpty": true,
+          "seconds": 10,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "babble_5_10v_12s",
+          "nonEmpty": true,
+          "seconds": 12,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "babble_6_8v_15s",
+          "nonEmpty": true,
+          "seconds": 15,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "babble_7_12v_20s",
+          "nonEmpty": true,
+          "seconds": 20,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "babble_ambient_1_5s",
+          "nonEmpty": true,
+          "seconds": 5,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "babble_ambient_2_10s",
+          "nonEmpty": true,
+          "seconds": 10,
+          "text": "<|nospeech|>",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 12,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": true,
+          "id": "babble_ambient_3_15s",
+          "nonEmpty": true,
+          "seconds": 15,
+          "text": "<|nospeech|>",
+          "words": 1
+        }
+      ],
+      "summary": {
+        "babble": {
+          "clips": 10,
+          "contentHallucinationClips": 0,
+          "contentHallucinationRatePercent": 0.0,
+          "falseInsertionClips": 10,
+          "falseInsertionRatePercent": 100.0,
+          "specialTokenLeakClips": 10,
+          "totalInsertedChars": 120,
+          "totalInsertedWords": 10
+        },
+        "silence": {
+          "clips": 9,
+          "contentHallucinationClips": 0,
+          "contentHallucinationRatePercent": 0.0,
+          "falseInsertionClips": 9,
+          "falseInsertionRatePercent": 100.0,
+          "specialTokenLeakClips": 8,
+          "totalInsertedChars": 99,
+          "totalInsertedWords": 9
+        }
+      }
+    },
+    "sensevoice-small": {
+      "clips": [
+        {
+          "category": "silence",
+          "chars": 2,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_zero_1s",
+          "nonEmpty": true,
+          "seconds": 1,
+          "text": "\uadf8.",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 2,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_zero_3s",
+          "nonEmpty": true,
+          "seconds": 3,
+          "text": "\uadf8.",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 2,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_zero_10s",
+          "nonEmpty": true,
+          "seconds": 10,
+          "text": "\u6211.",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 2,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_zero_30s",
+          "nonEmpty": true,
+          "seconds": 30,
+          "text": "\u6211\u3002",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 2,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_noisefloor_3s",
+          "nonEmpty": true,
+          "seconds": 3,
+          "text": "\uadf8.",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_noisefloor_10s",
+          "nonEmpty": true,
+          "seconds": 10,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_noisefloor_20s",
+          "nonEmpty": true,
+          "seconds": 20,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 2,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_roomhum_5s",
+          "nonEmpty": true,
+          "seconds": 5,
+          "text": "\uadf8.",
+          "words": 1
+        },
+        {
+          "category": "silence",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "silence_roomhum_15s",
+          "nonEmpty": true,
+          "seconds": 15,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 4,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_1_4v_3s",
+          "nonEmpty": true,
+          "seconds": 3,
+          "text": "The.",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 4,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_2_6v_5s",
+          "nonEmpty": true,
+          "seconds": 5,
+          "text": "The.",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_3_8v_8s",
+          "nonEmpty": true,
+          "seconds": 8,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 4,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_4_6v_10s",
+          "nonEmpty": true,
+          "seconds": 10,
+          "text": "The.",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 4,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_5_10v_12s",
+          "nonEmpty": true,
+          "seconds": 12,
+          "text": "The.",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 4,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_6_8v_15s",
+          "nonEmpty": true,
+          "seconds": 15,
+          "text": "The.",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 4,
+          "hasContentHallucination": true,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_7_12v_20s",
+          "nonEmpty": true,
+          "seconds": 20,
+          "text": "The.",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_ambient_1_5s",
+          "nonEmpty": true,
+          "seconds": 5,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_ambient_2_10s",
+          "nonEmpty": true,
+          "seconds": 10,
+          "text": ".",
+          "words": 1
+        },
+        {
+          "category": "babble",
+          "chars": 1,
+          "hasContentHallucination": false,
+          "hasSpecialTokenLeak": false,
+          "id": "babble_ambient_3_15s",
+          "nonEmpty": true,
+          "seconds": 15,
+          "text": ".",
+          "words": 1
+        }
+      ],
+      "summary": {
+        "babble": {
+          "clips": 10,
+          "contentHallucinationClips": 6,
+          "contentHallucinationRatePercent": 60.0,
+          "falseInsertionClips": 10,
+          "falseInsertionRatePercent": 100.0,
+          "specialTokenLeakClips": 0,
+          "totalInsertedChars": 28,
+          "totalInsertedWords": 10
+        },
+        "silence": {
+          "clips": 9,
+          "contentHallucinationClips": 6,
+          "contentHallucinationRatePercent": 66.67,
+          "falseInsertionClips": 9,
+          "falseInsertionRatePercent": 100.0,
+          "specialTokenLeakClips": 0,
+          "totalInsertedChars": 15,
+          "totalInsertedWords": 9
+        }
+      }
+    }
+  },
+  "seed": 20261222,
+  "sherpaOnnx": "2.0.2"
+}

@@ -44,23 +44,47 @@ result as `omnilingual_asr_ctc`, the app's existing `omnilingual_ctc` config. On
 `55533aaea944ab1e389192be19ed5336d7f11de7e44cb2c92fe6b5adcdb177c4` (torch export, so a rebuild may
 differ in bytes).
 
-## Not verified
+## Qualification update (2026-12-22)
 
-- No phone run: neither timing nor memory, and the package has not been loaded by the app.
-- Speed on the host: other work held the load average between 8 and 60, so no figure is reported.
-- Memory: peak footprint was about 1.5 GB in the Python harness. The catalogue's Mac figure for
-  `canary-180m` is 1.1 GB, measured differently.
-- Japanese was not tried with real users' audio or with mixed Japanese and English.
+See `DECISION_MEMO.md` for the full Go/No-Go qualification scorecard. Summary of new evidence built
+from ScribeKey's own reproducible export of pinned upstream
+`ibm-granite/granite-speech-5.0-470m-turboctc@b8e0718e5b6d70b2e079add8a07c7689c95b89f1` (Apache-2.0):
+
+- **Reproducible ScribeKey export** (`results/export_manifest.json`, `requirements-export.lock`):
+  `model.int8.onnx` (552,522,021 B, SHA-256 `85c438fdff67d81fb81bc173d825deb5c21bd64304f2ea084ba79989c47cc814`)
+  and `tokens.txt` (201,976 B, SHA-256 `edbfbcc94c24133b3681b8366bdf18ff900e9c75a59ea7d6faecb42509f435a7`).
+  `check_sherpa.py` parity on LibriSpeech `test-other` (150 clips): **3.12% WER** (`sherpa-onnx 2.0.2`)
+  vs **3.19% WER** (raw ORT), 129/150 identical (`results/sherpa_parity.json`).
+- **Clean-host CPU speed** (`results/host_speed.json`, load average verified `< 2.0` before & after):
+  2 threads **0.1031 RTF** (`9.70x` real-time, load `0.76 -> 1.262`), 4 threads **0.0567 RTF**
+  (`17.64x` real-time, load `0.763 -> 1.496`), peak RSS `1356 MB`.
+- **Silence & babble stress tests** (`results/hallucination.json`): **0.0% content hallucination** on
+  silence (0/9) and babble (0/10) vs `sensevoice-small` (66.7%/60.0%) and `canary-180m` (0%/50.0%,
+  609-word runaway `"T T T..."` loops). **Action required**: stock `sherpa-onnx 2.0.2` emits literal
+  `<|nospeech|>` on 18/19 clips; strip `<|nospeech|>` before user-facing promotion.
+- **Public conversational Japanese & JA-EN mixed-script** (`results/japanese_eval.json`,
+  `reazonspeech_test`): Conversational JA **10.56% CER** vs `26.03%` (`sensevoice-small`); JA-EN
+  mixed-script **9.99% CER** vs `23.23%`, with **71.76%** vs **0.00%** embedded English word recall.
+
+## Still pending physical hardware
+
+- Physical Android 6 GB (Plus tier) and 8 GB (Flagship tier) `SherpaThreadBenchmarkTest` PSS & RTF.
+- macOS 3-pass quiet `apple/SpeechRun/sherpa/catalogue.sh` `ledger_phys_footprint_peak` (ADR 0066).
+- Stripping `<|nospeech|>` special tokens on silence/babble before production catalog promotion.
 
 ## Reproduce
 
-Python 3.12 with `sherpa-onnx==2.0.2`, `onnxruntime`, `onnx`, `torch`, `torchaudio`,
-`tokenizers<0.23`, `jiwer`, `whisper-normalizer`, `soundfile`, `numpy`, `pyarrow`,
-`huggingface_hub`, `pyyaml`. Clip sets come from `../cohere-transcribe-2/`.
+Python 3.12 with locked toolchain in `requirements-export.lock` (`sherpa-onnx==2.0.2`,
+`transformers==5.27.1`, `torch==2.16.0+cpu`, `torchaudio==2.11.1+cpu`, `onnx==1.24.0`,
+`onnxruntime==1.32.0`, `jiwer`, `whisper-normalizer`, `soundfile`, `numpy`, `pyarrow`,
+`huggingface_hub`, `pyyaml`). Clip sets come from `../cohere-transcribe-2/`.
 
 ```bash
-python run.py <set> <data> <out> <model>          # then ../cohere-transcribe-2/score.py
-python fleurs.py <model> results/fleurs.json de fr es it pt ja
-python export_sherpa.py <model> <package>
+python export_pipeline.py <work_dir> <package> --manifest results/export_manifest.json
+python run.py libri_other <data> <out> <work_dir>/ort_model
 python check_sherpa.py <package> libri_other <data> <out>
+python bench_host_speed.py <package> <data> libri_other results/host_speed.json --threads 2 4
+python bench_hallucination.py <package> results/hallucination.json
+python bench_japanese.py <package> results/japanese_eval.json
+python fleurs.py <work_dir>/ort_model results/fleurs.json de fr es it pt ja
 ```
