@@ -1784,6 +1784,66 @@ SEARCH_SOURCE = "catalog/search.yaml"
 SEARCH_RUNTIME_FAMILY = "litert-lm"
 
 
+PHOTO_TEXT_ROLES = ("DETECTION", "RECOGNITION", "ORIENTATION")
+
+
+def validate_photo_text_catalog(data: dict[str, Any], root: Path) -> list[GuardrailIssue]:
+    """Each file is pinned to its upstream commit, and the dictionary is the recogniser's own."""
+    source = "catalog/photo_text.yaml"
+    problems: list[str] = []
+    issues: list[GuardrailIssue] = []
+
+    models = data["models"]
+    if sorted(model["role"] for model in models) != sorted(PHOTO_TEXT_ROLES):
+        problems.append(f"Photo text needs exactly one model for each of {PHOTO_TEXT_ROLES}")
+    names = [model["fileName"] for model in models]
+    if len(set(names)) != len(names):
+        problems.append("Photo text models must have different file names")
+    if len({model["sha256"] for model in models}) != len(models):
+        problems.append("Photo text models must be different files")
+
+    for model in models:
+        role = model["role"]
+        if not _is_safe_filename(model["fileName"]):
+            problems.append(
+                f"Photo text model '{role}' has unsafe install path '{model['fileName']}'"
+            )
+        if not model["fileName"].endswith(".onnx"):
+            problems.append(f"Photo text model '{role}' is not an .onnx file")
+        if model["licenseId"] not in PERMISSIVE_LICENSES:
+            problems.append(
+                f"Photo text model '{role}' licence '{model['licenseId']}' is not permissive"
+            )
+        upstream = (
+            f"https://huggingface.co/{model['sourceRepository']}/resolve/{model['sourceRevision']}/"
+        )
+        urls = [model["downloadUrl"], *model.get("downloadUrls", [])]
+        if not any(url.startswith(upstream) for url in urls):
+            problems.append(f"Photo text model '{role}' has no download from {upstream}")
+        for url in urls:
+            issues.extend(validate_download_url(source, url, role))
+
+    dictionary = data["dictionary"]
+    path = root / dictionary["path"]
+    if not path.is_file():
+        problems.append(f"Dictionary {dictionary['path']} is missing")
+    else:
+        content = path.read_bytes()
+        if hashlib.sha256(content).hexdigest() != dictionary["sha256"]:
+            problems.append(f"Dictionary {dictionary['path']} does not match its sha256")
+        if content.count(b"\n") != dictionary["entries"]:
+            problems.append(f"Dictionary {dictionary['path']} does not have its declared entries")
+        # A new recogniser brings its own characters, so SOURCE must name the pinned one.
+        origin = path.with_name("SOURCE")
+        recorded = origin.read_text(encoding="utf-8") if origin.is_file() else ""
+        for model in models:
+            pinned = f"{model['sourceRepository']}@{model['sourceRevision']}/"
+            if model["role"] == "RECOGNITION" and not recorded.startswith(pinned):
+                problems.append(f"Dictionary {dictionary['path']} was not taken from {pinned}")
+
+    return issues + [GuardrailIssue(source, problem) for problem in problems]
+
+
 def validate_search_catalog(search_data: dict[str, Any]) -> list[GuardrailIssue]:
     """What the schema cannot say about a search model: identity, pinning and the runtime that loads it."""
     issues: list[GuardrailIssue] = []

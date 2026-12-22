@@ -141,3 +141,29 @@ and SHA-256 are present, and the runtime family is `litert-lm`.
 
 The app reads `generated/search_model_catalog.json`. A release made after this file existed carries
 it as the optional `search` catalogue, and promoting that release declares `litert-lm` on the channel.
+
+## Photo text models
+
+`catalog/photo_text.yaml` lists the three models that read text in a photo
+([scribekey#3087](https://github.com/scribekey-app/scribekey/issues/3087)): one finds the lines, one
+reads them and one tells which way up a page is. The recogniser's characters are in
+`assets/photo-text/`; the app ships that file, and downloads the models.
+
+No release or channel carries `generated/photo_text_manifest.json`. The app does not read it yet.
+
+`scribekey-models validate` checks that there is one model per role, that each has a download from
+its pinned upstream commit, and that the dictionary matches its SHA-256 and entry count and
+came from the pinned recogniser.
+
+The downloads come from PaddlePaddle's own repositories. To add ScribeKey copies, someone who can
+write to the [scribekey](https://huggingface.co/scribekey) organisation on Hugging Face:
+
+1. Downloads each `downloadUrl` and checks its SHA-256 against the catalogue.
+2. Uploads the three files under their `fileName`, with the Apache-2.0 licence and a card that links
+   each source, to one public repository.
+3. Puts each copy's URL, at the upload's 40-character commit, in `downloadUrl`, and moves the
+   PaddlePaddle URL to `downloadUrls` as the fallback.
+4. Runs `scribekey-models generate`, then `scribekey-models validate`.
+
+Whoever adds this manifest to a release also adds it to the source checks in
+`src/scribekey_models/health.py`, which only read catalogues that a channel carries.
