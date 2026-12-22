@@ -290,6 +290,19 @@ def _put_path(path: list[str], value: Any) -> dict[str, Any]:
     return result
 
 
+_OPENAI_FAMILY_PROVIDERS: frozenset[str] = frozenset({"openai", "azure", "foundry"})
+_OPENAI_RESPONSES_ONLY_PREFIXES: tuple[str, ...] = ("gpt-", "o1-", "o3-", "o4-", "codex-")
+_UNSUPPORTED_OPENAI_EFFORTS: dict[str, frozenset[str]] = {
+    "gpt-6-astra": frozenset({"none"}),
+}
+
+
+def _unsupported_reasoning_efforts(provider: str, model_id: str) -> frozenset[str]:
+    if provider not in _OPENAI_FAMILY_PROVIDERS:
+        return frozenset()
+    return _UNSUPPORTED_OPENAI_EFFORTS.get(model_id, frozenset())
+
+
 # Models whose lowest thinking setting differs from the standard toggle/effort rules.
 _PROTOCOL_MODEL_REASONING_FLOORS: dict[tuple[str, str], dict[str, Any]] = {
     # Claude Sonnet 5.5 rejects thinking.type="disabled" (HTTP 400); between_tools disables
@@ -312,6 +325,8 @@ def _reasoning_floor(
     protocol: dict[str, Any],
     allowed_efforts: Collection[str] | None = None,
     model_id: str | None = None,
+    *,
+    provider: str = "",
 ) -> dict[str, Any] | None:
     if model_id is not None:
         override = _PROTOCOL_MODEL_REASONING_FLOORS.get((protocol.get("name", ""), model_id))
@@ -327,7 +342,8 @@ def _reasoning_floor(
     path = protocol.get("reasoningEffortPath")
     if not effort or not path:
         return None
-    values = effort.get("values", [])
+    unsupported = _unsupported_reasoning_efforts(provider, model_id or "")
+    values = [value for value in effort.get("values", []) if value not in unsupported]
     if allowed_efforts is not None:
         values = [value for value in values if value in allowed_efforts]
     priority = ["none", "minimal", "low", "medium", "high", "xhigh", "max", "adaptive"]
@@ -357,7 +373,11 @@ def _protocol_config(name: str, provider_config: dict[str, Any]) -> dict[str, An
 
 
 def _is_openai_responses_only_model(provider: str, model_id: str) -> bool:
-    return provider == "openai" and (model_id.endswith("-pro") or "-codex" in model_id)
+    return (
+        provider in _OPENAI_FAMILY_PROVIDERS
+        and model_id.startswith(_OPENAI_RESPONSES_ONLY_PREFIXES)
+        and (model_id.endswith("-pro") or "codex" in model_id)
+    )
 
 
 def _model_protocol(
@@ -503,7 +523,11 @@ def generate_cloud_models(
                     else None
                 )
                 floor = _reasoning_floor(
-                    model, model_protocol, allowed_efforts=allowed_efforts, model_id=model_id
+                    model,
+                    model_protocol,
+                    allowed_efforts=allowed_efforts,
+                    model_id=model_id,
+                    provider=provider_config["modelsDevId"],
                 )
                 if floor is not None and any(
                     _path_is_rejected(path, rejected) for path in _payload_paths(floor)
@@ -545,6 +569,13 @@ def validate_cloud_models(data: dict[str, Any]) -> list[str]:
             ):
                 problems.append(
                     f"{provider}.{model}: Responses-only OpenAI model must not use openai-chat-completions or text=true"
+                )
+            reasoning_off = profile.get("reasoningOff")
+            if isinstance(reasoning_off, dict) and reasoning_off.get(
+                "reasoning_effort"
+            ) in _unsupported_reasoning_efforts(provider, model):
+                problems.append(
+                    f"{provider}.{model}: reasoningOff must not use unsupported reasoning_effort '{reasoning_off['reasoning_effort']}'"
                 )
             if profile.get("text") is True and (
                 profile.get("protocol") not in {"openai-chat-completions", "anthropic-messages"}
