@@ -1,11 +1,11 @@
 schema_version: 1
 channels:
   qa:
-    targetRelease: 2026.12.1
-    sequence: 12
-    issuedAt: '2026-12-11T04:07:54Z'
-    notes: Adds the notes capability (LFM2.5 1.2B, Qwen3.5 2B) and the search capability
-      (EmbeddingGemma 2 text 270M).
+    targetRelease: 2026.12.5
+    sequence: 13
+    issuedAt: '2026-12-23T01:51:20Z'
+    notes: QA channel only, for the 1.5.0 device pass. Matches the catalogue bundled
+      in the app.
     compatibility:
       minAndroidApiLevel: 28
       minAppVersionCode: 22
@@ -19,6 +19,7 @@ channels:
       - speech-model-catalog
       - cleanup-model-catalog
       - speaker-diarization-manifest
+      - cloud-model-profiles
   stable:
     targetRelease: 2026.12.5
     sequence: 11
