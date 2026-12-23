@@ -39,7 +39,7 @@ production:
   deterministicDecoding: true
   samplerSeed: 42
   license: ScribeKey Fast + LFM v1.0
-  attribution: ScribeKey Fast by ScribeKey. Keep this model name and publisher credit in model selectors and documentation. Derived from Sotto by juanquivilla (MIT) and LFM2.5-350M-Base by Liquid AI (LFM Open License v1.0).
+  attribution: ScribeKey Fast by ScribeKey. Derived from Sotto by juanquivilla (MIT) and LFM2.5-350M-Base by Liquid AI (LFM Open License v1.0).
   licenseUrl: https://huggingface.co/scribekey/scribekey-cleanup-fast-GGUF/blob/4b3dce49913c15f6341393728b592a220c370efb/ADDITIONAL_TERMS.md
   privacyDisclosure: Transcript text stays on this device.
   # Recorded twice at the pinned runtime; identical runs.
