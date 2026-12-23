@@ -94,9 +94,52 @@
           "licenseUrl": {
             "type": "string",
             "format": "uri"
+          },
+          "info": {
+            "type": "object",
+            "properties": {
+              "displayName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceModel": {
+                "type": "string",
+                "minLength": 1
+              },
+              "paramsBadge": {
+                "type": "string",
+                "minLength": 1
+              },
+              "architecture": {
+                "type": "string",
+                "minLength": 1
+              },
+              "languages": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
           }
         }
       }
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bestFor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attribution": {
+      "type": "string",
+      "minLength": 1
     }
   }
 }
