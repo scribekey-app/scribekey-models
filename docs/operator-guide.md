@@ -5,7 +5,7 @@ This document describes the publication authority, promotion workflow, and trust
 ## Architecture Overview
 
 1. **Canonical Metadata (`catalog/`)**:
-   Human-edited specifications describing supported speech, cleanup, notes, search, diarization, and photo text models, plus pinned provider metadata snapshots such as models.dev. All model asset URLs must pin immutable revisions (e.g. 40-character commit hashes on Hugging Face; no moving references like `main` or `latest`).
+   Human-edited specifications describing supported speech, cleanup, notes, search, diarization, photo text, and voice isolation models, plus pinned provider metadata snapshots such as models.dev. All model asset URLs must pin immutable revisions (e.g. 40-character commit hashes on Hugging Face; no moving references like `main` or `latest`).
 2. **Deterministic Outputs (`generated/`)**:
    Derived JSON catalogues and channel manifests. Generated outputs are strictly deterministic and reproducible.
 3. **Immutable Releases (`catalog/releases/`, `generated/releases/`)**:

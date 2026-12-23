@@ -167,3 +167,25 @@ write to the [scribekey](https://huggingface.co/scribekey) organisation on Huggi
 
 Whoever adds this manifest to a release also adds it to the source checks in
 `src/scribekey_models/health.py`, which only read catalogues that a channel carries.
+
+## Voice isolation models
+
+`catalog/voice_isolation.yaml` lists the two VoxLock files behind the app's Voice isolation toggle.
+It is a test-build feature: VoxLock failed the
+[voice isolation gate](https://github.com/scribekey-app/scribekey-model-research/blob/main/docs/research/2026-12-22-voice-isolation-gate/README.md),
+so no release or channel carries `generated/voice_isolation_manifest.json`. The app bundles a copy of
+that file as `app/src/main/assets/voice_isolation_manifest.json`.
+
+Both `downloadUrl` fields are `null` until ScribeKey has its own copy, and the app shows "Not in
+catalogue yet". The app must not download from the author's personal repository. To add the copy,
+someone who can write to the [scribekey](https://huggingface.co/scribekey) organisation on Hugging Face:
+
+1. Downloads `sourceArchive` and checks its SHA-256, then checks both extracted files the same way.
+2. Uploads `enroll.onnx` and `chunk_int8.onnx` to the public repository
+   `scribekey/sherpa-onnx-voxlock-int8`, with the `LICENSE` and `NOTICE` from
+   [arbazsiddiqui/voxlock](https://huggingface.co/arbazsiddiqui/voxlock) and a card that links the source.
+3. Sets each `downloadUrl` to that file's address at the upload's 40-character commit.
+4. Runs `scribekey-models generate` and `scribekey-models validate`, then copies the generated file
+   over the app's.
+
+`scribekey-models validate` accepts only that repository, at one commit for both files.
