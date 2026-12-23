@@ -1844,6 +1844,47 @@ def validate_photo_text_catalog(data: dict[str, Any], root: Path) -> list[Guardr
     return issues + [GuardrailIssue(source, problem) for problem in problems]
 
 
+VOICE_ISOLATION_ROLES = ("ENROLL", "CHUNK")
+VOICE_ISOLATION_COPY_RE = re.compile(
+    r"https://huggingface\.co/scribekey/sherpa-onnx-voxlock-int8/resolve/([0-9a-f]{40})/([^/]+)"
+)
+
+
+def validate_voice_isolation_catalog(data: dict[str, Any]) -> list[GuardrailIssue]:
+    """Both files download from one commit of ScribeKey's own copy, or neither downloads yet."""
+    problems: list[str] = []
+    models = data["models"]
+    if sorted(model["role"] for model in models) != sorted(VOICE_ISOLATION_ROLES):
+        problems.append(
+            f"Voice isolation needs exactly one model for each of {VOICE_ISOLATION_ROLES}"
+        )
+    if len({model["sha256"] for model in models}) != len(models):
+        problems.append("Voice isolation models must be different files")
+
+    commits: set[str | None] = set()
+    for model in models:
+        role, name, url = model["role"], model["fileName"], model["downloadUrl"]
+        if not _is_safe_filename(name) or not name.endswith(".onnx"):
+            problems.append(f"Voice isolation model '{role}' has unsafe install path '{name}'")
+        if model["licenseId"] not in PERMISSIVE_LICENSES:
+            problems.append(
+                f"Voice isolation model '{role}' licence '{model['licenseId']}' is not permissive"
+            )
+        copy = VOICE_ISOLATION_COPY_RE.fullmatch(url) if url is not None else None
+        commits.add(copy.group(1) if copy else None)
+        if url is not None and (copy is None or copy.group(2) != name):
+            problems.append(
+                f"Voice isolation model '{role}' must download {name} from a pinned commit of "
+                f"ScribeKey's copy, got {url}"
+            )
+    if len(commits) != 1:
+        problems.append(
+            "Voice isolation models must both come from one commit, or neither download"
+        )
+
+    return [GuardrailIssue("catalog/voice_isolation.yaml", problem) for problem in problems]
+
+
 def validate_search_catalog(search_data: dict[str, Any]) -> list[GuardrailIssue]:
     """What the schema cannot say about a search model: identity, pinning and the runtime that loads it."""
     issues: list[GuardrailIssue] = []

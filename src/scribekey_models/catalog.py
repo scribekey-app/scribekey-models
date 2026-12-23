@@ -32,6 +32,7 @@ from scribekey_models.guardrails import (
     validate_speech_accuracy,
     validate_speech_mac,
     validate_speech_translation_pairs,
+    validate_voice_isolation_catalog,
 )
 from scribekey_models.promotion import build_channel_distribution_manifest
 
@@ -65,6 +66,10 @@ def load_diarization_catalog_data() -> dict[str, Any]:
 
 def load_photo_text_catalog_data() -> dict[str, Any]:
     return _load_yaml(CATALOG_DIR / "photo_text.yaml")
+
+
+def load_voice_isolation_catalog_data() -> dict[str, Any]:
+    return _load_yaml(CATALOG_DIR / "voice_isolation.yaml")
 
 
 def load_cleanup_catalog_data() -> dict[str, Any]:
@@ -921,6 +926,12 @@ def generate_photo_text_manifest() -> dict[str, Any]:
     return {key: value for key, value in raw.items() if key != "schema_version"}
 
 
+def generate_voice_isolation_manifest() -> dict[str, Any]:
+    """The Voice isolation files, in the shape the app bundles. No release carries this file."""
+    raw = load_voice_isolation_catalog_data()
+    return {key: value for key, value in raw.items() if key != "schema_version"}
+
+
 def _cleanup_entry(model: dict[str, Any]) -> dict[str, Any]:
     return {
         "modelId": model["modelId"],
@@ -1056,6 +1067,11 @@ def _generate_artifacts(releases: dict[str, dict[str, Any]]) -> list[GenerationA
     artifacts.append(
         GenerationArtifact("photo_text_manifest.json", _render_json(generate_photo_text_manifest()))
     )
+    artifacts.append(
+        GenerationArtifact(
+            "voice_isolation_manifest.json", _render_json(generate_voice_isolation_manifest())
+        )
+    )
 
     # Release manifests are derived metadata. The catalogue files below each release are
     # deliberately NOT generated here: `release create` freezes them once and validation checks
@@ -1117,6 +1133,7 @@ def validate() -> list[ValidationIssue]:
         (CATALOG_DIR / "cleanup.yaml", SCHEMA_DIR / "cleanup.schema.json"),
         (CATALOG_DIR / "diarization.yaml", SCHEMA_DIR / "diarization.schema.json"),
         (CATALOG_DIR / "photo_text.yaml", SCHEMA_DIR / "photo_text.schema.json"),
+        (CATALOG_DIR / "voice_isolation.yaml", SCHEMA_DIR / "voice_isolation.schema.json"),
         (CATALOG_DIR / "notes.yaml", SCHEMA_DIR / "notes.schema.json"),
         (CATALOG_DIR / "search.yaml", SCHEMA_DIR / "search.schema.json"),
     ]
@@ -1212,6 +1229,9 @@ def validate() -> list[ValidationIssue]:
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
     for g_issue in validate_photo_text_catalog(sources[CATALOG_DIR / "photo_text.yaml"], ROOT):
+        issues.append(ValidationIssue(g_issue.source, g_issue.message))
+
+    for g_issue in validate_voice_isolation_catalog(sources[CATALOG_DIR / "voice_isolation.yaml"]):
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
     for g_issue in validate_release_safety(ROOT):

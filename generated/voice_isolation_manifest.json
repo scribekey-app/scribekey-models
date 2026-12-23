@@ -1,0 +1,38 @@
+{
+  "packageId": "voxlock-int8",
+  "runtime": {
+    "name": "sherpa-onnx",
+    "version": "2.0.2"
+  },
+  "sourceArchive": {
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speech-enhancement-models/sherpa-onnx-voxlock-int8.tar.bz2",
+    "sizeBytes": 72508647,
+    "sha256": "bcb947f9e8676d3e963f6048b0088505c84f0843bfdc88cb26dde3264d81570b",
+    "licenseId": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0"
+  },
+  "models": [
+    {
+      "role": "ENROLL",
+      "fileName": "enroll.onnx",
+      "downloadUrl": "https://huggingface.co/scribekey/sherpa-onnx-voxlock-int8/resolve/66f186a1086f90a43b20a15ef61e360c406f0415/enroll.onnx",
+      "sizeBytes": 12476014,
+      "sha256": "5d06048c156bb8cd422d29848e6d38fb26a7b39f6f7fd92eccf2a6ed1ce003c6",
+      "sourceRepository": "k2-fsa/sherpa-onnx/speech-enhancement-models",
+      "sourceRevision": "sherpa-onnx-voxlock-int8.tar.bz2",
+      "licenseId": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    {
+      "role": "CHUNK",
+      "fileName": "chunk_int8.onnx",
+      "downloadUrl": "https://huggingface.co/scribekey/sherpa-onnx-voxlock-int8/resolve/66f186a1086f90a43b20a15ef61e360c406f0415/chunk_int8.onnx",
+      "sizeBytes": 66608910,
+      "sha256": "df61a9d0062b0adbcf1182302b1eb8b815f15ac47ea4923e8e164c1aff64121d",
+      "sourceRepository": "k2-fsa/sherpa-onnx/speech-enhancement-models",
+      "sourceRevision": "sherpa-onnx-voxlock-int8.tar.bz2",
+      "licenseId": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  ]
+}
