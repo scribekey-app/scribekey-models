@@ -176,9 +176,9 @@ It is a test-build feature: VoxLock failed the
 so no release or channel carries `generated/voice_isolation_manifest.json`. The app bundles a copy of
 that file as `app/src/main/assets/voice_isolation_manifest.json`.
 
-Both `downloadUrl` fields are `null` until ScribeKey has its own copy, and the app shows "Not in
-catalogue yet". The app must not download from the author's personal repository. To add the copy,
-someone who can write to the [scribekey](https://huggingface.co/scribekey) organisation on Hugging Face:
+Both files download from ScribeKey's own copy, never from the author's personal repository. While
+the `downloadUrl` fields are `null`, the app shows "Not in catalogue yet". To replace the copy, someone
+who can write to the [scribekey](https://huggingface.co/scribekey) organisation on Hugging Face:
 
 1. Downloads `sourceArchive` and checks its SHA-256, then checks both extracted files the same way.
 2. Uploads `enroll.onnx` and `chunk_int8.onnx` to the public repository
