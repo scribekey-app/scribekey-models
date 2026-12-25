@@ -32,6 +32,13 @@ def test_the_committed_catalogue_is_valid_and_generated() -> None:
     assert sum(model["sizeBytes"] for model in generated["models"]) == 79_084_924
 
 
+def test_the_manifest_credits_the_author_and_says_what_the_model_is() -> None:
+    manifest = catalog.generate_voice_isolation_manifest()
+    for credited in ("Arbaz Siddiqui", "Ke Zhang", "WeSpeaker"):
+        assert credited in manifest["attribution"]
+    assert manifest["info"]["languages"] == "English"
+
+
 def test_both_files_may_come_from_one_commit_of_the_scribekey_copy() -> None:
     assert _messages(_hosted()) == ""
 

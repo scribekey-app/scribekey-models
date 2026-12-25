@@ -1,5 +1,15 @@
 {
   "packageId": "voxlock-int8",
+  "displayName": "VoxLock",
+  "bestFor": "Filters out other voices",
+  "description": "Keeps your voice and removes other voices before dictation is transcribed. Runs on your phone.",
+  "attribution": "VoxLock by Arbaz Siddiqui, fine-tuned from the REAL-TSE baseline trained by Ke Zhang, with WeSpeaker's ECAPA model. int8 build from sherpa-onnx.",
+  "info": {
+    "sourceModel": "arbazsiddiqui/voxlock",
+    "paramsBadge": "27M",
+    "architecture": "BSRNN",
+    "languages": "English"
+  },
   "runtime": {
     "name": "sherpa-onnx",
     "version": "2.0.2"

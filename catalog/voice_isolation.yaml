@@ -3,6 +3,19 @@
 # (docs/research/2026-12-22-voice-isolation-gate), so it is for trying in test builds, not for Play.
 schema_version: 1
 packageId: voxlock-int8
+# Facts from https://huggingface.co/arbazsiddiqui/voxlock at 1df3074af3359070ec1c08d9627f3a28d711b9b9, and
+# its NOTICE. It states no phone memory need, so neither does this entry.
+displayName: VoxLock
+bestFor: Filters out other voices
+description: Keeps your voice and removes other voices before dictation is transcribed. Runs on your phone.
+attribution: >-
+  VoxLock by Arbaz Siddiqui, fine-tuned from the REAL-TSE baseline trained by Ke Zhang,
+  with WeSpeaker's ECAPA model. int8 build from sherpa-onnx.
+info:
+  sourceModel: arbazsiddiqui/voxlock
+  paramsBadge: 27M
+  architecture: BSRNN
+  languages: English
 runtime:
   name: sherpa-onnx
   version: "2.0.2"

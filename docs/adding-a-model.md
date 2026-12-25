@@ -168,6 +168,17 @@ write to the [scribekey](https://huggingface.co/scribekey) organisation on Huggi
 Whoever adds this manifest to a release also adds it to the source checks in
 `src/scribekey_models/health.py`, which only read catalogues that a channel carries.
 
+## Speaker models
+
+`catalog/diarization.yaml` lists the two files behind speaker labels. `displayName`, `bestFor`,
+`description`, `attribution` and each file's `info` hold what the model's own page states, for the
+app's model card and its i button. A fact the page does not state is left out.
+
+They are not in `generated/speaker_diarization_manifest.json` yet. The Android and
+Mac readers both reject unknown keys, so an app that bundled the new file could not read its speaker
+model. Once both apps accept them, add them to `generate_diarization_manifest` and update
+`test_speaker_facts_stay_out_of_the_manifest`.
+
 ## Voice isolation models
 
 `catalog/voice_isolation.yaml` lists the two VoxLock files behind the app's Voice isolation toggle.
@@ -177,7 +188,8 @@ so no release or channel carries `generated/voice_isolation_manifest.json`. The 
 that file as `app/src/main/assets/voice_isolation_manifest.json`.
 
 Both files download from ScribeKey's own copy, never from the author's personal repository. While
-the `downloadUrl` fields are `null`, the app shows "Not in catalogue yet". To replace the copy, someone
+the `downloadUrl` fields are `null`, the app shows "Not in catalogue yet". `displayName`, `bestFor`,
+`description`, `attribution` and `info` describe the model on its card, from its own page. To replace the copy, someone
 who can write to the [scribekey](https://huggingface.co/scribekey) organisation on Hugging Face:
 
 1. Downloads `sourceArchive` and checks its SHA-256, then checks both extracted files the same way.
