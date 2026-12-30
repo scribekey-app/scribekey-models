@@ -49,11 +49,12 @@ jobs:
         if: steps.open.outputs.count == '0'
         with:
           python-version: "3.12"
-          cache: pip
 
       - name: Install dependencies
         if: steps.open.outputs.count == '0'
-        run: python -m pip install -e '.[dev]'
+        run: |
+          python -m pip install uv==0.13.1
+          uv sync --locked --extra dev
 
       - name: Refresh cloud model profiles
         id: refresh
@@ -61,7 +62,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -d app-checkout ]; then export SCRIBEKEY_APP_DIR="$PWD/app-checkout"; fi
-          scribekey-models cloud refresh | tee "$RUNNER_TEMP/cloud-refresh-summary.md"
+          uv run --no-sync scribekey-models cloud refresh | tee "$RUNNER_TEMP/cloud-refresh-summary.md"
           if git diff --quiet -- catalog/models_dev_snapshot.json generated/cloud_models.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
@@ -74,11 +75,11 @@ jobs:
         if: steps.open.outputs.count == '0' && steps.refresh.outputs.changed == 'true'
         run: |
           set -euo pipefail
-          scribekey-models generate --check
-          scribekey-models validate
-          scribekey-models check-drift --channel stable
-          scribekey-models cloud check-tiers --max-age-days 14 --warn-on-stale
-          pytest -q
+          uv run --no-sync scribekey-models generate --check
+          uv run --no-sync scribekey-models validate
+          uv run --no-sync scribekey-models check-drift --channel stable
+          uv run --no-sync scribekey-models cloud check-tiers --max-age-days 14 --warn-on-stale
+          uv run --no-sync pytest -q
           cat <<'EOF' >> "$RUNNER_TEMP/cloud-refresh-summary.md"
 
           ## Validation
