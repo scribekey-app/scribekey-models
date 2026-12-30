@@ -67,9 +67,16 @@ no pinned offline exports for them.
   digits from numerals and individual spoken digit words, including digits attached to letters.
   The order-only metric is eligible when counts match.
 - Entity recall requires a contiguous match. The ordinary-word and split/join checks look for
-  the annotated neighbour in the aligned region. Correction retention requires the annotated
-  final phrase as a suffix. Lost ending flags a truncated prefix or deletion of the last
-  reference word.
+  the annotated neighbour in the aligned region. `correction_retained` checks the annotated
+  suffix using the same word tokenizer as WER. Lost ending flags a truncated prefix or deletion
+  of the last reference word.
+- Reports with `scorer_revision: 2` also include `correction_reading_retained`. It matches the
+  full annotated suffix as ordered, whitespace-delimited tokens, ignoring case and terminal
+  periods, question marks and exclamation marks. Standalone English digit words from zero to nine
+  match their single-character ASCII numerals. It keeps punctuation inside the suffix, including
+  signs and decimal points, and rejects a suffix immediately preceded by `not`, `don't`, or
+  `never`. Both correction metrics use one trial per successfully decoded correction clip and
+  appear in the per-arm, split and paired summaries.
 - Decode errors count against attempted clips and are excluded from text metrics. Empty speech
   and non-speech with text are reported separately. The scorer refuses missing or duplicate
   rows and missing or changed audio. Measured empty results and explicit decode-error rows
@@ -94,6 +101,11 @@ no pinned offline exports for them.
 
 For a bounded check, add `--groups vale correction chunk quiet digits boundary` to replay.
 The scorer requires every clip in every selected group for each supported arm.
+
+Rescoring the saved synthetic offline Parakeet Unified run after its original evaluation
+produced 2/6 exact and 6/6 reading-equivalent corrections in each arm (greedy, beam off and beam
+on). The four changed readings end in `set it to 5` where the annotation reads `set it to five`.
+The arms share the same six evaluation clips. The original evaluation used the exact metric.
 
 ## Bounded Zipformer host result
 

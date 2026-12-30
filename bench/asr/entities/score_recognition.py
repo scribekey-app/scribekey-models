@@ -16,6 +16,7 @@ GREEDY = "greedy-off"
 OFF = "beam-off"
 ON = "beam-on"
 ARMS = (GREEDY, OFF, ON)
+SCORER_REVISION = 2
 MODELS = {
     "parakeet-unified-0.6b": {},
     "parakeet-unified-0.6b-streaming-560ms": {
@@ -47,6 +48,23 @@ def digits(tokens):
         for token in tokens
         for digit in (NUMBER_WORDS[token] if token in NUMBER_WORDS else re.findall(r"[0-9]", token))
     ]
+
+
+def correction_reading_matches(text, correction):
+    # Keep punctuation within the suffix so a sign or decimal cannot disappear.
+    tokens, expected = (
+        unicodedata.normalize("NFC", phrase).lower().rstrip().rstrip(".!?").split()
+        for phrase in (text, correction)
+    )
+    start = len(tokens) - len(expected)
+    if not expected or start < 0:
+        return False
+    if start and tokens[start - 1] in {"not", "don't", "don’t", "never"}:
+        return False
+    return all(
+        NUMBER_WORDS.get(actual, actual) == NUMBER_WORDS.get(target, target)
+        for actual, target in zip(tokens[start:], expected, strict=True)
+    )
 
 
 def phrase_starts(tokens, phrase):
@@ -156,6 +174,10 @@ def score_clip(clip, row):
     if "correction" in clip:
         correction = words(clip["correction"])
         result["correction_retained"] = (int(hyp[-len(correction) :] == correction), 1)
+        result["correction_reading_retained"] = (
+            int(correction_reading_matches(row["text"], clip["correction"])),
+            1,
+        )
     tokens, starts, durations = (row.get(key, []) for key in ("tokens", "starts", "durations"))
     missing = not starts and bool(hyp)
     result["missing_word_starts"] = (int(missing), int(bool(hyp)))
@@ -255,7 +277,11 @@ def summarize(clips, rows, supported):
                 c, d = scored[ON][clip_id].get(key, (0, 0))
                 if b and d:
                     delta = c * b - a * d
-                    if key in {"entity_recall", "correction_retained"}:
+                    if key in {
+                        "entity_recall",
+                        "correction_retained",
+                        "correction_reading_retained",
+                    }:
                         delta *= -1
                     outcomes["wins" if delta < 0 else "losses" if delta > 0 else "ties"] += 1
                     group = groups[clip["group"]]
@@ -304,6 +330,7 @@ def score_run(manifest_path, run):
         strata[(clip["speaker"], clip["condition"])].append(clip)
         splits[clip["split"]].append(clip)
     return {
+        "scorer_revision": SCORER_REVISION,
         "model": run["model"],
         "manifest_sha256": run["manifest_sha256"],
         "selected_groups": run["groups"],

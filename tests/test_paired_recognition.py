@@ -90,6 +90,46 @@ def test_deliberate_recognition_failures():
     assert score_clip({"ref": "", "frames": RATE}, row)["non_speech_with_text"] == (1, 1)
 
 
+@pytest.mark.parametrize(
+    ("text", "exact", "reading"),
+    [
+        ("Set it to nine. Sorry, set it to five.", 1, 1),
+        ("Set it to 9. Sorry, SET IT TO 5!", 0, 1),
+        ("Set it to four", 0, 0),
+        ("Set it to", 0, 0),
+        ("Set it to five. Sorry, set it to four.", 0, 0),
+        ("Set it to 55", 0, 0),
+        ("Set it to 5 5", 0, 0),
+        ("Set it to not 5", 0, 0),
+        ("Do not set it to five", 1, 0),
+        ("Set it to -five", 1, 0),
+        ("Set it to +5", 0, 0),
+        ("Set it to −5", 0, 0),
+        ("Set it to 5.0", 0, 0),
+        ("Set it to .5", 0, 0),
+        ("It to five", 0, 0),
+        ("Set it to five please", 0, 0),
+        ("", 0, 0),
+    ],
+)
+def test_numeric_correction_requires_complete_final_phrase(text, exact, reading):
+    clip = dict(GROUPS["correction"][1][0], frames=RATE)
+    result = score_clip(clip, {"status": "ok", "text": text})
+    assert result["correction_retained"] == (exact, 1)
+    assert result["correction_reading_retained"] == (reading, 1)
+
+
+@pytest.mark.parametrize(
+    ("text", "retained"),
+    [("Use the East Gate. No, use the WEST gate?", 1), ("Use the east gate.", 0)],
+)
+def test_direction_correction_requires_final_direction(text, retained):
+    clip = dict(GROUPS["correction"][1][1], frames=RATE)
+    result = score_clip(clip, {"status": "ok", "text": text})
+    assert result["correction_retained"] == (retained, 1)
+    assert result["correction_reading_retained"] == (retained, 1)
+
+
 def test_lexical_spans_and_timestamp_states():
     row = {
         "status": "ok",
@@ -174,6 +214,60 @@ def inputs(tmp_path):
         ],
     }
     return path, run
+
+
+def test_offline_correction_reading_report(inputs):
+    path, run = inputs
+    manifest = json.loads(path.read_text())
+    template = manifest["clips"][0]
+    del template["entity"]
+    _, (numeric, direction) = GROUPS["correction"]
+    cases = [(numeric, "Set it to nine sorry set it to 5.")] * 4 + [
+        (direction, "Use the east gate. No, use the west gate.")
+    ] * 2
+    manifest["clips"] = [
+        dict(
+            template, id=str(i), group="correction", ref=case["ref"], correction=case["correction"]
+        )
+        for i, (case, _) in enumerate(cases)
+    ]
+    path.write_text(json.dumps(manifest))
+    run.update(
+        model="parakeet-unified-0.6b",
+        manifest_sha256=digest(path),
+        rows=[
+            {"id": str(i), "arm": arm, "status": "ok", "sha256": template["sha256"], "text": text}
+            for i, (_, text) in enumerate(cases)
+            for arm in ARMS
+        ],
+    )
+    report = score_run(path, run)
+    assert report["scorer_revision"] == 2
+    evaluation = report["by_split"]["evaluation"]
+    assert report["overall"] == evaluation
+    for arm in ARMS:
+        metrics = evaluation["arms"][arm]["metrics"]
+        assert metrics["correction_retained"] == {"numerator": 2, "denominator": 6, "rate": 2 / 6}
+        assert metrics["correction_reading_retained"] == {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1,
+        }
+        assert metrics["wer"]["numerator"] == 4
+    for metric, retained in (("correction_retained", 2), ("correction_reading_retained", 6)):
+        pair = evaluation["paired_beam"][metric]
+        assert pair["off"] == pair["on"] == [retained, 6]
+        assert (pair["wins"], pair["losses"], pair["ties"]) == (0, 0, 6)
+
+    rows = {(row["id"], row["arm"]): row for row in run["rows"]}
+    rows["0", OFF]["text"] = "Set it to 4"
+    rows["1", OFF]["text"] = "Set it to 4"
+    rows["0", ON].update(status="decode_error", error="synthetic")
+    evaluation = score_run(path, run)["by_split"]["evaluation"]
+    pair = evaluation["paired_beam"]["correction_reading_retained"]
+    assert pair["off"] == [4, 5]
+    assert pair["on"] == [5, 5]
+    assert (pair["wins"], pair["losses"], pair["ties"]) == (1, 0, 4)
 
 
 def test_offline_pairing_and_unsupported_routes(inputs):
