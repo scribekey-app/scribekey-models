@@ -80,7 +80,7 @@ def main():
         refs = [norm(r["ref"]) for r in rows]
         texts = [hyps[r["id"]]["hyp"] for r in rows]
         errs, words = [], []
-        for ref, hyp in zip(refs, texts):
+        for ref, hyp in zip(refs, texts, strict=True):
             m = jiwer.process_words(ref, norm(hyp) or "<empty>")
             errs.append(m.substitutions + m.deletions + m.insertions)
             words.append(len(ref.split()))
@@ -92,12 +92,12 @@ def main():
             else []
             for r in rows
         ]
-        hit = [sum(key(e) in spans(t) for e in es) for es, t in zip(ents, texts)]
+        hit = [sum(key(e) in spans(t) for e in es) for es, t in zip(ents, texts, strict=True)]
         forced = None
         if clip_set == "entities":  # hint-list terms written although never said
             forced = sum(
                 sum(key(t) in spans(text) for t in hyps[r["id"]]["hints"] if t not in r["terms"])
-                for r, text in zip(rows, texts)
+                for r, text in zip(rows, texts, strict=True)
             )
         audio = sum(r["seconds"] for r in rows)
         decode = sum(hyps[r["id"]]["decodeSeconds"] for r in rows)
@@ -117,7 +117,7 @@ def main():
             "rtfx": round(audio / decode, 1),
             "peakMb": peak_mb(timefile),
             "languagePrefix": sum(t.lower().startswith("language ") for t in texts),
-            "bad": sum(e / max(w, 1) >= 0.5 for e, w in zip(errs, words)),
+            "bad": sum(e / max(w, 1) >= 0.5 for e, w in zip(errs, words, strict=True)),
         }
 
     result = {"baseline": BASELINE, "sets": {}}

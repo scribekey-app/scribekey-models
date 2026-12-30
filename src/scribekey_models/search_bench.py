@@ -95,7 +95,7 @@ def query_prompt(text: str) -> str:
 def passage_prompt(title: str | None, text: str) -> str:
     """Format a passage using production EmbeddingPrompt.passage."""
     trimmed = (title or "").strip()[:MAX_TITLE_CHARS]
-    shown = trimmed if trimmed else "none"
+    shown = trimmed or "none"
     return f"title: {shown} | text: {text}"
 
 
@@ -693,7 +693,7 @@ def sweep_fusion_thresholds(
 def recommend_fusion_threshold(sweep_rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
     """Select the highest-F1 (TAU, DELTA) pair with off-topic FP rate <= 15% (or lowest FP)."""
     eligible = [r for r in sweep_rows if r["offTopicFpRate"] <= 0.15]
-    pool = eligible if eligible else list(sweep_rows)
+    pool = eligible or list(sweep_rows)
     return max(
         pool,
         key=lambda r: (

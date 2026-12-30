@@ -35,7 +35,7 @@ for js in sorted(glob.glob(f"{data_root}/clips/*.json")):
         hyps = []
         secs = []
         tm = 0.0
-        for i, r in enumerate(rows):
+        for i, _r in enumerate(rows):
             x = pool[i]
             if cond != "clean":
                 b = np.zeros_like(x)

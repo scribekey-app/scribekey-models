@@ -34,6 +34,7 @@ import time
 import unicodedata
 import urllib.request
 from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -394,20 +395,20 @@ def detect_same_frame_hotword_repeats(
     return repeat_copies
 
 
-_NORMALIZER_CACHE: Any = None
+@cache
+def _english_normalizer() -> Any:
+    try:
+        from whisper_normalizer.english import EnglishTextNormalizer
+
+        return EnglishTextNormalizer()
+    except ImportError:
+        return None
 
 
 def normalize_english(text: str) -> str:
-    global _NORMALIZER_CACHE
-    if _NORMALIZER_CACHE is None:
-        try:
-            from whisper_normalizer.english import EnglishTextNormalizer
-
-            _NORMALIZER_CACHE = EnglishTextNormalizer()
-        except ImportError:
-            _NORMALIZER_CACHE = False
-    if _NORMALIZER_CACHE:
-        return str(_NORMALIZER_CACHE(text))
+    normalizer = _english_normalizer()
+    if normalizer is not None:
+        return str(normalizer(text))
     cleaned = re.sub(r"[^\w\s']", " ", text.lower())
     return _WHITESPACE_RE.sub(" ", cleaned).strip()
 
@@ -1214,7 +1215,7 @@ def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
                             chunk_ms=chunk_ms,
                             hotwords=hw_str,
                         )
-                        repeat_candidates = hw_list if hw_list else row["terms"]
+                        repeat_candidates = hw_list or row["terms"]
                         rep_hw = detect_repeated_phrases(
                             decoded["hyp"], row["ref"], repeat_candidates
                         )

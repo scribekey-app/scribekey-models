@@ -1308,10 +1308,7 @@ def _is_safe_relative_path(path: str) -> bool:
     if not path or "\0" in path or "\\" in path or path.startswith(("/", "./")):
         return False
     parts = path.split("/")
-    for part in parts:
-        if part in ("", ".", ".."):
-            return False
-    return True
+    return all(part not in ("", ".", "..") for part in parts)
 
 
 def _is_safe_filename(name: str) -> bool:

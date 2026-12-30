@@ -133,12 +133,12 @@ def load_app_defaults(app_dir: str | None) -> dict[str, list[str]]:
     registry = Path(app_dir) / APP_REGISTRY
     source = registry.read_text(encoding="utf-8")
     defaults = {}
-    for provider, constant, models in re.findall(
+    for raw_provider, constant, models in re.findall(
         r'id\s*=\s*(?:"([^\"]+)"|([A-Z][A-Z0-9_]*_PROVIDER_ID)).*?defaultModels\s*=\s*listOf\((.*?)\)',
         source,
         flags=re.DOTALL,
     ):
-        provider = provider or constant.removesuffix("_PROVIDER_ID").lower()
+        provider = raw_provider or constant.removesuffix("_PROVIDER_ID").lower()
         defaults[provider] = re.findall(r'"([^\"]+)"', models)
     if not defaults:
         raise ValueError(f"No defaultModels listOf entries found in {registry}")

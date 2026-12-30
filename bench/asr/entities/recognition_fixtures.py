@@ -160,7 +160,7 @@ def synthesize(text, voice, path):
         samples = unpack(f"<{wav.getnframes()}h", wav.readframes(wav.getnframes()))
     # Integer linear interpolation avoids resampler and floating-point version drift.
     output = []
-    peak = max(1, max(map(abs, samples)))
+    peak = max(map(abs, samples), default=0) or 1
     for frame in range((len(samples) - 1) * RATE // 22_050):
         index, fraction = divmod(frame * 22_050, RATE)
         interpolated = samples[index] * (RATE - fraction) + samples[index + 1] * fraction
@@ -201,7 +201,10 @@ def render(output):
                         else:
                             samples = [0] * (3 * RATE)
                         if variant == "room":
-                            samples = [a + b for a, b in zip(samples, noise(len(samples), clip_id))]
+                            samples = [
+                                a + b
+                                for a, b in zip(samples, noise(len(samples), clip_id), strict=True)
+                            ]
                         wav_path = output / f"{clip_id}.wav"
                         with wave.open(str(wav_path), "wb") as wav:
                             wav.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
