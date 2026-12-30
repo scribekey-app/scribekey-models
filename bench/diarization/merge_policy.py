@@ -45,7 +45,7 @@ def cosine(a: Sequence[float], b: Sequence[float]) -> float:
     dot = 0.0
     norm_a = 0.0
     norm_b = 0.0
-    for x, y in zip(a, b):
+    for x, y in zip(a, b, strict=True):
         fx = float(x)
         fy = float(y)
         dot += fx * fy
@@ -206,7 +206,7 @@ def stitch_speaker_clusters(
         replace(policy, min_speech_share=0.0),
     )
     members: dict[int, list[int]] = {}
-    for orig, new in zip(segments, joined):
+    for orig, new in zip(segments, joined, strict=True):
         members.setdefault(new.speaker_id, []).append(orig.speaker_id)
 
     joined_centroids: dict[int, list[float]] = {}

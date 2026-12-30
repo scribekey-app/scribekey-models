@@ -32,13 +32,13 @@ def test_permissive_licenses_match_guardrails() -> None:
 def test_production_vad_constants_match_scribekey() -> None:
     assert metrics.SAMPLE_RATE_HZ == 16_000
     assert metrics.WINDOW_SAMPLES == 512
-    assert metrics.WINDOW_MS == pytest.approx(32.0)
+    assert pytest.approx(32.0) == metrics.WINDOW_MS
     assert metrics.NUM_THREADS == 1
     assert metrics.PROVIDER == "cpu"
-    assert metrics.DEFAULT_THRESHOLD == pytest.approx(0.50)
-    assert metrics.MIN_SILENCE_SECONDS == pytest.approx(0.1)
-    assert metrics.MIN_SPEECH_SECONDS == pytest.approx(0.25)
-    assert metrics.BRIEF_VOICE_SECONDS == pytest.approx(2 * 512 / 16_000)
+    assert pytest.approx(0.50) == metrics.DEFAULT_THRESHOLD
+    assert pytest.approx(0.1) == metrics.MIN_SILENCE_SECONDS
+    assert pytest.approx(0.25) == metrics.MIN_SPEECH_SECONDS
+    assert pytest.approx(2 * 512 / 16_000) == metrics.BRIEF_VOICE_SECONDS
 
 
 def test_sweep_thresholds_cover_0_30_to_0_70_step_0_05() -> None:

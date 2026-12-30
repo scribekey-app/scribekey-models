@@ -1,0 +1,35 @@
+schema_version: 1
+releaseId: 2026.12.5
+createdAt: '2026-12-22T12:49:36Z'
+description: Correct cloud model profiles for Foundry, Together, Scaleway and Fireworks,
+  and leave out models that cannot chat.
+catalogs:
+  speech:
+    filename: model_catalog.json
+    sha256: 322dc4355dbe2619d8f408ae1c65ed995607d3edca936aee5ace458e4f87d077
+    sizeBytes: 81658
+  diarization:
+    filename: speaker_diarization_manifest.json
+    sha256: 229b8094db91950594ca6338e2f73dffe7d84c521e7fead0a5140a1e77b7a65a
+    sizeBytes: 1438
+  cleanup:
+    filename: cleanup_model_catalog.json
+    sha256: fa943d33b7ad03993206f08a10002b20324dd7b4e495f17787bde5c2310e1f95
+    sizeBytes: 16346
+  cloudTiers:
+    filename: cloud_model_tiers.json
+    sha256: c98ae489970914e79537aea2d485cba97ba4090fb41ce8eeb3349c1f6ee978fa
+    sizeBytes: 32026
+  cloudModels:
+    filename: cloud_models.json
+    sha256: a7e9b404ffad0b5053573f454a9bcd4a08dbafa01b9b3cf7ff19339eabfbe09a
+    sizeBytes: 183437
+  notes:
+    filename: notes_model_catalog.json
+    sha256: 972fea32ab08671640e2a2aa7d603ccb67c074dd3f79bc7d0f3eef22ef33dfd4
+    sizeBytes: 4699
+  search:
+    filename: search_model_catalog.json
+    sha256: 7a2a1227603ea6e16718770819de982666283d90460a9f4164b3a14d5ee4b07c
+    sizeBytes: 2050
+gitCommit: 34eda4658a90e3e243ce7c536d79262a48cd1adc

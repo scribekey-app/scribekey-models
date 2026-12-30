@@ -11,7 +11,7 @@
     "source": { "$ref": "#/$defs/source" },
     "providers": {
       "type": "object",
-      "required": ["openai", "anthropic", "google", "groq", "cerebras", "openrouter", "mistral", "alibaba", "nvidia", "azure", "deepinfra", "fireworks-ai", "togetherai"],
+      "required": ["openai", "anthropic", "google", "groq", "cerebras", "openrouter", "mistral", "alibaba", "nvidia", "azure", "deepinfra", "fireworks-ai", "togetherai", "scaleway"],
       "additionalProperties": false,
       "properties": {
         "openai": { "$ref": "#/$defs/provider" },
@@ -26,7 +26,8 @@
         "azure": { "$ref": "#/$defs/provider" },
         "deepinfra": { "$ref": "#/$defs/provider" },
         "fireworks-ai": { "$ref": "#/$defs/provider" },
-        "togetherai": { "$ref": "#/$defs/provider" }
+        "togetherai": { "$ref": "#/$defs/provider" },
+        "scaleway": { "$ref": "#/$defs/provider" }
       }
     }
   },

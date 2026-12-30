@@ -532,3 +532,14 @@ def test_generate_speech_catalog_projects_translation_pairs_only_when_present(mo
     generated = {m["id"]: m for m in generate_speech_catalog()["models"]}
     assert generated["canary-180m"]["translationPairs"] == {"en": ["de", "es"], "de": ["en"]}
     assert "translationPairs" not in generated[other["id"]]
+
+
+def test_speaker_facts_stay_out_of_the_manifest() -> None:
+    """The Android and Mac readers reject unknown keys, so a new one would break them."""
+    source = catalog.load_diarization_catalog_data()
+    assert source["description"] and source["attribution"]
+    assert all(model["info"]["sourceModel"] for model in source["models"])
+
+    manifest = generate_diarization_manifest()
+    assert set(manifest) == {"packageId", "runtime", "models"}
+    assert all("info" not in model for model in manifest["models"])

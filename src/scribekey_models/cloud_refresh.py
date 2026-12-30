@@ -133,12 +133,12 @@ def load_app_defaults(app_dir: str | None) -> dict[str, list[str]]:
     registry = Path(app_dir) / APP_REGISTRY
     source = registry.read_text(encoding="utf-8")
     defaults = {}
-    for provider, constant, models in re.findall(
+    for raw_provider, constant, models in re.findall(
         r'id\s*=\s*(?:"([^\"]+)"|([A-Z][A-Z0-9_]*_PROVIDER_ID)).*?defaultModels\s*=\s*listOf\((.*?)\)',
         source,
         flags=re.DOTALL,
     ):
-        provider = provider or constant.removesuffix("_PROVIDER_ID").lower()
+        provider = raw_provider or constant.removesuffix("_PROVIDER_ID").lower()
         defaults[provider] = re.findall(r'"([^\"]+)"', models)
     if not defaults:
         raise ValueError(f"No defaultModels listOf entries found in {registry}")
@@ -213,7 +213,14 @@ def refresh_cloud_models() -> tuple[str, str] | None:
         return None
     snapshot = build_snapshot(raw, old_snapshot)
 
-    old_profiles = catalog.generate_cloud_models(old_snapshot)
+    # A provider just added to CLOUD_PROVIDER_PROTOCOLS is not in the pinned snapshot yet.
+    known = old_snapshot["providers"]
+    added = {
+        config["modelsDevId"]: {"models": {}}
+        for config in catalog.CLOUD_PROVIDER_PROTOCOLS.values()
+        if config["modelsDevId"] not in known
+    }
+    old_profiles = catalog.generate_cloud_models({**old_snapshot, "providers": {**known, **added}})
     profiles = catalog.generate_cloud_models(snapshot)
     problems = validate_candidates(snapshot, profiles)
     if problems:

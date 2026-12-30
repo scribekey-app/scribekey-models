@@ -1,3 +1,4 @@
+import contextlib
 import datetime
 import json
 import threading
@@ -380,10 +381,8 @@ def test_check_channel_sources_runs_probes_concurrently_within_max_workers(
             active += 1
             peak = max(peak, active)
         try:
-            try:
+            with contextlib.suppress(threading.BrokenBarrierError):
                 barrier.wait()
-            except threading.BrokenBarrierError:
-                pass
             time.sleep(0.02)
             return SourceMetadata(200, 4 if "model.onnx" in url else 8, SHA_A)
         finally:

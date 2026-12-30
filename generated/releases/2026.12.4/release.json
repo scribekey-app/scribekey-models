@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "releaseId": "2026.12.4",
+  "createdAt": "2026-12-22T01:35:54Z",
+  "description": "Add Scaleway cloud models and refresh cloud model profiles.",
+  "catalogs": {
+    "speech": {
+      "filename": "model_catalog.json",
+      "sha256": "322dc4355dbe2619d8f408ae1c65ed995607d3edca936aee5ace458e4f87d077",
+      "sizeBytes": 81658
+    },
+    "diarization": {
+      "filename": "speaker_diarization_manifest.json",
+      "sha256": "229b8094db91950594ca6338e2f73dffe7d84c521e7fead0a5140a1e77b7a65a",
+      "sizeBytes": 1438
+    },
+    "cleanup": {
+      "filename": "cleanup_model_catalog.json",
+      "sha256": "fa943d33b7ad03993206f08a10002b20324dd7b4e495f17787bde5c2310e1f95",
+      "sizeBytes": 16346
+    },
+    "cloudTiers": {
+      "filename": "cloud_model_tiers.json",
+      "sha256": "ea6a7f9b909d7c2088ea5876141650bae6615a89e77cf1152696f8dfb703e329",
+      "sizeBytes": 31966
+    },
+    "cloudModels": {
+      "filename": "cloud_models.json",
+      "sha256": "79bf45c2ab826410045369cf0016611af44c395f787b4a0673e8fded6220d293",
+      "sizeBytes": 188339
+    },
+    "notes": {
+      "filename": "notes_model_catalog.json",
+      "sha256": "972fea32ab08671640e2a2aa7d603ccb67c074dd3f79bc7d0f3eef22ef33dfd4",
+      "sizeBytes": 4699
+    },
+    "search": {
+      "filename": "search_model_catalog.json",
+      "sha256": "7a2a1227603ea6e16718770819de982666283d90460a9f4164b3a14d5ee4b07c",
+      "sizeBytes": 2050
+    }
+  },
+  "gitCommit": "8275cb9db8da9ed02acdd0143487a5ea84c47ec2"
+}

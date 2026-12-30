@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "sequence": 10,
-  "issuedAt": "2026-12-18T22:55:27Z",
-  "releaseId": "2026.12.1",
+  "sequence": 11,
+  "issuedAt": "2026-12-22T13:00:42Z",
+  "releaseId": "2026.12.5",
   "compatibility": {
     "minAndroidApiLevel": 28,
     "minAppVersionCode": 22,
@@ -24,47 +24,47 @@
   "catalogs": {
     "speech": {
       "filename": "model_catalog.json",
-      "path": "../releases/2026.12.1/model_catalog.json",
-      "sha256": "23724b18e985d1eaa3de9c1434106e8fdbaa952a7c3fa44922b1fd18633397d9",
-      "sizeBytes": 79864
+      "path": "../releases/2026.12.5/model_catalog.json",
+      "sha256": "322dc4355dbe2619d8f408ae1c65ed995607d3edca936aee5ace458e4f87d077",
+      "sizeBytes": 81658
     },
     "diarization": {
       "filename": "speaker_diarization_manifest.json",
-      "path": "../releases/2026.12.1/speaker_diarization_manifest.json",
+      "path": "../releases/2026.12.5/speaker_diarization_manifest.json",
       "sha256": "229b8094db91950594ca6338e2f73dffe7d84c521e7fead0a5140a1e77b7a65a",
       "sizeBytes": 1438
     },
     "cleanup": {
       "filename": "cleanup_model_catalog.json",
-      "path": "../releases/2026.12.1/cleanup_model_catalog.json",
+      "path": "../releases/2026.12.5/cleanup_model_catalog.json",
       "sha256": "fa943d33b7ad03993206f08a10002b20324dd7b4e495f17787bde5c2310e1f95",
       "sizeBytes": 16346
     },
     "cloudTiers": {
       "filename": "cloud_model_tiers.json",
-      "path": "../releases/2026.12.1/cloud_model_tiers.json",
-      "sha256": "511157fb58c0794131f71bb976c5c74be0168712f9117e5d97613625b643f09e",
-      "sizeBytes": 14602
+      "path": "../releases/2026.12.5/cloud_model_tiers.json",
+      "sha256": "c98ae489970914e79537aea2d485cba97ba4090fb41ce8eeb3349c1f6ee978fa",
+      "sizeBytes": 32026
     },
     "cloudModels": {
       "filename": "cloud_models.json",
-      "path": "../releases/2026.12.1/cloud_models.json",
-      "sha256": "61dd72097d459cdd84d76131b7ac10b662792cd5d062e5fa49c08db67c6a91d7",
-      "sizeBytes": 147474
+      "path": "../releases/2026.12.5/cloud_models.json",
+      "sha256": "a7e9b404ffad0b5053573f454a9bcd4a08dbafa01b9b3cf7ff19339eabfbe09a",
+      "sizeBytes": 183437
     },
     "notes": {
       "filename": "notes_model_catalog.json",
-      "path": "../releases/2026.12.1/notes_model_catalog.json",
+      "path": "../releases/2026.12.5/notes_model_catalog.json",
       "sha256": "972fea32ab08671640e2a2aa7d603ccb67c074dd3f79bc7d0f3eef22ef33dfd4",
       "sizeBytes": 4699
     },
     "search": {
       "filename": "search_model_catalog.json",
-      "path": "../releases/2026.12.1/search_model_catalog.json",
+      "path": "../releases/2026.12.5/search_model_catalog.json",
       "sha256": "7a2a1227603ea6e16718770819de982666283d90460a9f4164b3a14d5ee4b07c",
       "sizeBytes": 2050
     }
   },
-  "notes": "Update speech grades and cleanup budget, add SenseVoice, notes, search and cloud profiles, retire Foundry MAI-Transcribe-2-Streaming.",
-  "gitCommit": "b9ec4bf7a59e09f22b292f3c40116d3066babbc0"
+  "notes": "Correct cloud model profiles for Foundry, Together, Scaleway and Fireworks, and leave out models that cannot chat. For ScribeKey 1.5.0.",
+  "gitCommit": "34eda4658a90e3e243ce7c536d79262a48cd1adc"
 }

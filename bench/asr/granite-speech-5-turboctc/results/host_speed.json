@@ -1,0 +1,46 @@
+{
+  "clipSet": "libri_other",
+  "host": {
+    "cpuCount": 4,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39"
+  },
+  "maxLoadThreshold": 2.0,
+  "measuredOn": "2026-12-22",
+  "modelSha256": "85c438fdff67d81fb81bc173d825deb5c21bd64304f2ea084ba79989c47cc814",
+  "rtfDefinition": "decodeSeconds / audioSeconds (lower is faster; rtfx = audioSeconds / decodeSeconds)",
+  "runs": [
+    {
+      "audioSeconds": 281.75,
+      "clipRtfMedian": 0.1059,
+      "clipRtfP90": 0.1371,
+      "clips": 35,
+      "decodeSeconds": 29.03,
+      "loadAvg1mAfter": 1.262,
+      "loadAvg1mBefore": 0.76,
+      "loadValid": true,
+      "modelLoadSeconds": 3.118,
+      "peakRssMb": 1355.7,
+      "realTimeFactor": 0.1031,
+      "rtfx": 9.7,
+      "threads": 2
+    },
+    {
+      "audioSeconds": 281.75,
+      "clipRtfMedian": 0.0582,
+      "clipRtfP90": 0.0802,
+      "clips": 35,
+      "decodeSeconds": 15.97,
+      "loadAvg1mAfter": 1.496,
+      "loadAvg1mBefore": 0.763,
+      "loadValid": true,
+      "modelLoadSeconds": 3.065,
+      "peakRssMb": 1356.0,
+      "realTimeFactor": 0.0567,
+      "rtfx": 17.64,
+      "threads": 4
+    }
+  ],
+  "sherpaConfigType": "omnilingual_ctc",
+  "sherpaOnnx": "2.0.2"
+}

@@ -19,7 +19,6 @@ search (the app's HOTWORDS_SCORE); Qwen3-ASR as the stream's hotwords option, as
 import base64
 import json
 import os
-import random
 import subprocess
 import sys
 import time
@@ -30,21 +29,19 @@ from pathlib import Path
 import soundfile as sf
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "entities"))
-sys.path.insert(0, str(HERE.parent / "fleurs"))
+ASR_ROOT = HERE.parent
+if str(ASR_ROOT) not in sys.path:
+    sys.path.insert(0, str(ASR_ROOT))
+sys.path.insert(0, str(ASR_ROOT / "entities"))
+sys.path.insert(0, str(ASR_ROOT / "fleurs"))
+
 import cases
+from _common.audio import MAX_SEGMENT_SECONDS, RATE, segments
+from _common.scoring import HINTS_COUNT, hint_list
 
 THREADS = 2
-RATE = 16000
-HINTS = 30
 MODELS = Path(os.environ.get("BENCH_MODELS", "/Volumes/MacDev/scribekey-bench/cohere/models"))
 APP = Path(os.environ.get("SCRIBEKEY_APP", ""))  # app checkout, for the bundled hotwords vocabulary
-
-
-def hint_list(row: dict) -> list[str]:
-    rng = random.Random(row["id"])
-    others = [t for t in cases.DICTIONARY if t not in row.get("terms", [])]
-    return row.get("terms", []) + rng.sample(others, HINTS - len(row.get("terms", [])))
 
 
 def sherpa_system(name: str, hints: bool):
@@ -113,10 +110,8 @@ def sherpa_system(name: str, hints: bool):
         raise SystemExit(name)
 
     def transcribe(audio, h):
-        import measure
-
         texts = []
-        for part in measure.segments(audio, measure.MAX_SEGMENT_SECONDS):
+        for part in segments(audio, MAX_SEGMENT_SECONDS):
             s = stream(h)
             s.accept_waveform(RATE, part)
             rec.decode_stream(s)
@@ -274,13 +269,15 @@ def main():
     else:
         transcribe = sherpa_system(system, hints)
     x, _ = sf.read(rows[-1]["wav"], dtype="float32")
-    transcribe(x, hint_list(rows[-1]) if hints else [])  # warm-up
+    transcribe(
+        x, hint_list(rows[-1], cases.DICTIONARY, count=HINTS_COUNT) if hints else []
+    )  # warm-up
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{system}{'+hints' if hints else ''}.{clip_set}.jsonl"
     with open(path, "w") as f:
         for row in rows:
             audio, _ = sf.read(row["wav"], dtype="float32")
-            h = hint_list(row) if hints else []
+            h = hint_list(row, cases.DICTIONARY, count=HINTS_COUNT) if hints else []
             t = time.perf_counter()
             hyp = transcribe(audio, h)
             dt = time.perf_counter() - t

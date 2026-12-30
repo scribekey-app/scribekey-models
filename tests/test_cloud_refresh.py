@@ -3,11 +3,13 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
+import yaml
 
 from scribekey_models import catalog, cloud_refresh
 from scribekey_models.cli import main
@@ -92,6 +94,21 @@ def test_added_model_and_profile_field_changes_are_summarized(tmp_path, monkeypa
         *catalog.generate_cloud_models(FIXTURE)["providers"]["openai"]["models"],
         "new-model",
     ]
+
+
+def test_provider_missing_from_the_pinned_snapshot_is_added(tmp_path, monkeypatch) -> None:
+    raw = api_response(FIXTURE)
+    pinned = copy.deepcopy(FIXTURE)
+    snapshot_path, _ = setup_catalog(tmp_path, monkeypatch, pinned)
+    del pinned["providers"]["scaleway"]
+    snapshot_path.write_text(catalog._render_json(pinned), encoding="utf-8")
+    monkeypatch.setattr(cloud_refresh, "fetch_models_dev_api", lambda: raw)
+
+    result = cloud_refresh.refresh_cloud_models()
+
+    assert result is not None
+    assert "### scaleway\n- Added models: `reason-effort`" in result[0]
+    assert json.loads(snapshot_path.read_text())["providers"]["scaleway"]["models"]
 
 
 def test_removed_default_model_is_flagged_from_app_registry(tmp_path, monkeypatch) -> None:
@@ -196,3 +213,62 @@ def test_rebuilding_the_pinned_snapshot_keeps_every_field_the_generator_reads() 
     rebuilt = cloud_refresh.build_snapshot(api_response(pinned), pinned)
 
     assert rebuilt["providers"] == pinned["providers"]
+
+
+def test_cloud_refresh_workflow_validates_before_opening_draft_pr() -> None:
+    workflow_path = ROOT / ".github/workflows/cloud-refresh.yml"
+    workflow = yaml.safe_load(workflow_path.read_text(encoding="utf-8"))
+
+    assert workflow["permissions"] == {}
+    job = workflow["jobs"]["refresh"]
+    assert job["permissions"] == {"contents": "write", "pull-requests": "write"}
+
+    steps = job["steps"]
+    for step in steps:
+        uses = step.get("uses")
+        if uses:
+            assert re.fullmatch(r"[^@]+@[0-9a-f]{40}", uses), f"Unpinned action: {uses}"
+
+    checkout_steps = [s for s in steps if s.get("uses", "").startswith("actions/checkout@")]
+    assert checkout_steps
+    assert all(s.get("with", {}).get("persist-credentials") is False for s in checkout_steps)
+
+    refresh_idx = next(i for i, s in enumerate(steps) if s.get("id") == "refresh")
+    validate_idx = next(
+        i for i, s in enumerate(steps) if s.get("name") == "Validate refreshed catalogue"
+    )
+    pr_idx = next(
+        i
+        for i, s in enumerate(steps)
+        if s.get("uses", "").startswith("peter-evans/create-pull-request@")
+    )
+    assert refresh_idx < validate_idx < pr_idx
+
+    refresh_run = steps[refresh_idx]["run"]
+    assert "scribekey-models cloud refresh" in refresh_run
+    assert "--open-pr" not in refresh_run
+    assert "--yes" not in refresh_run
+    assert "catalog/models_dev_snapshot.json" in refresh_run
+    assert "generated/cloud_models.json" in refresh_run
+
+    validate_step = steps[validate_idx]
+    assert "steps.refresh.outputs.changed == 'true'" in validate_step["if"]
+    validate_run = validate_step["run"]
+    for expected_cmd in (
+        "scribekey-models generate --check",
+        "scribekey-models validate",
+        "scribekey-models check-drift --channel stable",
+        "scribekey-models cloud check-tiers --max-age-days 14 --warn-on-stale",
+        "pytest -q",
+    ):
+        assert expected_cmd in validate_run
+
+    pr_step = steps[pr_idx]
+    assert "steps.refresh.outputs.changed == 'true'" in pr_step["if"]
+    pr_with = pr_step["with"]
+    assert pr_with["draft"] is True
+    assert pr_with["token"] == "${{ github.token }}"
+    assert pr_with["branch"] == "cloud-profiles-refresh-${{ steps.refresh.outputs.sha8 }}"
+    assert pr_with["body-path"].endswith("/cloud-refresh-summary.md")
+    add_paths = [line.strip() for line in pr_with["add-paths"].splitlines() if line.strip()]
+    assert add_paths == ["catalog/models_dev_snapshot.json", "generated/cloud_models.json"]

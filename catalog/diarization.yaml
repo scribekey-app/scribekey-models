@@ -1,11 +1,23 @@
 schema_version: 1
 packageId: pyannote3-titanet-small
+# The facts below come from each model's own page and stay out of the generated manifest until the
+# Android and Mac readers accept them: docs/adding-a-model.md#speaker-models.
+displayName: Speaker model
+bestFor: Finds who spoke in a meeting
+description: Splits a meeting into its speakers and matches the voices you keep. Runs on your phone.
+attribution: >-
+  pyannote segmentation 3.0 by pyannote, copyright 2022 CNRS, ONNX build by csukuangfj.
+  TitaNet-S by NVIDIA, ONNX build from sherpa-onnx.
 runtime:
   name: sherpa-onnx
   version: "1.13.8"
   revision: 11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf
 models:
   - role: SEGMENTATION
+    # https://huggingface.co/pyannote/segmentation-3.0 names no languages.
+    info:
+      displayName: pyannote segmentation 3.0
+      sourceModel: pyannote/segmentation-3.0
     fileName: pyannote-segmentation-3.0-int8.onnx
     downloadUrl: https://huggingface.co/csukuangfj/sherpa-onnx-pyannote-segmentation-3-0/resolve/340b52f1f5cd12d45a30fa284691417eaad2ff92/model.int8.onnx
     sizeBytes: 1540514
@@ -16,6 +28,13 @@ models:
     licenseUrl: https://huggingface.co/csukuangfj/sherpa-onnx-pyannote-segmentation-3-0/blob/340b52f1f5cd12d45a30fa284691417eaad2ff92/LICENSE
 
   - role: EMBEDDING
+    # Language is NVIDIA's label on licenseUrl. No parameter count: the page's 6.4M sits in a sentence about
+    # TitaNet-L, and this 40 MB file does not match it.
+    info:
+      displayName: TitaNet-S
+      sourceModel: nvidia/nemo/titanet_small
+      architecture: TitaNet
+      languages: English
     fileName: nemo-titanet-small.onnx
     downloadUrl: https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/nemo_en_titanet_small.onnx
     sizeBytes: 40257283

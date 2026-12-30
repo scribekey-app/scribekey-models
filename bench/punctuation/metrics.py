@@ -318,7 +318,7 @@ def score_language(
     )
     native_spec = NATIVE_SCRIPT_MARKS.get(lang, {})
 
-    for raw_hyp, punct_hyp, ref in zip(raw_hyps, punct_hyps, raw_refs):
+    for raw_hyp, punct_hyp, ref in zip(raw_hyps, punct_hyps, raw_refs, strict=True):
         altered, edits, raw_len = check_word_alteration(raw_hyp, punct_hyp, lang)
         if altered:
             m.altered_utterances += 1
@@ -343,7 +343,7 @@ def score_language(
         for tag, i1, i2, j1, j2 in matcher.get_opcodes():
             if tag != "equal":
                 continue
-            for r_idx, h_idx in zip(range(i1, i2), range(j1, j2)):
+            for r_idx, h_idx in zip(range(i1, i2), range(j1, j2), strict=True):
                 m.aligned_units += 1
                 r_surf, _, r_raw_p = ref_units[r_idx]
                 h_surf, _, h_raw_p = hyp_units[h_idx]

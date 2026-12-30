@@ -1,5 +1,5 @@
 sherpa-onnx==2.0.2
-onnx==1.17.0
+onnx==1.22.0
 jiwer==4.0.0
 whisper-normalizer>=0.1.12
 soundfile>=0.12.1

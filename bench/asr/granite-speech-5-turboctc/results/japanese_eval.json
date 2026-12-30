@@ -1,0 +1,57 @@
+{
+  "datasets": {
+    "code_switched_ja_en": {
+      "clips": 80,
+      "commonVoiceClips": 0,
+      "reazonClips": 80,
+      "sources": [
+        "japanese-asr/ja_asr.reazonspeech_test"
+      ]
+    },
+    "conversational_ja": {
+      "clips": 120,
+      "source": "japanese-asr/ja_asr.reazonspeech_test"
+    }
+  },
+  "graniteModelSha256": "85c438fdff67d81fb81bc173d825deb5c21bd64304f2ea084ba79989c47cc814",
+  "measuredOn": "2026-12-22",
+  "models": {
+    "granite-speech-5.0-470m-turboctc": {
+      "code_switched_ja_en": {
+        "audioSeconds": 714.7,
+        "cerPercent": 9.99,
+        "clips": 80,
+        "englishSpanCerPercent": 31.76,
+        "englishWordCount": 85,
+        "englishWordRecallPercent": 71.76
+      },
+      "conversational_ja": {
+        "audioSeconds": 658.8,
+        "cerPercent": 10.56,
+        "clips": 120,
+        "englishSpanCerPercent": 50.0,
+        "englishWordCount": 8,
+        "englishWordRecallPercent": 50.0
+      }
+    },
+    "sensevoice-small": {
+      "code_switched_ja_en": {
+        "audioSeconds": 714.7,
+        "cerPercent": 23.23,
+        "clips": 80,
+        "englishSpanCerPercent": 100.0,
+        "englishWordCount": 85,
+        "englishWordRecallPercent": 0.0
+      },
+      "conversational_ja": {
+        "audioSeconds": 658.8,
+        "cerPercent": 26.03,
+        "clips": 120,
+        "englishSpanCerPercent": 100.0,
+        "englishWordCount": 8,
+        "englishWordRecallPercent": 0.0
+      }
+    }
+  },
+  "sherpaOnnx": "2.0.2"
+}

@@ -16,9 +16,15 @@ from pathlib import Path
 
 import yaml
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-FLEURS = set(re.findall(r'"([a-z]{2,3})": "[a-z0-9_]+"', (HERE / "measure.py").read_text()))
+ASR_ROOT = HERE.parent
+if str(ASR_ROOT) not in sys.path:
+    sys.path.insert(0, str(ASR_ROOT))
+
+from _common.fleurs import FLEURS as _FLEURS_MAP
+
+FLEURS = set(_FLEURS_MAP)
 
 
 def pinned_sherpa() -> str:

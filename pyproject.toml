@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "Catalogue validation and generation tooling for ScribeKey-compatible models"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 dependencies = [
   "jsonschema>=4.23,<5",
   "PyYAML>=6.0,<7",
@@ -40,3 +41,24 @@ testpaths = ["tests"]
 target-version = "py311"
 line-length = 100
 
+[tool.ruff.lint]
+# E402 is left out: the bench scripts and their tests put their own folder on sys.path before importing from it.
+select = [
+    "E401",
+    "E7",
+    "E9",
+    "F",
+    "W",
+    "I",
+    "B",
+    "UP",
+    "SIM",
+    "PIE",
+    "C4",
+    "BLE",
+    "FURB",
+    "EXE",
+    "RUF",
+    "PLW",
+]
+ignore = ["RUF001", "RUF002"]

@@ -1,0 +1,44 @@
+{
+  "elapsedSeconds": 197.5,
+  "generatedOn": "2026-12-22",
+  "intermediate": {
+    "fp32OnnxBytes": 1892400334,
+    "fp32OnnxSha256": "f84f8da1124c170457ffc9108df7e53b1657bb9f72f7d6382dbee0fd01255a70",
+    "int8EncoderOnnxBytes": 551378671,
+    "int8EncoderOnnxSha256": "7a56f220d44d55b37ac103ab2d56fc71ca8ee3243464453b389af5400e81e406",
+    "opset": 17,
+    "subsamplingPatchMaxAbs": 0.0
+  },
+  "modelId": "granite-speech-5.0-470m-turboctc",
+  "sherpaConfigType": "omnilingual_ctc",
+  "stagingArtifacts": [
+    {
+      "name": "model.int8.onnx",
+      "sha256": "85c438fdff67d81fb81bc173d825deb5c21bd64304f2ea084ba79989c47cc814",
+      "sizeBytes": 552522021
+    },
+    {
+      "name": "tokens.txt",
+      "sha256": "edbfbcc94c24133b3681b8366bdf18ff900e9c75a59ea7d6faecb42509f435a7",
+      "sizeBytes": 201976
+    }
+  ],
+  "toolchain": {
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "sherpaOnnx": "2.0.2",
+    "torch": "2.16.0+cpu",
+    "torchaudio": "2.11.1+cpu",
+    "transformers": "5.27.1"
+  },
+  "upstream": {
+    "licenseId": "Apache-2.0",
+    "repository": "ibm-granite/granite-speech-5.0-470m-turboctc",
+    "revision": "b8e0718e5b6d70b2e079add8a07c7689c95b89f1",
+    "weightsBytes": 946311576,
+    "weightsFile": "model.safetensors",
+    "weightsSha256": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc"
+  }
+}

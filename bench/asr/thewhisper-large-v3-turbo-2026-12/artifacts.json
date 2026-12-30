@@ -1,0 +1,99 @@
+{
+  "sherpaOnnxVersion": "2.0.2",
+  "verifiedOn": "2026-12-22",
+  "hostArch": "x86_64-avx2",
+  "models": {
+    "thewhisper-large-v3-turbo": {
+      "role": "candidate",
+      "license": "CC-BY-4.0",
+      "sherpaConfigType": "whisper",
+      "isAttentionDecoder": true,
+      "supportsHotwords": false,
+      "upstreamRepository": "TheStageAI/thewhisper-large-v3-turbo",
+      "upstreamRevision": "6990767a4b1c15bd7d3a77ba6953236bc8acdb1d",
+      "upstreamFiles": {
+        "configSha256": "984a0f6b4d7466213777f4a9356e1b915dd79b4e922dfebe0aa9be579950ad9e",
+        "safetensorsSizeBytes": 3235581408,
+        "safetensorsSha256": "e64bba564f1a50277c1731e5b7a4722a8fa6c1bde0c3da4759f642dec0533002",
+        "vocabSha256": "3375ae51ff20fe5ab2e656b6399d13d8e86b796be8085cb2924ed1a3e8bda26a"
+      },
+      "exportMethod": "Reproduced from raw HuggingFace model.safetensors via export_thewhisper_onnx.py (no TheStage AI token or ElasticModels SDK); quantized with dynamic QUInt8 (op_types_to_quantize=['MatMul']) after AVX2 QInt8 vs QUInt8 comparison.",
+      "selectedQuantization": "quint8",
+      "quantizationComparison": {
+        "qint8": {
+          "encoderSizeBytes": 674623531,
+          "encoderSha256": "0a5153d55322bfaf6c358e9df901f82ae9b069d21bb3d0e5be44234f9b61b12e",
+          "decoderSizeBytes": 361143491,
+          "decoderSha256": "3fbd925675ec3d0cc95f4b45a074f34e08b10e184744928d1eb87f9fb4b2f1ef",
+          "smokeDecodes": [
+            {
+              "lang": "en",
+              "id": "1003119935936341070",
+              "ref": "however due to the slow communication channels styles in the west could lag behind by 25 to 30 year",
+              "hyp": "However, due to the slow communication channels, styles in the West could lag behind by 25 to 30 years."
+            },
+            {
+              "lang": "zh",
+              "id": "10026684690566417990",
+              "ref": "这 并 不 是 告 别 这 是 一 个 篇 章 的 结 束 也 是 新 篇 章 的 开 始",
+              "hyp": "这并不是告别，这是一个篇章的结束，也是新篇章的开始。"
+            },
+            {
+              "lang": "ar",
+              "id": "10019390257075855641",
+              "ref": "تشكلت في المحيط الأطلسي اليوم عاشر عاصفة مُسماة لموسم الأعاصير الأطلسية العاصفة شبه الاستوائية جيري",
+              "hyp": "تشكلت في المحيط الأطلسي اليوم عشر عاصفة مسمية لموسم الأعاصير الأطلسية، العاصفة شبه الاستو"
+            }
+          ]
+        },
+        "quint8": {
+          "encoderSizeBytes": 674623638,
+          "encoderSha256": "239c80af375b19dcec3cb361d0dbd9051d017a042d8a8efdc334dfda80b43e77",
+          "decoderSizeBytes": 361143508,
+          "decoderSha256": "6480132f9d61da613e65f94202183dc46e703ab2c34da5779fcb295b8f17bea0",
+          "smokeDecodes": [
+            {
+              "lang": "en",
+              "id": "1003119935936341070",
+              "ref": "however due to the slow communication channels styles in the west could lag behind by 25 to 30 year",
+              "hyp": "However, due to the slow communication channels, styles in the West could lag behind by 25 to 30 years."
+            },
+            {
+              "lang": "zh",
+              "id": "10026684690566417990",
+              "ref": "这 并 不 是 告 别 这 是 一 个 篇 章 的 结 束 也 是 新 篇 章 的 开 始",
+              "hyp": "这并不是告别，这是一个篇章的结束，也是新篇章的开始。"
+            },
+            {
+              "lang": "ar",
+              "id": "10019390257075855641",
+              "ref": "تشكلت في المحيط الأطلسي اليوم عاشر عاصفة مُسماة لموسم الأعاصير الأطلسية العاصفة شبه الاستوائية جيري",
+              "hyp": "تشكلت في المحيط الأطلسي ليوم عشر عاصفة مسمية لموسم الأعاصير الأطلسية، العاصفة شبه الاستو"
+            }
+          ]
+        }
+      },
+      "stockSherpa202LoadOk": true,
+      "stockSherpa202DecodeOk": true,
+      "excludedLanguagesNote": "Cantonese (yue) is excluded by the upstream 39-language checkpoint; do not treat this model as a Cantonese replacement.",
+      "totalBytes": 1036583127,
+      "files": [
+        {
+          "name": "encoder.int8.onnx",
+          "sizeBytes": 674623638,
+          "sha256": "239c80af375b19dcec3cb361d0dbd9051d017a042d8a8efdc334dfda80b43e77"
+        },
+        {
+          "name": "decoder.int8.onnx",
+          "sizeBytes": 361143508,
+          "sha256": "6480132f9d61da613e65f94202183dc46e703ab2c34da5779fcb295b8f17bea0"
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 815981,
+          "sha256": "f952e5ee8fb45a4a3b70f9e724849d8507bb8124390cdff58057febccafbb858"
+        }
+      ]
+    }
+  }
+}

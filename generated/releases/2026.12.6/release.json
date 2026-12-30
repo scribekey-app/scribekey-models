@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "releaseId": "2026.12.6",
+  "createdAt": "2026-12-26T02:43:12Z",
+  "description": "Provider shutdown dates for cloud models, and NVIDIA's Mistral Large 4 no longer suggested after its 15 December shutdown.",
+  "catalogs": {
+    "speech": {
+      "filename": "model_catalog.json",
+      "sha256": "322dc4355dbe2619d8f408ae1c65ed995607d3edca936aee5ace458e4f87d077",
+      "sizeBytes": 81658
+    },
+    "diarization": {
+      "filename": "speaker_diarization_manifest.json",
+      "sha256": "229b8094db91950594ca6338e2f73dffe7d84c521e7fead0a5140a1e77b7a65a",
+      "sizeBytes": 1438
+    },
+    "cleanup": {
+      "filename": "cleanup_model_catalog.json",
+      "sha256": "b77bbd9092eea2a3e9752787e1c47ccdf7c88d83da43f201914fa6c9acd5ce01",
+      "sizeBytes": 16266
+    },
+    "cloudTiers": {
+      "filename": "cloud_model_tiers.json",
+      "sha256": "e00371d6c18d025da940098d479754218474cd7a69589a39a13666f5863d4bc9",
+      "sizeBytes": 33416
+    },
+    "cloudModels": {
+      "filename": "cloud_models.json",
+      "sha256": "a7e9b404ffad0b5053573f454a9bcd4a08dbafa01b9b3cf7ff19339eabfbe09a",
+      "sizeBytes": 183437
+    },
+    "notes": {
+      "filename": "notes_model_catalog.json",
+      "sha256": "972fea32ab08671640e2a2aa7d603ccb67c074dd3f79bc7d0f3eef22ef33dfd4",
+      "sizeBytes": 4699
+    },
+    "search": {
+      "filename": "search_model_catalog.json",
+      "sha256": "7a2a1227603ea6e16718770819de982666283d90460a9f4164b3a14d5ee4b07c",
+      "sizeBytes": 2050
+    }
+  },
+  "gitCommit": "f7ccfd79e8cfb9d0d63740a5f8939f45157746ac"
+}

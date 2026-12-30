@@ -141,3 +141,63 @@ and SHA-256 are present, and the runtime family is `litert-lm`.
 
 The app reads `generated/search_model_catalog.json`. A release made after this file existed carries
 it as the optional `search` catalogue, and promoting that release declares `litert-lm` on the channel.
+
+## Photo text models
+
+`catalog/photo_text.yaml` lists the three models that read text in a photo
+([scribekey#3087](https://github.com/scribekey-app/scribekey/issues/3087)): one finds the lines, one
+reads them and one tells which way up a page is. The recogniser's characters are in
+`assets/photo-text/`; the app ships that file, and downloads the models.
+
+No release or channel carries `generated/photo_text_manifest.json`. The app does not read it yet.
+
+`scribekey-models validate` checks that there is one model per role, that each has a download from
+its pinned upstream commit, and that the dictionary matches its SHA-256 and entry count and
+came from the pinned recogniser.
+
+The downloads come from PaddlePaddle's own repositories. To add ScribeKey copies, someone who can
+write to the [scribekey](https://huggingface.co/scribekey) organisation on Hugging Face:
+
+1. Downloads each `downloadUrl` and checks its SHA-256 against the catalogue.
+2. Uploads the three files under their `fileName`, with the Apache-2.0 licence and a card that links
+   each source, to one public repository.
+3. Puts each copy's URL, at the upload's 40-character commit, in `downloadUrl`, and moves the
+   PaddlePaddle URL to `downloadUrls` as the fallback.
+4. Runs `scribekey-models generate`, then `scribekey-models validate`.
+
+Whoever adds this manifest to a release also adds it to the source checks in
+`src/scribekey_models/health.py`, which only read catalogues that a channel carries.
+
+## Speaker models
+
+`catalog/diarization.yaml` lists the two files behind speaker labels. `displayName`, `bestFor`,
+`description`, `attribution` and each file's `info` hold what the model's own page states, for the
+app's model card and its i button. A fact the page does not state is left out.
+
+They are not in `generated/speaker_diarization_manifest.json` yet. The Android and
+Mac readers both reject unknown keys, so an app that bundled the new file could not read its speaker
+model. Once both apps accept them, add them to `generate_diarization_manifest` and update
+`test_speaker_facts_stay_out_of_the_manifest`.
+
+## Voice isolation models
+
+`catalog/voice_isolation.yaml` lists the two VoxLock files behind the app's Voice isolation toggle.
+It is a test-build feature: VoxLock failed the
+[voice isolation gate](https://github.com/scribekey-app/scribekey-model-research/blob/main/docs/research/2026-12-22-voice-isolation-gate/README.md),
+so no release or channel carries `generated/voice_isolation_manifest.json`. The app bundles a copy of
+that file as `app/src/main/assets/voice_isolation_manifest.json`.
+
+Both files download from ScribeKey's own copy, never from the author's personal repository. While
+the `downloadUrl` fields are `null`, the app shows "Not in catalogue yet". `displayName`, `bestFor`,
+`description`, `attribution` and `info` describe the model on its card, from its own page. To replace the copy, someone
+who can write to the [scribekey](https://huggingface.co/scribekey) organisation on Hugging Face:
+
+1. Downloads `sourceArchive` and checks its SHA-256, then checks both extracted files the same way.
+2. Uploads `enroll.onnx` and `chunk_int8.onnx` to the public repository
+   `scribekey/sherpa-onnx-voxlock-int8`, with the `LICENSE` and `NOTICE` from
+   [arbazsiddiqui/voxlock](https://huggingface.co/arbazsiddiqui/voxlock) and a card that links the source.
+3. Sets each `downloadUrl` to that file's address at the upload's 40-character commit.
+4. Runs `scribekey-models generate` and `scribekey-models validate`, then copies the generated file
+   over the app's.
+
+`scribekey-models validate` accepts only that repository, at one commit for both files.

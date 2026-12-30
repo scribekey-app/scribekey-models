@@ -10,31 +10,17 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import resource
-import subprocess
 import sys
-import time
 from pathlib import Path
 
-import numpy as np
 import sherpa_onnx
-import soundfile as sf
 
-RATE = 16000
-ONLINE_FEED_MS = 100
-ONLINE_TAIL_PADDING_MS = 800
+ASR_ROOT = Path(__file__).resolve().parents[1]
+if str(ASR_ROOT) not in sys.path:
+    sys.path.insert(0, str(ASR_ROOT))
 
-
-def current_rss_mb() -> float:
-    with open("/proc/self/status", encoding="utf-8") as f:
-        for line in f:
-            if line.startswith("VmRSS:"):
-                return round(int(line.split()[1]) / 1024.0, 1)
-    return 0.0
-
-
-def peak_rss_mb() -> float:
-    return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)
+from _common.audio import RATE
+from _common.runner import profile_host_single, run_host_profile_subprocess
 
 
 def load_model(model_kind: str, model_dir: Path, threads: int) -> tuple[object, str]:
@@ -124,66 +110,34 @@ def load_model(model_kind: str, model_dir: Path, threads: int) -> tuple[object, 
 def profile_single(
     model_kind: str, model_dir: Path, wav_path: Path, threads: int, repeats: int
 ) -> dict:
-    audio, sr = sf.read(str(wav_path), dtype="float32")
-    if audio.ndim > 1:
-        audio = audio.mean(axis=1)
-    assert sr == RATE, f"Expected {RATE} Hz, got {sr}"
-    audio = (audio * (0.5 / max(float(np.abs(audio).max()), 1e-6))).astype(np.float32)
-    clip_s = len(audio) / RATE
-
-    rss_before = current_rss_mb()
-    t0 = time.perf_counter()
-    rec, mode = load_model(model_kind, model_dir, threads)
-    load_s = time.perf_counter() - t0
-    rss_after_load = current_rss_mb()
-
-    decode_times = []
-    text = ""
-    for _ in range(repeats):
-        ts = time.perf_counter()
-        if mode == "streaming":
-            stream = rec.create_stream()
-            step = RATE * ONLINE_FEED_MS // 1000
-            for i in range(0, len(audio), step):
-                stream.accept_waveform(RATE, audio[i : i + step])
-                while rec.is_ready(stream):
-                    rec.decode_stream(stream)
-            stream.accept_waveform(
-                RATE, np.zeros(RATE * ONLINE_TAIL_PADDING_MS // 1000, dtype=np.float32)
-            )
-            stream.input_finished()
-            while rec.is_ready(stream):
-                rec.decode_stream(stream)
-            text = rec.get_result(stream).strip()
-        else:
-            stream = rec.create_stream()
-            stream.accept_waveform(RATE, audio)
-            rec.decode_stream(stream)
-            text = stream.result.text.strip()
-        decode_times.append(time.perf_counter() - ts)
-
-    median_decode_s = float(np.median(decode_times))
     disk_bytes = sum(
         p.stat().st_size
         for p in model_dir.rglob("*")
         if p.is_file() and p.suffix in (".onnx", ".txt", ".vocab", ".model")
     )
-    return {
-        "model": model_kind,
-        "mode": mode,
-        "threads": threads,
-        "sherpaOnnx": sherpa_onnx.__version__,
-        "diskMb": round(disk_bytes / (1024 * 1024), 1),
-        "clipSeconds": round(clip_s, 2),
-        "loadSeconds": round(load_s, 3),
-        "rssBeforeLoadMb": rss_before,
-        "rssAfterLoadMb": rss_after_load,
-        "peakRssMb": peak_rss_mb(),
-        "medianDecodeSeconds": round(median_decode_s, 3),
-        "rtf": round(median_decode_s / clip_s, 4),
-        "rtfx": round(clip_s / median_decode_s, 2),
-        "sampleTranscriptPreview": text[:120],
-    }
+    mode_holder: list[str] = []
+
+    def _load() -> tuple[object, str]:
+        rec, mode = load_model(model_kind, model_dir, threads)
+        mode_holder.append(mode)
+        return rec, mode
+
+    row = profile_host_single(
+        _load,
+        wav_path,
+        repeats,
+        base_fields={
+            "model": model_kind,
+            "mode": "",
+            "threads": threads,
+            "sherpaOnnx": sherpa_onnx.__version__,
+        },
+        disk_bytes=disk_bytes,
+        include_disk_bytes=False,
+        prefer_vmhwm=False,
+    )
+    row["mode"] = mode_holder[0]
+    return row
 
 
 def main() -> None:
@@ -234,8 +188,7 @@ def main() -> None:
                 "--repeats",
                 str(args.repeats),
             ]
-            out = subprocess.check_output(cmd, text=True).strip()
-            row = json.loads(out)
+            row = run_host_profile_subprocess(cmd)
             rows.append(row)
             print(
                 f"{model_kind} ({t}T): load={row['loadSeconds']}s, "

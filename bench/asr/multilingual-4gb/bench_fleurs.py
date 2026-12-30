@@ -14,109 +14,22 @@ Matches bench/asr/fleurs/measure.py scoring and decoding conventions:
 from __future__ import annotations
 
 import argparse
-import io
 import json
 import os
-import re
+import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-import jiwer
-import numpy as np
-import pyarrow.parquet as pq
 import sherpa_onnx
-import soundfile as sf
-from huggingface_hub import hf_hub_download
-from whisper_normalizer.basic import BasicTextNormalizer
-from whisper_normalizer.english import EnglishTextNormalizer
 
-RATE = 16000
-MAX_SEGMENT_SECONDS = 30
-QUIET_SEARCH_SECONDS = 3
-QUIET_FRAMES_PER_SECOND = 20
-ONLINE_TAIL_PADDING_MS = 800
-ONLINE_FEED_MS = 100
+ASR_ROOT = Path(__file__).resolve().parents[1]
+if str(ASR_ROOT) not in sys.path:
+    sys.path.insert(0, str(ASR_ROOT))
 
-FLEURS_CONFIGS = {
-    "ar": "ar_eg",
-    "de": "de_de",
-    "en": "en_us",
-    "es": "es_419",
-    "fr": "fr_fr",
-    "hi": "hi_in",
-    "id": "id_id",
-    "it": "it_it",
-    "ja": "ja_jp",
-    "ko": "ko_kr",
-    "nl": "nl_nl",
-    "pl": "pl_pl",
-    "pt": "pt_br",
-    "th": "th_th",
-    "vi": "vi_vn",
-    "yue": "yue_hant_hk",
-    "zh": "cmn_hans_cn",
-}
-CER_LANGS = {"zh", "yue", "ja", "ko", "th", "km", "lo", "my"}
-PUNCT_RE = re.compile(r"[.,!?;:，。！？；：、¿¡]")
-
-
-def quietest_cut(audio: np.ndarray) -> int:
-    frame = RATE // QUIET_FRAMES_PER_SECOND
-    frames = min(RATE * QUIET_SEARCH_SECONDS, len(audio) // 2) // frame
-    if frames == 0:
-        return len(audio)
-    start = len(audio) - frames * frame
-    energy = [
-        float(np.sum(audio[start + i * frame : start + (i + 1) * frame] ** 2))
-        for i in range(frames)
-    ]
-    return start + int(np.argmin(energy)) * frame + frame // 2
-
-
-def segments(audio: np.ndarray, ceiling_seconds: int = MAX_SEGMENT_SECONDS) -> list[np.ndarray]:
-    ceiling, out = RATE * ceiling_seconds, []
-    while len(audio) > ceiling:
-        cut = quietest_cut(audio[:ceiling])
-        out.append(audio[:cut])
-        audio = audio[cut:]
-    return out + [audio]
-
-
-def scale_audio(audio: np.ndarray, peak: str) -> np.ndarray:
-    if peak == "raw":
-        return audio
-    target = float(peak)
-    mx = max(float(np.abs(audio).max()), 1e-6)
-    return (audio * (target / mx)).astype(np.float32)
-
-
-def load_fleurs_test(
-    language: str, cache_dir: Path, max_clips: int = 0
-) -> list[tuple[str, np.ndarray, str]]:
-    config = FLEURS_CONFIGS[language]
-    parquet_path = hf_hub_download(
-        "google/fleurs",
-        f"{config}/test/0000.parquet",
-        repo_type="dataset",
-        revision="refs/convert/parquet",
-        cache_dir=cache_dir / "hf",
-    )
-    table_rows = pq.read_table(parquet_path, columns=["path", "audio", "transcription"]).to_pylist()
-    if max_clips > 0 and max_clips < len(table_rows):
-        idx = np.linspace(0, len(table_rows) - 1, max_clips, dtype=int)
-        table_rows = [table_rows[i] for i in idx]
-
-    rows: list[tuple[str, np.ndarray, str]] = []
-    for row in table_rows:
-        audio, sr = sf.read(io.BytesIO(row["audio"]["bytes"]), dtype="float32")
-        if audio.ndim > 1:
-            audio = audio.mean(axis=1)
-        if sr != RATE:
-            raise SystemExit(f"{language}: unexpected sample rate {sr}")
-        clip_id = Path(row["path"] or row["audio"]["path"]).stem
-        rows.append((clip_id, audio, row["transcription"]))
-    return rows
+from _common.audio import RATE, decode_offline, decode_streaming, scale_audio
+from _common.fleurs import load_fleurs_test
+from _common.scoring import score_language
 
 
 def build_recognizer(model_kind: str, model_dir: Path, num_threads: int) -> tuple[object, str]:
@@ -183,62 +96,6 @@ def build_recognizer(model_kind: str, model_dir: Path, num_threads: int) -> tupl
         return rec, "offline"
 
     raise SystemExit(f"Unsupported model kind: {model_kind}")
-
-
-def decode_offline(rec: sherpa_onnx.OfflineRecognizer, audio: np.ndarray) -> str:
-    texts = []
-    for part in segments(audio):
-        stream = rec.create_stream()
-        stream.accept_waveform(RATE, part)
-        rec.decode_stream(stream)
-        texts.append(stream.result.text.strip())
-    return " ".join(t for t in texts if t)
-
-
-def decode_streaming(rec: sherpa_onnx.OnlineRecognizer, audio: np.ndarray) -> str:
-    stream = rec.create_stream()
-    step = RATE * ONLINE_FEED_MS // 1000
-    for i in range(0, len(audio), step):
-        stream.accept_waveform(RATE, audio[i : i + step])
-        while rec.is_ready(stream):
-            rec.decode_stream(stream)
-    stream.accept_waveform(RATE, np.zeros(RATE * ONLINE_TAIL_PADDING_MS // 1000, dtype=np.float32))
-    stream.input_finished()
-    while rec.is_ready(stream):
-        rec.decode_stream(stream)
-    return rec.get_result(stream).strip()
-
-
-def score_language(language: str, refs: list[str], hyps: list[str]) -> dict[str, object]:
-    norm = EnglishTextNormalizer() if language == "en" else BasicTextNormalizer()
-    pairs = [(norm(r), norm(h)) for r, h in zip(refs, hyps)]
-    if language in CER_LANGS:
-        pairs = [("".join(r.split()), "".join(h.split())) for r, h in pairs]
-    pairs = [(r, h) for r, h in pairs if r.strip()]
-    r_list, h_list = zip(*pairs)
-    metric = "cer" if language in CER_LANGS else "wer"
-    err = (
-        jiwer.cer(list(r_list), list(h_list))
-        if metric == "cer"
-        else jiwer.wer(list(r_list), list(h_list))
-    )
-
-    empty_clips = sum(1 for h in hyps if not h.strip())
-    punct_clips = sum(1 for h in hyps if PUNCT_RE.search(h))
-    total_chars = sum(len(h) for h in hyps)
-    total_punct = sum(len(PUNCT_RE.findall(h)) for h in hyps)
-    ref_punct_clips = sum(1 for r in refs if PUNCT_RE.search(r))
-
-    return {
-        "metric": metric,
-        "errorPercent": round(err * 100, 2),
-        "scoredClips": len(pairs),
-        "emptyClips": empty_clips,
-        "emptyClipRate": round(empty_clips / max(len(hyps), 1) * 100, 2),
-        "punctuationClipRate": round(punct_clips / max(len(hyps), 1) * 100, 2),
-        "refPunctuationClipRate": round(ref_punct_clips / max(len(refs), 1) * 100, 2),
-        "punctuationPer100Chars": round(total_punct / max(total_chars, 1) * 100, 2),
-    }
 
 
 def main() -> None:

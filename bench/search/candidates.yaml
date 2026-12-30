@@ -1,0 +1,98 @@
+# Search retrieval benchmark candidate manifest for EmbeddingGemma 2 calibration.
+#
+# Evaluates embeddinggemma-2-text-270m across three shipped or compatible artifacts:
+#   1. Android LiteRT-LM int4 QAT (164.6 MB, catalog/search.yaml)
+#   2. macOS GGUF Q8_0 (309.9 MB, apple/ScribeKey/Search/SearchModel.swift)
+#   3. Candidate 4-bit GGUF Q4_K_M (181.7 MB, quantized from ggml-org BF16 with llama.cpp 571cefad)
+#
+# Governance note (kept explicitly open; mirrors catalog/search.yaml:L6-L10):
+# The base model card (google/embeddinggemma-2@f9972ac22e696a105c482202646979e33e4b5a1e)
+# states "Apache 2.0" (linking plain Apache 2.0 text) and also notes "Deployments must adhere
+# to the Gemma Prohibited Use Policy" (https://ai.google.dev/gemma/prohibited_use_policy).
+# Whether that policy binds ScribeKey remains an open owner review item; this benchmark does
+# not clear it or modify production catalogs.
+
+schema_version: 1
+embedding_dimensions: 256
+passage_tokens: 256
+normalize_embeddings: true
+spike_cosine_tolerance: 0.05
+spike_spearman_floor: 0.90
+
+candidates:
+  - id: embeddinggemma-2-litert-int4
+    displayName: EmbeddingGemma 2 (LiteRT-LM int4 QAT)
+    role: android_shipped_experimental
+    runtimeFamily: litert-lm
+    backend: cpu
+    threads: 2
+    pooling: mean
+    sourceModel: google/embeddinggemma-2
+    sourceRevision: f9972ac22e696a105c482202646979e33e4b5a1e
+    repo: litert-community/embeddinggemma-2-text-270m-litert-lm
+    revision: 9be6e8b90982095dc05c2bd162e4b954ee4dbac7
+    file: embeddinggemma-2-text-270m.litertlm
+    downloadUrl: https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm/resolve/9be6e8b90982095dc05c2bd162e4b954ee4dbac7/embeddinggemma-2-text-270m.litertlm
+    sizeBytes: 164626432
+    sha256: 2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb
+    quantization: int4_qat
+    embeddingDimensions: 256
+    passageTokens: 256
+    normalizeEmbeddings: true
+    license: Apache-2.0
+    licenseUrl: https://huggingface.co/google/embeddinggemma-2/blob/f9972ac22e696a105c482202646979e33e4b5a1e/README.md
+    policyReviewNote: >
+      OPEN: Gemma Prohibited Use Policy ambiguity (catalog/search.yaml:L6-L10) requires
+      owner sign-off before graduating from experimental status.
+
+  - id: embeddinggemma-2-gguf-q8_0
+    displayName: EmbeddingGemma 2 (GGUF Q8_0)
+    role: macos_pinned_gguf
+    runtimeFamily: llama.cpp
+    backend: cpu
+    threads: 4
+    pooling: mean
+    sourceModel: google/embeddinggemma-2
+    sourceRevision: f9972ac22e696a105c482202646979e33e4b5a1e
+    repo: ggml-org/embeddinggemma-2-GGUF
+    revision: 6ea3e3a309d12a4779cfda98b8c19800d2d5da71
+    file: embeddinggemma-2-Q8_0.gguf
+    downloadUrl: https://huggingface.co/ggml-org/embeddinggemma-2-GGUF/resolve/6ea3e3a309d12a4779cfda98b8c19800d2d5da71/embeddinggemma-2-Q8_0.gguf
+    sizeBytes: 309855456
+    sha256: 2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135
+    quantization: Q8_0
+    embeddingDimensions: 256
+    passageTokens: 256
+    normalizeEmbeddings: true
+    license: Apache-2.0
+    licenseUrl: https://huggingface.co/google/embeddinggemma-2/blob/f9972ac22e696a105c482202646979e33e4b5a1e/README.md
+    policyReviewNote: >
+      OPEN: Same base checkpoint as Android LiteRT-LM; Gemma Prohibited Use Policy
+      review remains open.
+
+  - id: embeddinggemma-2-gguf-q4km
+    displayName: EmbeddingGemma 2 (GGUF Q4_K_M)
+    role: candidate_4bit_gguf
+    runtimeFamily: llama.cpp
+    backend: cpu
+    threads: 4
+    pooling: mean
+    sourceModel: google/embeddinggemma-2
+    sourceRevision: f9972ac22e696a105c482202646979e33e4b5a1e
+    repo: ggml-org/embeddinggemma-2-GGUF
+    revision: 6ea3e3a309d12a4779cfda98b8c19800d2d5da71
+    sourceFile: embeddinggemma-2-BF16.gguf
+    sourceFileSha256: 68bae29d62fb8c7d23e98d21fd4662753ddd636e6b62b8a70dfe059a9844f216
+    quantizerCommit: 571cefad8a0a65ffe1301f55d919b841d0da36bb
+    file: embeddinggemma-2-Q4_K_M.gguf
+    sizeBytes: 181702848
+    sha256: 62d96e9ffefd3a3fad076aeb4e0f66c22824940f82fe78a5456cfba3b63c2ed4
+    quantization: Q4_K_M
+    embeddingDimensions: 256
+    passageTokens: 256
+    normalizeEmbeddings: true
+    license: Apache-2.0
+    licenseUrl: https://huggingface.co/google/embeddinggemma-2/blob/f9972ac22e696a105c482202646979e33e4b5a1e/README.md
+    policyReviewNote: >
+      OPEN: Locally quantized from ggml-org/embeddinggemma-2-GGUF BF16 at 6ea3e3a3 using
+      llama-quantize (llama.cpp 571cefad); Gemma Prohibited Use Policy review remains open.

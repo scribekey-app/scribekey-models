@@ -1,0 +1,32 @@
+{
+  "de": {
+    "clips": 862,
+    "errorPercent": 5.59,
+    "metric": "wer"
+  },
+  "es": {
+    "clips": 908,
+    "errorPercent": 4.74,
+    "metric": "wer"
+  },
+  "fr": {
+    "clips": 676,
+    "errorPercent": 7.15,
+    "metric": "wer"
+  },
+  "it": {
+    "clips": 865,
+    "errorPercent": 4.19,
+    "metric": "wer"
+  },
+  "ja": {
+    "clips": 650,
+    "errorPercent": 4.68,
+    "metric": "cer"
+  },
+  "pt": {
+    "clips": 919,
+    "errorPercent": 8.15,
+    "metric": "wer"
+  }
+}
