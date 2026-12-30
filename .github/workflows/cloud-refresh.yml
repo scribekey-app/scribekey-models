@@ -18,8 +18,6 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    env:
-      APP_TOKEN: ${{ secrets.SCRIBEKEY_APP_READ_TOKEN }}
     steps:
       - name: Skip while a refresh PR is open
         id: open
@@ -30,14 +28,27 @@ jobs:
             -q '[.[] | select(.headRefName | startswith("cloud-profiles-refresh-"))] | length')"
           echo "count=$count" >> "$GITHUB_OUTPUT"
 
+      - name: Check app checkout token
+        id: app-token
+        if: steps.open.outputs.count == '0'
+        env:
+          SCRIBEKEY_APP_READ_TOKEN: ${{ secrets.SCRIBEKEY_APP_READ_TOKEN }}
+        run: |
+          if [ -n "${SCRIBEKEY_APP_READ_TOKEN:-}" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.open.outputs.count == '0'
         with:
           persist-credentials: false
 
       # The app repo is private; without this token the summary just skips the removed-default check.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: steps.open.outputs.count == '0' && env.APP_TOKEN != ''
+      - name: Checkout app provider registry
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.open.outputs.count == '0' && steps.app-token.outputs.present == 'true'
         with:
           repository: scribekey-app/scribekey
           token: ${{ secrets.SCRIBEKEY_APP_READ_TOKEN }}

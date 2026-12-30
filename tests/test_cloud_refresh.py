@@ -272,3 +272,53 @@ def test_cloud_refresh_workflow_validates_before_opening_draft_pr() -> None:
     assert pr_with["body-path"].endswith("/cloud-refresh-summary.md")
     add_paths = [line.strip() for line in pr_with["add-paths"].splitlines() if line.strip()]
     assert add_paths == ["catalog/models_dev_snapshot.json", "generated/cloud_models.json"]
+
+
+def test_cloud_refresh_workflow_scopes_the_app_token_to_its_steps() -> None:
+    workflow = yaml.safe_load(
+        (ROOT / ".github/workflows/cloud-refresh.yml").read_text(encoding="utf-8")
+    )
+    assert workflow["permissions"] == {}
+
+    job = workflow["jobs"]["refresh"]
+    assert job["permissions"] == {"contents": "write", "pull-requests": "write"}
+    assert "env" not in job
+
+    steps = job["steps"]
+    by_name = {step.get("name"): step for step in steps if step.get("name")}
+
+    token_step = by_name["Check app checkout token"]
+    assert token_step["id"] == "app-token"
+    assert token_step["env"] == {
+        "SCRIBEKEY_APP_READ_TOKEN": "${{ secrets.SCRIBEKEY_APP_READ_TOKEN }}"
+    }
+    assert "present=true" in token_step["run"]
+    assert "present=false" in token_step["run"]
+
+    checkouts = [step for step in steps if step.get("uses", "").startswith("actions/checkout@")]
+    assert len(checkouts) == 2
+    for checkout in checkouts:
+        assert checkout["with"]["persist-credentials"] is False
+
+    app_checkout = by_name["Checkout app provider registry"]
+    assert "steps.app-token.outputs.present == 'true'" in app_checkout["if"]
+    assert app_checkout["with"]["token"] == "${{ secrets.SCRIBEKEY_APP_READ_TOKEN }}"
+
+    for step in steps:
+        if step not in (token_step, app_checkout):
+            assert "SCRIBEKEY_APP_READ_TOKEN" not in str(step)
+
+
+def test_all_workflows_disable_persist_credentials_on_every_checkout() -> None:
+    workflows_dir = ROOT / ".github/workflows"
+    checkout_count = 0
+    for workflow_path in sorted(workflows_dir.glob("*.yml")):
+        workflow = yaml.safe_load(workflow_path.read_text(encoding="utf-8"))
+        for job in workflow.get("jobs", {}).values():
+            for step in job.get("steps", []):
+                if step.get("uses", "").startswith("actions/checkout@"):
+                    checkout_count += 1
+                    assert step.get("with", {}).get("persist-credentials") is False, (
+                        f"{workflow_path.name} checkout step missing persist-credentials: false"
+                    )
+    assert checkout_count > 0
