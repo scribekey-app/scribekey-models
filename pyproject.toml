@@ -41,8 +41,9 @@ target-version = "py311"
 line-length = 100
 
 [tool.ruff.lint]
+# E402 is left out: the bench scripts and their tests put their own folder on sys.path before importing from it.
 select = [
-    "E4",
+    "E401",
     "E7",
     "E9",
     "F",
@@ -60,32 +61,3 @@ select = [
     "PLW",
 ]
 ignore = ["RUF001", "RUF002"]
-
-[tool.ruff.lint.per-file-ignores]
-"bench/asr/bench.py" = ["E402"]
-"bench/asr/cohere-transcribe-2/run.py" = ["E402"]
-"bench/asr/cohere-transcribe-2/score.py" = ["E402"]
-"bench/asr/fleurs/measure.py" = ["E402"]
-"bench/asr/fleurs/plan.py" = ["E402"]
-"bench/asr/multilingual-4gb/bench_fleurs.py" = ["E402"]
-"bench/asr/multilingual-4gb/bench_host_profile.py" = ["E402"]
-"bench/asr/multilingual-4gb/export_transcribepsy2.py" = ["E402"]
-"bench/asr/multilingual-cantonese-2026-12/export_funasr_mlt_nano.py" = ["E402"]
-"bench/asr/multilingual-cantonese-2026-12/render_entities_local.py" = ["E402"]
-"bench/asr/multilingual-cantonese-2026-12/run_bench.py" = ["E402"]
-"bench/asr/multilingual-cantonese-2026-12/score.py" = ["E402"]
-"bench/asr/sherpa-2.0.4-rumble-2-flash/run_bench.py" = ["E402"]
-"bench/asr/sherpa-2.0.4-rumble-2-flash/score.py" = ["E402"]
-"bench/asr/streaming-zipformers-4gb/bench_fleurs.py" = ["E402"]
-"bench/asr/streaming-zipformers-4gb/bench_host_profile.py" = ["E402"]
-"bench/asr/thewhisper-large-v3-turbo-2026-12/run_bench.py" = ["E402"]
-"bench/asr/zipformer/bench_model.py" = ["E402"]
-"bench/diarization/run_bench.py" = ["E402"]
-"bench/hotwords/replay_recognition.py" = ["E402"]
-"bench/hotwords/streaming_hotwords_bench.py" = ["E402"]
-"bench/search/run.py" = ["E402"]
-"bench/vad/bench.py" = ["E402"]
-"tests/test_asr_bench_common.py" = ["E402"]
-"tests/test_diarization_bench.py" = ["E402"]
-"tests/test_paired_recognition.py" = ["E402"]
-
