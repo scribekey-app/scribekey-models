@@ -30,7 +30,7 @@ def test_production_constants_match_scribekey() -> None:
     assert bench.LIVE_SHERPA_NUM_THREADS == 1
     assert bench.SAMPLE_RATE == 16_000
     assert bench.ONLINE_TAIL_PADDING_MS == 800
-    assert bench.HOTWORDS_SCORE == pytest.approx(1.5)
+    assert pytest.approx(1.5) == bench.HOTWORDS_SCORE
     assert bench.MAX_SPEECH_HOTWORDS == 100
     assert bench.DEFAULT_MODELS == (
         "nemotron-3.5-0.6b-560ms",

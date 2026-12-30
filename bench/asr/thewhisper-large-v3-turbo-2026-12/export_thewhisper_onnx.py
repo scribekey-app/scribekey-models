@@ -286,7 +286,7 @@ def _gpt2_unicode_to_bytes() -> dict[str, int]:
             bs.append(b)
             cs.append(2**8 + n)
             n += 1
-    return {chr(c): b for b, c in zip(bs, cs)}
+    return {chr(c): b for b, c in zip(bs, cs, strict=True)}
 
 
 def write_tokens_txt(out_path: Path, cache_dir: Path) -> Path:

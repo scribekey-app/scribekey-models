@@ -89,12 +89,12 @@ def _wer_bucket_scores(
     """Split clips into low-error (<20%) vs high-error (>=20%) buckets to inspect noisy CTC impact."""
     low = [
         (r["rawHyp"], p, r["rawTranscription"])
-        for r, p in zip(rows, punct_hyps)
+        for r, p in zip(rows, punct_hyps, strict=True)
         if r["clipErrorPercent"] < 20.0
     ]
     high = [
         (r["rawHyp"], p, r["rawTranscription"])
-        for r, p in zip(rows, punct_hyps)
+        for r, p in zip(rows, punct_hyps, strict=True)
         if r["clipErrorPercent"] >= 20.0
     ]
     buckets: dict[str, Any] = {}

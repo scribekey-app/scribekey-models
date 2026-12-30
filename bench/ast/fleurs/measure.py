@@ -297,7 +297,7 @@ def score_translations(
 
     bleu = float(sacrebleu.corpus_bleu(hyps, [refs]).score)
     chrf_pp = float(sacrebleu.corpus_chrf(hyps, [refs], word_order=2).score)
-    comet_inputs = [{"src": s, "mt": h, "ref": r} for s, h, r in zip(srcs, hyps, refs)]
+    comet_inputs = [{"src": s, "mt": h, "ref": r} for s, h, r in zip(srcs, hyps, refs, strict=True)]
     comet_out = comet_model.predict(
         comet_inputs, batch_size=comet_batch_size, gpus=0, progress_bar=False
     )

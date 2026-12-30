@@ -86,7 +86,7 @@ def rows(table: dict, name_column: int) -> dict[str, dict[str, float]]:
     out = {}
     for row in table["data"]:
         name = re.sub(r"<[^>]+>", "", str(row[name_column])).replace("🤗", "").strip()
-        out[name] = dict(zip(table["headers"], row))
+        out[name] = dict(zip(table["headers"], row, strict=True))
     return out
 
 
