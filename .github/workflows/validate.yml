@@ -24,18 +24,50 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Lint GitHub Actions workflows
+        shell: bash
+        env:
+          ACTIONLINT_VERSION: "1.7.12"
+          ACTIONLINT_URL: "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz"
+          ACTIONLINT_SHA256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+        run: |
+          set -euo pipefail
+          tool_dir="$RUNNER_TEMP/actionlint"
+          archive="$tool_dir/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          mkdir -p "$tool_dir"
+          curl --fail --location --proto '=https' --tlsv1.2 --silent --show-error \
+            "$ACTIONLINT_URL" --output "$archive"
+          printf '%s  %s\n' "$ACTIONLINT_SHA256" "$archive" | sha256sum --check --strict
+          tar --extract --file "$archive" --directory "$tool_dir" --no-same-owner actionlint
+          test -x "$tool_dir/actionlint"
+          shopt -s nullglob
+          workflows=()
+          for wf in .github/workflows/*.yml .github/workflows/*.yaml; do
+            case "$wf" in
+              *.lock.yml) continue ;;
+              *) workflows+=("$wf") ;;
+            esac
+          done
+          if [ "${#workflows[@]}" -eq 0 ]; then
+            echo "No handwritten workflow files found under .github/workflows/" >&2
+            exit 1
+          fi
+          "$tool_dir/actionlint" "${workflows[@]}"
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-          cache: pip
-      - run: python -m pip install -e '.[dev]'
-      - run: scribekey-models generate --check
-      - run: scribekey-models validate
-      - run: scribekey-models check-drift --channel stable
-      - run: scribekey-models cloud check-tiers --max-age-days 14 --warn-on-stale
-      - run: pytest -q
-      - run: ruff check src tests bench tools
-      - run: ruff format --check src tests bench tools
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: uv sync --locked --extra dev
+      - run: uv run --no-sync scribekey-models generate --check
+      - run: uv run --no-sync scribekey-models validate
+      - run: uv run --no-sync scribekey-models check-drift --channel stable
+      - run: uv run --no-sync scribekey-models cloud check-tiers --max-age-days 14 --warn-on-stale
+      - run: uv run --no-sync pytest -q
+      - run: uv run --no-sync ruff check src tests bench tools
+      - run: uv run --no-sync ruff format --check src tests bench tools
       - id: detect
         if: github.event_name == 'push'
         env:

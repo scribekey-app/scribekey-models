@@ -33,6 +33,7 @@ NUMBER_WORDS = dict(
     zip(
         ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
         "0123456789",
+        strict=True,
     )
 )
 
@@ -117,11 +118,11 @@ def word_times(tokens, starts, durations, seconds):
     # Sherpa exposes BPE tokens, not word rows. A leading space (or ▁) starts a word.
     boundaries = [0, *(i for i, t in enumerate(tokens[1:], 1) if t.startswith((" ", "▁")))]
     invalid = unknown = known = invalid_known = 0
-    for first, last in zip(boundaries, boundaries[1:] + [len(tokens)]):
+    for first, last in zip(boundaries, [*boundaries[1:], len(tokens)], strict=True):
         times = [float(t) for t in starts[first:last]]
         previous = float(starts[first - 1]) if first else 0.0
         bad = any(not math.isfinite(t) or not 0 <= t <= seconds for t in times)
-        bad |= any(a > b for a, b in zip([previous, *times], times))
+        bad |= any(a > b for a, b in zip([previous, *times], times, strict=False))
         if durations:
             lengths = [float(d) for d in durations[first:last]]
             known += 1
@@ -232,7 +233,7 @@ def interval(group_counts):
     rng = random.Random(163)
     deltas = []
     for _ in range(1000):
-        a, b, c, d = map(sum, zip(*rng.choices(groups, k=len(groups))))
+        a, b, c, d = map(sum, zip(*rng.choices(groups, k=len(groups)), strict=True))
         deltas.append(c / d - a / b)
     return [percentile(deltas, 0.025), percentile(deltas, 0.975)]
 
@@ -286,7 +287,7 @@ def summarize(clips, rows, supported):
                     outcomes["wins" if delta < 0 else "losses" if delta > 0 else "ties"] += 1
                     group = groups[clip["group"]]
                     group[:] = [x + y for x, y in zip(group, (a, b, c, d), strict=True)]
-            a, b, c, d = map(sum, zip(*groups.values())) if groups else (0, 0, 0, 0)
+            a, b, c, d = map(sum, zip(*groups.values(), strict=True)) if groups else (0, 0, 0, 0)
             paired[key] = dict(
                 off=[a, b],
                 on=[c, d],

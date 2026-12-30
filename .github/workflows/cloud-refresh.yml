@@ -40,8 +40,7 @@ jobs:
             echo "present=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.open.outputs.count == '0'
         with:
           persist-credentials: false
@@ -57,20 +56,20 @@ jobs:
           sparse-checkout: app/src/main/java/app/scribekey/enhancement/provider
           persist-credentials: false
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         if: steps.open.outputs.count == '0'
         with:
           python-version: "3.12"
-          cache: pip
+
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        if: steps.open.outputs.count == '0'
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
 
       - name: Install dependencies
         if: steps.open.outputs.count == '0'
-        run: python -m pip install -e '.[dev]'
-
-      - name: Check cloud tiers
-        if: steps.open.outputs.count == '0'
-        run: scribekey-models cloud check-tiers --max-age-days 14 --warn-on-stale
+        run: uv sync --locked --extra dev
 
       - name: Refresh cloud model profiles
         id: refresh
@@ -78,28 +77,47 @@ jobs:
         run: |
           set -euo pipefail
           if [ -d app-checkout ]; then export SCRIBEKEY_APP_DIR="$PWD/app-checkout"; fi
-          scribekey-models cloud refresh | tee "$RUNNER_TEMP/cloud-refresh-summary.md"
+          uv run --no-sync scribekey-models cloud refresh | tee "$RUNNER_TEMP/cloud-refresh-summary.md"
           if git diff --quiet -- catalog/models_dev_snapshot.json generated/cloud_models.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             sha8="$(python -c 'import json; print(json.load(open("catalog/models_dev_snapshot.json", encoding="utf-8"))["source"]["sha256"][:8])')"
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "branch=cloud-profiles-refresh-${sha8}" >> "$GITHUB_OUTPUT"
-            cat "$RUNNER_TEMP/cloud-refresh-summary.md" >> "$GITHUB_STEP_SUMMARY"
+            echo "sha8=$sha8" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Create draft pull request
+      - name: Validate refreshed catalogue
+        if: steps.open.outputs.count == '0' && steps.refresh.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          uv run --no-sync scribekey-models generate --check
+          uv run --no-sync scribekey-models validate
+          uv run --no-sync scribekey-models check-drift --channel stable
+          uv run --no-sync scribekey-models cloud check-tiers --max-age-days 14 --warn-on-stale
+          uv run --no-sync pytest -q
+          cat <<'EOF' >> "$RUNNER_TEMP/cloud-refresh-summary.md"
+
+          ## Validation
+          Verified in `cloud-refresh.yml` before opening this draft PR:
+          - `scribekey-models generate --check`
+          - `scribekey-models validate`
+          - `scribekey-models check-drift --channel stable`
+          - `scribekey-models cloud check-tiers --max-age-days 14 --warn-on-stale`
+          - `pytest -q`
+          EOF
+
+      - name: Open draft pull request
         if: steps.open.outputs.count == '0' && steps.refresh.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
         with:
           token: ${{ github.token }}
-          branch: ${{ steps.refresh.outputs.branch }}
-          draft: true
+          branch: cloud-profiles-refresh-${{ steps.refresh.outputs.sha8 }}
           author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
           committer: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-          title: Refresh cloud model profiles
-          commit-message: Refresh cloud model profiles
+          title: "Refresh cloud model profiles"
+          commit-message: "Refresh cloud model profiles"
           body-path: ${{ runner.temp }}/cloud-refresh-summary.md
+          draft: true
           add-paths: |
             catalog/models_dev_snapshot.json
             generated/cloud_models.json

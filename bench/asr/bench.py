@@ -44,8 +44,8 @@ for js in sorted(glob.glob("clips/*.json")):
     for cond in ("clean", "babble5dB"):
         hyps = {k: [] for k in rs}
         dur = 0
-        tm = {k: 0.0 for k in rs}
-        for i, r in enumerate(rows):
+        tm = dict.fromkeys(rs, 0.0)
+        for i, _r in enumerate(rows):
             x = pool[i]
             if cond != "clean":
                 b = np.zeros_like(x)

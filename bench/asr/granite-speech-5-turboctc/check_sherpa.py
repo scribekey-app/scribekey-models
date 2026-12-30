@@ -39,12 +39,12 @@ for row in rows:
         texts.append(stream.result.text.strip())
     hyps.append(" ".join(t for t in texts if t))
 refs = [r["ref"] for r in rows]
-print("identical", sum(h == ort[r["id"]] for h, r in zip(hyps, rows)), "of", len(rows))
+print("identical", sum(h == ort[r["id"]] for h, r in zip(hyps, rows, strict=True)), "of", len(rows))
 print(
     "wer sherpa",
     measure.score("en", refs, hyps)[0],
     "ort",
     measure.score("en", refs, [ort[r["id"]] for r in rows])[0],
 )
-for h, r in [(h, r) for h, r in zip(hyps, rows) if h != ort[r["id"]]][:3]:
+for h, r in [(h, r) for h, r in zip(hyps, rows, strict=True) if h != ort[r["id"]]][:3]:
     print("ort:   ", ort[r["id"]], "\nsherpa:", h)

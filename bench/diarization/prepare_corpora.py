@@ -83,7 +83,7 @@ def _select_best_window(
         t1 = t0 + window_sec
         active_spks: set[str] = set()
         speech_dur = 0.0
-        for s, e, spk in zip(starts, ends, speakers):
+        for s, e, spk in zip(starts, ends, speakers, strict=True):
             ov = min(e, t1) - max(s, t0)
             if ov > 0.25:
                 active_spks.add(spk)
@@ -106,7 +106,7 @@ def _clip_segments(
     t1: float,
 ) -> list[dict[str, object]]:
     segs: list[dict[str, object]] = []
-    for s, e, spk in zip(starts, ends, speakers):
+    for s, e, spk in zip(starts, ends, speakers, strict=True):
         cs = max(s, t0) - t0
         ce = min(e, t1) - t0
         if ce > cs + 1e-3:

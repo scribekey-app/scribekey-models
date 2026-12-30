@@ -262,7 +262,7 @@ def test_fleurs_constants() -> None:
     assert common_fleurs.FLEURS["en"] == "en_us"
     assert common_fleurs.FLEURS["yue"] == "yue_hant_hk"
     assert common_fleurs.FLEURS["zh"] == "cmn_hans_cn"
-    assert common_fleurs.CER_LANGS == {"zh", "yue", "ja", "ko", "th", "km", "lo", "my"}
+    assert {"zh", "yue", "ja", "ko", "th", "km", "lo", "my"} == common_fleurs.CER_LANGS
 
 
 def test_load_fleurs_test_stride_peak_and_delete(

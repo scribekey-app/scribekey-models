@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 from unittest.mock import Mock
@@ -214,7 +215,66 @@ def test_rebuilding_the_pinned_snapshot_keeps_every_field_the_generator_reads() 
     assert rebuilt["providers"] == pinned["providers"]
 
 
-def test_cloud_refresh_workflow_scopes_tokens_and_delegates_pr_creation() -> None:
+def test_cloud_refresh_workflow_validates_before_opening_draft_pr() -> None:
+    workflow_path = ROOT / ".github/workflows/cloud-refresh.yml"
+    workflow = yaml.safe_load(workflow_path.read_text(encoding="utf-8"))
+
+    assert workflow["permissions"] == {}
+    job = workflow["jobs"]["refresh"]
+    assert job["permissions"] == {"contents": "write", "pull-requests": "write"}
+
+    steps = job["steps"]
+    for step in steps:
+        uses = step.get("uses")
+        if uses:
+            assert re.fullmatch(r"[^@]+@[0-9a-f]{40}", uses), f"Unpinned action: {uses}"
+
+    checkout_steps = [s for s in steps if s.get("uses", "").startswith("actions/checkout@")]
+    assert checkout_steps
+    assert all(s.get("with", {}).get("persist-credentials") is False for s in checkout_steps)
+
+    refresh_idx = next(i for i, s in enumerate(steps) if s.get("id") == "refresh")
+    validate_idx = next(
+        i for i, s in enumerate(steps) if s.get("name") == "Validate refreshed catalogue"
+    )
+    pr_idx = next(
+        i
+        for i, s in enumerate(steps)
+        if s.get("uses", "").startswith("peter-evans/create-pull-request@")
+    )
+    assert refresh_idx < validate_idx < pr_idx
+
+    refresh_run = steps[refresh_idx]["run"]
+    assert "scribekey-models cloud refresh" in refresh_run
+    assert "--open-pr" not in refresh_run
+    assert "--yes" not in refresh_run
+    assert "catalog/models_dev_snapshot.json" in refresh_run
+    assert "generated/cloud_models.json" in refresh_run
+
+    validate_step = steps[validate_idx]
+    assert "steps.refresh.outputs.changed == 'true'" in validate_step["if"]
+    validate_run = validate_step["run"]
+    for expected_cmd in (
+        "scribekey-models generate --check",
+        "scribekey-models validate",
+        "scribekey-models check-drift --channel stable",
+        "scribekey-models cloud check-tiers --max-age-days 14 --warn-on-stale",
+        "pytest -q",
+    ):
+        assert expected_cmd in validate_run
+
+    pr_step = steps[pr_idx]
+    assert "steps.refresh.outputs.changed == 'true'" in pr_step["if"]
+    pr_with = pr_step["with"]
+    assert pr_with["draft"] is True
+    assert pr_with["token"] == "${{ github.token }}"
+    assert pr_with["branch"] == "cloud-profiles-refresh-${{ steps.refresh.outputs.sha8 }}"
+    assert pr_with["body-path"].endswith("/cloud-refresh-summary.md")
+    add_paths = [line.strip() for line in pr_with["add-paths"].splitlines() if line.strip()]
+    assert add_paths == ["catalog/models_dev_snapshot.json", "generated/cloud_models.json"]
+
+
+def test_cloud_refresh_workflow_scopes_the_app_token_to_its_steps() -> None:
     workflow = yaml.safe_load(
         (ROOT / ".github/workflows/cloud-refresh.yml").read_text(encoding="utf-8")
     )
@@ -244,29 +304,9 @@ def test_cloud_refresh_workflow_scopes_tokens_and_delegates_pr_creation() -> Non
     assert "steps.app-token.outputs.present == 'true'" in app_checkout["if"]
     assert app_checkout["with"]["token"] == "${{ secrets.SCRIBEKEY_APP_READ_TOKEN }}"
 
-    for step_name in (
-        "Install dependencies",
-        "Check cloud tiers",
-        "Refresh cloud model profiles",
-    ):
-        step = by_name[step_name]
-        assert "env" not in step
-        assert "SCRIBEKEY_APP_READ_TOKEN" not in step["run"]
-        assert "GH_TOKEN" not in step["run"]
-
-    pr_step = by_name["Create draft pull request"]
-    assert pr_step["uses"].startswith("peter-evans/create-pull-request@")
-    sha = pr_step["uses"].split("@", 1)[1]
-    assert len(sha) == 40 and all(ch in "0123456789abcdef" for ch in sha)
-    assert pr_step["with"]["token"] == "${{ github.token }}"
-    assert pr_step["with"]["draft"] is True
-    assert "github-actions[bot]" in pr_step["with"]["author"]
-    assert "github-actions[bot]" in pr_step["with"]["committer"]
-    assert pr_step["with"]["body-path"].startswith("${{ runner.temp }}/")
-    assert pr_step["with"]["add-paths"].strip().splitlines() == [
-        "catalog/models_dev_snapshot.json",
-        "generated/cloud_models.json",
-    ]
+    for step in steps:
+        if step not in (token_step, app_checkout):
+            assert "SCRIBEKEY_APP_READ_TOKEN" not in str(step)
 
 
 def test_all_workflows_disable_persist_credentials_on_every_checkout() -> None:

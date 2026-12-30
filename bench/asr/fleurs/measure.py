@@ -245,7 +245,7 @@ def main() -> None:
         with open(
             CACHE / f"{model_id}.{language}.hyp.jsonl", "w"
         ) as f:  # for reading errors, not committed
-            for (clip, audio, ref), hyp in zip(rows, hyps):
+            for (clip, audio, ref), hyp in zip(rows, hyps, strict=True):
                 f.write(
                     json.dumps(
                         {"id": clip, "peak": float(np.abs(audio).max()), "ref": ref, "hyp": hyp}

@@ -28,20 +28,25 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-          cache: pip
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
 
       - name: Install tooling
-        run: python -m pip install -e '.[dev]'
+        run: uv sync --locked --extra dev
 
       - name: Validate publication metadata
         run: |
-          scribekey-models generate --check
-          scribekey-models validate
+          uv run --no-sync scribekey-models generate --check
+          uv run --no-sync scribekey-models validate
 
       - name: Check stable model sources
         id: health
         continue-on-error: true
-        run: scribekey-models health --channel stable --report health-report.json
+        run: uv run --no-sync scribekey-models health --channel stable --report health-report.json
 
       - name: Reconcile source-health incident
         if: always() && hashFiles('health-report.json') != ''
