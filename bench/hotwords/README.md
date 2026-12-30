@@ -72,6 +72,11 @@ The combined report compares each beam setting to the greedy run. Use
   sweep point, including unsupported configurations and measurement provenance.
 - `streaming_hotwords_baseline.md`: human-readable Markdown pass/fail table.
 
+## Paired recognition fidelity
+
+The [recognition evaluation](../asr/entities/README.md) uses a separate synthetic corpus
+and pairs beam search with hints off and on for the same clips.
+
 ## Legacy offline check (`hotword_test.py`)
 
 `hotword_test.py` and `results.txt` are the original 5-sentence offline `parakeet-0.6b-v3` smoke
