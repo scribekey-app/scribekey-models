@@ -448,7 +448,7 @@ def test_promotion_rejects_unknown_compatibility_family(
     before = _stable_manifest(repo_worktree)
     compatibility = before["compatibility"]
     compatibility[family_key] = [*compatibility[family_key], "unknown-family"]
-    with pytest.raises(ValueError, match="Generated channel manifest.*unknown-family"):
+    with pytest.raises(ValueError, match=r"Generated channel manifest.*unknown-family"):
         promote(
             "stable", "2026.09.2", compatibility=compatibility, private_key=priv, root=repo_worktree
         )

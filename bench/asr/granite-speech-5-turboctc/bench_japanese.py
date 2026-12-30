@@ -181,7 +181,7 @@ def score_clips(clips: list[dict], hyps: list[str]) -> dict:
     en_ref_hit = 0
     latin_char_refs: list[str] = []
     latin_char_hyps: list[str] = []
-    for ref, hyp in zip(refs, hyps):
+    for ref, hyp in zip(refs, hyps, strict=True):
         ref_nfkc = unicodedata.normalize("NFKC", norm(ref))
         hyp_nfkc = unicodedata.normalize("NFKC", norm(hyp))
         ref_words = [w.lower() for w in EN_WORD_RE.findall(ref_nfkc)]

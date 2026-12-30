@@ -41,3 +41,24 @@ testpaths = ["tests"]
 target-version = "py311"
 line-length = 100
 
+[tool.ruff.lint]
+# E402 is left out: the bench scripts and their tests put their own folder on sys.path before importing from it.
+select = [
+    "E401",
+    "E7",
+    "E9",
+    "F",
+    "W",
+    "I",
+    "B",
+    "UP",
+    "SIM",
+    "PIE",
+    "C4",
+    "BLE",
+    "FURB",
+    "EXE",
+    "RUF",
+    "PLW",
+]
+ignore = ["RUF001", "RUF002"]

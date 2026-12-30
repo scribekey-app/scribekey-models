@@ -158,11 +158,11 @@ def score_language(
 
     en_norm, basic_norm = _normalizers()
     norm = en_norm if language == "en" else basic_norm
-    pairs = [(norm(r), norm(h)) for r, h in zip(refs, hyps)]
+    pairs = [(norm(r), norm(h)) for r, h in zip(refs, hyps, strict=True)]
     if language in CER_LANGS:
         pairs = [("".join(r.split()), "".join(h.split())) for r, h in pairs]
     pairs = [(r, h) for r, h in pairs if r.strip()]
-    r_list, h_list = zip(*pairs)
+    r_list, h_list = zip(*pairs, strict=True)
     metric = "cer" if language in CER_LANGS else "wer"
     err = (
         jiwer.cer(list(r_list), list(h_list))

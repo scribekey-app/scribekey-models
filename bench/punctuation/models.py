@@ -171,7 +171,7 @@ class HorizonOnnxPunctuator:
         start = 0
         while start < len(ids):
             end = min(len(ids), start + self.chunk)
-            chunk_ids = [self.cls_token_id] + ids[start:end] + [self.sep_token_id]
+            chunk_ids = [self.cls_token_id, *ids[start:end], self.sep_token_id]
             input_ids = np.asarray([chunk_ids], dtype=np.int64)
             feeds: dict[str, Any] = {"input_ids": input_ids}
             if "attention_mask" in self.input_names:

@@ -192,16 +192,13 @@ def main() -> None:
 
     base_pss = profiles["baseline-asr-only"]["memFinal"].get("pssMb", 0.0)
     base_rss = profiles["baseline-asr-only"]["memFinal"].get("peakRssMb", 0.0)
-    for cfg, data in profiles.items():
+    for data in profiles.values():
         data["pssDeltaVsBaselineMb"] = round(data["memFinal"].get("pssMb", 0.0) - base_pss, 1)
         data["peakRssDeltaVsBaselineMb"] = round(
             data["memFinal"].get("peakRssMb", 0.0) - base_rss, 1
         )
 
-    if RESULTS_PATH.exists():
-        summary = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
-    else:
-        summary = {}
+    summary = json.loads(RESULTS_PATH.read_text(encoding="utf-8")) if RESULTS_PATH.exists() else {}
     summary["memoryProfile"] = {
         "note": (
             "Measured in isolated Linux x86_64 host processes (2 CPU threads) beside "

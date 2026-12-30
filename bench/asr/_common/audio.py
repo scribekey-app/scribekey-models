@@ -47,7 +47,7 @@ def segments(audio: Any, ceiling_seconds: int = MAX_SEGMENT_SECONDS) -> list[Any
         cut = quietest_cut(audio[:ceiling])
         out.append(audio[:cut])
         audio = audio[cut:]
-    return out + [audio]
+    return [*out, audio]
 
 
 def scale_audio(audio: Any, peak: str | float) -> Any:
