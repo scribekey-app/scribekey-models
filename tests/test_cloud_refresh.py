@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
+import yaml
 
 from scribekey_models import catalog, cloud_refresh
 from scribekey_models.cli import main
@@ -211,3 +212,73 @@ def test_rebuilding_the_pinned_snapshot_keeps_every_field_the_generator_reads() 
     rebuilt = cloud_refresh.build_snapshot(api_response(pinned), pinned)
 
     assert rebuilt["providers"] == pinned["providers"]
+
+
+def test_cloud_refresh_workflow_scopes_tokens_and_delegates_pr_creation() -> None:
+    workflow = yaml.safe_load(
+        (ROOT / ".github/workflows/cloud-refresh.yml").read_text(encoding="utf-8")
+    )
+    assert workflow["permissions"] == {}
+
+    job = workflow["jobs"]["refresh"]
+    assert job["permissions"] == {"contents": "write", "pull-requests": "write"}
+    assert "env" not in job
+
+    steps = job["steps"]
+    by_name = {step.get("name"): step for step in steps if step.get("name")}
+
+    token_step = by_name["Check app checkout token"]
+    assert token_step["id"] == "app-token"
+    assert token_step["env"] == {
+        "SCRIBEKEY_APP_READ_TOKEN": "${{ secrets.SCRIBEKEY_APP_READ_TOKEN }}"
+    }
+    assert "present=true" in token_step["run"]
+    assert "present=false" in token_step["run"]
+
+    checkouts = [step for step in steps if step.get("uses", "").startswith("actions/checkout@")]
+    assert len(checkouts) == 2
+    for checkout in checkouts:
+        assert checkout["with"]["persist-credentials"] is False
+
+    app_checkout = by_name["Checkout app provider registry"]
+    assert "steps.app-token.outputs.present == 'true'" in app_checkout["if"]
+    assert app_checkout["with"]["token"] == "${{ secrets.SCRIBEKEY_APP_READ_TOKEN }}"
+
+    for step_name in (
+        "Install dependencies",
+        "Check cloud tiers",
+        "Refresh cloud model profiles",
+    ):
+        step = by_name[step_name]
+        assert "env" not in step
+        assert "SCRIBEKEY_APP_READ_TOKEN" not in step["run"]
+        assert "GH_TOKEN" not in step["run"]
+
+    pr_step = by_name["Create draft pull request"]
+    assert pr_step["uses"].startswith("peter-evans/create-pull-request@")
+    sha = pr_step["uses"].split("@", 1)[1]
+    assert len(sha) == 40 and all(ch in "0123456789abcdef" for ch in sha)
+    assert pr_step["with"]["token"] == "${{ github.token }}"
+    assert pr_step["with"]["draft"] is True
+    assert "github-actions[bot]" in pr_step["with"]["author"]
+    assert "github-actions[bot]" in pr_step["with"]["committer"]
+    assert pr_step["with"]["body-path"].startswith("${{ runner.temp }}/")
+    assert pr_step["with"]["add-paths"].strip().splitlines() == [
+        "catalog/models_dev_snapshot.json",
+        "generated/cloud_models.json",
+    ]
+
+
+def test_all_workflows_disable_persist_credentials_on_every_checkout() -> None:
+    workflows_dir = ROOT / ".github/workflows"
+    checkout_count = 0
+    for workflow_path in sorted(workflows_dir.glob("*.yml")):
+        workflow = yaml.safe_load(workflow_path.read_text(encoding="utf-8"))
+        for job in workflow.get("jobs", {}).values():
+            for step in job.get("steps", []):
+                if step.get("uses", "").startswith("actions/checkout@"):
+                    checkout_count += 1
+                    assert step.get("with", {}).get("persist-credentials") is False, (
+                        f"{workflow_path.name} checkout step missing persist-credentials: false"
+                    )
+    assert checkout_count > 0
