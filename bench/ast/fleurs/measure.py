@@ -205,7 +205,7 @@ def load_aligned_fleurs(
     max_clips: int | None = None,
 ) -> list[dict[str, Any]]:
     import numpy as np
-    import pyarrow.parquet as pq
+    import polars as pl
     import soundfile as sf
     from huggingface_hub import hf_hub_download
 
@@ -224,7 +224,7 @@ def load_aligned_fleurs(
         revision="refs/convert/parquet",
         cache_dir=CACHE / "hf",
     )
-    tgt_rows = pq.read_table(tgt_path, columns=["id", "raw_transcription"]).to_pylist()
+    tgt_rows = pl.read_parquet(tgt_path, columns=["id", "raw_transcription"]).to_dicts()
     tgt_by_id: dict[int, str] = {}
     for row in tgt_rows:
         uid = int(row["id"])
@@ -232,9 +232,9 @@ def load_aligned_fleurs(
         if uid not in tgt_by_id and text:
             tgt_by_id[uid] = text
 
-    src_rows = pq.read_table(
+    src_rows = pl.read_parquet(
         src_path, columns=["id", "path", "audio", "raw_transcription"]
-    ).to_pylist()
+    ).to_dicts()
     aligned: list[dict[str, Any]] = []
     for row in src_rows:
         uid = int(row["id"])
