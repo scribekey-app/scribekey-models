@@ -1,0 +1,72 @@
+{
+ "device": "Galaxy S25 Ultra (SM-S938B), command-line binary",
+ "measuredOn": "2027-01-02",
+ "runs": [
+  {
+   "run": "file, 1 thread, fast cores",
+   "clips": 24,
+   "audioSeconds": 259,
+   "realTimeFactor": 71.1,
+   "busyPercent": 1.4,
+   "waitAfterStopMedian": 0.13,
+   "waitAfterStopMax": 0.45,
+   "loadSeconds": 0.137,
+   "peakMb": 87.7
+  },
+  {
+   "run": "file, 2 threads, fast cores",
+   "clips": 24,
+   "audioSeconds": 259,
+   "realTimeFactor": 87.6,
+   "busyPercent": 1.1,
+   "waitAfterStopMedian": 0.11,
+   "waitAfterStopMax": 0.33,
+   "loadSeconds": 0.141,
+   "peakMb": 89.9
+  },
+  {
+   "run": "file, 2 threads, mid cores",
+   "clips": 24,
+   "audioSeconds": 259,
+   "realTimeFactor": 51.2,
+   "busyPercent": 2.0,
+   "waitAfterStopMedian": 0.2,
+   "waitAfterStopMax": 0.56,
+   "loadSeconds": 0.267,
+   "peakMb": 89.1
+  },
+  {
+   "run": "live, 1 thread, fast cores",
+   "clips": 24,
+   "audioSeconds": 259,
+   "realTimeFactor": 2.6,
+   "busyPercent": 38.7,
+   "waitAfterStopMedian": 0.06,
+   "waitAfterStopMax": 0.21,
+   "loadSeconds": 0.134,
+   "peakMb": 89.8
+  },
+  {
+   "run": "live, 2 threads, fast cores",
+   "clips": 24,
+   "audioSeconds": 259,
+   "realTimeFactor": 3.6,
+   "busyPercent": 28.0,
+   "waitAfterStopMedian": 0.05,
+   "waitAfterStopMax": 0.12,
+   "loadSeconds": 0.299,
+   "peakMb": 90.7
+  },
+  {
+   "run": "live, 1 thread, mid cores",
+   "clips": 24,
+   "audioSeconds": 259,
+   "realTimeFactor": 1.9,
+   "busyPercent": 52.7,
+   "waitAfterStopMedian": 0.1,
+   "waitAfterStopMax": 0.33,
+   "loadSeconds": 0.346,
+   "peakMb": 89.4
+  }
+ ]
+}
