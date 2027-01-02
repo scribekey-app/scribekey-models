@@ -1,0 +1,922 @@
+{
+ "fleurs_en": {
+  "moonshine-v2-base-en": {
+   "wer": 12.7,
+   "werCi": [
+    11.16,
+    14.58
+   ],
+   "entity": 76.52,
+   "entityCi": [
+    73.25,
+    79.63
+   ],
+   "numbers": 87.2,
+   "emptyClips": 2,
+   "hostRealTimeFactor": 28.8
+  },
+  "moonshine-v2-tiny-en": {
+   "wer": 17.43,
+   "werCi": [
+    15.98,
+    19.2
+   ],
+   "werDelta": [
+    2.47,
+    6.91
+   ],
+   "entity": 72.38,
+   "entityCi": [
+    69.07,
+    75.53
+   ],
+   "entityDelta": [
+    -6.37,
+    -1.96
+   ],
+   "numbers": 83.0,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 34.1
+  },
+  "parakeet-110m": {
+   "wer": 6.6,
+   "werCi": [
+    6.08,
+    7.15
+   ],
+   "werDelta": [
+    -7.91,
+    -4.64
+   ],
+   "entity": 76.52,
+   "entityCi": [
+    73.51,
+    79.4
+   ],
+   "entityDelta": [
+    -2.49,
+    2.53
+   ],
+   "numbers": 87.2,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 42.4
+  },
+  "parakeet-unified": {
+   "wer": 4.21,
+   "werCi": [
+    3.78,
+    4.65
+   ],
+   "werDelta": [
+    -10.3,
+    -7.01
+   ],
+   "entity": 84.99,
+   "entityCi": [
+    82.3,
+    87.54
+   ],
+   "entityDelta": [
+    5.92,
+    11.18
+   ],
+   "numbers": 90.0,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 28.9
+  },
+  "tiny-file": {
+   "wer": 7.38,
+   "werCi": [
+    6.79,
+    7.98
+   ],
+   "werDelta": [
+    -7.18,
+    -3.85
+   ],
+   "entity": 77.62,
+   "entityCi": [
+    74.36,
+    80.69
+   ],
+   "entityDelta": [
+    -1.31,
+    3.54
+   ],
+   "numbers": 93.4,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 22.8
+  },
+  "tiny-file+unrelated2": {
+   "wer": 7.39,
+   "werCi": [
+    6.81,
+    7.99
+   ],
+   "werDelta": [
+    -7.19,
+    -3.82
+   ],
+   "entity": 77.53,
+   "entityCi": [
+    74.33,
+    80.53
+   ],
+   "entityDelta": [
+    -1.48,
+    3.52
+   ],
+   "numbers": 93.4,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 15.2
+  },
+  "tiny-sherpa": {
+   "wer": 8.66,
+   "werCi": [
+    8.03,
+    9.31
+   ],
+   "werDelta": [
+    -5.88,
+    -2.56
+   ],
+   "entity": 75.14,
+   "entityCi": [
+    71.93,
+    78.23
+   ],
+   "entityDelta": [
+    -3.78,
+    1.1
+   ],
+   "numbers": 81.3,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 20.4
+  },
+  "tinyes-file": {
+   "wer": 8.35,
+   "werCi": [
+    7.73,
+    9.01
+   ],
+   "werDelta": [
+    -6.2,
+    -2.84
+   ],
+   "entity": 75.05,
+   "entityCi": [
+    71.77,
+    78.19
+   ],
+   "entityDelta": [
+    -3.85,
+    0.92
+   ],
+   "numbers": 86.5,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 30.4
+  },
+  "zipformer-en-live": {
+   "wer": 9.61,
+   "werCi": [
+    8.91,
+    10.34
+   ],
+   "werDelta": [
+    -4.91,
+    -1.61
+   ],
+   "entity": 77.81,
+   "entityCi": [
+    74.76,
+    80.72
+   ],
+   "entityDelta": [
+    -1.17,
+    3.81
+   ],
+   "numbers": 87.2,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 11.5
+  }
+ },
+ "fleurs_en_sub": {
+  "moonshine-v2-base-en": {
+   "wer": 15.65,
+   "werCi": [
+    12.14,
+    20.53
+   ],
+   "entity": 77.66,
+   "entityCi": [
+    71.32,
+    83.5
+   ],
+   "numbers": 87.8,
+   "emptyClips": 2,
+   "hostRealTimeFactor": 28.8
+  },
+  "moonshine-v2-tiny-en": {
+   "wer": 19.1,
+   "werCi": [
+    15.34,
+    24.95
+   ],
+   "werDelta": [
+    -2.76,
+    10.12
+   ],
+   "entity": 72.7,
+   "entityCi": [
+    65.33,
+    79.54
+   ],
+   "entityDelta": [
+    -9.58,
+    -0.84
+   ],
+   "numbers": 82.9,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 34.2
+  },
+  "parakeet-110m": {
+   "wer": 6.9,
+   "werCi": [
+    5.83,
+    8.04
+   ],
+   "werDelta": [
+    -13.6,
+    -5.36
+   ],
+   "entity": 74.82,
+   "entityCi": [
+    68.69,
+    80.71
+   ],
+   "entityDelta": [
+    -7.64,
+    1.99
+   ],
+   "numbers": 82.9,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 41.9
+  },
+  "parakeet-unified": {
+   "wer": 4.84,
+   "werCi": [
+    3.92,
+    5.83
+   ],
+   "werDelta": [
+    -15.67,
+    -7.43
+   ],
+   "entity": 84.75,
+   "entityCi": [
+    79.15,
+    89.78
+   ],
+   "entityDelta": [
+    1.73,
+    12.85
+   ],
+   "numbers": 87.8,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 28.9
+  },
+  "tiny-file": {
+   "wer": 7.31,
+   "werCi": [
+    6.21,
+    8.5
+   ],
+   "werDelta": [
+    -13.23,
+    -5.06
+   ],
+   "entity": 76.95,
+   "entityCi": [
+    69.96,
+    83.51
+   ],
+   "entityDelta": [
+    -4.64,
+    3.44
+   ],
+   "numbers": 91.5,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 22.1
+  },
+  "tiny-file+unrelated2": {
+   "wer": 7.53,
+   "werCi": [
+    6.39,
+    8.75
+   ],
+   "werDelta": [
+    -13.02,
+    -4.81
+   ],
+   "entity": 75.89,
+   "entityCi": [
+    69.09,
+    82.48
+   ],
+   "entityDelta": [
+    -6.0,
+    2.64
+   ],
+   "numbers": 91.5,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 14.8
+  },
+  "tiny-sherpa": {
+   "wer": 9.05,
+   "werCi": [
+    7.87,
+    10.31
+   ],
+   "werDelta": [
+    -11.4,
+    -3.25
+   ],
+   "entity": 71.99,
+   "entityCi": [
+    64.49,
+    79.17
+   ],
+   "entityDelta": [
+    -10.98,
+    0.0
+   ],
+   "numbers": 73.2,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 21.0
+  },
+  "tinyes-file": {
+   "wer": 8.75,
+   "werCi": [
+    7.49,
+    10.09
+   ],
+   "werDelta": [
+    -11.84,
+    -3.52
+   ],
+   "entity": 73.4,
+   "entityCi": [
+    66.21,
+    80.22
+   ],
+   "entityDelta": [
+    -8.61,
+    0.37
+   ],
+   "numbers": 76.8,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 29.1
+  },
+  "zipformer-en-live": {
+   "wer": 9.86,
+   "werCi": [
+    8.58,
+    11.2
+   ],
+   "werDelta": [
+    -10.58,
+    -2.44
+   ],
+   "entity": 78.01,
+   "entityCi": [
+    71.87,
+    83.62
+   ],
+   "entityDelta": [
+    -5.13,
+    6.09
+   ],
+   "numbers": 85.4,
+   "emptyClips": 0,
+   "hostRealTimeFactor": 11.5
+  }
+ },
+ "libri_other": {
+  "moonshine-v2-base-en": {
+   "wer": 9.5,
+   "werCi": [
+    7.76,
+    11.57
+   ],
+   "emptyClips": 1,
+   "hostRealTimeFactor": 15.8
+  },
+  "moonshine-v2-tiny-en": {
+   "wer": 14.23,
+   "werCi": [
+    12.16,
+    16.51
+   ],
+   "werDelta": [
+    3.16,
+    6.28
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 24.1
+  },
+  "parakeet-110m": {
+   "wer": 5.53,
+   "werCi": [
+    4.38,
+    6.85
+   ],
+   "werDelta": [
+    -5.47,
+    -2.57
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 28.0
+  },
+  "parakeet-unified": {
+   "wer": 2.74,
+   "werCi": [
+    1.86,
+    3.83
+   ],
+   "werDelta": [
+    -8.48,
+    -5.21
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 26.9
+  },
+  "tiny-file": {
+   "wer": 9.39,
+   "werCi": [
+    7.99,
+    10.99
+   ],
+   "werDelta": [
+    -1.56,
+    1.29
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 24.6
+  },
+  "tiny-file+unrelated2": {
+   "wer": 9.53,
+   "werCi": [
+    8.15,
+    11.14
+   ],
+   "werDelta": [
+    -1.37,
+    1.39
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 8.2
+  },
+  "tiny-live": {
+   "wer": 9.35,
+   "werCi": [
+    7.92,
+    10.99
+   ],
+   "werDelta": [
+    -1.65,
+    1.31
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 1.7,
+   "revisedWords": 1.8,
+   "committedByStop": 33.6,
+   "firstWordsAtSecondsMedian": 0.8
+  },
+  "tiny-sherpa": {
+   "wer": 9.39,
+   "werCi": [
+    8.0,
+    10.97
+   ],
+   "werDelta": [
+    -1.56,
+    1.26
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 20.6
+  },
+  "zipformer-en-live": {
+   "wer": 6.21,
+   "werCi": [
+    4.8,
+    7.87
+   ],
+   "werDelta": [
+    -4.75,
+    -1.93
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 12.0
+  }
+ },
+ "entities": {
+  "moonshine-v2-base-en": {
+   "wer": 20.26,
+   "werCi": [
+    18.38,
+    22.11
+   ],
+   "entity": 42.91,
+   "entityCi": [
+    38.64,
+    47.32
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 16.2
+  },
+  "moonshine-v2-tiny-en": {
+   "wer": 24.99,
+   "werCi": [
+    22.88,
+    27.13
+   ],
+   "werDelta": [
+    3.27,
+    6.23
+   ],
+   "entity": 34.7,
+   "entityCi": [
+    30.64,
+    38.85
+   ],
+   "entityDelta": [
+    -11.79,
+    -4.75
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 28.7
+  },
+  "parakeet-110m": {
+   "wer": 21.0,
+   "werCi": [
+    19.11,
+    22.92
+   ],
+   "werDelta": [
+    -0.68,
+    2.16
+   ],
+   "entity": 33.85,
+   "entityCi": [
+    29.85,
+    38.01
+   ],
+   "entityDelta": [
+    -12.42,
+    -5.62
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 26.6
+  },
+  "parakeet-unified": {
+   "wer": 15.7,
+   "werCi": [
+    14.08,
+    17.36
+   ],
+   "werDelta": [
+    -5.9,
+    -3.21
+   ],
+   "entity": 48.38,
+   "entityCi": [
+    43.8,
+    53.02
+   ],
+   "entityDelta": [
+    2.12,
+    8.82
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 23.6
+  },
+  "parakeet-unified+hints": {
+   "wer": 10.46,
+   "werCi": [
+    9.11,
+    11.85
+   ],
+   "werDelta": [
+    -11.37,
+    -8.27
+   ],
+   "entity": 66.67,
+   "entityCi": [
+    62.65,
+    70.62
+   ],
+   "entityDelta": [
+    20.14,
+    27.43
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 8.9,
+   "unsaidHintTermsWritten": 1
+  },
+  "tiny-file": {
+   "wer": 18.12,
+   "werCi": [
+    16.45,
+    19.88
+   ],
+   "werDelta": [
+    -3.5,
+    -0.75
+   ],
+   "entity": 40.0,
+   "entityCi": [
+    35.86,
+    44.22
+   ],
+   "entityDelta": [
+    -6.28,
+    0.5
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 12.2
+  },
+  "tiny-file+hints": {
+   "wer": 12.59,
+   "werCi": [
+    11.26,
+    13.96
+   ],
+   "werDelta": [
+    -9.19,
+    -6.19
+   ],
+   "entity": 55.73,
+   "entityCi": [
+    51.75,
+    59.62
+   ],
+   "entityDelta": [
+    9.04,
+    16.59
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 11.6,
+   "unsaidHintTermsWritten": 1
+  },
+  "tiny-file+hints2": {
+   "wer": 11.45,
+   "werCi": [
+    10.18,
+    12.75
+   ],
+   "werDelta": [
+    -10.4,
+    -7.25
+   ],
+   "entity": 61.37,
+   "entityCi": [
+    57.48,
+    65.25
+   ],
+   "entityDelta": [
+    14.48,
+    22.39
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 11.6,
+   "unsaidHintTermsWritten": 2
+  },
+  "tiny-file+hints3": {
+   "wer": 12.96,
+   "werCi": [
+    11.56,
+    14.4
+   ],
+   "werDelta": [
+    -9.02,
+    -5.65
+   ],
+   "entity": 64.44,
+   "entityCi": [
+    60.47,
+    68.47
+   ],
+   "entityDelta": [
+    17.68,
+    25.4
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 11.5,
+   "unsaidHintTermsWritten": 7
+  },
+  "tiny-live": {
+   "wer": 17.89,
+   "werCi": [
+    16.22,
+    19.64
+   ],
+   "werDelta": [
+    -3.74,
+    -0.97
+   ],
+   "entity": 39.49,
+   "entityCi": [
+    35.25,
+    43.8
+   ],
+   "entityDelta": [
+    -6.74,
+    -0.17
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 2.1,
+   "revisedWords": 5.5,
+   "committedByStop": 0.3,
+   "firstWordsAtSecondsMedian": 0.5
+  },
+  "tiny-live+hints2": {
+   "wer": 11.51,
+   "werCi": [
+    10.22,
+    12.81
+   ],
+   "werDelta": [
+    -10.36,
+    -7.19
+   ],
+   "entity": 61.37,
+   "entityCi": [
+    57.53,
+    65.19
+   ],
+   "entityDelta": [
+    14.59,
+    22.32
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 2.1,
+   "unsaidHintTermsWritten": 2,
+   "revisedWords": 4.6,
+   "committedByStop": 0.3,
+   "firstWordsAtSecondsMedian": 0.5
+  },
+  "tiny-sherpa": {
+   "wer": 19.46,
+   "werCi": [
+    17.7,
+    21.28
+   ],
+   "werDelta": [
+    -2.16,
+    0.52
+   ],
+   "entity": 34.02,
+   "entityCi": [
+    29.98,
+    38.18
+   ],
+   "entityDelta": [
+    -12.39,
+    -5.41
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 18.7
+  },
+  "zipformer-en-live": {
+   "wer": 24.16,
+   "werCi": [
+    22.02,
+    26.32
+   ],
+   "werDelta": [
+    2.34,
+    5.43
+   ],
+   "entity": 36.07,
+   "entityCi": [
+    31.58,
+    40.41
+   ],
+   "entityDelta": [
+    -10.76,
+    -3.04
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 6.2
+  }
+ },
+ "noisy": {
+  "moonshine-v2-base-en": {
+   "wer": 29.49,
+   "werCi": [
+    27.19,
+    31.88
+   ],
+   "entity": 31.45,
+   "entityCi": [
+    27.51,
+    35.49
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 17.5
+  },
+  "parakeet-110m": {
+   "wer": 26.5,
+   "werCi": [
+    24.47,
+    28.61
+   ],
+   "werDelta": [
+    -4.8,
+    -1.2
+   ],
+   "entity": 20.51,
+   "entityCi": [
+    17.27,
+    23.79
+   ],
+   "entityDelta": [
+    -14.75,
+    -7.23
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 24.2
+  },
+  "tiny-file": {
+   "wer": 24.16,
+   "werCi": [
+    22.3,
+    26.1
+   ],
+   "werDelta": [
+    -7.09,
+    -3.6
+   ],
+   "entity": 28.38,
+   "entityCi": [
+    24.6,
+    32.07
+   ],
+   "entityDelta": [
+    -6.69,
+    0.51
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 10.7
+  },
+  "tiny-file+hints2": {
+   "wer": 17.18,
+   "werCi": [
+    15.62,
+    18.89
+   ],
+   "werDelta": [
+    -14.28,
+    -10.37
+   ],
+   "entity": 51.79,
+   "entityCi": [
+    47.54,
+    55.84
+   ],
+   "entityDelta": [
+    16.33,
+    24.39
+   ],
+   "emptyClips": 0,
+   "hostRealTimeFactor": 10.3,
+   "unsaidHintTermsWritten": 2
+  }
+ },
+ "nonspeech": {
+  "moonshine-v2-base-en": {
+   "clipsWithText": 0,
+   "clips": 24
+  },
+  "parakeet-110m": {
+   "clipsWithText": 0,
+   "clips": 24
+  },
+  "tiny-file": {
+   "clipsWithText": 0,
+   "clips": 24
+  },
+  "tiny-file+hints2": {
+   "clipsWithText": 0,
+   "clips": 24
+  },
+  "tiny-live": {
+   "clipsWithText": 0,
+   "clips": 24
+  },
+  "tiny-live+hints2": {
+   "clipsWithText": 0,
+   "clips": 24
+  }
+ }
+}
