@@ -2,7 +2,8 @@
 
 Is TinyASR (`dkaraush/tinyasr`, models by Telegram, Apache-2.0) good enough to offer on phones that cannot run
 Parakeet, and by which runtime? Results: `results/summary.json` (accuracy), `results/phone.json` (phone).
-Nothing here changes the catalogue.
+Nothing here changes the catalogue. After this run ScribeKey took the `en-ru-uk` pack into the app itself, for English
+only, with hints at score 2: see [A model the app carries](../../../docs/adding-a-model.md#a-model-the-app-carries).
 
 **Yes for final text, through TinyASR's own library.** With a Dictionary it writes 61.4% of names and terms,
 against 42.9% for Moonshine v2 Base, which the app recommends on Standard phones and which takes no hints. It is
