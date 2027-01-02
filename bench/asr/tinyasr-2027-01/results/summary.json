@@ -130,6 +130,31 @@
    "emptyClips": 0,
    "hostRealTimeFactor": 15.2
   },
+  "tiny-live": {
+   "wer": 7.3,
+   "werCi": [
+    6.71,
+    7.88
+   ],
+   "werDelta": [
+    -7.26,
+    -3.92
+   ],
+   "entity": 76.98,
+   "entityCi": [
+    73.74,
+    80.11
+   ],
+   "entityDelta": [
+    -1.9,
+    2.84
+   ],
+   "numbers": 93.1,
+   "emptyClips": 0,
+   "revisedWords": 1.5,
+   "committedByStop": 83.6,
+   "firstWordsAtSecondsMedian": 1.0
+  },
   "tiny-sherpa": {
    "wer": 8.66,
    "werCi": [

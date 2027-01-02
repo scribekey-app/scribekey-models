@@ -3,7 +3,8 @@
 Is TinyASR (`dkaraush/tinyasr`, models by Telegram, Apache-2.0) good enough to offer on phones that cannot run
 Parakeet, and by which runtime? Results: `results/summary.json` (accuracy), `results/phone.json` (phone).
 Nothing here changes the catalogue. After this run ScribeKey took the `en-ru-uk` pack into the app itself, for English
-only, with hints at score 2: see [A model the app carries](../../../docs/adding-a-model.md#a-model-the-app-carries).
+only, live or after speaking, with hints at score 2: see
+[A model the app carries](../../../docs/adding-a-model.md#a-model-the-app-carries).
 
 **Yes for final text, through TinyASR's own library.** With a Dictionary it writes 61.4% of names and terms,
 against 42.9% for Moonshine v2 Base, which the app recommends on Standard phones and which takes no hints. It is
@@ -32,7 +33,7 @@ Moonshine v2 Base by a paired interval that excludes zero, in either direction.
 | TinyASR + hints, default score | 35 MB | | | **12.59** | **55.7** | |
 | TinyASR + hints, score 2 | 35 MB | | | **11.45** | **61.4** | **17.2** / **51.8** |
 | TinyASR + hints, score 3 | 35 MB | | | **12.96** | **64.4** | |
-| TinyASR live | 35 MB | | 9.35 | **17.89** | **39.5** | |
+| TinyASR live | 35 MB | **7.30** | 9.35 | **17.89** | **39.5** | |
 | TinyASR live + hints, score 2 | 35 MB | | | **11.51** | **61.4** | |
 | TinyASR `en-es-it-pt` | 34 MB | **8.35** | | | | |
 | TinyASR in sherpa-onnx, int8 | 69 MB | **8.66** | 9.39 | 19.46 | **34.0** | |
@@ -42,8 +43,8 @@ Moonshine v2 Base by a paired interval that excludes zero, in either direction.
 - **Numbers:** it writes 93.4% of FLEURS's numerals correctly, against 87.2% for Moonshine Base and 90.0% for
   Parakeet Unified. sherpa-onnx's port writes 81.3%.
 - **Silence:** none of the 24 non-speech clips produces text, in file or live mode, with or without hints.
-- **Live:** of every 100 words on screen, 2 to 6 change at an update. In a short dictation almost nothing is final
-  until the recording stops.
+- **Live:** of every 100 words on screen, 1.5 to 6 change at an update. In a short dictation almost nothing is
+  final until the recording stops. Live is as accurate as a whole file: 7.30% against 7.38% on FLEURS.
 - sherpa-onnx's English export comes from the `en-es-it-pt` pack, so its fair twin is that row, not `en-ru-uk`.
 
 Other languages, whole FLEURS test split, WER by `language.py`, against the best number in `../fleurs/results`:
