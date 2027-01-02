@@ -68,5 +68,25 @@
    "loadSeconds": 0.346,
    "peakMb": 89.4
   }
- ]
+ ],
+ "lighterLive": {
+  "clips": 20,
+  "set": "fleurs_en",
+  "runs": [
+   {
+    "run": "live, 1 thread, fast cores, as it comes",
+    "busyPercent": 29,
+    "waitAfterStopMedian": 0.08,
+    "waitAfterStopMax": 0.33,
+    "firstWordSeconds": 0.42
+   },
+   {
+    "run": "live, 1 thread, fast cores, live-work.patch",
+    "busyPercent": 13,
+    "waitAfterStopMedian": 0.04,
+    "waitAfterStopMax": 0.44,
+    "firstWordSeconds": 0.44
+   }
+  ]
+ }
 }

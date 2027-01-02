@@ -1,0 +1,42 @@
+TinyASR's low_cpu live mode, changed for the Built-in model. Its own version reads the open sentence again
+greedily, which cost accuracy and doubled how often a word on screen changed. This one keeps the full search and
+reads again less often: every 0.96 s at most, not 0.64 s, and after four times what the last reading took, not three.
+
+--- a/src/session.rs
++++ b/src/session.rs
+@@ -355,7 +355,7 @@
+         }
+     }
+ 
+-    fn redecode(&mut self, final_pass: bool) {
++    fn redecode(&mut self, _final_pass: bool) {
+         // left context, by how the last sentence was cut: none after an end of utterance, 1 s after a dot inside a
+         // re-decode, 4 s after a forced cut mid-sentence
+         let a = self.aud0.max(self.open0 - self.ctx_len) / FR;
+@@ -374,7 +374,7 @@
+         let t0 = self.now();
+         // the search on this thread: other threads sleep through its small steps (fewer cycles, a few ms later);
+         // in low_cpu mode, mid-sentence live refreshes use greedy (beam 1), while sentence-end / finish use opt.beam
+-        let beam = if self.opt.low_cpu && !final_pass { 1 } else { self.opt.beam };
++        let beam = self.opt.beam;
+         let tk = self.m.asr.full(&x, self.lang, beam, true, self.ctx_graph.as_ref());
+         let secs = match (t0, self.now()) {
+             (Some(a), Some(b)) => b - a,
+@@ -387,7 +387,7 @@
+                 self.stoks.clear();
+             }
+         }
+-        let mult = if self.skip_stream { 1.5 } else if self.opt.low_cpu { 3.0 } else { 2.0 };
++        let mult = if self.skip_stream { 1.5 } else if self.opt.low_cpu { 4.0 } else { 2.0 };
+         self.gap = mult * secs * SR as f64;
+         // output frames are 40 ms = one input frame: back to the original timeline
+         let tk: Vec<Token> = tk.iter().map(|t| Token { frame: map[(t.frame as usize).min(map.len() - 1)] as u32, ..*t }).collect();
+@@ -628,7 +628,7 @@
+             self.full_dirty = true; // the stream heard something even if the VAD did not say so
+         }
+         // at most ~1/3 of real time on re-decodes (1/4 in low_cpu): the next one waits for 2x (3x) the audio the last one took
+-        let refresh = if self.opt.low_cpu { REFRESH * 2 } else { REFRESH };
++        let refresh = if self.opt.low_cpu { REFRESH * 3 } else { REFRESH };
+         // not on the first moments of a sound: the model guesses whole words from 40 ms of it
+         let onset = voiced && self.vf.iter().rev().take(ONSET).any(|v| !v);
+         if should_redecode(

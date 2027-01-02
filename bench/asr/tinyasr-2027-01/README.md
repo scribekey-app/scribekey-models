@@ -14,7 +14,8 @@ a 35 MB download (speech detector included) against 141 MB, and peaks at 90 MB o
   models require greedy_search"), so it takes no Dictionary hints, and it matches fewer names than Moonshine Base.
 - **Without a Dictionary it is not clearly better than Moonshine Base.** It makes fewer errors on FLEURS and on the
   entity set, ties on LibriSpeech, and ties on names.
-- **Live mode is steady but expensive.** It keeps one fast phone core 39% busy for as long as someone speaks.
+- **Live mode is steady but expensive as it comes.** It keeps one fast phone core 29 to 39% busy for as long as
+  someone speaks. The app ships a patched one at 13%: see [Live at half the work](#live-at-half-the-work).
 
 ## Accuracy
 
@@ -67,8 +68,21 @@ Galaxy S25 Ultra, 24 FLEURS clips, 259 s, a command-line binary while the phone 
 | live, 1 thread, fast cores | 39% of a core | 0.06 / 0.21 s | 90 MB |
 | live, 1 thread, mid cores | 53% of a core | 0.10 / 0.33 s | 89 MB |
 
-`live-low` (the library's `low_cpu`) cut live CPU from 51% to 30% of a core on the Mac, with WER of
-7.24% against 7.09% on the same 38 LibriSpeech clips.
+### Live at half the work
+
+The app does not ship the library's live mode as it comes. `live-work.patch` changes its `low_cpu` mode: the full
+search stays, and the open sentence is read again at most every 0.96 s. Every fourth FLEURS clip (162), LibriSpeech other
+(150), and 20 FLEURS clips on the phone, one thread on a fast core:
+
+| Live mode | Core busy, phone | Wait after stop, median / max | First word, phone | FLEURS WER | LibriSpeech WER | Words changed on screen, per 100 (FLEURS / LibriSpeech) |
+|---|---|---|---|---|---|---|
+| as it comes | 29% | 0.08 / 0.33 s | 0.42 s | 7.42 | 9.35 | 1.4 / 1.8 |
+| `live-work.patch`, shipped | 13% | 0.04 / 0.44 s | 0.44 s | 7.39 | 9.43 | 1.8 / 2.0 |
+
+- The library's own `low_cpu` is cheap too, but it reads again greedily: 7.53% and 9.71%, and about twice the changed
+  words.
+- The library adds 0.8 s of silence itself at the end. A host that adds its own pays for it twice.
+- 29% here and 39% above are the same library on different clips and runs. Compare within one table only.
 
 ## Building for Android
 
