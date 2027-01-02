@@ -58,11 +58,12 @@ Promote a release to QA or stable channel (fails closed without signing key):
 scribekey-models promote --channel qa --release 2026.09.1 --key-env MODEL_RELEASE_SIGNING_KEY
 ```
 
-Inspect redistribution-cleared mirror plans (dry-run):
+List which speech models also download from ScribeKey's own account, or copy one there
+([why and how](docs/adding-a-model.md#our-own-copy)):
 
 ```bash
-scribekey-models mirror plan --release 2026.09.1
 scribekey-models mirror check
+scribekey-models mirror copy parakeet-ultra-0.6b
 ```
 
 ## Trust Contract & Promotion Flow

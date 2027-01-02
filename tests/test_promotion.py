@@ -11,10 +11,6 @@ import yaml
 
 from scribekey_models import catalog
 from scribekey_models.guardrails import validate_channel_and_release_pointers
-from scribekey_models.mirror import (
-    check_mirror_configuration,
-    plan_release_mirror,
-)
 from scribekey_models.promotion import (
     promote,
 )
@@ -492,37 +488,6 @@ def test_cli_promotion_fails_closed_without_signing_key(monkeypatch: pytest.Monk
 def test_promotion_update_requires_signing_key(repo_worktree: Path) -> None:
     with pytest.raises(ValueError, match="require a signing key"):
         promote("stable", "2026.09.2", root=repo_worktree)
-
-
-def test_mirror_plan_generation_bounded() -> None:
-    mock_release = {
-        "releaseId": "test-rel",
-        "recoveryAssets": {
-            "clearedModels": [
-                {
-                    "modelId": "moonshine-v2",
-                    "cleared": True,
-                    "licenseId": "MIT",
-                    "files": [
-                        {
-                            "name": "model.onnx",
-                            "sha256": "a" * 64,
-                            "upstreamUrl": "https://huggingface.co/csukuangfj2/sherpa/resolve/d1e6c30921780b8508d04b492dfb3ce8a51605d4/model.onnx",
-                        }
-                    ],
-                }
-            ]
-        },
-    }
-    plans = plan_release_mirror(mock_release)
-    assert len(plans) == 1
-    assert plans[0].model_id == "moonshine-v2"
-    assert plans[0].license_id == "MIT"
-    assert "d1e6c30921780b8508d04b492dfb3ce8a51605d4" in plans[0].upstream_url
-
-    status = check_mirror_configuration()
-    assert status["mode"] == "dry_run"
-    assert "No large model weights uploaded" in status["message"]
 
 
 def _stable_manifest(root: Path) -> dict:

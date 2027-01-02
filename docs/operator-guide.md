@@ -159,8 +159,10 @@ The production P-256 (SECP256R1) signing key is provisioned for this release aut
 
 The local plaintext private-key file used during provisioning is not retained. Future promotions use the GitHub Actions secret. Key rotation requires publishing the replacement public key to Android before channels are signed exclusively by the replacement key.
 
-## Redistribution Clearance & Mirroring
+## Our own copies of models
 
-- Models must not be asserted as `cleared: true` in `recoveryAssets` without explicit, verified legal clearance and attribution.
-- Current production outputs leave `recoveryAssets` empty until explicit clearance evidence exists.
-- Mirroring tooling (`scribekey-models mirror plan`) operates in dry-run mode and never uploads model binary files to Git history.
+Every speech model people can choose also downloads from the `scribekey` Hugging Face account. `validate` enforces it, and
+[Adding a model](adding-a-model.md#our-own-copy) has the command and the licence steps. Source health checks the copies
+with the originals.
+
+`recoveryAssets` in a release is separate and stays empty. Never set `cleared: true` there without written legal clearance.

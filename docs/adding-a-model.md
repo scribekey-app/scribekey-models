@@ -8,13 +8,38 @@ For a new model:
 2. Pin the upstream artifact to an immutable revision where the provider supports it.
 3. Record the expected file size and SHA-256 digest.
 4. Include upstream licence and attribution information.
-5. Run `scribekey-models generate`.
-6. Run `scribekey-models validate` and `pytest`.
+5. For a speech model people can choose, publish [our own copy](#our-own-copy).
+6. Run `scribekey-models generate`.
+7. Run `scribekey-models validate` and `pytest`.
 
-Model weights are not added to Git history. Mirroring is handled separately and only for artifacts whose licence permits redistribution.
+Model weights are not added to Git history.
 
 Compatibility metadata should describe what ScribeKey actually supports rather than what an upstream runtime might support in theory.
 
+
+## Our own copy
+
+Most speech models come from one person's Hugging Face account. If that page is deleted or gated, nobody new can
+download the model. So every speech model people can choose also has an unchanged copy in the
+[`scribekey` account](https://huggingface.co/scribekey). `downloadUrl` stays the original and `downloadUrls` lists the
+copy. The app tries them in order and checks the same SHA-256.
+
+`scribekey-models validate` fails a speech model with no copy unless it is experimental, retired or deprecated.
+`NO_OWN_COPY_YET` in `guardrails.py` names the gaps from before the rule. It only gets shorter.
+
+```bash
+hf auth whoami                                   # must list the scribekey organisation
+scribekey-models mirror copy parakeet-ultra-0.6b # needs free disk for one model
+scribekey-models generate
+```
+
+`mirror copy` checks each file against the catalogue, uploads it with the licence and credits, checks the copy, and adds
+it to `speech.yaml`. The copy is public, so read the licence on the source model's card first. A licence the command
+does not know stops it until someone has read that licence and added it to `LICENCES` in `mirror.py`. If the card credits
+someone else's model, pass `--also-credit`.
+
+Making a model that was experimental available to everyone needs its copy in the same change. A new export revision needs
+a new copy. Until a release with the copy is promoted, apps do not know about it.
 
 ## How the app presents a speech model
 
@@ -44,7 +69,8 @@ anyone who does not already have the model.
 TinyASR English is not in `catalog/`. ScribeKey carries its weights and its library inside the app, so an app version
 pins both together, and a catalogue update could only point an old library at new files. The app declares it in
 `BuiltInSpeech.kt`, with the same fields as a catalogue entry, and lists it with the others. Only the app's debug and
-QA builds have it so far.
+QA builds have it so far. Builds download the weights, so they need a copy too:
+[scribekey/tinyasr-en-ru-uk](https://huggingface.co/scribekey/tinyasr-en-ru-uk) has them and the library's source.
 
 Its grade follows the rules above all the same: `B`, from 7.38% on the FLEURS English test split
 ([bench/asr/tinyasr-2027-01](../bench/asr/tinyasr-2027-01/README.md)). The app recommends it on phones where the

@@ -610,6 +610,43 @@ def validate_speech_mac(
     return issues
 
 
+# ScribeKey's Hugging Face account, which holds the copies docs/adding-a-model.md asks for.
+OWN_COPY_PREFIX = "https://huggingface.co/scribekey/"
+# Listed before the rule was enforced. Copy one with `scribekey-models mirror copy <id>` and take it out; add none.
+NO_OWN_COPY_YET = frozenset({"distil-small-en", "sensevoice-small", "parakeet-0.6b-v3"})
+
+
+def file_urls(file: dict[str, Any]) -> list[str]:
+    return [file.get("downloadUrl", ""), *(file.get("downloadUrls") or [])]
+
+
+def validate_speech_own_copies(
+    speech_data: dict[str, Any], not_yet: frozenset[str] = NO_OWN_COPY_YET
+) -> list[GuardrailIssue]:
+    """Every speech model a person can choose also downloads from ScribeKey's account (scribekey#1063)."""
+    issues: list[GuardrailIssue] = []
+    for model in speech_data.get("models", []):
+        if any(model.get(flag) for flag in ("experimental", "retired", "deprecated")):
+            continue
+        mid = model.get("id", "unknown")
+        missing = [
+            str(file.get("name"))
+            for file in model.get("files", [])
+            if not any(url.startswith(OWN_COPY_PREFIX) for url in file_urls(file))
+        ]
+        if missing and mid not in not_yet:
+            message = (
+                f"Speech model '{mid}' has no copy in ScribeKey's account for {', '.join(missing)}; "
+                f"run `scribekey-models mirror copy {mid}`, or keep it experimental"
+            )
+        elif not missing and mid in not_yet:
+            message = f"Speech model '{mid}' has its copy now; take it out of NO_OWN_COPY_YET"
+        else:
+            continue
+        issues.append(GuardrailIssue("catalog/speech.yaml", message))
+    return issues
+
+
 def validate_speech_translation_pairs(
     speech_data: dict[str, Any],
     results_dir: Path = SPEECH_TRANSLATION_BENCH_RESULTS,

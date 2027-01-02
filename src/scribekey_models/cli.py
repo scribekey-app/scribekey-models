@@ -13,6 +13,7 @@ import yaml
 from scribekey_models import cloud_refresh
 from scribekey_models.bpe_vocab import build as build_bpe_vocab
 from scribekey_models.catalog import (
+    CATALOG_DIR,
     CLOUD_TIERS_MAX_AGE_DAYS,
     GENERATED_DIR,
     ROOT,
@@ -24,8 +25,8 @@ from scribekey_models.catalog import (
     generate_notes_catalog,
     generate_search_catalog,
     generate_speech_catalog,
-    load_all_releases_data,
     load_cloud_tiers_data,
+    load_speech_catalog_data,
     validate,
     validate_cloud_tiers,
     validate_cloud_tiers_coverage,
@@ -35,10 +36,7 @@ from scribekey_models.cleanbench import BENCH_DIR, CANDIDATES_FILE, V2_CANDIDATE
 from scribekey_models.cleanbench import run as run_cleanbench
 from scribekey_models.guardrails import check_cloud_tiers_channel_drift
 from scribekey_models.health import DEFAULT_MAX_WORKERS, check_channel_sources, write_report
-from scribekey_models.mirror import (
-    check_mirror_configuration,
-    plan_release_mirror,
-)
+from scribekey_models.mirror import copy_model, copy_status
 from scribekey_models.promotion import (
     create_release_manifest,
     promote,
@@ -203,12 +201,19 @@ def _parser() -> argparse.ArgumentParser:
 
     # mirror
     mirror_cmd = subparsers.add_parser(
-        "mirror", help="Inspect and dry-run redistribution-cleared mirror assets"
+        "mirror", help="Keep ScribeKey's own copies of the speech models it lists"
     )
     mirror_subs = mirror_cmd.add_subparsers(dest="mirror_command", required=True)
-    m_plan = mirror_subs.add_parser("plan", help="Plan mirror assets for a release")
-    m_plan.add_argument("--release", required=True, help="Release ID (e.g. 2026.09.1)")
-    mirror_subs.add_parser("check", help="Check mirror configuration status")
+    mirror_subs.add_parser("check", help="List each speech model and whether ScribeKey has a copy")
+    m_copy = mirror_subs.add_parser(
+        "copy", help="Publish an unchanged copy of one model and list it in speech.yaml"
+    )
+    m_copy.add_argument("model", help="Speech model ID (e.g. parakeet-ultra-0.6b)")
+    m_copy.add_argument(
+        "--also-credit",
+        default="",
+        help="Who else the source model's card credits, as Markdown for the copy's page",
+    )
 
     # cloud
     cloud_cmd = subparsers.add_parser("cloud", help="Manage cloud model profiles")
@@ -664,20 +669,20 @@ def main() -> None:
         return
 
     if args.command == "mirror":
+        models = {model["id"]: model for model in load_speech_catalog_data()["models"]}
         if args.mirror_command == "check":
-            status = check_mirror_configuration()
-            print(json.dumps(status, indent=2))
+            for model_id, model in models.items():
+                print(f"{model_id}: {copy_status(model)}")
             return
-        if args.mirror_command == "plan":
-            releases = load_all_releases_data()
-            if args.release not in releases:
-                print(f"Error: Release '{args.release}' not found in catalog/releases/")
-                raise SystemExit(1)
-            plans = plan_release_mirror(releases[args.release])
-            print(f"Found {len(plans)} cleared mirror assets for release {args.release}:")
-            for p in plans:
-                print(f" - {p.model_id}:{p.filename} ({p.license_id}) -> {p.target_path}")
-            return
+        if args.model not in models:
+            print(f"Error: no speech model '{args.model}' in catalog/speech.yaml")
+            raise SystemExit(1)
+        page = copy_model(
+            models[args.model], CATALOG_DIR / "speech.yaml", also_credit=args.also_credit
+        )
+        print(f"Copied to {page}")
+        print("Listed in catalog/speech.yaml. Run `scribekey-models generate`, then `validate`.")
+        return
 
     if args.command == "health":
         report = check_channel_sources(

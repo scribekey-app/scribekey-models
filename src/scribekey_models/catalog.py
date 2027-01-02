@@ -31,6 +31,7 @@ from scribekey_models.guardrails import (
     validate_signatures,
     validate_speech_accuracy,
     validate_speech_mac,
+    validate_speech_own_copies,
     validate_speech_translation_pairs,
     validate_voice_isolation_catalog,
 )
@@ -1217,6 +1218,9 @@ def validate() -> list[ValidationIssue]:
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
     for g_issue in validate_speech_mac(speech_data):
+        issues.append(ValidationIssue(g_issue.source, g_issue.message))
+
+    for g_issue in validate_speech_own_copies(speech_data):
         issues.append(ValidationIssue(g_issue.source, g_issue.message))
 
     for g_issue in validate_speech_translation_pairs(speech_data):

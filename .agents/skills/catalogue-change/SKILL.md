@@ -75,6 +75,9 @@ measurement, and no copy may say it is.
   model that needs another runtime is out of scope. Check the export repository and its file sizes
   on Hugging Face, and read the licence from the source model card, not from a third-party list.
 - Pin `downloadUrl` to an immutable revision and record `sizeBytes` and `sha256` per file.
+- Publish our own copy with `scribekey-models mirror copy <id>` in the same change that lets people choose the model:
+  a new one, or one losing `experimental`. `validate` fails without it, and never add to `NO_OWN_COPY_YET`. Read the
+  licence first, since the copy is public. [Our own copy](../../../docs/adding-a-model.md#our-own-copy) has the steps.
 - A model still being qualified ships with `experimental: true` and `badge: Experimental`.
 - A phone timing comes before admission. Desktop speed says little about a phone.
 
