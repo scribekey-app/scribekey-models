@@ -39,6 +39,24 @@ which, like experimental models, only debug and QA builds with Extra speech mode
 anyone who does not already have the model.
 `scribekey-models validate` enforces the unique-name, distinct-guidance, wording, counterpart, and experimental-badge rules.
 
+## A model the app carries
+
+TinyASR English is not in `catalog/`. ScribeKey carries its weights and its library inside the app, so an app version
+pins both together, and a catalogue update could only point an old library at new files. The app declares it in
+`BuiltInSpeech.kt`, with the same fields as a catalogue entry, and lists it with the others. Only the app's debug and
+QA builds have it so far.
+
+Its grade follows the rules above all the same: `B`, from 7.38% on the FLEURS English test split
+([bench/asr/tinyasr-2027-01](../bench/asr/tinyasr-2027-01/README.md)). The app recommends it on phones where the
+catalogue's own pick is not measured more accurate, so `accuracy` in `catalog/` decides that too. When the app takes a
+new TinyASR model, or the grade bands change here, measure it again and update the grade in the app.
+
+| English | Grade | Error | Download |
+| --- | --- | --- | --- |
+| TinyASR English | B | 7.38% | none, 39 MB in the app |
+| Moonshine v2 Tiny | C- | 17.53% | 43 MB |
+| Moonshine v2 Base | C+ | 12.4% | 135 MB |
+
 ## NPU builds
 
 `npuBuilds` lists a model compiled for one Snapdragon NPU each, so the app can run it there instead
